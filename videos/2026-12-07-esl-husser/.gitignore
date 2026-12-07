@@ -1,0 +1,18 @@
+# The repo is public: nothing with real people's faces, voices or signatures goes in it.
+footage/
+licenses/consent/
+edit/*/final.mp4
+edit/*/audio16k*.wav
+edit/*/transcripts/
+out/*.mp4
+out/*.wav
+out/cover-*.jpg
+out/qa/stills/
+capture/frames/
+# tools and caches
+remotion/node_modules/
+remotion/out/
+remotion/public/*/
+remotion/.kit-backup/
+*.tmp.*
+*.bak

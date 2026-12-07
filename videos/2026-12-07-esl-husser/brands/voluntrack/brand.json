@@ -1,0 +1,74 @@
+{
+ "schema": 2,
+ "slug": "voluntrack",
+ "name": "VolunTrack",
+ "description": "",
+ "language": "az",
+ "colors": {
+  "primary": "#0B1530",
+  "accent": "#1F5BC4",
+  "light": "#FFFFFF",
+  "text_on_primary": "#FFFFFF",
+  "text_on_accent": "#FFFFFF",
+  "extra": {}
+ },
+ "fonts": {
+  "heading": {
+   "family": "Plus Jakarta Sans",
+   "weights": [
+    600,
+    700,
+    800
+   ],
+   "source": "google"
+  },
+  "body": {
+   "family": "Instrument Serif",
+   "weights": [
+    500,
+    600,
+    700
+   ],
+   "source": "google"
+  }
+ },
+ "logos": {
+  "mark_on_light": "assets/logo-round.png"
+ },
+ "lut": null,
+ "tagline": "",
+ "guide": null,
+ "rules": "rules.md",
+ "styles": {
+  "default": "marker",
+  "allowed": [
+   "marker",
+   "brand",
+   "minimal",
+   "editorial",
+   "bold"
+  ]
+ },
+ "subtitles_default": "accent",
+ "motion": null,
+ "tone": {
+  "preset": "friendly"
+ },
+ "voice": "",
+ "forbidden_imagery": [],
+ "forbidden_imagery_en": [],
+ "cta_library": null,
+ "asset_verdicts": null,
+ "approver": "brand owner (to confirm)",
+ "account": "business",
+ "music_policy": "do not burn in without a commercial license; pick the track in the app when publishing",
+ "memes_policy": "strict",
+ "inserts": {},
+ "brandbook": [],
+ "fonts_found": null,
+ "examples": [],
+ "derived": [],
+ "created": "2026-12-07",
+ "updated": "2026-12-07",
+ "last_used": null
+}
