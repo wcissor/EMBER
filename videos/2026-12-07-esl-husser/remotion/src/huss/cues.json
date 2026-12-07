@@ -1,0 +1,23 @@
+{
+  "note": "Written by scripts/voice/place.py from the chosen takes. Frames at 30 fps.",
+  "lines": {
+    "tea": {
+      "start": 176,
+      "end": 203
+    },
+    "sleep": {
+      "start": 223,
+      "end": 255
+    },
+    "neighbour": {
+      "start": 276,
+      "end": 353
+    }
+  },
+  "cut89": 355,
+  "glassDown": 174,
+  "takes": {
+    "mum": "ana-1 (Ana (Qonşunun qızı), designed voice, eleven_v3)",
+    "son": "son-1 / son-2 (Abbas, library voice, eleven_v3), alternating"
+  }
+}

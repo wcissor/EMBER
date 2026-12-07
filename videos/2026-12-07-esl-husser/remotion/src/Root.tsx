@@ -1,6 +1,8 @@
 import { Composition } from "remotion";
 import { KIT_FPS, ReelCover, ReelKit, reelCoverDefaults, reelKitDefaults, reelKitMetadata } from "./ReelKit";
 import { GEN } from "./gen/registry";
+import { HussCover, ReelHuss } from "./huss/ReelHuss";
+import { DURATION } from "./huss/config";
 
 // Created by kit.py new. The kit (src/ReelKit.tsx, src/kit/) is updated by kit.py update; this file is yours.
 export const RemotionRoot: React.FC = () => {
@@ -22,6 +24,9 @@ export const RemotionRoot: React.FC = () => {
           npx remotion still ReelCover edit/<id>/cover.png --props=edit/<id>/reelkit-props.json */}
       <Composition id="ReelCover" component={ReelCover} durationInFrames={1} fps={KIT_FPS} width={1080} height={1920}
         defaultProps={reelCoverDefaults} />
+      {/* «Əsl husser» (2026-12-07): drawn in code, hook A/B/C as a prop. Audio is muxed afterwards (scripts/audio). */}
+      <Composition id="ReelHuss" component={ReelHuss} durationInFrames={DURATION} fps={30} width={1080} height={1920} defaultProps={{hook: "A" as const}} />
+      <Composition id="HussCover" component={HussCover} durationInFrames={1} fps={30} width={1080} height={1920} defaultProps={{hook: "A" as const}} />
       {/* Code scenes for B-roll (codescene.py scaffold / render) */}
       {GEN.map((g) => (
         <Composition key={g.id} id={g.id} component={g.component} durationInFrames={g.durationInFrames} fps={30} width={1080} height={1920} />

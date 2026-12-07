@@ -1,0 +1,60 @@
+{
+  "orig": {
+    "integrated_lufs": -14.1,
+    "true_peak_dbtp": -1.5,
+    "gain_db": 3.8
+  },
+  "trend": {
+    "integrated_lufs": -15.8,
+    "true_peak_dbtp": -1.5,
+    "gain_db": 0.8
+  },
+  "samples": 918400,
+  "seconds": 19.133333333333333,
+  "events": {
+    "apply": [
+      0,
+      26,
+      51,
+      77,
+      103
+    ],
+    "softApply": [
+      129,
+      206
+    ],
+    "frenzy": [
+      386,
+      392,
+      399,
+      405
+    ],
+    "chips": [
+      411,
+      414,
+      417,
+      421,
+      424,
+      427,
+      430
+    ],
+    "show": 434,
+    "door": 133,
+    "steps": [
+      140,
+      150,
+      160
+    ],
+    "glass": 174,
+    "sitCut": 437,
+    "taps": [
+      442,
+      460
+    ],
+    "arrow": 532,
+    "row9": [
+      355,
+      386
+    ]
+  }
+}

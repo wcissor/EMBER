@@ -13,6 +13,12 @@ capture/frames/
 remotion/node_modules/
 remotion/out/
 remotion/public/*/
+!remotion/public/fonts/
 remotion/.kit-backup/
 *.tmp.*
 *.bak
+# this video's rebuildable outputs: segments, stems and masters (scripts/), working wavs (from the mp3 takes)
+build/video/
+build/audio/*.wav
+voices/takes/*.wav
+__pycache__/

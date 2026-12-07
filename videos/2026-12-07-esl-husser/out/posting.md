@@ -1,0 +1,88 @@
+# «Əsl husser» — posting kit
+
+Nothing has been posted or scheduled. Posting waits for your OK.
+
+## Caption (az)
+
+```
+Onlar gəzib-əylənəndə biz huss edirik.
+Bakıda və onlayn könüllülük imkanları. Hamısı pulsuzdur və moderator tərəfindən yoxlanılıb: voluntrack.site
+Sənin anan da qonşunun oğlunu misal çəkir?
+```
+
+The second line is the site's own Azerbaijani hero text, word for word (voluntrack.site, read 7 Dec 2026), with the
+link after the colon. The brief's draft («… rolları. Hamısı pulsuz, hamısı … yoxlanılır») was changed to match it.
+
+## Caption (en), second
+
+```
+While they're out partying, we huss. Free volunteer roles in Baku and online, each checked by a moderator: voluntrack.site
+```
+
+## Hashtags
+
+```
+#huss #husshusshuss #könüllülük #baku #voluntrack
+```
+
+## Pinned comment
+
+```
+Qonşunun oğlunu teq et ↓
+```
+
+## Cover
+
+`cover-A.jpg`, `cover-B.jpg`, `cover-C.jpg` (1080×1920): row 9's extra close-up (him at the laptop, lit by the
+screen), the version's hook at the top and «əsl husser» on a white bar, all inside the central 1080×1440, so the
+profile grid never crops it. Each MP4 already carries its cover as cover art (`poster.py attach`). Frame 0 is
+unchanged: baking the cover into frame 0 waits for your OK. In the app: Edit cover → Add from camera roll → the
+matching `cover-*.jpg`.
+
+## Alt text (az)
+
+```
+Gecə bir tələbə noutbukda VolunTrack-də könüllülük rollarına müraciət edir və hər dəfə "huss" deyir. Anası çay gətirir, qonşunun oğlunu misal çəkir, sonra yanında oturub qonşuya mesaj yazır.
+```
+
+## Audio
+
+- **`orig`:** post it as it is. It has his «huss» breaths, mum's lines, foley and room tone, at −14 LUFS.
+- **`trend`:** mum's lines, his two deadpan «huss» replies, foley and room tone, without the rhythmic breaths. Add the
+  trending sound in the app at about 25 % and slide it so its first «huss» lands on frame 0 (the first click on
+  «Müraciət et»).
+- A Business account may not be offered that sound. Then post `orig`.
+
+## Test
+
+1. **Trial Reels**, if the account is eligible: post A, B and C as three Trial Reels with the same caption and the same
+   audio choice, then share the winner with your followers.
+2. **Otherwise:** post A now, then B and C in the next slots.
+3. **Read** at 24–48 h and at 7 days: views, 3-second hold, average watch time, completion, sends and saves. Keep the
+   hook with the best 3-second hold for the next video.
+4. **Post this week** (by 13 Dec), while the trend is still up.
+
+| version | hook (top label, 0–2.5 s) |
+|---|---|
+| A | Onlar gəzib-əylənəndə |
+| B | Hər ana qonşunun oğlunu misal çəkir |
+| C | Əsl husser belə olur |
+
+From 2.57 s (frame 77) on, the three versions are frame-identical.
+
+## Trend context (posting kit only, never on screen)
+
+The «Huss, huss, huss / In this town» Roblox clip by @larpniverse, posted 13 Nov 2026, 36M+ views in six days (Know
+Your Meme, as given in the brief). Nothing from that clip or from the reference ad is in any file.
+
+## Files
+
+| file | what |
+|---|---|
+| `voluntrack-huss-az-A-orig.mp4`, `-B-orig`, `-C-orig` | 19.13 s, 1080×1920, 30 fps, our own sound (−14 LUFS) |
+| `voluntrack-huss-az-A-trend.mp4`, `-B-trend`, `-C-trend` | the same picture, the mix for the trending sound (no breaths, 3 dB lower) |
+| `cover-A.jpg`, `cover-B.jpg`, `cover-C.jpg` | covers (also attached inside each MP4) |
+| `captions-az.srt` | mum's three lines and his two «huss» replies, the same timing in every version |
+| `sources.md` | where every string, claim and name comes from, and the fiction list |
+| `licenses/` | fonts, voices, logo, sound |
+| `qa/` | the checks (`report.md`) and contact sheets |
