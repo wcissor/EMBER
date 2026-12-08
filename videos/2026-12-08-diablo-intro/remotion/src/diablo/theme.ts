@@ -1,23 +1,21 @@
 // Colour and type tokens (reference/tokens.json holds the same values).
-// No reference film was measured: these are the brief's starting values. Maroon and cream are sampled from the
-// Diablo logo icon (median of its flat areas: background 85 2 26, mark 252 248 239).
+// v3 takes its design language from the client's explainer film (measured from its frames, see reference/style.md):
+// a cream page, one maroon for every line of text, Newsreader for what is read and Geist Mono for what labels it,
+// textured half-square tiles, square cards with a pink hard shadow. Our own liquid glass stays, for the pieces of the
+// system Diablo builds (the prompt bar, the agents, the knowledge chamber, the infrastructure, Go live).
 import type React from 'react';
 
 export const C = {
-  canvas: '#F5F5F5',
-  stone: '#F5F2EF', // the field
-  surface: '#FFFFFF',
-  ink: '#0C0A09',
-  body: '#4E4E4E',
-  muted: '#78726E', // code punctuation and line numbers only: 4.7:1 on paper (was #8A8480, 3.7:1)
-  hairline: '#E7E5E4',
-  maroon: '#55021A', // from the logo: the only accent (lines, key numbers, Go live, the end-card field)
-  maroonDeep: '#350110', // the logo's maroon, darker, for depth in the end-card field
-  cream: '#FCF8EF', // from the logo: the mark and type on maroon
-  // atmosphere (warm): peach, rose, cream, with maroon as a deep tint
-  peach: '#F6D3BF',
-  rose: '#F0CACA',
-  creamLight: '#FBF1E3',
+  field: '#FCF8EE', // the page
+  paper: '#FCF8F0', // label boxes on the tiles
+  maroon: '#550119', // every line of text, every line drawn, the end-card field (the logo's maroon is #55021A)
+  maroonDeep: '#3E0012', // depth in the end-card field
+  rose: '#7A394C', // secondary: strings in code, details
+  pink: '#E2A4A6', // the cards' hard shadow, the tangle, the waves
+  ochre: '#D1A249', // the halftone tile, the tangle, the waves
+  deep: '#28000A', // the waves tile
+  muted: '#664650', // section label, truth tag, line numbers: 7.7:1 on the page
+  cream: '#FCF8EE', // the mark and type on maroon
 };
 
 export const rgba = (hex: string, a: number) => {
@@ -26,38 +24,47 @@ export const rgba = (hex: string, a: number) => {
 };
 
 export const FONT = {
-  display: '"Inter Display", "Inter", sans-serif',
-  ui: '"Inter", sans-serif',
+  serif: '"Newsreader", Georgia, serif',
   mono: '"Geist Mono", ui-monospace, monospace',
 };
 
+/** Geist Mono advances 0.6 em a character: a label's width without measuring. */
+export const monoW = (text: string, size: number) => text.length * size * 0.6;
+
 export const TYPE: Record<string, React.CSSProperties> = {
-  // Statements: Inter Display Light, tracking −2 %, sentence case with a full stop.
-  statement: {fontFamily: FONT.display, fontWeight: 300, fontSize: 80, letterSpacing: '-0.02em', lineHeight: 1.12, color: C.ink},
-  hook: {fontFamily: FONT.display, fontWeight: 300, fontSize: 96, letterSpacing: '-0.02em', lineHeight: 1.1, color: C.ink},
-  prompt: {fontFamily: FONT.ui, fontWeight: 400, fontSize: 36, lineHeight: '46px', color: C.ink, letterSpacing: '-0.005em'},
-  node: {fontFamily: FONT.ui, fontWeight: 500, fontSize: 32, lineHeight: 1, color: C.ink, letterSpacing: '-0.01em'},
-  chip: {fontFamily: FONT.ui, fontWeight: 500, fontSize: 28, lineHeight: 1, color: C.ink, letterSpacing: '-0.005em'},
-  label: {fontFamily: FONT.ui, fontWeight: 500, fontSize: 26, lineHeight: 1, color: C.body},
-  ui: {fontFamily: FONT.ui, fontWeight: 400, fontSize: 28, lineHeight: 1.25, color: C.ink},
-  small: {fontFamily: FONT.ui, fontWeight: 500, fontSize: 22, lineHeight: 1, color: C.body},
-  mono: {fontFamily: FONT.mono, fontWeight: 400, fontSize: 25, lineHeight: '38px', color: C.ink},
+  // the captions: Newsreader Medium 52, centred on x 1120, baseline 965 (the explainer's caption line)
+  caption: {fontFamily: FONT.serif, fontWeight: 500, fontSize: 52, lineHeight: 1.2, color: C.maroon, letterSpacing: '-0.005em'},
+  hook: {fontFamily: FONT.serif, fontWeight: 500, fontSize: 128, lineHeight: 1.1, color: C.maroon, letterSpacing: '-0.015em'},
+  prompt: {fontFamily: FONT.serif, fontWeight: 500, fontSize: 36, lineHeight: '46px', color: C.maroon},
+  name: {fontFamily: FONT.serif, fontWeight: 500, fontSize: 30, lineHeight: 1, color: C.maroon},
+  body: {fontFamily: FONT.serif, fontWeight: 500, fontSize: 28, lineHeight: 1.2, color: C.maroon},
+  // labels: Geist Mono Medium, upper case
+  label: {fontFamily: FONT.mono, fontWeight: 500, fontSize: 26, lineHeight: 1, color: C.maroon, textTransform: 'uppercase', whiteSpace: 'nowrap'},
+  small: {fontFamily: FONT.mono, fontWeight: 500, fontSize: 20, lineHeight: 1, color: C.maroon, textTransform: 'uppercase', whiteSpace: 'nowrap'},
+  code: {fontFamily: FONT.mono, fontWeight: 400, fontSize: 25, lineHeight: '38px', color: C.maroon},
 };
 
-// Glass (brief, section 7, adapted to CSS): real backdrop blur for frost, a refracted copy of the lab grid in the
-// outer ~12 % of the edge (≤ 16 px), one light from the top left (1–1.5 px rim on the lit edges, a faint inner
-// shadow on the far side), tint 6–12 % white or cream on maroon, contact shadow y 8 / blur 24 / 6 % black.
+// Glass on the cream page: tint whiter than the page, a maroon hairline, maroon-tinted shadows. It frosts and bends
+// whatever is behind it: the curve, the tiles and the bull (Glass.tsx copies the page into its edge).
 export type GlassKind = 'card' | 'clear' | 'slab' | 'maroon';
-export const GLASS: Record<GlassKind, {tint: string; frost: number; shadow: string; rim: number; bend: number; hair: number}> = {
-  card: {tint: 'rgba(255,255,255,0.12)', frost: 12, shadow: '0 8px 24px rgba(0,0,0,0.06)', rim: 1.25, bend: 10, hair: 0.075},
-  clear: {tint: 'rgba(255,255,255,0.08)', frost: 2, shadow: '0 8px 24px rgba(0,0,0,0.05)', rim: 1.25, bend: 12, hair: 0.07},
-  // the infrastructure layer sits lower: more shadow, more frost
-  slab: {tint: 'rgba(255,255,255,0.16)', frost: 14, shadow: '0 14px 34px rgba(0,0,0,0.085)', rim: 1.25, bend: 8, hair: 0.08},
-  maroon: {tint: 'rgba(85,2,26,0.94)', frost: 8, shadow: '0 10px 28px rgba(53,1,16,0.24)', rim: 1.25, bend: 6, hair: 0},
+export const GLASS: Record<GlassKind, {tint: string; frost: number; rim: number; bend: number; hair: number}> = {
+  card: {tint: 'rgba(255,255,255,0.46)', frost: 12, rim: 1.25, bend: 11, hair: 0.16},
+  clear: {tint: 'rgba(255,255,255,0.14)', frost: 1.5, rim: 1.25, bend: 13, hair: 0.16},
+  // the infrastructure layer sits lowest: more frost, more shadow
+  slab: {tint: 'rgba(255,255,255,0.56)', frost: 14, rim: 1.25, bend: 9, hair: 0.18},
+  maroon: {tint: 'rgba(85,1,25,0.95)', frost: 8, rim: 1.25, bend: 6, hair: 0},
 };
 
-// Paper (UI cards that hold reading: files, code, tests, chat): surface, 0.5 px hairline at 7.5 % black.
-export const PAPER: React.CSSProperties = {
-  background: C.surface,
-  boxShadow: '0 0 0 0.5px rgba(0,0,0,0.075), 0 4px 4px rgba(0,0,0,0.04), 0 8px 24px rgba(0,0,0,0.05)',
+/** The explainer's card: the page's cream, a 3 px maroon border, a pink hard shadow 10 px down and right. */
+export const CARD: React.CSSProperties = {
+  background: C.field,
+  border: `3px solid ${C.maroon}`,
+  boxShadow: `10px 10px 0 0 ${C.pink}`,
+  boxSizing: 'border-box',
+};
+/** A chip: a 2 px maroon border round a mono label. */
+export const CHIP_STYLE: React.CSSProperties = {
+  background: C.field,
+  border: `2px solid ${C.maroon}`,
+  boxSizing: 'border-box',
 };

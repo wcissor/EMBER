@@ -1,0 +1,428 @@
+// The page, in the explainer's design language: a cream field, one maroon curve across it, three textured
+// half-square tiles down the left (2 × 2 cells of 116 px, one cell missing until it is earned), the bull standing on
+// the curve, the section label top right and the truth tag. It stays still while the world camera moves the system
+// over it (camera.ts); only the shot camera (the Go live punch, the dive) moves it. Glass copies it into its edge to
+// bend it (Glass.tsx), so it is drawn by one component, PageArt, in both places.
+//
+// The tiles tell our story, not the explainer's: SYSTEM (a tangle that orders itself once the system is built, and
+// takes a ✓ when it goes live), TESTS (a halftone that fills as the tests pass, then 40), VERSION (waves that flow,
+// then 1 when live and 2 after the change). Textures are drawn in code from seeded noise; nothing is copied.
+import React from 'react';
+import {TEST_COUNT, TEXT, TL, testFrame} from './config';
+import {C, FONT, TYPE, monoW} from './theme';
+import {FULL, MarkFull} from './Mark';
+import {EASE, bump, clamp01, crit, ease, lerp} from './motion';
+import type {Mode} from './camera';
+
+// ---- the curve: a cubic fitted to the explainer's horizon (within 0.9 px of every measured point)
+export const curveY = (x: number) => {
+  const u = x / 1920;
+  return 648.991 + u * (-384.546 + u * (389.738 - 6.034 * u));
+};
+const curvePath = (x0: number, x1: number, step = 16) => {
+  let d = '';
+  for (let x = x0; x <= x1 + 0.01; x += step) d += `${d ? 'L' : 'M'}${x.toFixed(1)} ${curveY(x).toFixed(2)}`;
+  return d;
+};
+export const CURVE_D = curvePath(-160, 2080);
+export const CURVE_W = 2.75;
+
+// ---- seeded randomness
+const rng = (seed: number) => {
+  let a = seed >>> 0;
+  return () => {
+    a = (a + 0x6d2b79f5) >>> 0;
+    let t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+};
+/** A smooth path through points (Catmull-Rom as cubic Béziers). */
+const smooth = (pts: [number, number][]) => {
+  let d = `M${pts[0][0].toFixed(1)} ${pts[0][1].toFixed(1)}`;
+  for (let i = 0; i < pts.length - 1; i++) {
+    const p0 = pts[Math.max(0, i - 1)];
+    const p1 = pts[i];
+    const p2 = pts[i + 1];
+    const p3 = pts[Math.min(pts.length - 1, i + 2)];
+    const c1 = [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6];
+    const c2 = [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6];
+    d += `C${c1[0].toFixed(1)} ${c1[1].toFixed(1)} ${c2[0].toFixed(1)} ${c2[1].toFixed(1)} ${p2[0].toFixed(1)} ${p2[1].toFixed(1)}`;
+  }
+  return d;
+};
+
+// ---- the tiles
+export const TILE = 232;
+export const CELL = 116;
+type Missing = 'br' | 'tr' | null;
+export const TILES = [
+  {id: 'system', x: 148, y: 66, missing: 'br' as Missing, label: TEXT.tiles.system, labelAt: 'top'},
+  {id: 'tests', x: 144, y: 424, missing: null as Missing, label: TEXT.tiles.tests, labelAt: 'top'},
+  {id: 'version', x: 140, y: 782, missing: 'tr' as Missing, label: TEXT.tiles.version, labelAt: 'bottom'},
+] as const;
+const LABEL_H = 42;
+const lShape = (missing: Missing) =>
+  missing === 'br'
+    ? `M0 0H${TILE}V${CELL}H${CELL}V${TILE}H0Z`
+    : missing === 'tr'
+      ? `M0 0H${CELL}V${CELL}H${TILE}V${TILE}H0Z`
+      : `M0 0H${TILE}V${TILE}H0Z`;
+
+// Tangle: pink and ochre squiggles, 5 px, round caps (seeded random walks, smoothed).
+const TANGLE = (() => {
+  const r = rng(7);
+  const out: {d: string; c: string}[] = [];
+  for (let k = 0; k < 30; k++) {
+    let x = r() * TILE;
+    let y = r() * TILE;
+    let a = r() * Math.PI * 2;
+    const pts: [number, number][] = [[x, y]];
+    const n = 4 + Math.floor(r() * 4);
+    for (let i = 0; i < n; i++) {
+      a += (r() - 0.5) * 2.4;
+      const step = 22 + r() * 26;
+      x += Math.cos(a) * step;
+      y += Math.sin(a) * step;
+      pts.push([x, y]);
+    }
+    out.push({d: smooth(pts), c: r() < 0.55 ? C.pink : C.ochre});
+  }
+  return out;
+})();
+
+// Halftone: maroon dots on ochre, 8 × 8 on a 29 px pitch, growing right and down (r 3.5 → 13.5).
+const DOTS = (() => {
+  const out: {x: number; y: number; r: number; t: number}[] = [];
+  for (let row = 0; row < 8; row++)
+    for (let col = 0; col < 8; col++) {
+      const u = col / 7;
+      const v = row / 7;
+      out.push({x: 14.5 + col * 29, y: 14.5 + row * 29, r: 3.5 + 10 * Math.pow(0.62 * u + 0.38 * v, 1.1), t: 0.6 * (0.5 * u + 0.5 * v)});
+    }
+  return out;
+})();
+
+// Waves: pink and ochre lines 22 px apart on the deep maroon, flowing (period 240 frames, so the loop is seamless).
+const WAVES = (() => {
+  const r = rng(23);
+  return Array.from({length: 12}, (_, k) => ({y: 4 + k * 21, c: k % 2 ? C.ochre : C.pink, p1: r() * 6.28, p2: r() * 6.28, a1: 6 + r() * 5, a2: 1.5 + r() * 2}));
+})();
+const wavePath = (w: (typeof WAVES)[number], flow: number) => {
+  let d = '';
+  for (let x = -8; x <= TILE + 8; x += 8) {
+    const y = w.y + w.a1 * Math.sin((x / 250) * 6.283 + w.p1 + flow) + w.a2 * Math.sin((x / 96) * 6.283 + w.p2 - 1.7 * flow);
+    d += `${d ? 'L' : 'M'}${x} ${y.toFixed(1)}`;
+  }
+  return d;
+};
+
+const Label: React.FC<{text: string; x: number; y: number}> = ({text, x, y}) => (
+  <div
+    style={{
+      position: 'absolute',
+      left: x,
+      top: y,
+      height: LABEL_H,
+      padding: '0 11.5px',
+      background: C.paper,
+      ...TYPE.label,
+      lineHeight: `${LABEL_H}px`,
+    }}
+  >
+    {text}
+  </div>
+);
+
+/** A cell that completes a tile: maroon, scaled in from its centre, holding a ✓ or a number. */
+const Cell: React.FC<{x: number; y: number; p: number; children: React.ReactNode}> = ({x, y, p, children}) =>
+  p <= 0.001 ? null : (
+    <div
+      style={{
+        position: 'absolute',
+        left: x,
+        top: y,
+        width: CELL,
+        height: CELL,
+        background: C.maroon,
+        opacity: clamp01(p * 3),
+        transform: `scale(${0.55 + 0.45 * p})`,
+        overflow: 'hidden',
+      }}
+    >
+      {children}
+    </div>
+  );
+
+/** A number in a cell that changes by rising out of its line (the old one leaves upwards). */
+const Digits: React.FC<{values: {at: number; text: string}[]; f: number}> = ({values, f}) => (
+  <>
+    {values.map((v, i) => {
+      const a = i === 0 ? 1 : ease(f, v.at, 12, EASE.enter);
+      const next = values[i + 1];
+      const b = next ? ease(f, next.at, 8, EASE.exit) : 0;
+      if (a <= 0.001 || b >= 0.999) return null;
+      return (
+        <div
+          key={i}
+          style={{
+            position: 'absolute',
+            inset: 0,
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            fontFamily: FONT.serif,
+            fontWeight: 500,
+            fontSize: 76,
+            lineHeight: 1,
+            color: C.cream,
+            paddingBottom: 6,
+            transform: `translateY(${(1 - a) * 100 - b * 100}%)`,
+          }}
+        >
+          {v.text}
+        </div>
+      );
+    })}
+  </>
+);
+
+/** The state of the tiles at frame f. */
+export const tileState = (f: number, mode: Mode) => {
+  if (mode !== 'film') return {order: 1, check: 1, fill: 1, forty: 1, one: 1, version: [{at: -1, text: '1'}]};
+  // tests: continuous progress through the 40 passes
+  let passed = 0;
+  for (let i = 0; i < TEST_COUNT; i++) passed += ease(f, testFrame(i), 6, EASE.enter);
+  return {
+    order: ease(f, TL.rest - 10, 18, EASE.camera), // the tangle orders itself once the system is complete
+    check: crit(f, TL.lights + 2, 14), // live: the ✓ completes SYSTEM
+    fill: passed / TEST_COUNT,
+    forty: crit(f, TL.landed, 14),
+    one: crit(f, TL.liveIn + 8, 14), // live: version 1 completes VERSION
+    version: [
+      {at: -1, text: '1'},
+      {at: TL.version, text: '2'},
+    ],
+  };
+};
+
+const Tiles: React.FC<{f: number; mode: Mode; uid: string}> = ({f, mode, uid}) => {
+  const s = tileState(f, mode);
+  const [t1, t2, t3] = TILES;
+  const flow = ((f % 240) / 240) * Math.PI * 2;
+  // the page is drawn again inside each glass (its refraction), so every copy names its clip paths apart
+  const id = (k: string) => `tile-${k}-${uid}`;
+  return (
+    <>
+      {/* SYSTEM: tangle → ordered lines (wiped in from the left) → ✓ */}
+      <div style={{position: 'absolute', left: t1.x, top: t1.y, width: TILE, height: TILE}}>
+        <svg width={TILE} height={TILE} style={{position: 'absolute', left: 0, top: 0, overflow: 'visible'}}>
+          <defs>
+            <clipPath id={id('l1')}>
+              <path d={lShape('br')} />
+            </clipPath>
+            <clipPath id={id('wipe1')}>
+              <rect x={0} y={0} width={TILE * s.order} height={TILE} />
+            </clipPath>
+          </defs>
+          <g clipPath={`url(#${id('l1')})`}>
+            <rect width={TILE} height={TILE} fill={C.maroon} />
+            {s.order < 1
+              ? TANGLE.map((t, i) => <path key={i} d={t.d} fill="none" stroke={t.c} strokeWidth={5} strokeLinecap="round" strokeLinejoin="round" />)
+              : null}
+            {s.order > 0 ? (
+              <g clipPath={`url(#${id('wipe1')})`}>
+                <rect width={TILE} height={TILE} fill={C.maroon} />
+                {Array.from({length: 10}, (_, k) => (
+                  <line key={k} x1={0} x2={TILE} y1={22 + k * 22} y2={22 + k * 22} stroke={C.ochre} strokeWidth={4} />
+                ))}
+                <line x1={46} x2={46} y1={0} y2={TILE} stroke={C.pink} strokeWidth={4} />
+              </g>
+            ) : null}
+          </g>
+        </svg>
+        <Cell x={CELL} y={CELL} p={s.check}>
+          <svg width={CELL} height={CELL} viewBox={`0 0 ${CELL} ${CELL}`} style={{display: 'block'}}>
+            <path
+              d="M35 60 L52 77 L82 40"
+              fill="none"
+              stroke={C.cream}
+              strokeWidth={9}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              pathLength={1}
+              strokeDasharray="1 1"
+              strokeDashoffset={1 - (mode === 'film' ? ease(f, TL.lights + 6, 10, EASE.enter) : 1)}
+            />
+          </svg>
+        </Cell>
+        <Label text={t1.label} x={16} y={16} />
+      </div>
+
+      {/* TESTS: halftone that fills as the tests pass → 40 */}
+      <div style={{position: 'absolute', left: t2.x, top: t2.y, width: TILE, height: TILE}}>
+        <svg width={TILE} height={TILE} style={{position: 'absolute', left: 0, top: 0}}>
+          <rect width={TILE} height={TILE} fill={C.ochre} />
+          {DOTS.map((d, i) => {
+            const g = EASE.enter(clamp01((s.fill - d.t) / 0.4));
+            return <circle key={i} cx={d.x} cy={d.y} r={lerp(1.8, d.r, g)} fill={C.maroon} />;
+          })}
+        </svg>
+        <Cell x={CELL} y={0} p={s.forty}>
+          <Digits f={f} values={[{at: -1, text: String(TEST_COUNT)}]} />
+        </Cell>
+        <Label text={t2.label} x={16} y={16} />
+      </div>
+
+      {/* VERSION: flowing waves → 1 when live → 2 after the change */}
+      <div style={{position: 'absolute', left: t3.x, top: t3.y, width: TILE, height: TILE}}>
+        <svg width={TILE} height={TILE} style={{position: 'absolute', left: 0, top: 0}}>
+          <defs>
+            <clipPath id={id('l3')}>
+              <path d={lShape('tr')} />
+            </clipPath>
+          </defs>
+          <g clipPath={`url(#${id('l3')})`}>
+            <rect width={TILE} height={TILE} fill={C.deep} />
+            {WAVES.map((w, i) => (
+              <path key={i} d={wavePath(w, flow)} fill="none" stroke={w.c} strokeWidth={4.5} strokeLinecap="round" />
+            ))}
+          </g>
+        </svg>
+        <Cell x={CELL} y={0} p={s.one}>
+          <Digits f={f} values={s.version} />
+        </Cell>
+        <Label text={t3.label} x={16} y={TILE - 16 - LABEL_H} />
+      </div>
+    </>
+  );
+};
+
+// ---- the bull: the whole mark standing on the curve, its tail's tip on the line (as in the explainer: 205 px tall,
+// tip at x 1615). It rises over the curve when Diablo starts to build, and blinks now and then.
+export const BULL = {tipX: 1615, height: 205};
+const BULL_K = BULL.height / (FULL.tipY - -16.7);
+export const bullBox = () => {
+  const tipY = curveY(BULL.tipX) - 0.5;
+  return {x: BULL.tipX - (FULL.tipX - FULL.x) * BULL_K, y: tipY - (FULL.tipY - FULL.y) * BULL_K, w: FULL.w * BULL_K, h: FULL.h * BULL_K};
+};
+const BLINKS = [300, 688, 1012];
+const Bull: React.FC<{f: number; mode: Mode}> = ({f, mode}) => {
+  const rise = mode === 'film' ? ease(f, TL.buildsIn, 18, EASE.enter) : 1;
+  if (rise <= 0.001) return null;
+  const b = bullBox();
+  const blink = mode === 'film' ? Math.max(...BLINKS.map((t) => bump(f, t, 7))) : bump(f % 240, 150, 7);
+  // only what is above the curve shows while it rises
+  const xs = [b.x - 20, b.x + b.w * 0.25, b.x + b.w * 0.5, b.x + b.w * 0.75, b.x + b.w + 20];
+  const clip = `polygon(${b.x - 20}px -200px, ${b.x + b.w + 20}px -200px, ${xs
+    .slice()
+    .reverse()
+    .map((x) => `${x}px ${curveY(x) + 1.5}px`)
+    .join(', ')})`;
+  return (
+    <div style={{position: 'absolute', left: 0, top: 0, width: 1920, height: 1080, clipPath: rise < 1 ? clip : undefined}}>
+      <div style={{position: 'absolute', left: b.x, top: b.y, transform: `translateY(${(1 - rise) * (b.h + 20)}px)`}}>
+        <MarkFull height={b.h} color={C.maroon} eye={C.field} blink={blink} />
+      </div>
+    </div>
+  );
+};
+
+export type PageParts = {tiles: boolean; curve: boolean; bull: boolean};
+const overlaps = (a: {x: number; y: number; w: number; h: number}, x0: number, y0: number, x1: number, y1: number) =>
+  a.x < x1 && a.x + a.w > x0 && a.y < y1 && a.y + a.h > y0;
+/** Which parts of the page lie under a box (page coordinates): a glass only copies those into its edge. */
+export const pageParts = (box: {x: number; y: number; w: number; h: number}): PageParts => {
+  const b = bullBox();
+  let lo = Infinity;
+  let hi = -Infinity;
+  for (let x = Math.max(-160, box.x); x <= Math.min(2080, box.x + box.w) + 8; x += 8) {
+    const y = curveY(Math.min(x, box.x + box.w));
+    lo = Math.min(lo, y);
+    hi = Math.max(hi, y);
+  }
+  return {
+    tiles: overlaps(box, TILES[2].x, TILES[0].y, TILES[0].x + TILE, TILES[2].y + TILE),
+    curve: lo - 4 < box.y + box.h && hi + 4 > box.y,
+    bull: overlaps(box, b.x, b.y, b.x + b.w, b.y + b.h),
+  };
+};
+
+/** The page's drawing: the tiles, the curve over them, the bull. Glass passes `parts` to copy only what lies under it,
+ *  and a `uid` of its own. */
+export const PageArt: React.FC<{f: number; mode: Mode; uid?: string; parts?: PageParts}> = ({
+  f,
+  mode,
+  uid = 'page',
+  parts = {tiles: true, curve: true, bull: true},
+}) => (
+  <>
+    {parts.tiles ? <Tiles f={f} mode={mode} uid={uid} /> : null}
+    {parts.curve ? (
+      <svg width={1920} height={1080} style={{position: 'absolute', left: 0, top: 0, overflow: 'visible'}}>
+        <path d={CURVE_D} fill="none" stroke={C.maroon} strokeWidth={CURVE_W} />
+      </svg>
+    ) : null}
+    {parts.bull ? <Bull f={f} mode={mode} /> : null}
+  </>
+);
+
+// ---- the header: the section label types itself on top right (the old one is deleted a character a frame first);
+// the truth tag sits where the explainer keeps its own ("SIMULATED EXAMPLE"), under the content, left.
+export const SECTIONS = [
+  {at: -100, text: TEXT.sections.describe},
+  {at: TL.send, text: TEXT.sections.build},
+  {at: TL.camLeft, text: TEXT.sections.test},
+  {at: TL.goLiveIn, text: TEXT.sections.goLive},
+  {at: TL.bar2In, text: TEXT.sections.change},
+];
+/** What a typewriter shows at frame f: each change deletes the old text a character a frame, then types the new. */
+export const typewriter = (steps: {at: number; text: string}[], f: number) => {
+  let shown = '';
+  let busy = false;
+  const k = Math.floor(f);
+  for (let i = 0; i < steps.length; i++) {
+    const s = steps[i];
+    if (k < s.at) break;
+    const prev = i > 0 ? steps[i - 1].text : '';
+    const del = Math.min(prev.length, k - s.at);
+    if (del < prev.length) {
+      shown = prev.slice(0, prev.length - del);
+      busy = true;
+      continue;
+    }
+    const n = k - s.at - prev.length + 1; // characters typed so far, unclamped
+    shown = s.text.slice(0, Math.max(0, Math.min(s.text.length, n)));
+    busy = n < s.text.length + 12; // the cursor blinks on for a moment after the last letter, then goes
+  }
+  return {shown, busy};
+};
+export const SECTION_RIGHT = 1798;
+export const TAG_POS = {x: 500, y: 797}; // cap top 800, like the explainer's tag
+/** The frames the tag is away: from when the build camera's push brings the infrastructure label down to it, to when
+ *  the next move has lifted that label clear (it is at screen y 670 by the second frame). */
+export const TAG_AWAY = [238, 326] as const;
+const MonoLine: React.FC<{text: string; cursor: boolean; style: React.CSSProperties}> = ({text, cursor, style}) => (
+  <div style={{position: 'absolute', ...TYPE.label, color: C.muted, ...style}}>
+    {text}
+    {cursor ? <span style={{display: 'inline-block', width: 13, height: 20, marginLeft: 3, verticalAlign: -1, background: C.muted, opacity: 0.75}} /> : null}
+  </div>
+);
+export const Header: React.FC<{f: number; mode: Mode}> = ({f, mode}) => {
+  const sec = mode === 'film' ? typewriter(SECTIONS, f) : {shown: TEXT.sections.build, busy: false};
+  // the tag: "Preview" from the start; "· Demo data" types on when the plan's demo values appear
+  const more = ` · ${TEXT.demo}`;
+  const typed = mode === 'film' ? Math.max(0, Math.min(more.length, Math.floor(f) - TL.planIn + 1)) : more.length;
+  const tagText = TEXT.preview + more.slice(0, typed);
+  // while the camera is pushed in on the build (TAG_AWAY), the rows below the chamber pass where the tag sits: it
+  // steps aside and comes back once the infrastructure row is in frame above it
+  const away = mode === 'film' ? ease(f, TAG_AWAY[0], 6, EASE.exit) * (1 - ease(f, TAG_AWAY[1], 8, EASE.enter)) : 0;
+  return (
+    <>
+      <MonoLine text={sec.shown} cursor={sec.busy && Math.floor(f / 4) % 2 === 0} style={{right: 1920 - SECTION_RIGHT, top: 69.2, textAlign: 'right'}} />
+      {away < 0.999 ? <MonoLine text={tagText} cursor={false} style={{left: TAG_POS.x, top: TAG_POS.y, opacity: 1 - away}} /> : null}
+    </>
+  );
+};
+export const sectionWidth = (t: string) => monoW(t, 26);

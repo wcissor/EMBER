@@ -1,13 +1,13 @@
-// Shots 1–3: the glass prompt bar forms, the sentence is typed and sent, the bar lifts into the sentence chip
-// (the root of the system), and the plan streams into a glass card whose rows become the canvas's row labels.
+// Shots 1–3: the hook over the glass prompt bar, the sentence typed and sent, the bar lifting into the sentence chip
+// (the root of the system), and the plan streaming into a card whose rows become the system's row labels.
 // All of it lives in the world, under the world camera.
 import React from 'react';
 import {PHRASES, PLAN_ROWS, ROW_LABELS, TEXT, TL} from './config';
-import {BAR, CHIP, LABEL_X, LABEL_Y, PHRASE_SPANS, PLAN, UNDERLINE_Y} from './layout';
-import {C, FONT, TYPE} from './theme';
+import {BAR, CHIP, HOOK, LABEL_SIZE, LABEL_TOP, LABEL_X, PHRASE_SPANS, PLAN, UNDERLINE_Y} from './layout';
+import {C, CARD, FONT, TYPE, rgba} from './theme';
 import {Glass} from './Glass';
 import {Glyph} from './Glyph';
-import {Caret} from './ui';
+import {Caret, Kinetic} from './ui';
 import {D, EASE, bump, clamp01, crit, ease, lerp} from './motion';
 import {DEPTH, Mode, dimAt, rowOffset} from './state';
 
@@ -16,6 +16,11 @@ const count = (frames: number[], f: number) => {
   while (n < frames.length && frames[n] <= f) n++;
   return n;
 };
+
+/** "One sentence.": settled before frame 0, so the still reads whole; leaves word by word before the send. */
+export const Hook: React.FC<{f: number}> = ({f}) => (
+  <Kinetic f={f} text={TEXT.hook} inAt={TL.hookIn} outAt={TL.hookOut} style={{position: 'absolute', left: HOOK.cx - 800, width: 1600, top: HOOK.top, textAlign: 'center', ...TYPE.hook}} />
+);
 
 /** When phrase i is underlined: just before its line drops to the agent it becomes. */
 export const underlineAt = (i: number) => TL.agents[i] - 12;
@@ -55,8 +60,7 @@ export const Sentence: React.FC<{f: number; mode: Mode}> = ({f, mode}) => {
 
   return (
     <Glass x={x} y={y} w={w} h={h} r={r} kind="card" opacity={opacity} transform={`scale(${scale})`}>
-      {/* the text */}
-      <div style={{position: 'absolute', left: padL, top: padT, fontFamily: FONT.ui, fontWeight: 400, fontSize: size, lineHeight: `${lh}px`, color: C.ink, letterSpacing: '-0.005em', whiteSpace: 'pre'}}>
+      <div style={{position: 'absolute', left: padL, top: padT, ...TYPE.prompt, fontSize: size, lineHeight: `${lh}px`, whiteSpace: 'pre'}}>
         <div style={{height: lh}}>
           {line1}
           {caretOn && !onLine2 ? <Caret f={f} solid={typing} height={size * 1.05} /> : null}
@@ -66,31 +70,26 @@ export const Sentence: React.FC<{f: number; mode: Mode}> = ({f, mode}) => {
           {caretOn && onLine2 ? <Caret f={f} solid={typing} height={size * 1.05} /> : null}
         </div>
       </div>
-      {/* phrase underlines: each grows from its centre, then its line drops to the agent it becomes (a T) */}
+      {/* phrase underlines: each grows from its centre, then its line drops to the agent it becomes */}
       {m > 0.98
         ? PHRASES.map((_, i) => {
             const u = film ? ease(f, underlineAt(i), 8) : 1;
             if (u <= 0) return null;
             const [a, b] = PHRASE_SPANS[i];
             const wNow = (b - a) * u;
-            return (
-              <div
-                key={i}
-                style={{position: 'absolute', left: CHIP.padL + (a + b) / 2 - wNow / 2, top: UNDERLINE_Y, width: wNow, height: 2, background: C.maroon}}
-              />
-            );
+            return <div key={i} style={{position: 'absolute', left: CHIP.padL + (a + b) / 2 - wNow / 2, top: UNDERLINE_Y, width: wNow, height: 2, background: C.maroon}} />;
           })
         : null}
-      {/* send button */}
+      {/* send: a maroon button with a cream arrow once there is text */}
       <div
         style={{
           position: 'absolute',
-          right: 22,
+          right: 20,
           bottom: (BAR.h1 - BAR.send) / 2,
           width: BAR.send,
           height: BAR.send,
           borderRadius: BAR.send / 2,
-          background: active ? C.ink : 'rgba(12,10,9,0.07)',
+          background: active ? C.maroon : rgba(C.maroon, 0.1),
           opacity: chrome,
           transform: `scale(${1 - 0.1 * press})`,
           display: 'flex',
@@ -98,7 +97,7 @@ export const Sentence: React.FC<{f: number; mode: Mode}> = ({f, mode}) => {
           justifyContent: 'center',
         }}
       >
-        <Glyph name="send" size={28} color={active ? '#FFFFFF' : 'rgba(12,10,9,0.35)'} stroke={2.2} />
+        <Glyph name="send" size={28} color={active ? C.cream : rgba(C.maroon, 0.35)} stroke={2.2} />
       </div>
     </Glass>
   );
@@ -113,88 +112,82 @@ const Line: React.FC<{a: number; b?: number; style: React.CSSProperties; childre
   </div>
 );
 
-/** Shot 3: the plan streams in; shot 4: its titles fly out to become the row labels of the canvas. */
+// Baselines: with line height 1, Newsreader's baseline sits 0.735 em under the box top, Geist Mono's 0.855 em.
+const SERIF_BASE = 0.735;
+const MONO_BASE = 0.855;
+
+/** Shot 3: the plan streams in; shot 4: its titles fly out to become the row labels of the system. */
 export const Plan: React.FC<{f: number; mode: Mode}> = ({f, mode}) => {
   const film = mode === 'film';
   const card = film ? ease(f, TL.planIn, D.enter) : 0;
   const pulse = film ? bump(f, TL.planPulse, 10) : 0;
-  const cardOut = film ? ease(f, TL.unfold, 8, EASE.exit) : 1;
+  const cardOut = film ? ease(f, TL.unfold - 2, 7, EASE.enter) : 1; // the frame goes fast as its titles lift off
   const cardOpacity = clamp01(card * 1.6) * (1 - cardOut);
   const dim = dimAt(f, mode);
   const off = rowOffset(f, mode, DEPTH.labels);
+  const shadow = 10 * card * (1 - cardOut);
 
   return (
     <>
       {cardOpacity > 0.001 ? (
-        <Glass
-          x={PLAN.x}
-          y={PLAN.y}
-          w={PLAN.w}
-          h={PLAN.h}
-          r={28}
-          kind="card"
-          opacity={cardOpacity}
-          glow={pulse}
-          lift={1 - card}
-          transform={`translateY(${(1 - card) * 28}px) scale(${(0.96 + 0.04 * card) * (1 + 0.012 * pulse) * (1 + 0.05 * cardOut)})`}
+        <div
+          style={{
+            position: 'absolute',
+            left: PLAN.x,
+            top: PLAN.y,
+            width: PLAN.w,
+            height: PLAN.h,
+            ...CARD,
+            boxShadow: `${shadow}px ${shadow}px 0 0 ${C.pink}`,
+            opacity: cardOpacity,
+            transform: `translateY(${(1 - card) * 24}px) scale(${(1 + 0.012 * pulse) * (1 + 0.04 * cardOut)})`,
+          }}
         >
-          <Line a={card} style={{left: 36, top: 30, ...TYPE.ui, fontWeight: 600, fontSize: 30, lineHeight: 1}}>
+          <Line a={card} b={film ? ease(f, TL.unfold - 6, 8, EASE.exit) : 0} style={{left: PLAN.indexX - 3, top: PLAN.titleTop - 3, ...TYPE.label}}>
             {TEXT.planTitle}
           </Line>
-          <div style={{position: 'absolute', left: 36, top: 82, width: (PLAN.w - 72) * card, height: 1, background: 'rgba(12,10,9,0.08)'}} />
-        </Glass>
+        </div>
       ) : null}
       {PLAN_ROWS.map((row, i) => {
         const isLabel = i < ROW_LABELS.length;
         if (!film && !isLabel) return null;
         const rin = film ? ease(f + 1, TL.planRows[i], 10) : 1;
         if (rin <= 0) return null;
-        const icon = film ? crit(f, TL.planRows[i] + 3, 10) : 1;
-        const rowTop = PLAN.y + PLAN.rowY + i * PLAN.rowH;
-        // the details leave upwards just before the card goes; titles 0–3 fly to the label column, and "40 tests" leaves
-        // first, so no title flies over it
+        const base = PLAN.y + PLAN.rowBase + i * PLAN.rowH; // the row's baseline
+        // the details leave upwards just before the card goes; titles 0–3 fly to the label column, and "40 tests"
+        // leaves first, so no title flies over it
         const detailOut = film ? ease(f, TL.unfold - 3 + (isLabel ? i : -3), 8, EASE.exit) : 1;
         const fly = isLabel ? (film ? crit(f, TL.unfold + i * 2, 20) : 1) : 0;
-        const tx = lerp(PLAN.x + PLAN.titleX, LABEL_X, fly) + off.x * fly;
-        const ty = isLabel ? lerp(rowTop + (PLAN.rowH - 30) / 2, LABEL_Y[i] - 13, fly) + off.y * fly : rowTop + (PLAN.rowH - 30) / 2;
-        const size = lerp(30, 26, fly);
         const titleOut = isLabel ? 0 : detailOut;
-        const color = fly > 0.5 ? C.body : C.ink;
+        // the title flies from its row to the label's place, shrinking from Newsreader 30 to Geist Mono 20 caps; the
+        // two faces cross-fade on the way, baseline on baseline
+        const tx = lerp(PLAN.x + PLAN.titleX, LABEL_X, fly) + off.x * fly;
+        const tb = isLabel ? lerp(base, LABEL_TOP[i] + MONO_BASE * LABEL_SIZE, fly) + off.y * fly : base;
+        const size = lerp(30, LABEL_SIZE, fly);
+        const mono = clamp01((fly - 0.35) / 0.3);
         return (
           <React.Fragment key={i}>
             {detailOut < 0.999 ? (
               <>
-                <div
-                  style={{
-                    position: 'absolute',
-                    left: PLAN.x + 36,
-                    top: rowTop + (PLAN.rowH - 28) / 2,
-                    width: 28,
-                    height: 28,
-                    borderRadius: 14,
-                    background: 'rgba(12,10,9,0.06)',
-                    opacity: icon * (1 - detailOut),
-                    transform: `scale(${(0.6 + 0.4 * icon) * (1 - 0.4 * detailOut)})`,
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                  }}
-                >
-                  <Glyph name="check" size={18} stroke={2.2} />
-                </div>
-                <Line a={rin} b={detailOut} style={{left: PLAN.x + PLAN.detailX, top: rowTop + (PLAN.rowH - 26) / 2 - 1, ...TYPE.ui, fontSize: 26, lineHeight: 1, color: C.body}}>
+                <Line a={rin} b={detailOut} style={{left: PLAN.x + PLAN.indexX, top: base - MONO_BASE * 22, ...TYPE.label, fontSize: 22, color: C.muted}}>
+                  {String(i + 1).padStart(2, '0')}
+                </Line>
+                <Line a={rin} b={detailOut} style={{left: PLAN.x + PLAN.detailX, top: base - SERIF_BASE * 24, fontFamily: FONT.serif, fontWeight: 400, fontSize: 24, lineHeight: 1, color: C.rose}}>
                   {row.detail}
                 </Line>
               </>
             ) : null}
             {titleOut < 0.999 ? (
-              <Line
-                a={rin}
-                b={titleOut}
-                style={{left: tx, top: ty, fontFamily: FONT.ui, fontWeight: 500, fontSize: size, lineHeight: 1, color, opacity: fly > 0.5 ? dim : 1}}
-              >
-                {isLabel ? (fly > 0.5 ? ROW_LABELS[i] : row.title) : row.title}
-              </Line>
+              <div style={{position: 'absolute', left: tx, top: tb, opacity: fly > 0.5 ? dim : 1}}>
+                {mono < 1 ? (
+                  <Line a={rin} b={titleOut} style={{left: 0, top: -SERIF_BASE * size, fontFamily: FONT.serif, fontWeight: 500, fontSize: size, lineHeight: 1, color: C.maroon, opacity: 1 - mono}}>
+                    {row.title}
+                  </Line>
+                ) : null}
+                {mono > 0 ? (
+                  <div style={{position: 'absolute', left: 0, top: -MONO_BASE * size, ...TYPE.small, fontSize: size, opacity: mono}}>{ROW_LABELS[i]}</div>
+                ) : null}
+              </div>
             ) : null}
           </React.Fragment>
         );

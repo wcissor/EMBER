@@ -30,7 +30,7 @@ SR = 48000
 CUES = json.load(open(os.path.join(BUILD, 'cues.json')))
 DUR = CUES['duration']  # frames
 LAST = DUR - 1
-HITS = {'send (hit 1)': CUES['tl']['send'], 'Go live (hit 2)': CUES['tl']['tap'], 'icon lands (hit 3)': CUES['tl']['hit']}
+HITS = {'send (hit 1)': CUES['tl']['send'], 'Go live (hit 2)': CUES['tl']['tap'], 'mark lands (hit 3)': CUES['tl']['hit']}
 
 
 def run(cmd, text=True):
@@ -147,7 +147,7 @@ def hit_check(path):
         e = env[lo:hi]
         k = int(np.argmax(e >= 0.5 * e.max()))
         out[name] = {'cue_frame': h, 'onset_frame': round((lo + k) * FPS / SR, 2), 'offset_ms': round(((lo + k) / SR - h / FPS) * 1000, 1)}
-    h = HITS['icon lands (hit 3)']
+    h = HITS['mark lands (hit 3)']
     g0, g1 = round((h - 3) * SR / FPS), round((h - 0.5) * SR / FPS)
     _, ref = wavfile.read(os.path.join(BUILD, 'audio', 'mix.wav'))
     db = lambda x: round(float(20 * np.log10(max(x, 1e-9))), 1)
@@ -190,7 +190,7 @@ def frames_at(path, numbers):
     return dict(zip(sorted(numbers), arr))
 
 
-GRAIN_PATCHES = {'light field': (400, 100, 200, 400, 330), 'end card': (1180, 100, 800, 400, 1000)}  # frame, x0, y0, x1, y1
+GRAIN_PATCHES = {'cream page': (400, 1500, 660, 1850, 880), 'end card': (1180, 100, 800, 400, 1000)}  # frame, x0, y0, x1, y1
 
 
 def grain(fr):
@@ -339,25 +339,30 @@ def main():
     rng = np.random.default_rng(7)
     pause = sorted(int(n) for n in rng.choice(DUR, 10, replace=False))
     probes = {  # name: (frame, x0, y0, x1, y1, text colour, text opacity, size note)
-        'Hook on the field': (20, 660, 360, 1260, 450, tok['ink'], 1.0, '96 px'),
-        'Typed sentence on clear glass': (130, 290, 515, 1360, 615, tok['ink'], 1.0, '36 px at 1.14x'),
-        'Plan detail on glass': (190, 766, 470, 1310, 640, tok['body'], 1.0, '26 px'),
-        'Statement on the field': (280, 260, 70, 1660, 150, tok['ink'], 1.0, '80 px'),
-        'Agent name on glass': (375, 560, 395, 760, 450, tok['ink'], 1.0, '32 px'),
-        'Row label on the field': (375, 115, 705, 265, 745, tok['body'], 1.0, '26 px'),
-        'File chip on paper': (375, 1050, 708, 1315, 750, tok['ink'], 1.0, '25 px mono'),
-        'Slab name on glass': (375, 880, 875, 1085, 915, tok['ink'], 1.0, '26 px'),
-        'Code on paper': (415, 690, 530, 1280, 750, tok['ink'], 1.0, '25 px mono'),
-        'Tests panel row': (690, 1225, 350, 1610, 760, tok['ink'], 1.0, '27 px'),
-        'Test answer label': (690, 1665, 350, 1790, 760, tok['body'], 1.0, '22 px'),
-        '40/40 on paper': (690, 1185, 835, 1440, 920, tok['maroon'], 1.0, '88 px'),
-        'Preview/Demo tags': (690, 1612, 986, 1822, 1020, tok['body'], 1.0, '22 px'),
-        'Go live on maroon glass': (740, 1340, 560, 1634, 640, tok['cream'], 1.0, '36 px'),
-        'Chat on paper': (840, 1220, 420, 1760, 780, tok['ink'], 1.0, '28-36 px'),
-        'Version chip on glass': (950, 1255, 575, 1720, 625, tok['ink'], 1.0, '28 px'),
-        'Introducing on the end card': (1200, 760, 350, 1160, 395, tok['cream'], 0.82, '40 px'),
-        'Name on the end card': (1200, 846, 450, 1290, 610, tok['cream'], 1.0, '168 px'),
-        'Tagline on the end card': (1200, 400, 668, 1520, 716, tok['cream'], 0.92, '44 px'),
+        'Hook on the page': (20, 640, 300, 1380, 380, tok['maroon'], 1.0, '128 px'),
+        'Typed sentence on glass': (130, 540, 460, 1680, 580, tok['maroon'], 1.0, '36 px at 1.12x'),
+        'Plan detail on the card': (200, 800, 290, 1390, 505, tok['rose'], 1.0, '24 px'),
+        'Plan index on the card': (200, 520, 290, 560, 505, tok['muted'], 1.0, '22 px mono'),
+        'Caption on the page': (280, 620, 925, 1620, 975, tok['maroon'], 1.0, '52 px'),
+        'Section label on the page': (280, 1700, 69, 1798, 95, tok['muted'], 1.0, '26 px mono'),
+        'Agent name on glass': (375, 520, 260, 780, 318, tok['maroon'], 1.0, '30 px'),
+        'Row label on the page': (375, 500, 216, 640, 240, tok['maroon'], 1.0, '20 px mono'),
+        'File chip (cream on maroon)': (375, 675, 490, 827, 522, tok['cream'], 1.0, '22 px mono'),
+        'Slab name on glass': (375, 555, 660, 640, 692, tok['maroon'], 1.0, '24 px'),
+        'Tile label on paper': (375, 168, 86, 278, 120, tok['maroon'], 1.0, '26 px mono'),
+        'Code on the card': (415, 650, 260, 1260, 500, tok['maroon'], 1.0, '25 px mono'),
+        'Tests panel question': (690, 1150, 185, 1420, 392, tok['maroon'], 1.0, '24 px'),
+        'Test answer': (690, 1480, 185, 1544, 392, tok['muted'], 1.0, '16 px mono'),
+        'Count on the card': (690, 1106, 430, 1300, 500, tok['maroon'], 1.0, '72 px'),
+        'Truth tag on the page': (690, 500, 797, 800, 823, tok['muted'], 1.0, '26 px mono'),
+        'Go live (cream on maroon glass)': (740, 1190, 290, 1460, 360, tok['cream'], 1.0, '30 px mono'),
+        'Chat, patient (maroon on the card)': (840, 1126, 250, 1420, 290, tok['maroon'], 1.0, '28 px'),
+        'Chat, agent (cream on maroon)': (840, 1260, 384, 1526, 424, tok['cream'], 1.0, '28 px'),
+        'Version chip on glass': (950, 1110, 300, 1540, 348, tok['maroon'], 1.0, '28 px'),
+        'Introducing on the end card': (1200, 840, 462, 1080, 496, tok['cream'], 0.78, '24 px mono'),
+        'Name on the end card': (1200, 742, 530, 1178, 648, tok['cream'], 1.0, '150 px'),
+        'Tagline on the end card': (1200, 660, 668, 1260, 702, tok['cream'], 0.86, '26 px mono'),
+        'Caption on the end card': (1200, 900, 925, 1340, 975, tok['cream'], 1.0, '52 px'),
     }
     grain_frames = {n + k for n, *_ in GRAIN_PATCHES.values() for k in (0, 1)}
     want = sorted({v[0] for v in probes.values()} | set(pause) | {0, LAST} | grain_frames)
@@ -370,8 +375,9 @@ def main():
         text = alpha * hexrgb(fg) + (1 - alpha) * bg
         rows.append({'pair': name, 'frame': n, 'size': size, 'text': fg + (f' at {alpha:.0%}' if alpha < 1 else ''),
                      'background_rgb': [int(c) for c in bg], 'ratio': round(contrast(text, bg), 2)})
-    rows.append({'pair': 'Code punctuation and line numbers (muted on paper)', 'frame': None, 'size': '20-25 px', 'text': tok['muted'],
-                 'background_rgb': [255, 255, 255], 'ratio': round(contrast(hexrgb(tok['muted']), [255, 255, 255]), 2)})
+    for name, key in (('Line numbers and punctuation (muted on the card)', 'muted'), ('Strings in code (rose on the card)', 'rose')):
+        rows.append({'pair': name, 'frame': None, 'size': '20-25 px mono', 'text': tok[key], 'background_rgb': list(hexrgb(tok['field']).astype(int)),
+                     'ratio': round(contrast(hexrgb(tok[key]), hexrgb(tok['field'])), 2)})
     m['contrast'] = rows
     Image.fromarray(fr[0]).save(os.path.join(QA, 'first.png'))
     Image.fromarray(fr[LAST]).save(os.path.join(QA, 'last.png'))
@@ -395,7 +401,7 @@ def write_md(m):
                  f"| {'yes' if f['faststart'] else 'NO'} ({f['atoms']}) |")
     p = m['poster']
     L += ['', f"Poster: `poster.png`, {p['size']}, {p['mode']}, {p['mb']} MB.", '',
-          f"Decode check: the field at the top left of frame 0 decodes to RGB {m['decode_check_field_rgb']} (stone is 245, 242, 239).", '',
+          f"Decode check: the field at the top left of frame 0 decodes to RGB {m['decode_check_field_rgb']} (the field is 252, 248, 238).", '',
           'Grain in the master (standard deviation of the frame-to-frame change in a still, empty patch, over the square root of 2): '
           + '; '.join(f"{k} {v['std_levels']} levels (frames {v['frames'][0]}-{v['frames'][1]})" for k, v in m['grain'].items()) + '.', '',
           '## Sound', '', '| File | Integrated | True peak | Loudness range | Offset from the mix | Correlation |', '|---|---|---|---|---|---|']
@@ -434,7 +440,8 @@ def write_md(m):
                  f"{'met' if s['settledS'] >= 0.8 else 'NOT met'} |")
     e = t['endCard']
     L += ['', f"End card, settled until the last frame: \"Introducing\" {e['introS']:.2f} s, the name {e['wordS']:.2f} s, the tagline "
-          f"{e['taglineS']:.2f} s (the brief asks for at least 2 s); the icon is on screen for {e['markS']:.2f} s, from frame {e['markIn']}.", '',
+          f"{e['taglineS']:.2f} s, the caption {e['captionS']:.2f} s (the brief asks for at least 2 s); the mark is on screen for {e['markS']:.2f} s, "
+          f"from frame {e['markIn']}.", '',
           'Contrast (WCAG 2.x), text colour from the code against the background as rendered:', '',
           '| Pair | Frame | Size | Text | Background (RGB) | Ratio |', '|---|---|---|---|---|---|']
     for c in m['contrast']:

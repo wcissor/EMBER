@@ -35,9 +35,15 @@ export const TEXT = {
   intro: 'Introducing',
   word: 'Diablo',
   tagline: 'Your own AI agents and infrastructure. From one sentence.',
-  // Truth labels (brief, section 3): product UI is "Preview" until the user says what is live; counts are "Demo".
+  // The truth tag under the system (brief, section 3): the interface is "Preview" until the user says what is live;
+  // "Demo data" types on when the plan's demo values appear.
   preview: 'Preview',
-  demo: 'Demo',
+  demo: 'Demo data',
+  // The page's section label (top right), one for each act, and the labels of its three tiles.
+  sections: {describe: 'Describe', build: 'Build', test: 'Test', goLive: 'Go live', change: 'Change'},
+  tiles: {system: 'System', tests: 'Tests', version: 'Version'},
+  replayed: 'Replayed',
+  proof: '40 replayed conversations', // the chip under the curve while the tests run
   goLive: 'Go live',
   isLive: 'Live',
   version: 'v2 · tested · old version saved',

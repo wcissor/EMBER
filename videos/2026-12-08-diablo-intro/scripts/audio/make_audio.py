@@ -471,7 +471,7 @@ def tap_hit(rng):
 
 
 def logo_hit(rng):
-    """Whole-frame hit 3: the camera is inside the pill and the icon lands. A deep, round boom on F1 under the F chord
+    """Whole-frame hit 3: the camera is inside the pill and the mark lands. A deep, round boom on F1 under the F chord
     (with its octave, for small speakers) and a low bloom."""
     n = int(2.6 * SR)
     t = taxis(n)
@@ -780,14 +780,14 @@ def score():
     bed = pre_mix + gain(g['crash']) * B['crash'].x + gain(g['end']) * B['end'].x
 
     # Bells on the moments that matter, each a set number of LU over the bed at that moment. The end motif rises
-    # C - F - A: the icon lands, it moves aside for the name, the tagline; the name's letters sparkle in between.
+    # C - F - A: the mark lands, the ring draws round it, the tagline; the name's letters sparkle in between.
     bells = Placer(bed, level)
     bells.put(bell(81, rng), 0, -8, 0, 'bell: first frame (A5)', ref='global')  # the pad is only starting
     bells.put(clip([(bell(84, rng), 0, 0, 0.2), (bell(89, rng), 2, -5, 0.25)]), TL['landed'], -0.5, label='bells: 40/40 (C6, F6)')
     bells.put(clip([(bell(77, rng), 0, 0, 0.15), (bell(84, rng), 1, -5, 0.2)]), TAP, -2, label='bells: Go live (F5, C6)')
-    bells.put(bell(72, rng, tau=2.4), HIT, +1, 0, 'bell: the icon lands (C5)')
-    bells.put(bell(77, rng, tau=2.4), TL['slide'], 0, 0, 'bell: room for the name (F5)')
-    letters = [(bell(m, rng, tau=0.7, index=0.6, length=1.6), 2 * i, -1.5 * i, pan_x(860 + 80 * i))
+    bells.put(bell(72, rng, tau=2.4), HIT, +1, 0, 'bell: the mark lands (C5)')
+    bells.put(bell(77, rng, tau=2.4), TL['slide'], 0, 0, 'bell: the ring draws (F5)')
+    letters = [(bell(m, rng, tau=0.7, index=0.6, length=1.6), 2 * i, -1.5 * i, pan_x(778 + 73 * i))  # "Diablo", centred
                for i, m in enumerate([81, 84, 88, 89, 91, 93])]
     bells.put(clip(letters), TL['wordIn'], -7, label='sparkle: the name rises (A5 - A6)')
     bells.put(bell(81, rng, tau=2.6), TL['taglineIn'], -1, 0, 'bell: the tagline (A5)')
@@ -893,8 +893,8 @@ def sound_effects(music):
                  (tock(hz(84), 0.05, rng, glide=0.0, glass=0.15, breath=0.1), 1.6, -2, pan_x(LAY['bar2']))]),
            TL['version'], -6, label='version chip')
 
-    # Shot 8: the camera is inside the pill; the icon lands with the boom.
-    fx.put(logo_hit(rng), TL['hit'], 0, 0, 'icon lands: boom (hit 3)')
+    # Shot 8: the camera is inside the pill; the mark lands with the boom.
+    fx.put(logo_hit(rng), TL['hit'], 0, 0, 'mark lands: boom (hit 3)')
     return fx.x + gain(-16.0) * reverb(fx.x, ROOM), fx.log
 
 

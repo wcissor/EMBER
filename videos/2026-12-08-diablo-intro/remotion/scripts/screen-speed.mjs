@@ -3,8 +3,11 @@
 //   camera: the fastest point of the world on screen, from the world and shot cameras (camera.ts), over a grid of
 //           screen points; zero once the end card covers the world (Film.tsx stops drawing it);
 //   text:   the fastest piece of kinetic text (kinetic.ts) as it rises out of its line or leaves it: the hook (which
-//           the cameras also scale), the statements and the end card's three lines. Optical flow cannot follow these,
-//           since each piece slides behind its own mask;
+//           the cameras also scale), the six captions, and the end card's name and caption ("Introducing" and the
+//           mono tagline type on a letter a frame, which is not motion). Optical flow cannot follow these, since each
+//           piece slides behind its own mask. The same goes for the plan's lines (they rise out of their line boxes
+//           and leave the same way), the version digit in its tile, and the bull rising out of the curve; and for the
+//           tip of the end card's ring as it draws: flow sees a line grow, not move;
 //   flips:  the corners of the two pieces that turn to show their code (Diagram.tsx, Flip), under perspective and
 //           through both cameras. They move fastest edge-on, where the face changes from front to back, so flow
 //           (which keeps only motion it can follow both ways) misses them there.
@@ -17,7 +20,7 @@ const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..')
 const out = path.resolve(root, '..', 'build', 'screen-speed.json');
 const res = await build({
   stdin: {
-    contents: "export * from './config'; export * from './camera'; export * from './kinetic'; export * from './motion'; export * from './theme'; export * from './layout'; export * from './state';",
+    contents: "export * from './config'; export * from './camera'; export * from './kinetic'; export * from './motion'; export * from './theme'; export * from './layout'; export * from './state'; export {CELL, bullBox, tileState} from './Page';",
     resolveDir: path.join(root, 'src/diablo'),
     loader: 'ts',
   },
@@ -27,7 +30,8 @@ const res = await build({
   platform: 'node',
 });
 const m = await import(`data:text/javascript;base64,${Buffer.from(res.outputFiles[0].text).toString('base64')}`);
-const {DURATION, TL, TEXT, TYPE, END, D, W, H, camAt, shotAt, pieceIn, pieceOut} = m;
+const {DURATION, TL, TEXT, TYPE, END, D, EASE, W, H, camAt, shotAt, pieceIn, pieceOut, ease} = m;
+const {CELL, bullBox, tileState} = m;
 const {AGENT_BOX, SLAB_BOX, AGENT_CODE_BOX, DB_CODE_BOX, DEPTH, FLIPS, flipPhase, rowOffset} = m;
 
 const STEP = 1 / 16;
@@ -65,12 +69,12 @@ const cameraAt = (n) => {
 
 // ---- kinetic text: a piece travels 112 % of its line box (ui.tsx); `scale` is what the cameras do to it
 const lineBox = (t) => t.fontSize * t.lineHeight;
+const cut = TEXT.tagline.indexOf('. '); // End.tsx: the caption line gets the tagline's second sentence
 const lines = [
   {text: TEXT.hook, inAt: TL.hookIn, outAt: TL.hookOut, box: lineBox(TYPE.hook), world: true},
-  ...['builds', 'layers', 'code', 'tested', 'live', 'change'].map((k) => ({text: TEXT[k], inAt: TL[`${k}In`], outAt: TL[`${k}Out`], box: lineBox(TYPE.statement)})),
-  {text: TEXT.intro, inAt: TL.introIn, outAt: 1e9, box: 40 * 1.1},
-  {text: TEXT.word, inAt: TL.wordIn, outAt: 1e9, box: END.wordSize, letters: true, stagger: 2},
-  {text: TEXT.tagline, inAt: TL.taglineIn, outAt: 1e9, box: 44 * 1.1},
+  ...['builds', 'layers', 'code', 'tested', 'live', 'change'].map((k) => ({text: TEXT[k], inAt: TL[`${k}In`], outAt: TL[`${k}Out`], box: lineBox(TYPE.caption)})),
+  {text: TEXT.word, inAt: TL.wordIn, outAt: 1e9, box: END.wordSize, letters: true, stagger: 2}, // line height 1
+  {text: TEXT.tagline.slice(cut + 2), inAt: TL.taglineIn + 14, outAt: 1e9, box: lineBox(TYPE.caption)},
 ];
 const textAt = (n) => {
   let v = 0;
@@ -86,6 +90,36 @@ const textAt = (n) => {
         if (a <= 0.001 || b >= 0.999) return;
         v = Math.max(v, (Math.abs(y(t + STEP) - y(t)) / STEP) * travel * scale);
       });
+    }
+  }
+  return v;
+};
+
+// ---- other motion flow cannot follow, each as its offset in px along its path at time t, and where it sits:
+// 'world' (both cameras scale it), 'page' (the shot camera does) or 'end' (the end card's push, at most 1.03)
+const slides = [];
+// the plan (Prompt.tsx, Line): a line rises out of its box, 115 % of its font size, and leaves the same way. "PLAN"
+// is Geist Mono 26; a row's largest line is its title, Newsreader 30 (its index and detail move with it)
+slides.push({at: 'world', fn: (t) => (1 - ease(t, TL.planIn, D.enter) - ease(t, TL.unfold - 6, 8, EASE.exit)) * 1.15 * 26});
+TL.planRows.forEach((row, i) => {
+  slides.push({at: 'world', fn: (t) => (1 - ease(t + 1, row, 10) - ease(t, TL.unfold - 3 + (i < 4 ? i : -3), 8, EASE.exit)) * 1.15 * 30});
+});
+// the version digit (Page.tsx, Digits): each value rises a whole cell and the old one leaves upwards
+const versions = tileState(0, 'film').version;
+versions.forEach((v, i) => {
+  const next = versions[i + 1];
+  slides.push({at: 'page', fn: (t) => (1 - (i === 0 ? 1 : ease(t, v.at, 12, EASE.enter)) - (next ? ease(t, next.at, 8, EASE.exit) : 0)) * CELL});
+});
+// the bull rises out of the curve (Page.tsx, Bull), its height and 20 px more
+slides.push({at: 'page', fn: (t) => (1 - ease(t, TL.buildsIn, 18, EASE.enter)) * (bullBox().h + 20)});
+// the tip of the end card's ring (End.tsx) runs round the circle as it draws
+slides.push({at: 'end', fn: (t) => ease(t, TL.slide, 20, EASE.camera) * 2 * Math.PI * END.ringR});
+const slidesAt = (n) => {
+  let v = 0;
+  for (const t of shutter(n)) {
+    for (const sl of slides) {
+      const scale = sl.at === 'end' ? 1.03 : sl.at === 'page' ? shotAt(t, 'film').z : camAt(t, 'film').s * shotAt(t, 'film').z;
+      v = Math.max(v, (Math.abs(sl.fn(t + STEP) - sl.fn(t)) / STEP) * scale);
     }
   }
   return v;
@@ -145,7 +179,7 @@ const text = [];
 const flips = [];
 for (let n = 0; n < DURATION; n++) {
   camera.push(Math.round(cameraAt(n) * 10) / 10);
-  text.push(Math.round(textAt(n) * 10) / 10);
+  text.push(Math.round(Math.max(textAt(n), slidesAt(n)) * 10) / 10);
   flips.push(Math.round(flipsAt(n) * 10) / 10);
 }
 fs.mkdirSync(path.dirname(out), {recursive: true});

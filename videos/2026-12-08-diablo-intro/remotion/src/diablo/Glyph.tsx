@@ -24,7 +24,7 @@ const P: Record<string, string> = {
 export const Glyph: React.FC<{name: string; size?: number; color?: string; stroke?: number; style?: React.CSSProperties}> = ({
   name,
   size = 24,
-  color = C.ink,
+  color = C.maroon,
   stroke = 1.75,
   style,
 }) => (

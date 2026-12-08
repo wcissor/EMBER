@@ -2,14 +2,16 @@
 
 The 40.5 s film that opens Diablo's pitch deck: one sentence is typed, and an AI system builds itself on screen, on the beat, while the camera follows the build; then the camera dives into the Live pill and its maroon becomes the end card. It is 1920×1080 at 30 fps with motion blur, English and text-led, with music and interface sound.
 
+This is v3. It keeps v2's story, timeline, score and liquid glass, and takes its design language from Diablo's own explainer film: the cream page with its curve and bull, the textured half-square tiles, Newsreader and Geist Mono, the cards with a pink hard shadow, the mono labels and the end-card lockup. The explainer's script, data and frames are not used (`reference/style.md` says what was measured and how).
+
 | Folder | What is in it |
 |---|---|
-| `remotion/` | The film in Remotion and TypeScript. Every frame is drawn in code (`src/diablo`): the text, timeline and cues are in `config.ts`, the colours in `theme.ts`, the positions in `layout.ts` and the curves in `motion.ts`. |
+| `remotion/` | The film in Remotion and TypeScript. Every frame is drawn in code (`src/diablo`): the text, timeline and cues are in `config.ts`, the colours and type in `theme.ts`, the positions in `layout.ts`, the easing in `motion.ts`, the cameras in `camera.ts` and the page (curve, tiles, bull, section label, truth tag) in `Page.tsx`. |
 | `scripts/audio/make_audio.py` | The score and the interface sound, synthesized in code from the same cues as the picture, mixed to −14 LUFS. |
 | `scripts/assemble.sh` | Joins the shots, adds the sound and makes the deliverables in `out/` (not in git). |
 | `scripts/qa.py` | Measures the finished files and writes `qa/measurements.md`. |
 | `qa/report.md` | The QA report: what was measured, and what still needs eyes and ears. |
-| `reference/style.md` | The design system (colour, type, glass, grain, motion, layout, logo, sound). `tokens.json` holds the same values, written from the code by `remotion/scripts/tokens.mjs`. |
+| `reference/style.md` | The design system (colour, type, the page, cards, glass, grain, motion, layout, end card, truth labels, logo, sound). `tokens.json` holds the same values, written from the code by `remotion/scripts/tokens.mjs`. |
 | `licenses/` | What the film is made of and under what terms (fonts under the OFL; everything else made in code). |
 
 ## Rebuild
@@ -30,7 +32,7 @@ To change one shot, run `node scripts/render.mjs s4` (for example), then `bash s
 **Motion blur.** Each frame averages as many instants as its speed needs (1 when nothing moves, up to 64 in the dive), so that fast moves smear instead of stepping. The schedule is `remotion/src/diablo/shutter.ts`; `render.mjs` renders the instants and `remotion/scripts/mix-frames.py` averages them. If you change any motion, measure it again before the final render:
 
 ```bash
-(cd remotion && node scripts/render.mjs --nomb && node scripts/screen-speed.mjs)  # a quick render to measure; the cameras, text and code flips from the code
+(cd remotion && node scripts/render.mjs shots --nomb && node scripts/screen-speed.mjs)  # a quick render to measure; the cameras, text, slides and flips from the code
 python3 scripts/motion_blur.py                                                  # optical flow plus code speeds → shutter.ts
 ```
 
@@ -47,4 +49,4 @@ Chrome's memory grows with every frame it renders, so `render.mjs` renders in ch
 | `diablo-system-loop.mp4` | 8 s of the built system that loops without a jump, silent |
 | `poster.png` | 1920×1080 still |
 
-"Preview" and "Demo" corner tags mark product interface and demo counts. Remove them in `config.ts` once it is confirmed what is live.
+The truth tag "Preview · Demo data" under the system marks the product interface as a preview and the counts as demo values. Its strings are `TEXT.preview` and `TEXT.demo` in `config.ts`, shown by `Header` in `Page.tsx`: remove them once it is confirmed what is live and which numbers are real.

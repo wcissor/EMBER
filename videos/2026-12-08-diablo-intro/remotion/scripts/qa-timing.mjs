@@ -1,5 +1,5 @@
 // How long each line of text can be read, from the same functions the film draws it with (kinetic.ts, used by the
-// Kinetic text in ui.tsx and End.tsx), for the QA report (scripts/qa.py). Every word (every letter of the name) rises
+// Kinetic text in ui.tsx and End.tsx; the end card's typed lines from End.tsx's one character a frame), for the QA report (scripts/qa.py). Every word (every letter of the name) rises
 // out of its own line and leaves upwards the same way. A line is legible while every piece shows at least half of
 // itself, and settled while every piece is fully in place.
 // Usage (from remotion/): node scripts/qa-timing.mjs   → ../build/qa-timing.json
@@ -49,16 +49,22 @@ const lines = [
   statement('change', TEXT.change, TL.changeIn, TL.changeOut),
 ];
 
-// End card (End.tsx): the three lines rise in and hold to the last frame. The name is also uncovered by the icon as it
-// slides left (16 frames from TL.slide), so it counts as settled once both are done.
+// End card (End.tsx): the mark flies in on the hit and stays; "Introducing" and the mono tagline type on a character a
+// frame (settled on their last character); the name rises letter by letter; the caption line says the tagline's last
+// sentence, word by word. All hold to the last frame.
 const settledFrom = (shown, notBefore = 0) => {
   for (let f = notBefore; f < DURATION; f++) if (shown(f) >= 0.98) return f;
   return null;
 };
 const holdS = (from) => (from === null ? 0 : (lastFrame - from + 1) / FPS);
-const intro = settledFrom(shownAt(TEXT.intro.split(' '), TL.introIn, 1e9, D.textStagger));
-const word = settledFrom(shownAt(TEXT.word.split(''), TL.wordIn, 1e9, 2), TL.slide + 16);
-const tagline = settledFrom(shownAt(TEXT.tagline.split(' '), TL.taglineIn, 1e9, D.textStagger));
+const typedAt = (text, at) => at + text.length - 1; // Typed in End.tsx: one character a frame from `at`
+const cut = TEXT.tagline.indexOf('. ');
+const tagMono = TEXT.tagline.slice(0, cut);
+const tagLine = TEXT.tagline.slice(cut + 2);
+const intro = typedAt(TEXT.intro, TL.introIn);
+const word = settledFrom(shownAt(TEXT.word.split(''), TL.wordIn, 1e9, 2));
+const tagline = typedAt(tagMono, TL.taglineIn);
+const caption = settledFrom(shownAt(tagLine.split(' '), TL.taglineIn + 14, 1e9, D.textStagger));
 const endCard = {
   introSettled: intro,
   introS: holdS(intro),
@@ -66,12 +72,14 @@ const endCard = {
   wordS: holdS(word),
   taglineSettled: tagline,
   taglineS: holdS(tagline),
+  captionSettled: caption,
+  captionS: holdS(caption),
   markIn: TL.markIn,
-  markS: (lastFrame - TL.markIn + 1) / FPS, // the icon lands on the cut and stays to the end
+  markS: (lastFrame - TL.markIn + 1) / FPS, // the mark lands on the cut and stays to the end
   lastFrame,
 };
 fs.mkdirSync(path.dirname(out), {recursive: true});
 fs.writeFileSync(out, JSON.stringify({fps: FPS, duration: DURATION, lines, endCard}, null, 1));
 console.log(out);
 for (const l of lines) console.log(`${l.key.padEnd(8)} legible ${l.legibleS.toFixed(2)} s, settled ${l.settledS.toFixed(2)} s (guideline ${l.guidelineS.toFixed(1)} s)`);
-console.log(`end card: intro ${endCard.introS.toFixed(2)} s, name ${endCard.wordS.toFixed(2)} s, tagline ${endCard.taglineS.toFixed(2)} s, icon ${endCard.markS.toFixed(2)} s`);
+console.log(`end card: intro ${endCard.introS.toFixed(2)} s, name ${endCard.wordS.toFixed(2)} s, tagline ${endCard.taglineS.toFixed(2)} s, caption ${endCard.captionS.toFixed(2)} s, mark ${endCard.markS.toFixed(2)} s`);

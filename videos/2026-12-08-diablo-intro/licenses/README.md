@@ -6,10 +6,10 @@ Every frame is drawn in code and every sound is synthesized in code. The film us
 
 | Font | Files | Source | Licence |
 |---|---|---|---|
-| Inter Display (Light, Regular, Medium) and Inter (Regular, Medium, SemiBold) | `InterDisplay-*.otf`, `Inter-*.otf` | Inter 4.0, The Inter Project Authors, as packaged by Debian (`fonts-inter` 4.0+ds-1) | SIL Open Font License 1.1, see `inter-copyright.txt` |
+| Newsreader (400, 500, Latin) | `newsreader-latin-*-normal.woff2` | The Newsreader Project Authors (Production Type), via `@fontsource/newsreader` 5.3.1 | SIL Open Font License 1.1, see `newsreader-OFL.txt` |
 | Geist Mono (400, 500, Latin) | `geist-mono-latin-*-normal.woff2` | The Geist Project Authors, via `@fontsource/geist-mono` 5.3.1 | SIL Open Font License 1.1, see `geist-mono-OFL.txt` |
 
-Both licences allow use in video and commercial work and redistribution of the font files with the licence text. Neither font is sold on its own here. The reference film's typeface is not used.
+Both licences allow use in video and commercial work and redistribution of the font files with the licence text. Neither font is sold on its own here.
 
 ## Music and sound
 
@@ -28,14 +28,17 @@ The no-music version (`out/diablo-intro-nomusic.mp4`) keeps the interface sound 
 ## Pictures
 
 **Drawn in code:**
-- The interface, the glass, the grid, the diagram, the glyphs and the grain are all drawn in code (`remotion/src/diablo`).
+- The interface, the glass, the page (its curve, tiles and their textures), the diagram, the glyphs and the grain are all drawn in code (`remotion/src/diablo`). The tiles' textures come from seeded noise.
 - Integrations appear as text labels with simple glyphs drawn for this film.
 - No Apple interface assets or SF Pro.
+
+**The design language** (palette, type, tiles, curve, cards, labels and end-card lockup) follows Diablo's own explainer film, measured from its frames (`reference/style.md`). No frame, footage, script, voice, music or data from that film is in this one or in the repository.
 
 **The Diablo mark:**
 - It is the client's own.
 - It was traced in code from the app icon the client supplied; the traced path is `MARK_PATH` in `remotion/src/diablo/Mark.tsx`.
-- The supplied image is not in the repository.
+- The icon crops the horn and the tail, so their tips (`MARK_TIPS`) are rebuilt from the whole mark as the client's explainer film shows it.
+- Neither the supplied image nor the explainer is in the repository.
 
 **Fictional content:** the clinic, its WhatsApp conversation and every count shown on screen.
 

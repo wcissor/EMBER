@@ -1,5 +1,5 @@
-// Write ../reference/tokens.json from the film's own code (theme.ts, layout.ts, motion.ts, config.ts, shutter.ts, and
-// the paper shadow in Glass.tsx), so the reference copy of the design tokens cannot drift from what the film draws.
+// Write ../reference/tokens.json from the film's own code (theme.ts, layout.ts, motion.ts, config.ts, shutter.ts,
+// camera.ts and Page.tsx), so the reference copy of the design tokens cannot drift from what the film draws.
 // Usage (from remotion/): node scripts/tokens.mjs
 import path from 'node:path';
 import fs from 'node:fs';
@@ -11,7 +11,8 @@ const out = path.resolve(root, '..', 'reference', 'tokens.json');
 const res = await build({
   stdin: {
     contents:
-      "export * from './config'; export * from './theme'; export * from './layout'; export * from './motion'; export * from './shutter';",
+      "export * from './config'; export * from './theme'; export * from './layout'; export * from './motion'; export * from './shutter'; " +
+      "export {DIVE_ZOOM} from './camera'; export {TILES, TILE, CELL, CURVE_W, BULL, SECTIONS, SECTION_RIGHT, TAG_POS, TAG_AWAY, curveY, bullBox} from './Page';",
     resolveDir: src,
     loader: 'ts',
   },
@@ -26,29 +27,38 @@ const read = (f) => fs.readFileSync(path.join(src, f), 'utf8');
 // Easing objects do not expose their control points, so they are read from motion.ts itself.
 const ease = {};
 for (const [, name, pts] of read('motion.ts').matchAll(/(\w+): Easing\.bezier\(([^)]+)\)/g)) ease[name] = pts.split(',').map(Number);
-// The paper shadow and the grain's strength are read from the components that draw them.
-const paperSrc = /export const paperShadow = \(lift = 0\) =>\s*(`[^`]*`);/.exec(read('Glass.tsx'));
-const paperShadow = new Function('lift', `return ${paperSrc[1]};`);
+// The grain's strength and the curve's formula are read from the code that draws them.
 const grain = Number(/<Grain f=\{n\} amount=\{([\d.]+)\}/.exec(read('Film.tsx'))[1]);
+const curve = /const u = x \/ 1920;\s*return ([^;]+);/.exec(read('Page.tsx'))[1];
 
 const {TL} = m;
+const r1 = (v) => Math.round(v * 10) / 10;
 const tokens = {
   _note:
-    'Reference copy of the film\'s tokens, written by remotion/scripts/tokens.mjs from remotion/src/diablo (theme.ts, layout.ts, ' +
-    'motion.ts, config.ts). Nothing was measured from a reference film: these are the brief\'s starting values. Maroon and cream ' +
-    'are sampled from the Diablo logo icon.',
+    "Reference copy of the film's tokens, written by remotion/scripts/tokens.mjs from remotion/src/diablo. v3 takes its design " +
+    "language from the client's own explainer film, measured from its frames (reference/style.md says how); the words, story, " +
+    'data and motion are this film\'s own. The liquid glass is this film\'s own too.',
   canvas: {width: m.W, height: m.H, fps: m.FPS, frames: m.DURATION, seconds: m.DURATION / m.FPS, titleSafe: m.SAFE},
   colour: m.C,
   colourRoles: {
-    field: 'stone, with peach / rose / cream atmosphere',
-    text: 'ink (statements, UI), body (labels), muted (code punctuation and line numbers only)',
-    accent: 'maroon only: connection lines, status lights (badges on the icons), Go live, the Live pill, key numbers (40/40), the end-card field (flat)',
-    onMaroon: 'cream',
+    field: 'field: the cream page, the whole film until the end card',
+    text: 'maroon: every line of text and every line drawn; muted for the section label, the truth tag and line numbers',
+    secondary: 'rose for strings in code and details; pink for the cards\' hard shadow and in the tile textures; ochre and deep only inside the tiles',
+    endCard: 'maroon field (the Live pill\'s maroon, grown to fill the frame) with cream type and mark',
   },
   font: m.FONT,
   type: m.TYPE,
+  monoAdvance: '0.6 em a character (Geist Mono)',
   glass: m.GLASS,
-  paper: {background: m.C.surface, boxShadow: paperShadow(0)},
+  card: m.CARD,
+  chip: m.CHIP_STYLE,
+  page: {
+    curve: {formula: `y = ${curve}, with u = x / 1920`, width: m.CURVE_W, lowest: {x: 960, y: r1(m.curveY(960))}},
+    tiles: {cell: m.CELL, tile: m.TILE, items: m.TILES},
+    bull: {...m.BULL, box: Object.fromEntries(Object.entries(m.bullBox()).map(([k, v]) => [k, r1(v)]))},
+    sectionLabel: {rightEdge: m.SECTION_RIGHT, steps: m.SECTIONS},
+    truthTag: {position: m.TAG_POS, text: `${m.TEXT.preview} · ${m.TEXT.demo}`, awayFrames: m.TAG_AWAY},
+  },
   grain: {opacity: grain, canvas: [960, 540], noise: 'triangular, monochrome, new seeded pattern every frame, normal blending'},
   motion: {
     ease: {...ease, spring: 'critically damped, no overshoot'},
@@ -57,7 +67,8 @@ const tokens = {
     beatFrames: m.BEAT,
     barFrames: 4 * m.BEAT,
     firstDownbeat: m.DOWNBEAT,
-    wholeFrameHits: [`send (frame ${TL.send})`, `Go live tap (${TL.tap})`, `icon lands on the end card (${TL.hit})`],
+    wholeFrameHits: [`send (frame ${TL.send}, a 2 % punch)`, `Go live tap (${TL.tap}, a 3 % punch)`, `the dive lands on the end card (${TL.hit})`],
+    diveZoom: m.DIVE_ZOOM,
     motionBlur: {
       shutter: `${m.MB_SHUTTER * 360}°`,
       instantsPerFrame: [Math.min(...m.MB_SAMPLES), Math.max(...m.MB_SAMPLES)],
@@ -68,27 +79,26 @@ const tokens = {
     },
   },
   logo: {
-    source: 'Diablo app icon supplied by the client (415 px JPEG, not in the repo)',
-    mark: 'traced with potrace to MARK_PATH in Mark.tsx; 99.6 % overlap with the source',
-    presentation: 'icon tile: rounded square, radius 22.5 % of the side, mark bleeds off top and bottom; never a circle (it clips the horn)',
-    colours: {tile: m.C.maroon, mark: m.C.cream},
+    source: 'Diablo app icon supplied by the client (415 px JPEG, not in the repo); the explainer film for the whole mark',
+    mark: 'traced with potrace to MARK_PATH in Mark.tsx (99.6 % overlap with the icon); the horn and tail tips the icon crops are rebuilt from the explainer (MARK_TIPS)',
+    presentation: 'the whole mark: maroon on the page (the bull on the curve), cream inside a cream ring on the maroon end card',
+    colours: {onPage: m.C.maroon, onMaroon: m.C.cream},
   },
   layout: {
-    grid: m.GRID,
-    statementTop: m.STATEMENT_TOP,
-    hookTop: m.HOOK_TOP,
+    caption: m.CAPTION,
+    hook: m.HOOK,
     bar: m.BAR,
     chip: m.CHIP,
+    plan: m.PLAN,
+    system: m.SYS,
     rows: m.ROW,
     camLeft: m.CAM_LEFT,
-    right: m.RIGHT,
-    testsPanel: m.TESTS_PANEL,
+    slot: m.SLOT,
     goLive: m.GO_LIVE,
     livePill: m.LIVE_PILL,
     chat: m.CHAT,
     bar2: m.BAR2,
     version: m.VERSION,
-    tags: m.TAGS,
     end: m.END,
     diveCentre: m.PILL_CENTRE,
   },

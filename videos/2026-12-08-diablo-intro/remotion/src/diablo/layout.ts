@@ -1,116 +1,111 @@
-// Positions (px, 1920 × 1080). Text widths were measured once with the real fonts (Pillow + raqm) and are
-// written here, so the layout needs no measuring at render time.
-import {AGENTS, FILES, SLABS, TOOLS} from './config';
+// Positions (px, 1920 × 1080), on the explainer's grid (reference/style.md): the page's tiles hold the left column
+// (x 140–380), the content column starts at x 500, the section label ends at x 1798, the curve crosses at y 554–649,
+// the truth tag sits at (500, 797) and the captions on the line whose baseline is y 965, centred on x 1120.
+// Text widths were measured once in Chrome with the real fonts and are written here, so nothing is measured at render
+// time. Geist Mono advances 0.6 em a character (theme.ts, monoW).
+import {FILES, SLABS, TOOLS} from './config';
+import {monoW} from './theme';
 
 export const SAFE = {x: 96, y: 54, w: 1728, h: 972}; // title-safe: the central 90 %
-export const CX = 960;
-
-// Statement slot (top centre) and the hook position (above the prompt bar).
-export const STATEMENT_TOP = 60;
-export const HOOK_TOP = 380;
-
-// Lab grid: 1 px lines at 3 % ink, 48 px apart; the frame centre sits on a crossing. The grid is the floor the
-// camera moves over, so it extends `pad` px past the frame on every side (enough for the widest shot, at 70 %).
-export const GRID = {step: 48, ox: 0, oy: 12, alpha: 0.03, pad: 1440};
-
-// ---- Prompt bar (shots 1–2) and the sentence chip it becomes (shot 3 on).
-export const BAR = {x: 328, y: 548, w: 1264, h1: 96, h2: 142, r: 48, padL: 40, padT: 25, lh: 46, size: 36, send: 56};
-export const CHIP = {x: 516, y: 196, w: 961, h: 112, r: 28, padL: 32, padT: 16, lh: 40, size: 30};
-// The three phrases on the sentence's second line, at 30 px: [start, end] from the line's left edge.
-export const PHRASE_SPANS = [
-  [0, 303],
-  [320, 472],
-  [489, 888],
-] as const;
-export const UNDERLINE_Y = CHIP.padT + CHIP.lh + 35; // under line 2's baseline, chip-relative
-
-// ---- The architect canvas (shot 4): one row per layer, lines run in the gaps.
-export const ROW = {
-  agents: {y: 380, h: 96},
-  tools: {y: 548, h: 64},
-  chamber: {y: 680, h: 102},
-  infra: {y: 850, h: 92},
-};
-export const LABEL_X = 120;
-export const LABEL_Y = [ROW.agents.y + 48, ROW.tools.y + 32, ROW.chamber.y + 51, ROW.infra.y + 46];
-
 export type Box = {x: number; y: number; w: number; h: number};
-const centreRow = (widths: number[], gap: number, cx = CX) => {
-  const total = widths.reduce((a, b) => a + b, 0) + gap * (widths.length - 1);
-  let x = cx - total / 2;
+
+// ---- Captions: Newsreader Medium 52, line height 1.2, so a top of 921.6 puts the baseline on 965.
+export const CAPTION = {cx: 1120, top: 921.6};
+
+// ---- Shots 1–2: the hook over the glass prompt bar. "One sentence." at 128 px is 778 px wide; this top puts its
+// baseline on y 380, 50 px above the bar.
+export const HOOK = {cx: 1000, top: 279.5};
+// The bar: one line (96 px), then two (142 px). Newsreader 36: line 1 is 400 px wide, line 2 959.2 px.
+export const BAR = {x: 450, y: 430, w: 1100, h1: 96, h2: 142, r: 48, padL: 40, padT: 25, lh: 46, size: 36, send: 56};
+/** The send button's centre in the world (bottom right of the two-line bar). */
+export const SEND = {x: BAR.x + BAR.w - 20 - BAR.send / 2, y: BAR.y + BAR.h2 - (BAR.h1 - BAR.send) / 2 - BAR.send / 2};
+
+// ---- Shot 3 on: the bar lifts into the sentence chip, the root of the system. Newsreader 28: line 2's three phrases
+// span these x ranges from the line's start.
+export const CHIP = {x: 570, y: 96, w: 826, h: 100, r: 24, padL: 40, padT: 12, lh: 38, size: 28};
+export const PHRASE_SPANS = [
+  [0, 261],
+  [273.9, 405],
+  [417.9, 739.3],
+] as const;
+export const UNDERLINE_Y = 85; // chip-relative: 9 px under line 2's baseline (75.6)
+export const PHRASE_X = PHRASE_SPANS.map(([a, b]) => CHIP.x + CHIP.padL + (a + b) / 2); // 740.5, 949.5, 1188.6
+
+// ---- The system (shot 4 on): one row per layer, x 500–1410, centre 955. Each row has a mono label above it whose
+// baseline sits 12 px over the row. Lines run straight in the gaps: vertical between rows, horizontal within one.
+export const SYS = {x0: 500, x1: 1410, cx: 955};
+export const ROW = {
+  agents: {y: 248, h: 80},
+  tools: {y: 378, h: 44},
+  chamber: {y: 472, h: 68},
+  infra: {y: 640, h: 72},
+};
+export const LABEL_X = 500;
+export const LABEL_SIZE = 20;
+/** Tops of the row labels (Geist Mono 20, line height 1: baseline = top + 17.1). */
+export const LABEL_TOP = [ROW.agents.y, ROW.tools.y, ROW.chamber.y, ROW.infra.y].map((y) => y - 12 - 17.1);
+
+// Agents: 290 × 80, 20 apart. Each phrase's line lands inside the agent it becomes.
+export const AGENT_BOX: Box[] = [500, 810, 1120].map((x) => ({x, y: ROW.agents.y, w: 290, h: ROW.agents.h}));
+export const AGENT_CX = AGENT_BOX.map((b) => b.x + b.w / 2);
+
+// Tools: square chips (2 px border, mono 22 caps, 16 px each side), centred under the line from their agent.
+export const TOOL_LINE_X = [645, 845, 1065, 1265];
+const TOOL_W = TOOLS.map((t) => Math.round(monoW(t.name, 22) + 32));
+export const TOOL_BOX: Box[] = TOOLS.map((_, j) => ({x: TOOL_LINE_X[j] - TOOL_W[j] / 2, y: ROW.tools.y, w: TOOL_W[j], h: ROW.tools.h}));
+
+// Knowledge: clear glass the width of the system; its files are maroon chips (mono 22), centred, 20 apart.
+export const CHAMBER: Box = {x: SYS.x0, y: ROW.chamber.y, w: SYS.x1 - SYS.x0, h: ROW.chamber.h};
+const FILE_W = FILES.map((f) => monoW(f, 22) + 32);
+const centreRow = (widths: number[], gap: number, cx: number) => {
+  let x = cx - (widths.reduce((a, b) => a + b, 0) + gap * (widths.length - 1)) / 2;
   return widths.map((w) => {
     const out = x;
     x += w + gap;
     return out;
   });
 };
+const FILE_X = centreRow(FILE_W, 20, SYS.cx);
+export const FILE_BOX: Box[] = FILES.map((_, k) => ({x: FILE_X[k], y: CHAMBER.y + 12, w: FILE_W[k], h: 44}));
+/** The knowledge lines: from each agent, down through the gaps between the tools, to the chamber. */
+export const KNOW_X = [745, 932, 1363];
 
-export const AGENT_W = 288;
-export const AGENT_CX = [632, 960, 1288];
-export const AGENT_BOX: Box[] = AGENT_CX.map((cx) => ({x: cx - AGENT_W / 2, y: ROW.agents.y, w: AGENT_W, h: ROW.agents.h}));
-
-// Tools: glyph 26 + 10 + name (Inter Medium 28) + padding; measured name widths.
-const TOOL_NAME_W = [140, 121, 203, 72];
-const TOOL_W = TOOL_NAME_W.map((n) => 56 + n + 22);
-const TOOL_X = centreRow(TOOL_W, 40);
-export const TOOL_BOX: Box[] = TOOLS.map((_, i) => ({x: TOOL_X[i], y: ROW.tools.y, w: TOOL_W[i], h: ROW.tools.h}));
-
-// Knowledge chamber and its files (Geist Mono 25: 0.6 em a character).
-export const CHAMBER: Box = {x: 558, y: ROW.chamber.y, w: 804, h: ROW.chamber.h};
-const FILE_W = FILES.map((f) => Math.round(22 + 10 + f.length * 15 + 36));
-const FILE_X = centreRow(FILE_W, 20, CHAMBER.x + CHAMBER.w / 2);
-export const FILE_BOX: Box[] = FILES.map((_, i) => ({x: FILE_X[i], y: CHAMBER.y + 22, w: FILE_W[i], h: 58}));
-
-// Infrastructure slabs: a 38 px glyph tile (the status light is a badge on it), 10, the name (Inter Medium 26), and
-// 28 px each side.
-const SLAB_NAME_W = [82, 118, 198, 61, 107];
-const SLAB_W = SLAB_NAME_W.map((n) => 28 + 38 + 10 + n + 28);
-const SLAB_X = centreRow(SLAB_W, 28);
-export const SLAB_BOX: Box[] = SLABS.map((_, i) => ({x: SLAB_X[i], y: ROW.infra.y, w: SLAB_W[i], h: ROW.infra.h}));
-
-// Where each line leaves and lands (frame coordinates at camera scale 1).
-const gapCentre = (a: Box, b: Box) => (a.x + a.w + b.x) / 2;
-export const KNOW_X = [gapCentre(TOOL_BOX[0], TOOL_BOX[1]), gapCentre(TOOL_BOX[1], TOOL_BOX[2]), gapCentre(TOOL_BOX[2], TOOL_BOX[3])];
-export const PHRASE_X = PHRASE_SPANS.map(([a, b]) => CHIP.x + CHIP.padL + (a + b) / 2);
-export const TOOL_PORT_AGENT_X = [600, 870, 1050, 1340]; // on the agent's bottom edge, per tool
+// Infrastructure, under the curve: slabs 72 px tall (a 34 px glyph cell, 10, the name in Newsreader 24, 18 px each
+// side), 14 apart, centred on the system.
+const SLAB_W = [148, 175, 236, 129, 168];
+const SLAB_X = centreRow(SLAB_W, 14, SYS.cx);
+export const SLAB_BOX: Box[] = SLABS.map((_, k) => ({x: SLAB_X[k], y: ROW.infra.y, w: SLAB_W[k], h: ROW.infra.h}));
 export const DB_X = SLAB_BOX[1].x + SLAB_BOX[1].w / 2;
 
-// Where the two flipped pieces show their code (shot 4): the Booking agent, then the Database slab.
-export const AGENT_CODE_BOX: Box = {x: 960 - 330, y: 448, w: 660, h: 312};
-export const DB_CODE_BOX: Box = {x: 960 - 275, y: 470, w: 550, h: 274};
+// The two pieces that flip to show their code (shot 4) open into cards above the curve.
+export const AGENT_CODE_BOX: Box = {x: 625, y: 210, w: 660, h: 318};
+export const DB_CODE_BOX: Box = {x: 680, y: 240, w: 550, h: 288};
 
-// ---- Plan card (shot 3).
-export const PLAN: Box & {rowY: number; rowH: number; titleX: number; detailX: number} = {
-  x: 470, y: 352, w: 980, h: 446, rowY: 104, rowH: 64, titleX: 80, detailX: 300,
-};
+// ---- Shot 3: the plan card (the explainer's card: cream, 3 px maroon border, pink hard shadow), under the chip and
+// above the curve. Rows 46 px apart; their baselines are card-relative.
+export const PLAN = {x: 500, y: 216, w: 910, h: 312, titleTop: 28.2, rowBase: 98, rowH: 46, indexX: 24, titleX: 76, detailX: 300};
 
-// ---- Camera for shots 5–7: the system moves to the left (70 %, its left edge at x 20 and top at y 202), the right
-// side holds tests, Go live, chat, the bar. As a camera: zoom 0.7 centred on this point of the system.
-export const CAM_LEFT = {z: 0.7, x: (960 - 20) / 0.7, y: (540 - 202) / 0.7};
-export const RIGHT = {x: 1150, w: 674, cx: 1487};
-export const TESTS_PANEL: Box = {x: 1150, y: 236, w: 670, h: 730};
-export const GO_LIVE: Box = {x: 1487 - 160, y: 548, w: 320, h: 104};
-export const LIVE_PILL: Box = {x: 1487 - 92, y: 252, w: 184, h: 60};
-export const CHAT: Box = {x: 1200, y: 352, w: 574, h: 440};
-export const BAR2: Box & {r: number} = {x: 1167, y: 552, w: 640, h: 96, r: 48};
-export const VERSION: Box = {x: 1487 - 245, y: 568, w: 490, h: 64};
+// ---- Shots 5–7: the system moves left and shrinks (screen x 480–1045, y 104–486), the right slot holds the tests,
+// Go live, the chat and the second sentence, all above the curve. As a camera: zoom 0.62 centred on this world point.
+export const CAM_LEFT = {z: 0.62, x: 1273, y: 799};
+export const SLOT = {x: 1085, y: 104, w: 480, h: 436}; // the right slot: clear of the bull (x ≥ 1589) and the curve
+export const TESTS_PANEL: Box = {...SLOT};
+export const GO_LIVE: Box = {x: SLOT.x + (SLOT.w - 300) / 2, y: 277, w: 300, h: 96};
+/** Once live, the button becomes the Live pill and docks under the system, between it and the curve. */
+export const LIVE_PILL: Box = {x: 480, y: 500, w: 184, h: 50};
+export const PILL_CENTRE = {x: LIVE_PILL.x + LIVE_PILL.w / 2, y: LIVE_PILL.y + LIVE_PILL.h / 2}; // where the camera dives
+export const CHAT: Box = {x: SLOT.x, y: 150, w: SLOT.w, h: 352};
+export const BAR2: Box & {r: number; padL: number; size: number} = {x: SLOT.x, y: 280, w: SLOT.w, h: 88, r: 44, padL: 34, size: 30};
+export const VERSION: Box = {x: SLOT.x + (SLOT.w - 448) / 2, y: 296, w: 448, h: 56};
 
-// ---- Corner truth labels (bottom right, inside title-safe).
-export const TAGS = {right: 1824, y: 984, h: 40};
-
-// ---- End card: the camera dives into the Live pill, whose maroon becomes the field. The icon lands in the centre,
-// then moves left as the name rises beside it: a horizontal lockup centred on the frame, "Introducing" above it,
-// the tagline below. "Diablo" at 168 px Inter Display Medium, tracking −3.5 %, is 441 px wide (measured).
-const LOCKUP = {tile: 164, gap: 50, wordW: 441};
+// ---- End card: the explainer's lockup (the mark in a cream ring, the name under it, a mono line), our words.
 export const END = {
-  ...LOCKUP,
-  tileR: 37, // 22.5 %, the icon's own corner
-  wordSize: 168,
-  left: 960 - (LOCKUP.tile + LOCKUP.gap + LOCKUP.wordW) / 2,
-  cy: 530, // the lockup's centre line: the icon's centre and the middle of the name's glyphs
-  introTop: 350, // "Introducing", 40 px
-  taglineTop: 668, // the tagline, 44 px
+  ringCx: 960,
+  ringCy: 300,
+  ringR: 140,
+  markH: 200,
+  introTop: 466, // "Introducing", Geist Mono 24
+  wordSize: 150, // "Diablo", Newsreader Medium: 436 px wide
+  wordBase: 640,
+  taglineTop: 668, // "Your own AI agents and infrastructure", Geist Mono 26
 };
-export const PILL_CENTRE = {x: 1487, y: 282}; // LIVE_PILL's centre: where the camera dives
-
-export const AGENT_IDS = AGENTS.map((a) => a.id);

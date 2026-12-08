@@ -1,12 +1,14 @@
 // Two cameras.
-// - The world camera frames the system (and the grid it stands on): it pushes in on the bar while the sentence is
-//   typed, snaps back on the send, pushes in on the build, tilts down to the foundation, pulls out to the complete
-//   system, and moves it left for the proof, Go live and the change. Keys are eased in log zoom, so a push reads as
-//   a steady dolly.
-// - The shot camera moves the whole scene: a 3 % punch on the Go live tap, and the dive into the Live pill that
-//   becomes the end card. Statements, truth tags, the end card and the grain stay outside both cameras.
+// - The world camera moves the system Diablo builds over the page, which stays still (the tiles, the curve, the bull,
+//   the section label and the tag never move with it): it pushes in on the bar while the sentence is typed, snaps back
+//   on the send, pushes in on the build, tilts down to the infrastructure under the curve, pulls out to the complete
+//   system, and moves it left and smaller for the tests, Go live and the change. Keys are eased in log zoom, so a push
+//   reads as a steady dolly.
+// - The shot camera moves the whole frame, page and all: a small punch on the send, a 3 % punch on the Go live tap, and
+//   the dive into the Live pill that becomes the end card (the film's three whole-frame hits). The captions, the end
+//   card and the grain stay outside both cameras.
 import {TL} from './config';
-import {CAM_LEFT, GO_LIVE, PILL_CENTRE} from './layout';
+import {CAM_LEFT, GO_LIVE, PILL_CENTRE, SEND} from './layout';
 import {EASE, clamp01, lerp} from './motion';
 
 export type Mode = 'film' | 'poster' | 'loop';
@@ -14,18 +16,23 @@ type Ease = (t: number) => number;
 type Key = {f: number; z: number; x: number; y: number; e?: Ease};
 const K = (f: number, z: number, x: number, y: number, e?: Ease): Key => ({f, z, x, y, e});
 
-/** Zoom z centred on world point (x, y): screen = (world − (x, y)) · z + (960, 540). The ease is the move into the key. */
+/** Zoom z centred on world point (x, y): screen = (world − (x, y)) · z + (960, 540). The ease is the move into the key.
+ *  Every key keeps the system right of the tiles (x ≥ 400 on screen) and above the truth tag (y ≤ 790). */
 export const WORLD_KEYS: Key[] = [
-  K(0, 1, 960, 560),
-  K(146, 1.14, 960, 604, EASE.linear), // push in on the bar while the sentence is typed
-  K(TL.send, 1.14, 960, 604, EASE.linear),
-  K(TL.send + 14, 1, 960, 540, EASE.snap), // the send: the camera snaps back as the bar lifts (whole-frame hit 1)
+  K(0, 1, 960, 540),
+  K(146, 1.14, 851, 518, EASE.linear), // push in on the bar while the sentence is typed (the bar stays right of the tiles)
+  K(TL.send, 1.14, 851, 518, EASE.linear),
+  K(TL.send + 14, 1, 960, 540, EASE.snap), // the send: the camera snaps back as the bar lifts into the chip
   K(TL.unfold + 1, 1, 960, 540, EASE.linear),
-  K(254, 1.16, 840, 498, EASE.camera), // push in on the build; the row labels stay inside title-safe
-  K(312, 1.175, 840, 503, EASE.linear),
-  K(336, 1.2, 840, 584, EASE.camera), // tilt down to the foundation as the slabs come (above the truth tags)
-  K(344, 1.2, 840, 586, EASE.linear),
-  K(TL.rest, 1, 960, 540, EASE.camera), // pull out: the complete system, readable as one diagram
+  // push in on the build: the sentence, the agents and the tools. The page's curve passes behind the opaque tool chips
+  // and clears the knowledge label by 22 px (any framing that lifts the curve off the chips strikes through that label)
+  K(254, 1.15, 935, 380, EASE.camera),
+  K(312, 1.165, 935, 390, EASE.linear),
+  // tilt down to the infrastructure as the slabs come: now the curve runs between the knowledge (bottom 531) and the
+  // infrastructure label (top 611), and the sentence chip stays whole in frame (top 34)
+  K(336, 1.12, 945, 548, EASE.camera),
+  K(344, 1.12, 945, 550, EASE.linear),
+  K(TL.rest, 1, 960, 540, EASE.camera), // pull out: the complete system
   K(TL.camLeft, 1, 960, 540, EASE.linear),
   K(TL.camLeft + 20, CAM_LEFT.z, CAM_LEFT.x, CAM_LEFT.y, EASE.camera), // the system moves left
 ];
@@ -55,7 +62,15 @@ export const worldTransform = (cam: Cam) => `translate(${cam.tx}px, ${cam.ty}px)
 // ---- The shot camera: screen = (ax, ay) + (p − (px, py)) · z
 export type Shot = {z: number; ax: number; ay: number; px: number; py: number};
 const IDENTITY: Shot = {z: 1, ax: 0, ay: 0, px: 0, py: 0};
-export const DIVE_ZOOM = 26; // the 184 × 60 pill covers the frame from about 18×
+export const DIVE_ZOOM = 26; // the 184 × 50 pill covers the frame from about 22×
+
+/** A punch: up to `amount` in 3 frames, about (px, py), back in about half a second. */
+const punch = (f: number, at: number, amount: number, px: number, py: number): Shot | null => {
+  const x = f - at;
+  if (x <= 0 || x > 24) return null;
+  const p = x < 3 ? Math.sin((x / 3) * (Math.PI / 2)) : Math.exp(-(x - 3) / 5.5);
+  return {z: 1 + amount * p, ax: px, ay: py, px, py};
+};
 
 export const shotAt = (f: number, mode: Mode): Shot => {
   if (mode !== 'film') return IDENTITY;
@@ -66,13 +81,12 @@ export const shotAt = (f: number, mode: Mode): Shot => {
     const c = d < 0.5 ? 4 * d ** 3 : 1 - (-2 * d + 2) ** 3 / 2;
     return {z, ax: lerp(PILL_CENTRE.x, 960, c), ay: lerp(PILL_CENTRE.y, 540, c), px: PILL_CENTRE.x, py: PILL_CENTRE.y};
   }
-  // the Go live tap: a 3 % push about the button in 3 frames, back in half a second
-  const x = f - TL.tap;
-  if (x <= 0 || x > 24) return IDENTITY;
-  const p = x < 3 ? Math.sin((x / 3) * (Math.PI / 2)) : Math.exp(-(x - 3) / 5.5);
-  const px = GO_LIVE.x + GO_LIVE.w / 2;
-  const py = GO_LIVE.y + GO_LIVE.h / 2;
-  return {z: 1 + 0.032 * p, ax: px, ay: py, px, py};
+  // the send: a 2 % punch about the send button, where the world camera holds it at that moment
+  const k = sample(WORLD_KEYS, TL.send);
+  const send = punch(f, TL.send, 0.02, (SEND.x - k.x) * k.z + 960, (SEND.y - k.y) * k.z + 540);
+  if (send) return send;
+  // the Go live tap: a 3 % push about the button
+  return punch(f, TL.tap, 0.032, GO_LIVE.x + GO_LIVE.w / 2, GO_LIVE.y + GO_LIVE.h / 2) ?? IDENTITY;
 };
 export const shotTransform = (s: Shot) =>
   s.z === 1 ? undefined : `translate(${s.ax}px, ${s.ay}px) scale(${s.z}) translate(${-s.px}px, ${-s.py}px)`;

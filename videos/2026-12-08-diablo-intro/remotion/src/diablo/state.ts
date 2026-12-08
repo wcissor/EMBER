@@ -1,6 +1,7 @@
 // Shared state of the system as a function of the frame: parallax, focus (code flips), the ripple.
 import {TL} from './config';
 import {Cam, Mode, toScreen} from './camera';
+import {SLOT} from './layout';
 import {EASE, ease, inOut, wave} from './motion';
 
 export type {Mode};
@@ -12,9 +13,9 @@ export const DEPTH = {chip: 1.15, labels: 1, agents: 1, tools: 0.9, chamber: 0.8
 export const rowOffset = (f: number, mode: Mode, depth: number) => {
   const tilt = mode === 'film' ? ease(f, TL.slabs[0] - 4, 24, EASE.camera) : 1;
   const on = mode === 'film' ? ease(f, TL.rest, 40, EASE.camera) : 1;
-  const dx = 6 * wave(f, 240) * on;
-  const dy = 3.5 * wave(f, 240, 0.25) * on;
-  return {x: dx * depth, y: dy * depth - 14 * tilt * (depth - 0.6)};
+  const dx = 5 * wave(f, 240) * on;
+  const dy = 3 * wave(f, 240, 0.25) * on;
+  return {x: dx * depth, y: dy * depth - 10 * tilt * (depth - 0.6)};
 };
 
 /** Two pieces flip to show their code: lift, turn and grow to a readable size, hold, turn back. */
@@ -32,12 +33,12 @@ export const dimAt = (f: number, mode: Mode) => {
   if (mode !== 'film') return 1;
   let focus = 0;
   for (const fl of FLIPS) focus = Math.max(focus, inOut(f, fl.at + 3, 10, fl.at + 18 + fl.hold + 4, 12));
-  return 1 - 0.6 * focus;
+  return 1 - 0.65 * focus;
 };
 
-/** Shot 7: a ripple runs from the prompt bar (right) across the system; a piece brightens as it passes. */
+/** Shot 7: a ripple runs from the second sentence (right) across the system; a piece brightens as it passes. */
 export const rippleGlow = (f: number, cam: Cam, x: number, y: number) => {
-  const startX = 1170;
+  const startX = SLOT.x;
   const speed = 40; // px a frame
   const sx = toScreen(cam, x, y).x;
   const t = TL.ripple + Math.max(0, startX - sx) / speed;
