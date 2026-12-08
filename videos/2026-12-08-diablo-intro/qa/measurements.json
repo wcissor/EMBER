@@ -2,7 +2,7 @@
  "files": [
   {
    "file": "diablo-intro-1080p.mp4",
-   "size_mb": 107.6,
+   "size_mb": 107.8,
    "duration_s": 40.5,
    "bitrate_mbps": 21.3,
    "video": "h264 High L4.1, 1920x1080, yuv420p, 30/1 (avg 30/1)",
@@ -22,7 +22,7 @@
   },
   {
    "file": "diablo-intro-nomusic.mp4",
-   "size_mb": 106.8,
+   "size_mb": 107.0,
    "duration_s": 40.5,
    "bitrate_mbps": 21.1,
    "video": "h264 High L4.1, 1920x1080, yuv420p, 30/1 (avg 30/1)",
@@ -42,7 +42,7 @@
   },
   {
    "file": "diablo-intro-deck.mp4",
-   "size_mb": 62.6,
+   "size_mb": 62.5,
    "duration_s": 40.5,
    "bitrate_mbps": 12.4,
    "video": "h264 High L4.1, 1920x1080, yuv420p, 30/1 (avg 30/1)",
@@ -58,7 +58,7 @@
    "cfr": true,
    "min_step_ms": 33.33,
    "max_step_ms": 33.33,
-   "peak_1s_mbps": 16.7
+   "peak_1s_mbps": 15.8
   },
   {
    "file": "diablo-intro-preview.mp4",
@@ -78,7 +78,7 @@
    "cfr": true,
    "min_step_ms": 33.33,
    "max_step_ms": 33.33,
-   "peak_1s_mbps": 8.0
+   "peak_1s_mbps": 8.1
   },
   {
    "file": "diablo-system-loop.mp4",
@@ -1109,31 +1109,31 @@
  "flashes": {
   "frames": 1215,
   "windows": 120,
-  "max_flashes_in_1s": 5,
+  "max_flashes_in_1s": 1,
   "largest_transitions": [
    {
-    "swing": 0.893,
-    "from_frame": 1038,
+    "swing": 0.894,
+    "from_frame": 1020,
     "to_frame": 1096
    },
    {
-    "swing": 0.893,
-    "from_frame": 1038,
-    "to_frame": 1087
+    "swing": 0.894,
+    "from_frame": 1015,
+    "to_frame": 1157
    },
    {
     "swing": 0.893,
-    "from_frame": 1037,
-    "to_frame": 1210
+    "from_frame": 1035,
+    "to_frame": 1153
    }
   ],
-  "max_saturated_red_fraction": 0.00491
+  "max_saturated_red_fraction": 0.00451
  },
  "loop": {
   "frames": 240,
-  "seam_last_to_first": 1.594,
-  "inner_median": 0.892,
-  "inner_max": 1.343
+  "seam_last_to_first": 1.11,
+  "inner_median": 0.886,
+  "inner_max": 1.341
  },
  "copy": {
   "strings_checked": 137,
@@ -1152,7 +1152,7 @@
     1850,
     880
    ],
-   "std_levels": 1.45
+   "std_levels": 1.44
   },
   "end card": {
    "frames": [
@@ -1165,7 +1165,7 @@
     400,
     1000
    ],
-   "std_levels": 0.83
+   "std_levels": 0.84
   }
  },
  "decode_check_field_rgb": [
@@ -1240,11 +1240,11 @@
    "size": "26 px mono",
    "text": "#664650",
    "background_rgb": [
-    249,
+    250,
     243,
     235
    ],
-   "ratio": 7.45
+   "ratio": 7.46
   },
   {
    "pair": "Agent name on glass",
@@ -1337,10 +1337,10 @@
    "text": "#664650",
    "background_rgb": [
     249,
-    244,
+    245,
     235
    ],
-   "ratio": 7.5
+   "ratio": 7.54
   },
   {
    "pair": "Count on the card",
