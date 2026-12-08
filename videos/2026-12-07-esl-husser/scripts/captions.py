@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """out/captions-az.srt: the spoken lines, text from remotion/src/huss/config.ts (never from a transcript), timing from
-cues.json (the placed takes) and grid.ts (his «huss» replies). The rhythmic breaths are left out: the trend mix has
+cues.json (the placed takes) and grid.ts (his «huss» replies). The rhythmic «huss» runs are left out: the trend mix has
 none, and one .srt serves both mixes. Each caption holds as long as its label stays on screen.
 
 Usage: python3 scripts/captions.py   (from the video folder)

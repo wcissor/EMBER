@@ -6,13 +6,17 @@ script table, each placed by the start of its sound on its frame. Two click vari
 runs under the scenes, −6 dB in row 9 (nothing else plays there), and fades down under the end card.
 
   build/audio/foley.wav, room.wav   stems (48 kHz stereo, float)
-  build/audio/master-orig.wav       breaths + lines + foley + room tone → −14 LUFS integrated, true peak ≤ −1 dBTP
-  build/audio/master-trend.wav      lines + foley + room tone (no «huss» breaths), the orig gain, then 3 dB down
+  build/audio/master-orig.wav       the «huss» runs + replies + mum's lines + foley + room tone → −14 LUFS integrated,
+                                    true peak ≤ −1 dBTP
+  build/audio/master-trend.wav      the replies + mum's lines + foley + room tone (no «huss» runs: the in-app sound brings
+                                    them) at +0.8 dB, the gain delivered on 7 Dec, then the same true-peak limiter
   build/audio/levels.json           both masters measured with ffmpeg ebur128 (integrated LUFS, true peak)
+
+The «huss» stems come from scripts/voice/huss_clip.py (cut from the reference ad), mum's lines from scripts/voice/place.py.
 
 Usage: python3 scripts/audio/sound.py   (from the video folder)
 """
-import json, subprocess, tempfile, wave
+import json, subprocess, tempfile
 import numpy as np
 from pathlib import Path
 from scipy.io import wavfile
@@ -43,6 +47,7 @@ SIT_CUT = 437
 TAPS = (442, 460)
 END = 514
 ARROW = 532
+TREND_GAIN = 0.8  # dB: the trend mix's gain as delivered on 7 Dec
 t_ = lambda frame: frame / FPS
 
 
@@ -267,11 +272,12 @@ def foley():
 
 # ── mixing, mastering, measuring ──
 def load_mono(name):
-    with wave.open(str(A / f'{name}.wav')) as w:
-        assert w.getframerate() == SR and w.getnchannels() == 1
-        x = np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16).astype(np.float64) / 32768
+    """A mono stem (int16 from place.py, float from huss_clip.py) in the centre: the same signal in both channels."""
+    sr, x = wavfile.read(A / f'{name}.wav')
+    assert sr == SR and x.ndim == 1, (name, sr, x.shape)
+    x = x.astype(np.float64) / (32768 if x.dtype == np.int16 else 1)
     assert len(x) == N, (name, len(x), N)
-    return np.stack([x, x], axis=1)  # centre: the same signal in both channels
+    return np.stack([x, x], axis=1)
 
 
 def measure(x):
@@ -328,24 +334,26 @@ def main():
     room = room_tone()
     write('foley', fol)
     write('room', room)
-    breaths = load_mono('huss_breaths')
+    runs = load_mono('huss_runs')
+    replies = load_mono('huss_replies')
     lines = load_mono('lines')
     # row 9 carries only the room tone: make sure nothing else rings into it
     i0, i1 = int(t_(ROW9[0]) * SR), int(t_(ROW9[1]) * SR)
-    for s in (fol, breaths, lines):
-        # (the frenzy's first breath may lead its frame by a few ms: its fade-in)
+    for s in (fol, runs, replies, lines):
+        # (the frenzy's first «huss» leads its frame by 8 ms: the ad's silence ahead of its attack)
         assert np.max(np.abs(s[i0 + int(0.12 * SR):i1 - int(0.01 * SR)])) < 10 ** (-60 / 20), 'something plays in row 9'
-    orig = breaths + lines + fol + room
-    trend = lines + fol + room
+    orig = runs + replies + lines + fol + room
+    trend = replies + lines + fol + room
     m_orig, gain, lufs_o, tp_o = master(orig)
-    # the trend mix: the same gain as orig, 3 dB down, then the same true-peak limiter
-    m_trend = limit(trend * 10 ** ((gain - 3) / 20))
+    # the trend mix: the gain delivered on 7 Dec (that orig mix's gain, 3 dB down). The «huss» runs now set the orig
+    # gain, and the trend mix has none of them, so its gain stays put: its files change only in the two replies.
+    m_trend = limit(trend * 10 ** (TREND_GAIN / 20))
     lufs_t, tp_t = measure(m_trend)
     write('master-orig', m_orig)
     write('master-trend', m_trend)
     rep = {
         'orig': {'integrated_lufs': lufs_o, 'true_peak_dbtp': tp_o, 'gain_db': round(gain, 2)},
-        'trend': {'integrated_lufs': lufs_t, 'true_peak_dbtp': tp_t, 'gain_db': round(gain - 3, 2)},
+        'trend': {'integrated_lufs': lufs_t, 'true_peak_dbtp': tp_t, 'gain_db': TREND_GAIN},
         'samples': N, 'seconds': N / SR,
         'events': {'apply': APPLY, 'softApply': SOFT_APPLY, 'frenzy': FRENZY, 'chips': CHIPS, 'show': SHOW, 'door': DOOR,
                    'steps': STEPS, 'glass': GLASS, 'sitCut': SIT_CUT, 'taps': list(TAPS), 'arrow': ARROW, 'row9': list(ROW9)},

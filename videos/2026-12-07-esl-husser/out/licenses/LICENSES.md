@@ -24,11 +24,18 @@ with the URL under it.
 | character | voice | type |
 |---|---|---|
 | Ana (mum) | "Ana (Qonşunun qızı)" (`bDw1r0j3ONDv091JeHMt`) | made with Voice Design in the account for «Qonşunun qızı»; no real person |
-| the student | Abbas (`IVMbfLv3KqUc4qDj6Yif`) | ElevenLabs Voice Library voice (as in parts 1 and 2) |
+| the student | Abbas (`IVMbfLv3KqUc4qDj6Yif`) | ElevenLabs Voice Library voice (as in parts 1 and 2). Not in the mix since 8 Dec 2026: every «huss» comes from the reference ad (below) |
 
 Library voices are used under ElevenLabs' terms for the account's plan (commercial use needs a paid plan).
 
-**Sound effects and room tone:** original, synthesized in code in this project (`scripts/audio/sound.py`). There's no
-music, no sample library, and neither the trending sound nor the reference ad's sound is in any file.
+**The «huss» (since 8 Dec 2026):** cut from the reference ad's sound, which you supplied on 8 Dec 2026 and asked for in
+place of the voiced «huss» (`scripts/voice/huss_clip.py`): in the `orig` files the calm run and the frenzy, with the
+ad's music under them, and in all six files his reply and the last «huss». It's another company's work, its music may
+be the trend's own audio, and there's no licence for it on file: Instagram may mute the sound or the owner may claim
+it. The ad isn't in this repo, which is public; the script reads it from `footage/`, which git ignores.
 
-**Consent:** none needed. No real person's face or voice is in the video, so `licenses/consent/` stays empty.
+**Sound effects and room tone:** original, synthesized in code in this project (`scripts/audio/sound.py`), with no
+sample library.
+
+**Consent:** none of ours to collect. No real person's face is in the video and we recorded no one: mum's voice was
+designed, and the «huss» are the reference ad's own recording (above). `licenses/consent/` stays empty.

@@ -1,11 +1,11 @@
 {
   "orig": {
-    "integrated_lufs": -14.1,
+    "integrated_lufs": -13.9,
     "true_peak_dbtp": -1.5,
-    "gain_db": 3.8
+    "gain_db": -1.7
   },
   "trend": {
-    "integrated_lufs": -15.8,
+    "integrated_lufs": -14.9,
     "true_peak_dbtp": -1.5,
     "gain_db": 0.8
   },

@@ -47,11 +47,16 @@ Gecə bir tələbə noutbukda VolunTrack-də könüllülük rollarına müraciə
 
 ## Audio
 
-- **`orig`:** post it as it is. It has his «huss» breaths, mum's lines, foley and room tone, at −14 LUFS.
-- **`trend`:** mum's lines, his two deadpan «huss» replies, foley and room tone, without the rhythmic breaths. Add the
-  trending sound in the app at about 25 % and slide it so its first «huss» lands on frame 0 (the first click on
-  «Müraciət et»).
-- A Business account may not be offered that sound. Then post `orig`.
+- **`orig`:** post it as it is. Every «huss» in it is cut from the reference ad you sent on 8 Dec: the calm run with
+  the ad's music under it, his reply, the frenzy and the last «huss». Mum's lines, the foley and the room tone are
+  ours. −14 LUFS.
+- **`trend`:** mum's lines, his reply and the last «huss» (both from the ad), foley and room tone, without the calm run
+  and the frenzy. Add the trending sound in the app at about 25 % and slide it so its first «huss» lands on frame 0
+  (the first click on «Müraciət et»).
+- **Rights:** the ad's sound is another company's work, and its music may be the trend's own audio. There's no licence
+  for it, so Instagram may mute the Reel or the owner may claim it. The licensed route is a `trend` file with the
+  trending sound added in the app. A Business account may not be offered that sound; for one, the safe file is the
+  voiced version delivered on 7 Dec (ElevenLabs «huss», no music), which the 7 Dec commit rebuilds.
 
 ## Test
 
@@ -73,14 +78,15 @@ From 2.57 s (frame 77) on, the three versions are frame-identical.
 ## Trend context (posting kit only, never on screen)
 
 The «Huss, huss, huss / In this town» Roblox clip by @larpniverse, posted 13 Nov 2026, 36M+ views in six days (Know
-Your Meme, as given in the brief). Nothing from that clip or from the reference ad is in any file.
+Your Meme, as given in the brief). No frame, line or number from that clip or from the reference ad is in any file.
+Since 8 Dec, every «huss» is cut from the reference ad's sound (Audio, above).
 
 ## Files
 
 | file | what |
 |---|---|
-| `voluntrack-huss-az-A-orig.mp4`, `-B-orig`, `-C-orig` | 19.13 s, 1080×1920, 30 fps, our own sound (−14 LUFS); the end card carries the QR code for voluntrack.site |
-| `voluntrack-huss-az-A-trend.mp4`, `-B-trend`, `-C-trend` | the same picture, the mix for the trending sound (no breaths, 3 dB lower) |
+| `voluntrack-huss-az-A-orig.mp4`, `-B-orig`, `-C-orig` | 19.13 s, 1080×1920, 30 fps, −14 LUFS: every «huss» cut from the reference ad (its music under the calm run and the frenzy), the rest our own sound; the end card carries the QR code for voluntrack.site |
+| `voluntrack-huss-az-A-trend.mp4`, `-B-trend`, `-C-trend` | the same picture, the mix for the trending sound: no calm run or frenzy; his reply and the last «huss» from the ad |
 | `cover-A.jpg`, `cover-B.jpg`, `cover-C.jpg` | covers (also attached inside each MP4) |
 | `captions-az.srt` | mum's three lines and his two «huss» replies, the same timing in every version |
 | `sources.md` | where every string, claim and name comes from, and the fiction list |

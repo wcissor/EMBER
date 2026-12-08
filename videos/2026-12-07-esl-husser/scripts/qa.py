@@ -5,7 +5,8 @@ Measured on the six delivered files: specs, loudness and true peak (and the kit'
 start times, each file's sound against its master, brightness jumps, motion from frame 0, the kit's face scan, where
 every label sits, the counter's pixels around frame 431, and the end card's QR code (decoded with OpenCV on every file, and
 read back module by module against qr.ts).
-Measured on the stems (build/audio): the onset of every hit against its grid frame, and what plays in rows 7 and 9.
+Measured on the stems (build/audio): the onset of every hit against its grid frame (the «huss» runs in 3–9 kHz, the
+breath's noise, and the frenzy's 16th-note pulse against the grid), and what plays in rows 7 and 9.
 From the composition's own code: the counter's value on each frame (counterAt, bundled with esbuild).
 As text: every on-screen string against the brief, the captions against config.ts, lookalike characters, copy rules.
 
@@ -19,7 +20,7 @@ import numpy as np
 from PIL import Image, ImageDraw
 from scipy import ndimage
 from scipy.io import wavfile
-from scipy.signal import correlate
+from scipy.signal import butter, correlate, sosfiltfilt
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT, AUD, REM = ROOT / 'out', ROOT / 'build' / 'audio', ROOT / 'remotion'
@@ -163,6 +164,34 @@ def onsets(x, frames_, neighbours):
 def dbfs(x, a, b):
     seg = x[int(a / FPS * SR):int(b / FPS * SR)]
     return float(20 * np.log10(np.sqrt(np.mean(seg ** 2)) + 1e-12))
+
+
+def bandpass(x, lo, hi):
+    """x band-passed (4th-order Butterworth, run forwards and back, so nothing moves in time)."""
+    return sosfiltfilt(butter(4, [lo, hi], btype='band', fs=SR, output='sos'), x)
+
+
+def loudest(x, a, b, win=0.4):
+    """The loudest `win` seconds between frames a and b (RMS, dBFS, in 0.1 s steps)."""
+    i0, i1, n, hop = int(a / FPS * SR), int(b / FPS * SR), int(win * SR), SR // 10
+    return max(dbfs(x, (i / SR) * FPS, ((i + n) / SR) * FPS) for i in range(i0, max(i0 + 1, i1 - n + 1), hop))
+
+
+def pulse_lag(x, grid, lo=60, hi=250, span=3.0):
+    """How far a pulse in x sits from the grid times (frames, unrounded): the lag within ±span frames at which the onset
+    strength (the rises of a 5 ms envelope in lo–hi Hz, in dB) summed over the grid is highest, and that sum against the
+    median over all the lags tried."""
+    hop = SR // 200
+    y = bandpass(x, lo, hi)
+    n = len(y) // hop
+    env = 20 * np.log10(np.sqrt((y[:n * hop].reshape(n, hop) ** 2).mean(axis=1)) + 1e-9)
+    rise = np.maximum(np.diff(env), 0)  # rise[k]: from step k to step k + 1
+    def score(lag):
+        ks = [int(round((g + lag) / FPS * 200)) - 1 for g in grid]
+        return sum(rise[k - 1:k + 2].max() for k in ks)
+    lags = np.round(np.arange(-span, span + 0.01, 0.1), 2)
+    sc = np.array([score(l) for l in lags])
+    return float(lags[int(np.argmax(sc))]), float(sc.max() / np.median(sc))
 
 
 # ── picture ──
@@ -408,9 +437,10 @@ def main():
         changed = lambda k: float((np.abs(g[k].mean(axis=2) - g[0].mean(axis=2)) > 12).mean() * 100)
         move[h] = (changed(3), changed(8))
         band[h] = int((np.abs(g[10][290:470, 60:1020] - g[0][290:470, 60:1020]).max(axis=2) > 12).sum())
-    breaths = wav(AUD / 'huss_breaths.wav')
+    runs = wav(AUD / 'huss_runs.wav')
+    runs_hi = bandpass(runs, 3000, 9000)  # the breath's noise: the ad's music under the calm run is about 20 dB down there
     fol = wav(AUD / 'foley.wav')
-    first, first_click = onset(breaths, 0, None, 26), onset(fol, 0, None, 26)
+    first, first_click = onset(runs_hi, 0, None, 26), onset(fol, 0, None, 26)
     hook_ok = (min(m[1] for m in move.values()) >= 1 and max(band.values()) < 200 and abs(first) <= 1
                and abs(first_click) <= 1)
     gate.append((3, 'Hook', 'PASS' if hook_ok else 'CHECK',
@@ -458,8 +488,9 @@ def main():
             smp = json.loads((e / 'faces.json').read_text()).get('samples', [])
             faces[h] = (len(smp), sum(len(x.get('faces', [])) for x in smp), sum(len(x.get('rejected', [])) for x in smp))
     gate.append((7, 'Privacy', 'PASS' if all(f[1] == 0 for f in faces.values()) else 'CHECK',
-                 'no real person: the people are drawn silhouettes and the voices are ElevenLabs voices, so no consent form is '
-                 'needed. it-reelsmaker\'s face scan (YuNet, every 0.25 s) finds no face: '
+                 'no real person on screen: the people are drawn silhouettes. Mum\'s lines are an ElevenLabs voice and every '
+                 '«huss» is the reference ad\'s own recording (Rights row), so there is no one of ours to ask for consent. '
+                 'it-reelsmaker\'s face scan (YuNet, every 0.25 s) finds no face: '
                  + ', '.join(f'{h} {n} samples, {k} faces, {r} rejected boxes' for h, (n, k, r) in faces.items())
                  + '. The laptop shows four invented organisations (searched on the web, none real: sources.md) and the '
                  'account «Demo»', 'measured + by construction'))
@@ -505,8 +536,8 @@ def main():
                      f"{kit[h, m]}; cover art {'yes' if s['cover'] else 'no'}; faststart {'yes' if s['faststart'] else 'no'}")
     s0 = specs['A', 'orig']
     gate.append((12, 'Specs, loudness', 'PASS' if spec_ok else 'FAIL', f"all six: {s0['video']}; {s0['audio']}<br>"
-                 + '<br>'.join(lines) + '<br>orig: −14 ±0.7 LUFS; trend: the orig gain 3 dB down (no breaths), no loudness '
-                 'target; every file TP ≤ −1 dBTP; kit check: it-reelsmaker master_audio.py --check (trend with --no-loudness)',
+                 + '<br>'.join(lines) + '<br>orig: −14 ±0.7 LUFS; trend: +0.8 dB, its gain as delivered on 7 Dec (no «huss» runs), no '
+                 'loudness target; every file TP ≤ −1 dBTP; kit check: it-reelsmaker master_audio.py --check (trend with --no-loudness)',
                  'measured'))
     flash = []
     for h in 'ABC':
@@ -589,14 +620,16 @@ def main():
     hits = {k: [int(x) for x in re.search(rf"\b{k}: \[([\d, ]+)\]", GRID).group(1).split(',')]
             for k in ('calm', 'reply', 'frenzy', 'both')}
     lines_stem = wav(AUD / 'lines.wav')
+    replies = wav(AUD / 'huss_replies.wav')
     line_starts = [CUES['lines'][k]['start'] for k in ('tea', 'sleep', 'neighbour')]
     voice_nb = hits['reply'] + hits['both'] + line_starts
     fol_all = (EV['apply'] + EV['softApply'] + EV['frenzy'] + EV['chips'] + EV['steps']
                + [EV['show'], EV['door'], EV['glass'], EV['sitCut'] - 2, EV['arrow']])
     groups = [
-        ('«huss», calm (breaths stem)', breaths, hits['calm'], hits['calm'] + hits['frenzy']),
-        ('«huss», frenzy (breaths stem)', breaths, hits['frenzy'], hits['calm'] + hits['frenzy']),
-        ('«huss», his replies (lines stem)', lines_stem, hits['reply'] + hits['both'], voice_nb),
+        ('«huss», the calm run (runs stem, 3–9 kHz)', runs_hi, hits['calm'], hits['calm'] + EV['frenzy'][:2]),
+        ('«huss», the frenzy\'s first, out of row 9 (runs stem, 3–9 kHz)', runs_hi, hits['frenzy'][:1],
+         hits['calm'] + EV['frenzy'][:2]),
+        ('«huss», his reply and the two of them (replies stem)', replies, hits['reply'] + hits['both'], voice_nb),
         ('mum\'s lines, against their labels (lines stem)', lines_stem, line_starts, voice_nb),
         ('apply clicks, rows 1–5 (foley stem)', fol, EV['apply'] + EV['softApply'], fol_all),
         ('frenzy clicks, row 10 (foley stem)', fol, EV['frenzy'], fol_all),
@@ -612,19 +645,30 @@ def main():
             else:
                 worst = max(worst, abs(dlt))
         t_lines.append(f'{name}: ' + ', '.join(f'f{f} {dlt:+.2f}' if dlt is not None else f'f{f} none' for f, dlt in res))
+    sixteenths = [g for g in (EV['frenzy'][0] + i * 30 * 60 / 70 / 4 for i in range(16)) if g < EV['sitCut']]
+    lag, contrast = pulse_lag(runs, sixteenths)
+    pulse_ok = abs(lag) <= 1 and contrast >= 2
+    t_lines.append(f'the frenzy\'s pulse (runs stem, 60–250 Hz onsets) against the {len(sixteenths)} 16th notes from '
+                   f'f{EV["frenzy"][0]} to the cut at f{EV["sitCut"]}: {lag:+.1f} frames (searched ±3; that lag scores '
+                   f'{contrast:.1f}× the median), with the 16th-note clicks on f{", f".join(map(str, EV["frenzy"]))}')
+    calm_end = np.nonzero(np.abs(runs[:int(EV['frenzy'][0] / FPS * SR)]) > 1e-4)[0][-1] / SR * FPS
+    t_lines.append(f'the calm run stops at f{calm_end:.1f}, on the beat at f154, before the reference ad\'s seventh «huss» '
+                   '(the counter counts six); the frenzy stops on the cut at f'
+                   + f'{np.nonzero(np.abs(runs) > 1e-4)[0][-1] / SR * FPS:.1f}')
     lags = {k: sync(decode(p), wav(AUD / f'master-{k[1]}.wav')) for k, p in FILES.items()}
     cnt_frames = [0, 25, 26, 205, 206, 218, 219, 385, 386, 410, 411, 420, 429, 430, 431, 432, 513, 514]
     cnt = counter_values(cnt_frames)
     pill = frames(FILES['A', 'orig'], range(427, 435))
     crop = lambda im: im[410:450, 460:620].astype(int)
     pdiff = {n: float(np.abs(crop(pill[n]) - crop(pill[n - 1])).mean()) for n in range(428, 435)}
-    timing_ok = (worst <= 1.0 and not missing and cnt[430] == 776 and cnt[431] == 777 and cnt[513] == 777
+    timing_ok = (worst <= 1.0 and pulse_ok and not missing and cnt[430] == 776 and cnt[431] == 777 and cnt[513] == 777
                  and all(abs(l) < 1 and c > 0.98 for l, c in lags.values())
                  and pdiff[431] > 2 and all(pdiff[n] < 1 for n in (429, 430, 432, 433, 434)))
     extra.append(('Timing', 'PASS' if timing_ok else 'FAIL',
-                  'where each sound starts, in frames from its grid frame (± 1 allowed), measured in the stems. For a «huss» '
-                  'that is its loud part: the takes open with up to 0.15 s of breathy «h», which place.py lets run ahead of '
-                  'the beat (never before f0 or into row 9):<br>'
+                  'where each sound starts, in frames from its grid frame (± 1 allowed), measured in the stems. Every «huss» '
+                  'is cut from the reference ad (scripts/voice/huss_clip.py); for one, that is where its loud part starts. '
+                  'The calm run is the ad\'s own, from f0, with its music under it, so its «huss» are measured in 3–9 kHz. '
+                  'The frenzy is a «huss» on every 16th note, so its first is measured, then its pulse:<br>'
                   + '<br>'.join(t_lines) + f'<br>worst: {worst:.2f} frames' + (f'; not found: {", ".join(missing)}' if missing else '')
                   + '<br>each delivered file against its master (cross-correlation): '
                   + ', '.join(f'{h}-{m} {l:+.2f} ms (r {c:.3f})' for (h, m), (l, c) in lags.items())
@@ -649,14 +693,18 @@ def main():
                   'The renderer draws the strings straight from config.ts, and the sheets show them', 'measured'))
 
     # Rights
-    extra.append(('Rights', 'PASS', 'neither the trending sound nor the reference ad is in any file: the sound is four ElevenLabs takes '
-                  'plus foley and room tone synthesized in scripts/audio/sound.py, with no music and no sample; no frame, line or '
-                  'number from either; no other platform\'s watermark. Consent forms: none needed, because no real face or voice '
-                  'is in the video. Fonts: SIL OFL 1.1 (out/licenses/)', 'by construction'))
+    extra.append(('Rights', 'CHECK', 'every «huss» is cut from the reference ad supplied on 8 Dec 2026 and asked for in place of '
+                  'the voiced ones: in the orig files the calm run and the frenzy, with the ad\'s music under them, and in all '
+                  'six the reply and the last «huss». That sound is another company\'s ad (its music may be the trend\'s own '
+                  'audio), with no licence on file: the platform may mute the sound or the owner may claim it (posting.md says so). The '
+                  'trend files hold only the two replies from it. The ad is not in the repo (footage/, gitignored). The rest '
+                  'is ours: mum\'s three lines in an ElevenLabs voice, foley and room tone synthesized in '
+                  'scripts/audio/sound.py; no frame, line or number from the ad; no other platform\'s watermark. Fonts: SIL OFL '
+                  '1.1 (out/licenses/)', 'by construction'))
 
     # Audio
     quiet = {name: (dbfs(x, 258, 275), dbfs(x, CUES['cut89'] + 2, 385))
-             for name, x in [('lines', lines_stem), ('breaths', breaths), ('foley', fol)]}
+             for name, x in [('lines', lines_stem), ('«huss» runs', runs), ('«huss» replies', replies), ('foley', fol)]}
     xo = decode(FILES['A', 'orig'])
     r7, r9 = dbfs(xo, 258, 275), dbfs(xo, CUES['cut89'] + 4, 385)
     room_ok = all(max(v) < -70 for v in quiet.values()) and 4.5 <= r7 - r9 <= 7.5
@@ -666,9 +714,15 @@ def main():
                   + ', '.join(f'{k} {a:.0f} / {b:.0f} dBFS' for k, (a, b) in quiet.items())
                   + f'), and row 9 sits {r7 - r9:.1f} dB under row 7 ({r7:.1f} → {r9:.1f} dBFS RMS in A-orig; the plan: −6 dB)',
                   'measured'))
-    extra.append(('Audio, needs your ears', 'SEE', 'the Azerbaijani pronunciation of mum\'s three lines and of his «huss»; whether '
-                  'the synthesized foley (clicks, door, glass, chair, phone taps) sounds real on a phone speaker; the trend mix '
-                  'under the in-app sound at about 25 %', 'needs your ears'))
+    lvl = {'the calm run': loudest(xo, 0, 154), 'mum\'s lines': max(loudest(xo, CUES['lines'][k]['start'],
+                                                                        CUES['lines'][k]['end']) for k in CUES['lines']),
+           'his reply': loudest(xo, 204, 218), 'the frenzy': loudest(xo, 386, 437), 'the last «huss»': loudest(xo, 461, 476)}
+    extra.append(('Audio, needs your ears', 'SEE', 'the ad\'s «huss» against mum\'s lines: they keep the ad\'s own balance, so '
+                  'the «huss» are the loudest part (A-orig, loudest 0.4 s, RMS: '
+                  + ', '.join(f'{k} {v:.1f}' for k, v in lvl.items()) + ' dBFS); the calm run stopping on the beat at f154 '
+                  'and the frenzy on the cut at f437; the Azerbaijani pronunciation of mum\'s lines; the synthesized foley '
+                  '(clicks, door, glass, chair, phone taps) on a phone speaker; the trend mix under the in-app sound at about '
+                  '25 %', 'needs your ears'))
 
     # it-reelsmaker's checklist (SKILL.md, section 13): the items that apply to a drawn video
     arr = arrivals(FILES['A', 'orig'])
@@ -696,7 +750,8 @@ def main():
         ('Audio: −14 ±0.7 LUFS, peak ≤ −1, duration = video, faststart, start 0', 'PASS' if spec_ok else 'FAIL', 'Specs row'),
         ('Sound effects on their events', 'PASS' if timing_ok else 'FAIL', 'Timing row'),
         ('The video makes sense without sound', 'PASS', 'every line is on screen as a label, and his «huss» replies as the sticker'),
-        ('Consent; publishing only after a yes', 'PASS', 'no real person on screen or in the sound; nothing has been posted'),
+        ('Consent; publishing only after a yes', 'PASS', 'no real person on screen; the «huss» are the reference ad\'s recording '
+         '(Rights row); nothing has been posted'),
     ]
 
     # ── report ──
@@ -711,8 +766,9 @@ def main():
     md += ['', '## it-reelsmaker checklist (the items that apply to a drawn video)', '', '| item | result | detail |',
            '|---|---|---|']
     md += [f'| {c} | {r} | {d} |' for c, r, d in kitlist]
-    md += ['', f'**Needs your eyes:** {eyes}.', '', '**Needs your ears:** the pronunciation, the foley on a phone speaker, and '
-           'the trend mix under the in-app sound.', '']
+    md += ['', f'**Needs your eyes:** {eyes}.', '', '**Needs your ears:** the ad\'s «huss» against mum\'s lines, the '
+           'pronunciation, the foley on a phone speaker, and the trend mix under the in-app sound.', '',
+           '**Needs your decision:** the rights to the ad\'s «huss» (Rights row).', '']
     (QA / 'report.md').write_text('\n'.join(md), encoding='utf-8')
     print('\n'.join(md))
     fails = [r for r in gate if r[2] == 'FAIL'] + [r for r in extra if r[1] == 'FAIL'] + [r for r in kitlist if r[1] == 'FAIL']
