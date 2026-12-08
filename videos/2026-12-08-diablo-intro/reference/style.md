@@ -1,6 +1,6 @@
 # Introducing Diablo: style
 
-The design system of the 43.5 s film, written down so the next piece (a deck, a site, a cut-down) can match it.
+The design system of the 40.5 s film, written down so the next piece (a deck, a site, a cut-down) can match it.
 
 **Sources:**
 - Every value lives in code: `remotion/src/diablo/theme.ts`, `layout.ts`, `motion.ts` and `config.ts`.
@@ -9,7 +9,7 @@ The design system of the 43.5 s film, written down so the next piece (a deck, a 
 
 **How the look was set:**
 - Nothing was measured from a reference film. The brief waived that step.
-- The film follows the design language the brief asked for: light warm field, liquid glass, calm camera, pieces landing in slots.
+- The film follows the design language the brief asked for: light warm field, liquid glass, a camera that follows the build, pieces landing in slots on the beat.
 - None of the reference film's footage, frames, names, interface, music or typeface is used.
 - Maroon and cream are sampled from the Diablo logo.
 
@@ -29,7 +29,7 @@ The design system of the 43.5 s film, written down so the next piece (a deck, a 
 | cream | `#FCF8EF` | Text and marks on maroon |
 
 Maroon marks only what matters:
-- the connection lines being drawn;
+- the connection lines: straight, vertical between rows and horizontal within a row, with no curves and no end dots;
 - Go live and the Live pill;
 - the key number (40/40);
 - the end-card field.
@@ -41,7 +41,9 @@ Nothing else is coloured. Text on maroon is cream.
 - **Inter Display, Light 300**:
   - statements at 80 px;
   - the hook at 96 px;
-  - tracking −2 %, sentence case, one line, at most 7 words.
+  - tracking −2 %, sentence case, one line, at most 7 words;
+  - each word rises out of its own line (12 frames, 2 frames apart) and leaves upwards the same way.
+- **Inter Display, Medium 500**: the name on the end card at 168 px, tracking −3.5 %, rising letter by letter.
 - **Inter**, interface text:
   - prompt 36 px;
   - node names 32 px (500);
@@ -79,22 +81,39 @@ Rules:
 
 - Monochrome triangular noise at 5.5 % in normal blending.
 - A new seeded pattern every frame, drawn at 960×540 and scaled up.
-- Measured high-pass standard deviation: 2.3 levels on the light field, 2.1 on the maroon pill and 1.8 on the end card.
+- Measured in the master as the standard deviation of the frame-to-frame change in a still, empty patch, divided by √2: 2.2 levels on the light field and 2.0 on the end card (`qa/measurements.md`).
+- The motion blur averages the picture, never the grain: each frame gets one fresh pattern at full strength.
 - It ties the glass and the paper together and keeps the soft gradients from banding.
 
 ## Motion
 
 | Move | Curve | Frames at 30 fps |
 |---|---|---|
-| Entrance | `cubic-bezier(0.22, 1, 0.36, 1)` | 16 (text 18, 2.4 frames between words) |
-| Camera | `cubic-bezier(0.65, 0, 0.35, 1)` | 30 |
-| Exit | `cubic-bezier(0.4, 0, 1, 1)` | 8 |
-| Line drawn to its slot | Entrance curve | 16, starting 8 before the piece lands |
+| Entrance | `cubic-bezier(0.16, 1, 0.3, 1)` | 12 (each word 12, 2 frames apart) |
+| Camera | `cubic-bezier(0.65, 0, 0.35, 1)` | 20–40 |
+| Snap (the camera on the send) | `cubic-bezier(0.05, 0.75, 0.1, 1)` | 14 |
+| Exit | `cubic-bezier(0.7, 0, 0.84, 0)` | 8 (words 1.5 frames apart) |
+| Line drawn to its slot | Entrance curve | 9, starting 6 before the piece lands |
 | Springs | Critically damped, no overshoot | |
 
 **Timing:**
-- Everything is timed from the frame number at 100 BPM (one beat is 18 frames, one bar 72).
-- Landings fall on beats.
+- Everything is timed from the frame number at 120 BPM: one beat is 15 frames, one bar 60. Frames 0–29 are a two-beat pickup, so bar 1 starts on frame 30.
+- Landings fall on beats; the tool cascade speeds up inside one beat.
+
+**Camera:**
+- The world camera pushes in on the bar while the sentence is typed (to 1.14×), snaps back on the send, pushes in on the build (1.16×, with the row labels inside title-safe), tilts down to the foundation as the slabs lock in (1.2×), and pulls out to the complete system (frame 370), which holds as one readable diagram.
+- For the proof it moves the system left at 70 % scale, to make room for the tests, Go live and the chat.
+- The shot camera adds a 3 % punch on the Go live tap, and the dive: from frame 960 it closes on the Live pill, slowly and then faster and faster (to 26×), until the pill's maroon fills the frame and becomes the end card.
+- Moves are eased in log zoom, so a push reads as a steady dolly.
+
+**Motion blur:**
+- Every frame is the average of several instants spread evenly over half a frame, centred on the frame (a 180° shutter).
+- How many depends on how fast the picture moves at that frame, so that the instants never land more than 2 px apart: 1 on a still frame, up to 64 in the send and the dive. The 1215 frames take 6008 instants.
+- The speed is measured, not guessed: the larger of
+  - optical flow between neighbouring frames (OpenCV DIS on edges, checked forwards and backwards), and
+  - the camera and kinetic-text speeds computed from the code (`remotion/scripts/screen-speed.mjs`), which catch moves the flow cannot see, such as words leaving through their masks.
+- `scripts/motion_blur.py` writes the schedule to `remotion/src/diablo/shutter.ts`; `remotion/scripts/render.mjs` renders the instants and `remotion/scripts/mix-frames.py` averages them.
+- Fast moves (the snap, the cascade, the dive) smear the way a camera would; still frames stay sharp. The grain is not blurred.
 
 **Pieces and statements:**
 - Pieces land in real slots with drawn lines; nothing floats.
@@ -102,9 +121,9 @@ Rules:
 - Statements hold at least 0.8 s; the end card holds over 2 s.
 
 **Three whole-frame hits only:**
-- the send (frame 198);
-- the Go-live tap (882);
-- the logo forming (1148).
+- the send (frame 150, the downbeat of bar 3);
+- the Go live tap (750, bar 13);
+- the icon landing on the end card (1050, bar 18).
 
 **Never:** particles, glow, glitch, generic HUD, bounce or decorative transitions.
 
@@ -130,15 +149,14 @@ Rules:
 - From the proof onwards the system moves left at 70 % scale, to make room for the tests, Go live and the chat on the right.
 
 **End card:**
-- A maroon field.
-- The icon tile is 200 px with radius 45.
-- "Diablo" is set at 168 px.
-- "Introducing" sits above it and the tagline below.
+- The Live pill's maroon, become the field.
+- The icon tile (164 px, radius 37) flies in and brakes in the centre on the hit, then slides left while "Diablo" (168 px) rises beside it letter by letter: a horizontal lockup centred on the frame.
+- "Introducing" (40 px) sits above it and the tagline (44 px) below; then the card holds for over 3 s while it drifts 3 % closer.
 
 ## Truth labels
 
 **What the tags mark:**
-- A small "Preview" tag sits in the top-right corner from the first second until the logo gathers: the product interface is shown as a preview.
+- A small "Preview" tag sits in the bottom-right corner from the first frame until the dive (frame 1016): the product interface is shown as a preview.
 - A "Demo" tag joins it from the plan onwards, because the counts (agents, tools, 40/40 tests) are demo values.
 - All companies, people and conversations are fictional (a clinic, a patient booking a visit on Friday).
 - Integrations are text labels with glyphs drawn in code. There are no third-party logos.
@@ -164,24 +182,31 @@ Rules:
 ## Sound
 
 **The score:**
-- Written in code: 100 BPM, F major, one chord a bar (F, Dm, Bb, C).
-- Every voice is synthesized: a soft detuned pad, a felt/glass key arpeggio from the send, a round bass, a soft kick and a shaker through the build and Live, and FM bells on the moments that matter.
-- The end motif rises C, F, A as the logo forms, the mark lands and the name lands.
+- Written in code: 120 BPM house in F major, one chord a bar (Fmaj9, Dm9, Bbmaj9, C9sus4), with a Gm9 – C9sus4 – Fmaj9 cadence into the end card.
+- Every voice is synthesized:
+  - drums: kick, clap, open and closed hats, shaker, rim, snare rolls and cymbals;
+  - an offbeat bass, a pad that pumps with the kick and a felt/glass key arpeggio;
+  - FM bells on the moments that matter.
+- The end motif rises C, F, A: the icon lands, it moves aside for the name, the tagline.
 - No samples, loops or outside recordings.
 
 **Arc:**
-- The pad is alone with the typing.
-- The arpeggio enters after the send, the bass as the plan unfolds into the system, the kick as knowledge and infrastructure land.
-- Everything plays through Live.
-- It thins for the change, drops away for the gather, and blooms into Fmaj9 on the logo.
+- The typing (bars 1–2): a muffled kick, quiet hat ticks, long bass notes and a dark pad.
+- One empty beat and a reversed cymbal, then the whole groove drops on the send.
+- The build adds layers: the arpeggio in eighths as the plan unfolds, sixteenth hats from the infrastructure layer, arpeggio sixteenths from the code flips, a shaker under the tests.
+- Go live: a two-beat snare roll with no kick or bass, and the groove comes back on the tap.
+- The dive: a six-beat build (the roll, a riser, the pad's filter opening, a reversed swell), cut to a tenth of a second of silence just before the hit.
+- The end card: a crash, and Fmaj9 over a low F under the bells.
 
 **Interface sound:**
 - Dry, quiet, one designed sound per reveal: keys, glass tocks, paper, slabs and short air.
+- Pieces land on the kick, so their sounds keep out of its low end.
 - Repeats alternate variants and step down in level.
-- Each cue is placed by measurement, a set number of LU over or under the music at that moment (the table is in `qa/report.md`).
-- The three hits are low whoomps and a boom, tuned to the chord under them (F1, and Bb1 for the second send).
+- Each cue is placed by measurement, a set number of LU over or under the music at that moment (the table is in `qa/measurements.md`).
+- The three hits are low whoomps and a boom on F1, in the chord under each; the second send is a small whoomp on B♭1.
 
 **Master:**
-- −14 LUFS integrated, true peak −1.3 dBTP, loudness range 4.3 LU, AAC 320 kbps 48 kHz.
+- −14 LUFS integrated, true peak −1.3 dBTP, loudness range 4.0 LU, AAC 320 kbps 48 kHz.
 - The reverb rings nothing below 150 Hz.
-- The no-music version keeps the effects at their level in the full mix (−20.2 LUFS), so new music can be laid under them.
+- The music dips 3 dB under the Go live hit and is back within half a second, as a sidechain would do, and the clap goes through a gentle saturator; the master limiter then pulls at most 1.9 dB, at the Go live tap.
+- The no-music version keeps the effects at their level in the full mix (−20.3 LUFS), so new music can be laid under them.

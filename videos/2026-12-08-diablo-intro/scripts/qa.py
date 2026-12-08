@@ -27,6 +27,10 @@ REF_WAV = {'diablo-intro-1080p.mp4': 'mix.wav', 'diablo-intro-nomusic.mp4': 'nom
            'diablo-intro-preview.mp4': 'mix.wav'}
 FPS, W, H = 30, 1920, 1080
 SR = 48000
+CUES = json.load(open(os.path.join(BUILD, 'cues.json')))
+DUR = CUES['duration']  # frames
+LAST = DUR - 1
+HITS = {'send (hit 1)': CUES['tl']['send'], 'Go live (hit 2)': CUES['tl']['tap'], 'icon lands (hit 3)': CUES['tl']['hit']}
 
 
 def run(cmd, text=True):
@@ -127,6 +131,31 @@ def av_offset(path, ref_name):
             'decoded_s': round(len(dec) / SR, 3), 'reference_s': round(len(ref) / SR, 3)}
 
 
+def hit_check(path):
+    """The three whole-frame hits in the finished file: where each one's low end starts (the first point, within 6
+    frames of its cue, where the 2 ms envelope of everything under 120 Hz reaches half of its peak there; causal
+    filters, so it can read a few ms late but never early), and how quiet the gap is that the music leaves before
+    the last one (frames hit - 3 to hit, measured over its first 2.5 frames so the codec's smear of the attack is
+    not counted)."""
+    a = decoded_audio(path).mean(axis=1)
+    low = signal.sosfilt(signal.butter(4, 120, 'lowpass', fs=SR, output='sos'), a)
+    w = int(0.002 * SR)
+    env = np.sqrt(np.convolve(low ** 2, np.ones(w) / w)[:len(low)])  # causal too: the onset can read a few ms late, never early
+    out = {}
+    for name, h in HITS.items():
+        lo, hi = round((h - 6) * SR / FPS), round((h + 6) * SR / FPS)
+        e = env[lo:hi]
+        k = int(np.argmax(e >= 0.5 * e.max()))
+        out[name] = {'cue_frame': h, 'onset_frame': round((lo + k) * FPS / SR, 2), 'offset_ms': round(((lo + k) / SR - h / FPS) * 1000, 1)}
+    h = HITS['icon lands (hit 3)']
+    g0, g1 = round((h - 3) * SR / FPS), round((h - 0.5) * SR / FPS)
+    _, ref = wavfile.read(os.path.join(BUILD, 'audio', 'mix.wav'))
+    db = lambda x: round(float(20 * np.log10(max(x, 1e-9))), 1)
+    gap = {'frames': [h - 3, h], 'master_rms_dbfs': db(np.sqrt(np.mean(a[g0:g1] ** 2))), 'master_peak_dbfs': db(np.abs(a[g0:g1]).max()),
+           'mix_wav_peak_dbfs': db(np.abs(ref[g0:g1]).max())}  # the same window as the master's
+    return {'hits': out, 'gap_before_hit_3': gap}
+
+
 # ---- Picture
 
 
@@ -159,6 +188,21 @@ def frames_at(path, numbers):
                'rgb24', '-'], text=False).stdout
     arr = np.frombuffer(raw, np.uint8).reshape(-1, H, W, 3)
     return dict(zip(sorted(numbers), arr))
+
+
+GRAIN_PATCHES = {'light field': (400, 100, 200, 400, 330), 'end card': (1180, 100, 800, 400, 1000)}  # frame, x0, y0, x1, y1
+
+
+def grain(fr):
+    """The grain as the viewer gets it. In a still, empty patch the grain is the only thing that changes from one frame
+    to the next (a new pattern every frame), so its standard deviation is that of the difference over the square root
+    of 2 (BT.709 luma of the decoded frames, in 8-bit levels)."""
+    out = {}
+    for name, (n, x0, y0, x1, y1) in GRAIN_PATCHES.items():
+        luma = lambda im: im[y0:y1, x0:x1].astype(np.float64) @ np.array([0.2126, 0.7152, 0.0722])
+        d = luma(fr[n + 1]) - luma(fr[n])
+        out[name] = {'frames': [n, n + 1], 'box': [x0, y0, x1, y1], 'std_levels': round(float(d.std() / np.sqrt(2)), 2)}
+    return out
 
 
 def flashes(path, w=240, h=135, win=30, stride=15):
@@ -271,6 +315,7 @@ def main():
     m['sync'] = {f: av_offset(os.path.join(OUT, f), w) for f, w in REF_WAV.items()}
     m['mix_report'] = json.load(open(os.path.join(BUILD, 'audio', 'report.json')))
     m['timing'] = json.load(open(os.path.join(BUILD, 'qa-timing.json')))
+    m['hit_check'] = hit_check(MASTER)
     m['flashes'] = flashes(MASTER)
     m['loop'] = loop_seam(os.path.join(OUT, 'diablo-system-loop.mp4'))
     m['copy'] = copy_check()
@@ -278,21 +323,32 @@ def main():
     # Contrast: the text colour from the code against the background as rendered (median of the area behind it).
     tok = json.load(open(os.path.join(ROOT, 'reference', 'tokens.json')))['colour']
     rng = np.random.default_rng(7)
-    pause = sorted(int(n) for n in rng.choice(1305, 10, replace=False))
+    pause = sorted(int(n) for n in rng.choice(DUR, 10, replace=False))
     probes = {  # name: (frame, x0, y0, x1, y1, text colour, text opacity, size note)
-        'Hook on the field': (100, 560, 380, 1360, 486, tok['ink'], 1.0, '96 px'),
-        'Statement on the field': (280, 300, 60, 1620, 150, tok['ink'], 1.0, '80 px'),
-        'Agent name on glass': (480, 560, 396, 760, 460, tok['ink'], 1.0, '32 px'),
-        'Tests panel row': (790, 1170, 300, 1800, 560, tok['ink'], 1.0, '27 px'),
-        'Test answer label': (790, 1600, 300, 1800, 560, tok['body'], 1.0, '22 px'),
-        'Chat on paper': (960, 1220, 420, 1760, 780, tok['ink'], 1.0, '28-36 px'),
-        'Preview/Demo tags': (600, 1650, 986, 1822, 1020, tok['body'], 1.0, '22 px'),
-        'Go live on maroon glass': (870, 1340, 560, 1630, 640, tok['cream'], 1.0, '36 px'),
-        'Introducing on the end card': (1290, 760, 498, 1160, 540, tok['cream'], 0.82, '40 px'),
-        'Tagline on the end card': (1290, 400, 754, 1520, 806, tok['cream'], 0.92, '44 px'),
+        'Hook on the field': (20, 660, 360, 1260, 450, tok['ink'], 1.0, '96 px'),
+        'Typed sentence on clear glass': (130, 290, 515, 1360, 615, tok['ink'], 1.0, '36 px at 1.14x'),
+        'Plan detail on glass': (190, 766, 470, 1310, 640, tok['body'], 1.0, '26 px'),
+        'Statement on the field': (280, 260, 70, 1660, 150, tok['ink'], 1.0, '80 px'),
+        'Agent name on glass': (375, 560, 395, 760, 450, tok['ink'], 1.0, '32 px'),
+        'Row label on the field': (375, 115, 705, 265, 745, tok['body'], 1.0, '26 px'),
+        'File chip on paper': (375, 1050, 708, 1315, 750, tok['ink'], 1.0, '25 px mono'),
+        'Slab name on glass': (375, 880, 875, 1085, 915, tok['ink'], 1.0, '26 px'),
+        'Code on paper': (415, 690, 530, 1280, 750, tok['ink'], 1.0, '25 px mono'),
+        'Tests panel row': (690, 1225, 350, 1610, 760, tok['ink'], 1.0, '27 px'),
+        'Test answer label': (690, 1665, 350, 1790, 760, tok['body'], 1.0, '22 px'),
+        '40/40 on paper': (690, 1185, 835, 1440, 920, tok['maroon'], 1.0, '88 px'),
+        'Preview/Demo tags': (690, 1612, 986, 1822, 1020, tok['body'], 1.0, '22 px'),
+        'Go live on maroon glass': (740, 1340, 560, 1634, 640, tok['cream'], 1.0, '36 px'),
+        'Chat on paper': (840, 1220, 420, 1760, 780, tok['ink'], 1.0, '28-36 px'),
+        'Version chip on glass': (950, 1255, 575, 1720, 625, tok['ink'], 1.0, '28 px'),
+        'Introducing on the end card': (1200, 760, 350, 1160, 395, tok['cream'], 0.82, '40 px'),
+        'Name on the end card': (1200, 846, 450, 1290, 610, tok['cream'], 1.0, '168 px'),
+        'Tagline on the end card': (1200, 400, 668, 1520, 716, tok['cream'], 0.92, '44 px'),
     }
-    want = sorted({v[0] for v in probes.values()} | set(pause) | {0, 1304})
+    grain_frames = {n + k for n, *_ in GRAIN_PATCHES.values() for k in (0, 1)}
+    want = sorted({v[0] for v in probes.values()} | set(pause) | {0, LAST} | grain_frames)
     fr = frames_at(MASTER, want)
+    m['grain'] = grain(fr)
     m['decode_check_field_rgb'] = [int(v) for v in np.median(fr[0][20:60, 20:60].reshape(-1, 3), axis=0)]
     rows = []
     for name, (n, x0, y0, x1, y1, fg, alpha, size) in probes.items():
@@ -304,7 +360,7 @@ def main():
                  'background_rgb': [255, 255, 255], 'ratio': round(contrast(hexrgb(tok['muted']), [255, 255, 255]), 2)})
     m['contrast'] = rows
     Image.fromarray(fr[0]).save(os.path.join(QA, 'first.png'))
-    Image.fromarray(fr[1304]).save(os.path.join(QA, 'last.png'))
+    Image.fromarray(fr[LAST]).save(os.path.join(QA, 'last.png'))
     pause_test({n: fr[n] for n in pause})
     contact_sheet()
     m['pause_frames'] = pause
@@ -326,6 +382,8 @@ def write_md(m):
     p = m['poster']
     L += ['', f"Poster: `poster.png`, {p['size']}, {p['mode']}, {p['mb']} MB.", '',
           f"Decode check: the field at the top left of frame 0 decodes to RGB {m['decode_check_field_rgb']} (stone is 245, 242, 239).", '',
+          'Grain in the master (standard deviation of the frame-to-frame change in a still, empty patch, over the square root of 2): '
+          + '; '.join(f"{k} {v['std_levels']} levels (frames {v['frames'][0]}-{v['frames'][1]})" for k, v in m['grain'].items()) + '.', '',
           '## Sound', '', '| File | Integrated | True peak | Loudness range | Offset from the mix | Correlation |', '|---|---|---|---|---|---|']
     for f, v in m['loudness'].items():
         s = m['sync'][f]
@@ -334,17 +392,27 @@ def write_md(m):
     r = m['mix_report']
     L += ['', f"The mix before encoding: {r['integrated_lufs']} LUFS, {r['true_peak_dbtp']} dBTP; music alone {r['music_integrated_lufs']} LUFS; "
           f"master limiter at most {abs(r['limiter_max_reduction_db'])} dB, effects-bus limiter at most {abs(r['fx_limiter_max_reduction_db'])} dB.",
-          '', 'Loudest 3 s of each shot (LUFS):', '', '| Shot | Mix | Music | Interface sound |', '|---|---|---|---|']
+          '', 'Loudest 3 s of each shot (LUFS; shot 1 is shorter than the window, so it shows the 3 s nearest its middle):', '',
+          '| Shot | Mix | Music | Interface sound |', '|---|---|---|---|']
     for s in r['shots_loudest_3s_lufs']:
         L.append(f"| {s['shot']} | {s['mix']} | {s['music']} | {s['sfx']} |")
-    L += ['', 'Every cue, placed against the music under it (LU over it; negative is under):', '',
+    hc = m['hit_check']
+    L += ['', 'The three whole-frame hits in the master (where the low end starts, against the picture\'s cue frame):', '',
+          '| Hit | Cue frame | Sound starts | Offset |', '|---|---|---|---|']
+    for name, v in hc['hits'].items():
+        L.append(f"| {name} | {v['cue_frame']} | frame {v['onset_frame']} | {v['offset_ms']:+} ms |")
+    gp = hc['gap_before_hit_3']
+    L += ['', f"The gap before hit 3 (frames {gp['frames'][0]} to {gp['frames'][1] - 0.5:g}, stopping half a frame short so the hit's own "
+          f"attack is not counted): {gp['mix_wav_peak_dbfs']} dBFS peak in the mix; in the master's AAC {gp['master_rms_dbfs']} dBFS RMS, "
+          f"{gp['master_peak_dbfs']} dBFS peak.",
+          '', 'Every cue, placed against the music under it (LU over it; negative is under):', '',
           '| Frame | Cue | Target | Gain | Limiters (fx / master, dB) |', '|---|---|---|---|---|']
     for c in r['cues']:
         L.append(f"| {c['frame']:g} | {c['cue']} | {c['target_lu']:+g} LU | {c['gain_db']:+.1f} dB | {c.get('fx_limiter_db', 0):g} / "
                  f"{c.get('master_limiter_db', 0):g} |")
     t = m['timing']
     L += ['', '## Text on screen', '', 'Statements (from the curves the film draws them with):', '',
-          '| Statement | Words | Legible (opacity ≥ 0.5) | Settled | Read-twice guideline (0.3 s a word + 0.5 s) | Brief minimum 0.8 s |',
+          '| Statement | Words | Legible (every word at least half risen) | Settled (every word in place) | Read-twice guideline (0.3 s a word + 0.5 s) | Brief minimum 0.8 s |',
           '|---|---|---|---|---|---|']
     for s in t['lines']:
         L.append(f"| {s['text']} | {s['words']} | {s['legibleS']:.2f} s | {s['settledS']:.2f} s | {s['guidelineS']:.1f} s "
@@ -352,7 +420,7 @@ def write_md(m):
                  f"{'met' if s['settledS'] >= 0.8 else 'NOT met'} |")
     e = t['endCard']
     L += ['', f"End card, settled until the last frame: \"Introducing\" {e['introS']:.2f} s, the name {e['wordS']:.2f} s, the tagline "
-          f"{e['taglineS']:.2f} s; the mark is on screen for {e['markFromRevealS']:.2f} s.", '',
+          f"{e['taglineS']:.2f} s (the brief asks for at least 2 s); the icon is on screen for {e['markS']:.2f} s, from frame {e['markIn']}.", '',
           'Contrast (WCAG 2.x), text colour from the code against the background as rendered:', '',
           '| Pair | Frame | Size | Text | Background (RGB) | Ratio |', '|---|---|---|---|---|---|']
     for c in m['contrast']:

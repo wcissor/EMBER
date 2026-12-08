@@ -2,78 +2,78 @@
  "files": [
   {
    "file": "diablo-intro-1080p.mp4",
-   "size_mb": 174.7,
-   "duration_s": 43.5,
-   "bitrate_mbps": 32.1,
+   "size_mb": 166.5,
+   "duration_s": 40.5,
+   "bitrate_mbps": 32.9,
    "video": "h264 High L4.1, 1920x1080, yuv420p, 30/1 (avg 30/1)",
    "colour": "bt709/bt709/bt709, tv range",
-   "video_mbps": 31.8,
-   "audio": "aac LC, 48000 Hz, 2 ch, 292 kbps",
+   "video_mbps": 32.6,
+   "audio": "aac LC, 48000 Hz, 2 ch, 329 kbps",
    "audio_start_s": 0.0,
    "video_start_s": 0.0,
    "faststart": true,
    "atoms": "ftyp moov free mdat",
-   "frames": 1305,
+   "frames": 1215,
    "first_pts": 0.0,
    "cfr": true,
    "min_step_ms": 33.33,
    "max_step_ms": 33.33,
-   "peak_1s_mbps": 36.4
+   "peak_1s_mbps": 34.6
   },
   {
    "file": "diablo-intro-nomusic.mp4",
-   "size_mb": 174.0,
-   "duration_s": 43.5,
-   "bitrate_mbps": 32.0,
+   "size_mb": 165.7,
+   "duration_s": 40.5,
+   "bitrate_mbps": 32.7,
    "video": "h264 High L4.1, 1920x1080, yuv420p, 30/1 (avg 30/1)",
    "colour": "bt709/bt709/bt709, tv range",
-   "video_mbps": 31.8,
-   "audio": "aac LC, 48000 Hz, 2 ch, 178 kbps",
+   "video_mbps": 32.6,
+   "audio": "aac LC, 48000 Hz, 2 ch, 171 kbps",
    "audio_start_s": 0.0,
    "video_start_s": 0.0,
    "faststart": true,
    "atoms": "ftyp moov free mdat",
-   "frames": 1305,
+   "frames": 1215,
    "first_pts": 0.0,
    "cfr": true,
    "min_step_ms": 33.33,
    "max_step_ms": 33.33,
-   "peak_1s_mbps": 36.4
+   "peak_1s_mbps": 34.6
   },
   {
    "file": "diablo-intro-deck.mp4",
-   "size_mb": 67.1,
-   "duration_s": 43.5,
-   "bitrate_mbps": 12.3,
+   "size_mb": 62.5,
+   "duration_s": 40.5,
+   "bitrate_mbps": 12.4,
    "video": "h264 High L4.1, 1920x1080, yuv420p, 30/1 (avg 30/1)",
    "colour": "bt709/bt709/bt709, tv range",
    "video_mbps": 12.0,
-   "audio": "aac LC, 48000 Hz, 2 ch, 292 kbps",
+   "audio": "aac LC, 48000 Hz, 2 ch, 329 kbps",
    "audio_start_s": 0.0,
    "video_start_s": 0.0,
    "faststart": true,
    "atoms": "ftyp moov free mdat",
-   "frames": 1305,
+   "frames": 1215,
    "first_pts": 0.0,
    "cfr": true,
    "min_step_ms": 33.33,
    "max_step_ms": 33.33,
-   "peak_1s_mbps": 17.3
+   "peak_1s_mbps": 14.7
   },
   {
    "file": "diablo-intro-preview.mp4",
-   "size_mb": 28.3,
-   "duration_s": 43.5,
+   "size_mb": 26.4,
+   "duration_s": 40.5,
    "bitrate_mbps": 5.2,
    "video": "h264 High L4.1, 1920x1080, yuv420p, 30/1 (avg 30/1)",
    "colour": "bt709/bt709/bt709, tv range",
    "video_mbps": 5.0,
-   "audio": "aac LC, 48000 Hz, 2 ch, 198 kbps",
+   "audio": "aac LC, 48000 Hz, 2 ch, 204 kbps",
    "audio_start_s": 0.0,
    "video_start_s": 0.0,
    "faststart": true,
    "atoms": "ftyp moov free mdat",
-   "frames": 1305,
+   "frames": 1215,
    "first_pts": 0.0,
    "cfr": true,
    "min_step_ms": 33.33,
@@ -82,12 +82,12 @@
   },
   {
    "file": "diablo-system-loop.mp4",
-   "size_mb": 33.2,
+   "size_mb": 32.4,
    "duration_s": 8.0,
-   "bitrate_mbps": 33.2,
+   "bitrate_mbps": 32.4,
    "video": "h264 High L4.1, 1920x1080, yuv420p, 30/1 (avg 30/1)",
    "colour": "bt709/bt709/bt709, tv range",
-   "video_mbps": 33.2,
+   "video_mbps": 32.4,
    "audio": "none (silent)",
    "audio_start_s": null,
    "video_start_s": 0.0,
@@ -98,86 +98,199 @@
    "cfr": true,
    "min_step_ms": 33.33,
    "max_step_ms": 33.33,
-   "peak_1s_mbps": 34.0
+   "peak_1s_mbps": 32.8
   }
  ],
  "poster": {
   "size": "1920x1080",
   "mode": "RGB",
-  "mb": 2.64
+  "mb": 2.61
  },
  "loudness": {
   "diablo-intro-1080p.mp4": {
    "integrated_lufs": -14.0,
-   "lra_lu": 4.3,
-   "true_peak_dbtp": -1.3
+   "lra_lu": 4.0,
+   "true_peak_dbtp": -1.1
   },
   "diablo-intro-nomusic.mp4": {
-   "integrated_lufs": -20.2,
-   "lra_lu": 8.6,
+   "integrated_lufs": -20.3,
+   "lra_lu": 9.2,
    "true_peak_dbtp": -4.0
   },
   "diablo-intro-deck.mp4": {
    "integrated_lufs": -14.0,
-   "lra_lu": 4.3,
-   "true_peak_dbtp": -1.3
+   "lra_lu": 4.0,
+   "true_peak_dbtp": -1.1
   },
   "diablo-intro-preview.mp4": {
-   "integrated_lufs": -14.0,
-   "lra_lu": 4.4,
-   "true_peak_dbtp": -1.2
+   "integrated_lufs": -14.1,
+   "lra_lu": 4.0,
+   "true_peak_dbtp": -1.0
   }
  },
  "sync": {
   "diablo-intro-1080p.mp4": {
    "lag_samples": 0,
    "lag_ms": 0.0,
-   "correlation": 0.9999,
-   "decoded_s": 43.52,
-   "reference_s": 43.5
+   "correlation": 0.9998,
+   "decoded_s": 40.512,
+   "reference_s": 40.5
   },
   "diablo-intro-nomusic.mp4": {
    "lag_samples": 0,
    "lag_ms": 0.0,
-   "correlation": 0.9999,
-   "decoded_s": 43.52,
-   "reference_s": 43.5
+   "correlation": 1.0,
+   "decoded_s": 40.512,
+   "reference_s": 40.5
   },
   "diablo-intro-deck.mp4": {
    "lag_samples": 0,
    "lag_ms": 0.0,
-   "correlation": 0.9999,
-   "decoded_s": 43.52,
-   "reference_s": 43.5
+   "correlation": 0.9998,
+   "decoded_s": 40.512,
+   "reference_s": 40.5
   },
   "diablo-intro-preview.mp4": {
    "lag_samples": 0,
    "lag_ms": 0.0,
-   "correlation": 0.9996,
-   "decoded_s": 43.52,
-   "reference_s": 43.5
+   "correlation": 0.998,
+   "decoded_s": 40.512,
+   "reference_s": 40.5
   }
  },
  "mix_report": {
-  "integrated_lufs": -14.01,
+  "integrated_lufs": -14.02,
   "true_peak_dbtp": -1.3,
-  "master_gain_db": -15.99,
-  "limiter_max_reduction_db": -2.51,
-  "fx_limiter_max_reduction_db": -4.1,
+  "master_gain_db": -10.54,
+  "limiter_max_reduction_db": -1.94,
+  "fx_limiter_max_reduction_db": -2.65,
   "limiter_frames_over_0_1_db": [
-   144,
-   145,
-   146,
-   147,
-   576,
-   577,
-   578,
-   579,
-   580,
-   581,
-   582,
-   583,
+   150,
+   151,
+   152,
+   153,
+   154,
+   155,
+   156,
+   157,
+   158,
+   159,
+   160,
+   161,
+   162,
+   240,
+   241,
+   242,
+   243,
+   244,
+   245,
+   246,
+   247,
+   248,
+   254,
+   255,
+   256,
+   257,
+   258,
+   259,
+   260,
+   261,
+   262,
+   263,
+   264,
+   265,
+   269,
+   270,
+   271,
+   272,
+   273,
+   274,
+   275,
+   276,
+   277,
+   278,
+   279,
+   280,
+   329,
+   330,
+   331,
+   332,
+   333,
+   334,
+   335,
+   336,
+   337,
+   338,
+   339,
+   340,
+   341,
+   342,
+   343,
+   344,
+   345,
    584,
+   585,
+   586,
+   587,
+   588,
+   589,
+   668,
+   669,
+   670,
+   671,
+   675,
+   676,
+   677,
+   678,
+   679,
+   680,
+   681,
+   682,
+   683,
+   684,
+   685,
+   686,
+   687,
+   751,
+   752,
+   753,
+   754,
+   755,
+   756,
+   757,
+   758,
+   759,
+   760,
+   761,
+   762,
+   763,
+   764,
+   765,
+   766,
+   767,
+   768,
+   769,
+   770,
+   771,
+   772,
+   773,
+   774,
+   775,
+   776,
+   777,
+   778,
+   785,
+   786,
+   787,
+   788,
+   789,
+   790,
+   791,
+   792,
+   793,
+   794,
+   795,
+   796,
    809,
    810,
    811,
@@ -186,124 +299,105 @@
    814,
    815,
    816,
-   819,
-   820,
-   864,
-   865,
-   866,
-   867,
-   868,
-   869,
-   881,
-   882,
-   883,
-   884,
-   885,
-   886,
-   887,
-   888,
-   889,
-   890,
-   891,
-   892,
-   893,
-   894,
-   895,
-   896,
-   897,
-   898,
-   899,
-   900,
-   901,
-   902,
-   903,
-   904,
-   905,
-   906,
-   907,
-   908,
-   909,
-   910,
-   911,
-   912,
-   913,
-   1021,
-   1022,
-   1023,
-   1024,
-   1025,
-   1026,
-   1027,
-   1028,
-   1029,
-   1030
+   817,
+   818,
+   915,
+   916,
+   917,
+   918,
+   919,
+   920,
+   921,
+   922,
+   923,
+   924,
+   925,
+   926,
+   927
   ],
-  "nomusic_integrated_lufs": -20.18,
+  "nomusic_integrated_lufs": -20.28,
   "nomusic_true_peak_dbtp": -4.0,
   "nomusic_limiter_max_reduction_db": 0.0,
-  "music_integrated_lufs": -14.55,
+  "music_integrated_lufs": -14.47,
   "stem_gains_db": {
-   "arp": 0.0,
-   "pad": 9.1,
-   "bass": -0.9,
-   "drums": 7.1,
-   "end": 7.4,
-   "swell": 5.4
+   "kick": 0.0,
+   "bass": -1.2,
+   "clap": 4.0,
+   "hats": -1.4,
+   "pad": -1.4,
+   "arp": -13.7,
+   "perc": -6.3,
+   "kicklp": -8.9,
+   "roll": 2.3,
+   "crash": -2.1,
+   "riser": -1.0,
+   "swell": 0.2,
+   "end": 1.9
   },
   "stems_bar9_lufs": {
-   "pad": -23.0,
-   "arp": -18.0,
-   "bass": -21.0,
-   "drums": -25.0
+   "pad": -24.1,
+   "arp": -26.6,
+   "bass": -19.6,
+   "kick": -18.1,
+   "clap": -25.6,
+   "hats": -28.6
   },
   "shots_loudest_3s_lufs": [
    {
     "shot": "s1 Hook",
-    "mix": -16.7,
-    "music": -17.3,
-    "sfx": -24.6
+    "mix": -20.1,
+    "music": -21.2,
+    "sfx": -26.4,
+    "window": "nearest 3 s"
    },
    {
     "shot": "s2 Typing",
-    "mix": -14.6,
-    "music": -16.0,
-    "sfx": -19.4
+    "mix": -15.7,
+    "music": -16.8,
+    "sfx": -21.1,
+    "window": "loudest 3 s"
    },
    {
     "shot": "s3 Plan",
-    "mix": -15.0,
-    "music": -16.1,
-    "sfx": -21.3
+    "mix": -13.8,
+    "music": -14.6,
+    "sfx": -20.7,
+    "window": "loudest 3 s"
    },
    {
     "shot": "s4 Build",
-    "mix": -12.4,
-    "music": -12.9,
-    "sfx": -20.9
+    "mix": -13.2,
+    "music": -14.0,
+    "sfx": -19.3,
+    "window": "loudest 3 s"
    },
    {
     "shot": "s5 Proof",
-    "mix": -11.5,
-    "music": -11.7,
-    "sfx": -20.6
+    "mix": -12.5,
+    "music": -12.5,
+    "sfx": -21.3,
+    "window": "loudest 3 s"
    },
    {
     "shot": "s6 Live",
-    "mix": -11.5,
-    "music": -11.7,
-    "sfx": -17.9
+    "mix": -12.1,
+    "music": -12.5,
+    "sfx": -18.7,
+    "window": "loudest 3 s"
    },
    {
     "shot": "s7 Change",
-    "mix": -13.7,
+    "mix": -13.5,
     "music": -14.2,
-    "sfx": -20.9
+    "sfx": -20.2,
+    "window": "loudest 3 s"
    },
    {
     "shot": "s8 End card",
-    "mix": -12.9,
-    "music": -13.6,
-    "sfx": -20.2
+    "mix": -12.2,
+    "music": -12.7,
+    "sfx": -20.9,
+    "window": "loudest 3 s"
    }
   ],
   "cues": [
@@ -312,728 +406,813 @@
     "cue": "bell: first frame (A5)",
     "target_lu": -8,
     "window_s": 0.4,
-    "under_lufs": 1.2,
-    "gain_db": -5.3,
+    "under_lufs": -3.8,
+    "gain_db": -10.3,
     "fx_limiter_db": 0.0,
     "master_limiter_db": 0.0
    },
    {
-    "frame": 80.0,
+    "frame": 34.0,
     "cue": "typing: the sentence",
     "target_lu": -1,
     "window_s": 0.4,
-    "under_lufs": -0.7,
-    "gain_db": 12.8,
-    "fx_limiter_db": -1.5,
+    "under_lufs": -10.9,
+    "gain_db": 2.5,
+    "fx_limiter_db": 0.0,
     "master_limiter_db": 0.0
    },
    {
-    "frame": 196.0,
+    "frame": 148.0,
     "cue": "send: press and whoomp (hit 1)",
-    "target_lu": 2,
+    "target_lu": -1,
     "window_s": 0.4,
-    "under_lufs": -0.3,
-    "gain_db": 11.6,
-    "fx_limiter_db": -0.0,
-    "master_limiter_db": -0.0
+    "under_lufs": -3.3,
+    "gain_db": 5.6,
+    "fx_limiter_db": -0.5,
+    "master_limiter_db": -1.4
    },
    {
-    "frame": 202.0,
+    "frame": 153.0,
     "cue": "bar lifts into the chip",
-    "target_lu": -8,
+    "target_lu": -9,
     "window_s": 0.4,
-    "under_lufs": 0.1,
-    "gain_db": 9.7,
-    "fx_limiter_db": -0.0,
-    "master_limiter_db": -0.0
+    "under_lufs": -4.1,
+    "gain_db": 6.6,
+    "fx_limiter_db": -0.1,
+    "master_limiter_db": -0.9
    },
    {
-    "frame": 228.0,
+    "frame": 163.0,
     "cue": "plan card",
     "target_lu": -8,
     "window_s": 0.1,
-    "under_lufs": -0.2,
-    "gain_db": 3.4,
+    "under_lufs": -5.9,
+    "gain_db": -1.0,
     "fx_limiter_db": -0.0,
+    "master_limiter_db": -0.1
+   },
+   {
+    "frame": 171.0,
+    "cue": "plan row 1",
+    "target_lu": -7.0,
+    "window_s": 0.4,
+    "under_lufs": -5.9,
+    "gain_db": -0.2,
+    "fx_limiter_db": -0.0,
+    "master_limiter_db": -0.0
+   },
+   {
+    "frame": 179.0,
+    "cue": "plan row 2",
+    "target_lu": -7.5,
+    "window_s": 0.4,
+    "under_lufs": -4.5,
+    "gain_db": 1.0,
+    "fx_limiter_db": -0.0,
+    "master_limiter_db": -0.0
+   },
+   {
+    "frame": 186.0,
+    "cue": "plan row 3",
+    "target_lu": -8.0,
+    "window_s": 0.4,
+    "under_lufs": -4.0,
+    "gain_db": 1.3,
+    "fx_limiter_db": -0.0,
+    "master_limiter_db": -0.0
+   },
+   {
+    "frame": 192.0,
+    "cue": "plan row 4",
+    "target_lu": -8.5,
+    "window_s": 0.4,
+    "under_lufs": -3.2,
+    "gain_db": 0.9,
+    "fx_limiter_db": -0.0,
+    "master_limiter_db": -0.0
+   },
+   {
+    "frame": 197.0,
+    "cue": "plan row 5",
+    "target_lu": -9.0,
+    "window_s": 0.4,
+    "under_lufs": -5.2,
+    "gain_db": -1.7,
+    "fx_limiter_db": -0.0,
+    "master_limiter_db": -0.0
+   },
+   {
+    "frame": 223.0,
+    "cue": "plan unfolds",
+    "target_lu": -8,
+    "window_s": 0.4,
+    "under_lufs": -3.9,
+    "gain_db": 6.5,
+    "fx_limiter_db": 0.0,
     "master_limiter_db": -0.0
    },
    {
     "frame": 240.0,
-    "cue": "plan row 1",
-    "target_lu": -7.0,
+    "cue": "agent 1 lands",
+    "target_lu": -4.0,
     "window_s": 0.4,
-    "under_lufs": -1.4,
-    "gain_db": 4.3,
+    "under_lufs": -4.0,
+    "gain_db": 8.1,
+    "fx_limiter_db": -0.1,
+    "master_limiter_db": -0.7
+   },
+   {
+    "frame": 255.0,
+    "cue": "agent 2 lands",
+    "target_lu": -4.5,
+    "window_s": 0.4,
+    "under_lufs": -3.2,
+    "gain_db": 8.1,
+    "fx_limiter_db": -0.1,
+    "master_limiter_db": -1.0
+   },
+   {
+    "frame": 270.0,
+    "cue": "agent 3 lands",
+    "target_lu": -5.0,
+    "window_s": 0.4,
+    "under_lufs": -3.2,
+    "gain_db": 8.7,
+    "fx_limiter_db": -0.2,
+    "master_limiter_db": -1.1
+   },
+   {
+    "frame": 277.0,
+    "cue": "agents chain",
+    "target_lu": -12,
+    "window_s": 0.4,
+    "under_lufs": -2.9,
+    "gain_db": -1.8,
+    "fx_limiter_db": -0.0,
+    "master_limiter_db": -0.2
+   },
+   {
+    "frame": 285.0,
+    "cue": "tools land (cascade)",
+    "target_lu": -6,
+    "window_s": 0.4,
+    "under_lufs": -3.3,
+    "gain_db": 0.6,
     "fx_limiter_db": -0.0,
     "master_limiter_db": -0.0
    },
    {
-    "frame": 251.0,
-    "cue": "plan row 2",
-    "target_lu": -7.5,
+    "frame": 300.0,
+    "cue": "knowledge chamber opens",
+    "target_lu": -6,
     "window_s": 0.4,
+    "under_lufs": -3.3,
+    "gain_db": 4.7,
+    "fx_limiter_db": -0.0,
+    "master_limiter_db": -0.0
+   },
+   {
+    "frame": 305.0,
+    "cue": "file 1",
+    "target_lu": -7,
+    "window_s": 0.1,
+    "under_lufs": -6.5,
+    "gain_db": -0.7,
+    "fx_limiter_db": -0.0,
+    "master_limiter_db": -0.0
+   },
+   {
+    "frame": 309.0,
+    "cue": "file 2",
+    "target_lu": -8,
+    "window_s": 0.1,
     "under_lufs": -2.8,
     "gain_db": 2.6,
     "fx_limiter_db": -0.0,
     "master_limiter_db": -0.0
    },
    {
-    "frame": 260.0,
-    "cue": "plan row 3",
-    "target_lu": -8.0,
-    "window_s": 0.4,
-    "under_lufs": -2.7,
-    "gain_db": 2.2,
-    "fx_limiter_db": -0.0,
-    "master_limiter_db": -0.0
-   },
-   {
-    "frame": 267.0,
-    "cue": "plan row 4",
-    "target_lu": -8.5,
-    "window_s": 0.4,
-    "under_lufs": -2.4,
-    "gain_db": 2.2,
-    "fx_limiter_db": -0.0,
-    "master_limiter_db": -0.0
-   },
-   {
-    "frame": 272.0,
-    "cue": "plan row 5",
-    "target_lu": -9.0,
-    "window_s": 0.4,
-    "under_lufs": -3.0,
-    "gain_db": 0.8,
-    "fx_limiter_db": -0.0,
-    "master_limiter_db": -0.0
-   },
-   {
-    "frame": 292.0,
-    "cue": "plan unfolds",
-    "target_lu": -7,
-    "window_s": 0.4,
-    "under_lufs": 1.9,
-    "gain_db": 12.8,
-    "fx_limiter_db": -0.0,
-    "master_limiter_db": -0.0
-   },
-   {
-    "frame": 324.0,
-    "cue": "agent 1 lands",
-    "target_lu": -4.0,
-    "window_s": 0.4,
-    "under_lufs": 0.5,
-    "gain_db": 11.4,
-    "fx_limiter_db": -1.2,
-    "master_limiter_db": 0.0
-   },
-   {
-    "frame": 342.0,
-    "cue": "agent 2 lands",
-    "target_lu": -4.5,
-    "window_s": 0.4,
-    "under_lufs": 0.7,
-    "gain_db": 11.3,
-    "fx_limiter_db": -0.0,
-    "master_limiter_db": 0.0
-   },
-   {
-    "frame": 360.0,
-    "cue": "agent 3 lands",
-    "target_lu": -5.0,
-    "window_s": 0.4,
-    "under_lufs": 2.2,
-    "gain_db": 13.0,
-    "fx_limiter_db": -0.9,
-    "master_limiter_db": 0.0
-   },
-   {
-    "frame": 372.0,
-    "cue": "agents chain",
-    "target_lu": -12,
-    "window_s": 0.4,
-    "under_lufs": 1.9,
-    "gain_db": 2.9,
-    "fx_limiter_db": -0.0,
-    "master_limiter_db": 0.0
-   },
-   {
-    "frame": 396.0,
-    "cue": "tools land (strum)",
-    "target_lu": -6,
-    "window_s": 0.4,
-    "under_lufs": 1.3,
-    "gain_db": 3.9,
-    "fx_limiter_db": -0.0,
-    "master_limiter_db": 0.0
-   },
-   {
-    "frame": 426.0,
-    "cue": "knowledge chamber opens",
-    "target_lu": -5,
-    "window_s": 0.4,
-    "under_lufs": 2.4,
-    "gain_db": 9.2,
-    "fx_limiter_db": -0.8,
-    "master_limiter_db": 0.0
-   },
-   {
-    "frame": 432.0,
-    "cue": "file 1",
-    "target_lu": -7,
-    "window_s": 0.1,
-    "under_lufs": 5.9,
-    "gain_db": 12.1,
-    "fx_limiter_db": -0.8,
-    "master_limiter_db": 0.0
-   },
-   {
-    "frame": 438.0,
-    "cue": "file 2",
-    "target_lu": -8,
-    "window_s": 0.1,
-    "under_lufs": 4.1,
-    "gain_db": 10.3,
-    "fx_limiter_db": -0.0,
-    "master_limiter_db": 0.0
-   },
-   {
-    "frame": 444.0,
+    "frame": 312.0,
     "cue": "file 3",
     "target_lu": -9,
     "window_s": 0.1,
-    "under_lufs": 3.8,
-    "gain_db": 8.2,
+    "under_lufs": -6.1,
+    "gain_db": -2.8,
     "fx_limiter_db": -0.0,
-    "master_limiter_db": 0.0
+    "master_limiter_db": -0.0
    },
    {
-    "frame": 468.0,
+    "frame": 330.0,
     "cue": "slab 1",
     "target_lu": -5.0,
     "window_s": 0.4,
-    "under_lufs": 2.3,
-    "gain_db": 11.5,
-    "fx_limiter_db": -0.1,
-    "master_limiter_db": 0.0
+    "under_lufs": -3.3,
+    "gain_db": 10.2,
+    "fx_limiter_db": -2.1,
+    "master_limiter_db": -1.6
    },
    {
-    "frame": 472.0,
+    "frame": 333.0,
     "cue": "slab 2",
     "target_lu": -5.5,
     "window_s": 0.4,
-    "under_lufs": 1.8,
-    "gain_db": 10.4,
-    "fx_limiter_db": -0.0,
-    "master_limiter_db": 0.0
+    "under_lufs": -3.8,
+    "gain_db": 11.1,
+    "fx_limiter_db": -0.8,
+    "master_limiter_db": -1.6
    },
    {
-    "frame": 476.0,
+    "frame": 335.0,
     "cue": "slab 3",
     "target_lu": -6.0,
     "window_s": 0.4,
-    "under_lufs": 1.9,
-    "gain_db": 9.6,
-    "fx_limiter_db": -0.0,
-    "master_limiter_db": 0.0
+    "under_lufs": -3.8,
+    "gain_db": 9.1,
+    "fx_limiter_db": -0.8,
+    "master_limiter_db": -1.1
    },
    {
-    "frame": 480.0,
+    "frame": 337.0,
     "cue": "slab 4",
     "target_lu": -6.5,
     "window_s": 0.4,
-    "under_lufs": 1.5,
-    "gain_db": 9.4,
-    "fx_limiter_db": -0.0,
-    "master_limiter_db": 0.0
+    "under_lufs": -3.2,
+    "gain_db": 10.4,
+    "fx_limiter_db": -0.8,
+    "master_limiter_db": -0.7
    },
    {
-    "frame": 484.0,
+    "frame": 339.0,
     "cue": "slab 5",
     "target_lu": -7.0,
     "window_s": 0.4,
-    "under_lufs": 0.8,
-    "gain_db": 7.9,
-    "fx_limiter_db": -0.0,
-    "master_limiter_db": 0.0
+    "under_lufs": -2.9,
+    "gain_db": 9.0,
+    "fx_limiter_db": -0.3,
+    "master_limiter_db": -0.4
    },
    {
-    "frame": 518.0,
+    "frame": 396.0,
     "cue": "flip 1: to code",
-    "target_lu": -6,
+    "target_lu": -7,
     "window_s": 0.4,
-    "under_lufs": 2.7,
-    "gain_db": 10.8,
+    "under_lufs": -3.3,
+    "gain_db": 3.0,
     "fx_limiter_db": -0.0,
-    "master_limiter_db": 0.0
+    "master_limiter_db": -0.0
    },
    {
-    "frame": 536.0,
+    "frame": 410.0,
     "cue": "flip 1: settles",
     "target_lu": -9,
     "window_s": 0.1,
-    "under_lufs": 1.1,
-    "gain_db": 3.8,
-    "fx_limiter_db": -0.0,
-    "master_limiter_db": 0.0
+    "under_lufs": -6.0,
+    "gain_db": -2.6,
+    "fx_limiter_db": 0.0,
+    "master_limiter_db": -0.0
    },
    {
-    "frame": 572.0,
+    "frame": 452.0,
     "cue": "flip 1: back",
     "target_lu": -9,
     "window_s": 0.4,
-    "under_lufs": 3.4,
-    "gain_db": 9.7,
-    "fx_limiter_db": -0.0,
-    "master_limiter_db": -0.6
-   },
-   {
-    "frame": 600.0,
-    "cue": "flip 2: to code",
-    "target_lu": -6,
-    "window_s": 0.4,
-    "under_lufs": 1.4,
-    "gain_db": 9.1,
-    "fx_limiter_db": -0.0,
+    "under_lufs": -3.4,
+    "gain_db": 3.3,
+    "fx_limiter_db": 0.0,
     "master_limiter_db": -0.0
    },
    {
-    "frame": 618.0,
+    "frame": 471.0,
+    "cue": "flip 2: to code",
+    "target_lu": -7,
+    "window_s": 0.4,
+    "under_lufs": -4.4,
+    "gain_db": 2.4,
+    "fx_limiter_db": 0.0,
+    "master_limiter_db": -0.0
+   },
+   {
+    "frame": 485.0,
     "cue": "flip 2: settles",
     "target_lu": -9,
     "window_s": 0.1,
-    "under_lufs": -0.1,
-    "gain_db": 2.0,
-    "fx_limiter_db": -0.0,
+    "under_lufs": -5.3,
+    "gain_db": -0.7,
+    "fx_limiter_db": 0.0,
     "master_limiter_db": -0.0
    },
    {
-    "frame": 644.0,
+    "frame": 517.0,
     "cue": "flip 2: back",
     "target_lu": -9,
     "window_s": 0.4,
-    "under_lufs": 3.1,
-    "gain_db": 9.1,
+    "under_lufs": -3.0,
+    "gain_db": 3.6,
+    "fx_limiter_db": 0.0,
+    "master_limiter_db": 0.0
+   },
+   {
+    "frame": 553.0,
+    "cue": "tests panel",
+    "target_lu": -8,
+    "window_s": 0.1,
+    "under_lufs": -6.7,
+    "gain_db": -1.3,
+    "fx_limiter_db": 0.0,
+    "master_limiter_db": 0.0
+   },
+   {
+    "frame": 563.0,
+    "cue": "sweep across the system",
+    "target_lu": -10,
+    "window_s": 0.4,
+    "under_lufs": -2.6,
+    "gain_db": -4.4,
+    "fx_limiter_db": 0.0,
+    "master_limiter_db": 0.0
+   },
+   {
+    "frame": 585.0,
+    "cue": "test row 1",
+    "target_lu": -7.0,
+    "window_s": 0.4,
+    "under_lufs": -2.5,
+    "gain_db": 4.5,
+    "fx_limiter_db": 0.0,
+    "master_limiter_db": -0.2
+   },
+   {
+    "frame": 595.0,
+    "cue": "test row 2",
+    "target_lu": -7.3,
+    "window_s": 0.4,
+    "under_lufs": -4.2,
+    "gain_db": 1.9,
+    "fx_limiter_db": 0.0,
+    "master_limiter_db": -0.0
+   },
+   {
+    "frame": 604.0,
+    "cue": "test row 3",
+    "target_lu": -7.6,
+    "window_s": 0.4,
+    "under_lufs": -4.0,
+    "gain_db": 1.5,
+    "fx_limiter_db": 0.0,
+    "master_limiter_db": -0.0
+   },
+   {
+    "frame": 614.0,
+    "cue": "test row 4",
+    "target_lu": -7.9,
+    "window_s": 0.4,
+    "under_lufs": -1.9,
+    "gain_db": 4.0,
+    "fx_limiter_db": 0.0,
+    "master_limiter_db": -0.0
+   },
+   {
+    "frame": 623.0,
+    "cue": "test row 5",
+    "target_lu": -8.2,
+    "window_s": 0.4,
+    "under_lufs": -4.2,
+    "gain_db": 1.2,
+    "fx_limiter_db": 0.0,
+    "master_limiter_db": -0.0
+   },
+   {
+    "frame": 633.0,
+    "cue": "test row 6",
+    "target_lu": -8.5,
+    "window_s": 0.4,
+    "under_lufs": -4.4,
+    "gain_db": -0.2,
+    "fx_limiter_db": 0.0,
+    "master_limiter_db": -0.0
+   },
+   {
+    "frame": 643.0,
+    "cue": "test row 7",
+    "target_lu": -8.8,
+    "window_s": 0.4,
+    "under_lufs": -2.7,
+    "gain_db": 2.2,
+    "fx_limiter_db": 0.0,
+    "master_limiter_db": -0.0
+   },
+   {
+    "frame": 652.0,
+    "cue": "test row 8",
+    "target_lu": -9.1,
+    "window_s": 0.4,
+    "under_lufs": -4.9,
+    "gain_db": -0.7,
+    "fx_limiter_db": 0.0,
+    "master_limiter_db": -0.0
+   },
+   {
+    "frame": 660.0,
+    "cue": "bells: 40/40 (C6, F6)",
+    "target_lu": -0.5,
+    "window_s": 0.4,
+    "under_lufs": -3.3,
+    "gain_db": -3.9,
+    "fx_limiter_db": 0.0,
+    "master_limiter_db": -0.2
+   },
+   {
+    "frame": 716.0,
+    "cue": "Go live appears",
+    "target_lu": -6,
+    "window_s": 0.4,
+    "under_lufs": -6.0,
+    "gain_db": 4.7,
+    "fx_limiter_db": 0.0,
+    "master_limiter_db": -0.0
+   },
+   {
+    "frame": 749.0,
+    "cue": "Go live: press and whoomp (hit 2)",
+    "target_lu": -2.5,
+    "window_s": 0.4,
+    "under_lufs": -0.9,
+    "gain_db": 5.1,
+    "fx_limiter_db": 0.0,
+    "master_limiter_db": -1.9
+   },
+   {
+    "frame": 750.0,
+    "cue": "bells: Go live (F5, C6)",
+    "target_lu": -2,
+    "window_s": 0.4,
+    "under_lufs": -2.2,
+    "gain_db": -3.8,
+    "fx_limiter_db": 0.0,
+    "master_limiter_db": -1.9
+   },
+   {
+    "frame": 754.0,
+    "cue": "status lights (8)",
+    "target_lu": -6,
+    "window_s": 0.4,
+    "under_lufs": 0.2,
+    "gain_db": 0.4,
+    "fx_limiter_db": 0.0,
+    "master_limiter_db": -1.9
+   },
+   {
+    "frame": 770.0,
+    "cue": "chat panel",
+    "target_lu": -8,
+    "window_s": 0.1,
+    "under_lufs": -2.5,
+    "gain_db": 1.3,
+    "fx_limiter_db": 0.0,
+    "master_limiter_db": -0.7
+   },
+   {
+    "frame": 786.0,
+    "cue": "message in",
+    "target_lu": -4,
+    "window_s": 0.4,
+    "under_lufs": -2.4,
+    "gain_db": 6.3,
+    "fx_limiter_db": -1.3,
+    "master_limiter_db": -0.9
+   },
+   {
+    "frame": 810.0,
+    "cue": "reply",
+    "target_lu": -4,
+    "window_s": 0.4,
+    "under_lufs": -2.3,
+    "gain_db": 6.7,
+    "fx_limiter_db": -2.0,
+    "master_limiter_db": -0.6
+   },
+   {
+    "frame": 866.0,
+    "cue": "second bar",
+    "target_lu": -9,
+    "window_s": 0.4,
+    "under_lufs": -3.5,
+    "gain_db": 3.1,
+    "fx_limiter_db": -1.8,
+    "master_limiter_db": -0.0
+   },
+   {
+    "frame": 878.0,
+    "cue": "typing: the change",
+    "target_lu": -2,
+    "window_s": 0.4,
+    "under_lufs": -5.3,
+    "gain_db": 8.0,
+    "fx_limiter_db": -2.6,
+    "master_limiter_db": -0.0
+   },
+   {
+    "frame": 913.0,
+    "cue": "send 2: press and small whoomp",
+    "target_lu": -2,
+    "window_s": 0.4,
+    "under_lufs": -3.5,
+    "gain_db": 5.6,
+    "fx_limiter_db": -0.0,
+    "master_limiter_db": -1.5
+   },
+   {
+    "frame": 917.0,
+    "cue": "ripple through the system",
+    "target_lu": -6,
+    "window_s": 0.4,
+    "under_lufs": -4.5,
+    "gain_db": -0.2,
+    "fx_limiter_db": -0.0,
+    "master_limiter_db": -1.2
+   },
+   {
+    "frame": 930.0,
+    "cue": "version chip",
+    "target_lu": -6,
+    "window_s": 0.4,
+    "under_lufs": -4.1,
+    "gain_db": 1.3,
     "fx_limiter_db": -0.0,
     "master_limiter_db": -0.1
    },
    {
-    "frame": 680.0,
-    "cue": "tests panel",
-    "target_lu": -8,
-    "window_s": 0.1,
-    "under_lufs": 2.0,
-    "gain_db": 6.8,
-    "fx_limiter_db": -0.0,
-    "master_limiter_db": -0.0
-   },
-   {
-    "frame": 700.0,
-    "cue": "sweep across the system",
-    "target_lu": -9,
-    "window_s": 0.4,
-    "under_lufs": 1.6,
-    "gain_db": 0.5,
-    "fx_limiter_db": -0.0,
-    "master_limiter_db": -0.0
-   },
-   {
-    "frame": 712.0,
-    "cue": "test row 1",
-    "target_lu": -7.0,
-    "window_s": 0.4,
-    "under_lufs": -1.1,
-    "gain_db": 4.6,
-    "fx_limiter_db": -0.0,
-    "master_limiter_db": -0.0
-   },
-   {
-    "frame": 723.0,
-    "cue": "test row 2",
-    "target_lu": -7.3,
-    "window_s": 0.4,
-    "under_lufs": 3.6,
-    "gain_db": 9.0,
-    "fx_limiter_db": -0.0,
-    "master_limiter_db": -0.0
-   },
-   {
-    "frame": 735.0,
-    "cue": "test row 3",
-    "target_lu": -7.6,
-    "window_s": 0.4,
-    "under_lufs": 2.4,
-    "gain_db": 7.5,
-    "fx_limiter_db": -0.0,
-    "master_limiter_db": -0.0
-   },
-   {
-    "frame": 746.0,
-    "cue": "test row 4",
-    "target_lu": -7.9,
-    "window_s": 0.4,
-    "under_lufs": 3.0,
-    "gain_db": 7.8,
-    "fx_limiter_db": -0.0,
-    "master_limiter_db": -0.0
-   },
-   {
-    "frame": 757.0,
-    "cue": "test row 5",
-    "target_lu": -8.2,
-    "window_s": 0.4,
-    "under_lufs": 3.3,
-    "gain_db": 7.8,
-    "fx_limiter_db": -0.0,
-    "master_limiter_db": -0.0
-   },
-   {
-    "frame": 768.0,
-    "cue": "test row 6",
-    "target_lu": -8.5,
-    "window_s": 0.4,
-    "under_lufs": 0.0,
-    "gain_db": 4.5,
-    "fx_limiter_db": -0.0,
-    "master_limiter_db": -0.0
-   },
-   {
-    "frame": 780.0,
-    "cue": "test row 7",
-    "target_lu": -8.8,
-    "window_s": 0.4,
-    "under_lufs": 2.3,
-    "gain_db": 6.6,
-    "fx_limiter_db": -0.0,
-    "master_limiter_db": -0.0
-   },
-   {
-    "frame": 791.0,
-    "cue": "test row 8",
-    "target_lu": -9.1,
-    "window_s": 0.4,
-    "under_lufs": 4.1,
-    "gain_db": 7.9,
-    "fx_limiter_db": -0.0,
-    "master_limiter_db": -0.0
-   },
-   {
-    "frame": 800.0,
-    "cue": "bells: 40/40 (C6, F6)",
-    "target_lu": 2,
-    "window_s": 0.4,
-    "under_lufs": 0.0,
-    "gain_db": 1.9,
-    "fx_limiter_db": -0.0,
-    "master_limiter_db": -0.4
-   },
-   {
-    "frame": 852.0,
-    "cue": "Go live appears",
-    "target_lu": -6,
-    "window_s": 0.4,
-    "under_lufs": 1.5,
-    "gain_db": 10.9,
-    "fx_limiter_db": -0.4,
-    "master_limiter_db": -0.3
-   },
-   {
-    "frame": 881.0,
-    "cue": "Go live: press and whoomp (hit 2)",
+    "frame": 1050.0,
+    "cue": "bell: the icon lands (C5)",
     "target_lu": 1,
     "window_s": 0.4,
-    "under_lufs": 5.3,
-    "gain_db": 14.5,
-    "fx_limiter_db": -3.4,
-    "master_limiter_db": -2.5
-   },
-   {
-    "frame": 882.0,
-    "cue": "bells: Go live (F5, C6)",
-    "target_lu": 1,
-    "window_s": 0.4,
-    "under_lufs": 0.6,
-    "gain_db": 2.1,
-    "fx_limiter_db": -3.4,
-    "master_limiter_db": -2.5
-   },
-   {
-    "frame": 886.0,
-    "cue": "status lights (8)",
-    "target_lu": -6,
-    "window_s": 0.4,
-    "under_lufs": 4.7,
-    "gain_db": 5.0,
-    "fx_limiter_db": -1.3,
-    "master_limiter_db": -2.5
-   },
-   {
-    "frame": 906.0,
-    "cue": "chat panel",
-    "target_lu": -8,
-    "window_s": 0.1,
-    "under_lufs": 3.2,
-    "gain_db": 7.0,
-    "fx_limiter_db": -0.6,
-    "master_limiter_db": -0.6
-   },
-   {
-    "frame": 920.0,
-    "cue": "message in",
-    "target_lu": -4,
-    "window_s": 0.4,
-    "under_lufs": 2.3,
-    "gain_db": 11.6,
-    "fx_limiter_db": -0.6,
-    "master_limiter_db": -0.0
-   },
-   {
-    "frame": 948.0,
-    "cue": "reply",
-    "target_lu": -4,
-    "window_s": 0.4,
-    "under_lufs": 0.6,
-    "gain_db": 9.4,
+    "under_lufs": -6.3,
+    "gain_db": -3.5,
     "fx_limiter_db": -0.0,
     "master_limiter_db": -0.0
    },
    {
-    "frame": 996.0,
-    "cue": "second bar",
-    "target_lu": -8,
+    "frame": 1050.0,
+    "cue": "icon lands: boom (hit 3)",
+    "target_lu": 0,
     "window_s": 0.4,
-    "under_lufs": 0.7,
-    "gain_db": 6.2,
-    "fx_limiter_db": -0.0,
-    "master_limiter_db": -0.0
-   },
-   {
-    "frame": 1010.0,
-    "cue": "typing: the change",
-    "target_lu": -2,
-    "window_s": 0.4,
-    "under_lufs": 1.0,
-    "gain_db": 13.1,
-    "fx_limiter_db": -4.0,
-    "master_limiter_db": -0.5
-   },
-   {
-    "frame": 1042.0,
-    "cue": "send 2: press and small whoomp",
-    "target_lu": -1,
-    "window_s": 0.4,
-    "under_lufs": -0.4,
-    "gain_db": 9.3,
-    "fx_limiter_db": -0.1,
-    "master_limiter_db": -0.0
-   },
-   {
-    "frame": 1046.0,
-    "cue": "ripple through the system",
-    "target_lu": -5,
-    "window_s": 0.4,
-    "under_lufs": -0.4,
-    "gain_db": 5.7,
+    "under_lufs": -2.9,
+    "gain_db": 3.7,
     "fx_limiter_db": -0.0,
     "master_limiter_db": -0.0
    },
    {
     "frame": 1066.0,
-    "cue": "version chip",
-    "target_lu": -5,
-    "window_s": 0.4,
-    "under_lufs": -1.8,
-    "gain_db": 5.2,
-    "fx_limiter_db": -0.0,
-    "master_limiter_db": -0.0
-   },
-   {
-    "frame": 1114.0,
-    "cue": "gather: air drawn in",
-    "target_lu": -3,
-    "window_s": 0.4,
-    "under_lufs": 1.4,
-    "gain_db": 7.3,
-    "fx_limiter_db": -0.0,
-    "master_limiter_db": -0.0
-   },
-   {
-    "frame": 1148.0,
-    "cue": "bell: logo forms (C5)",
-    "target_lu": 2,
-    "window_s": 0.4,
-    "under_lufs": -4.2,
-    "gain_db": -0.3,
-    "fx_limiter_db": -0.0,
-    "master_limiter_db": -0.0
-   },
-   {
-    "frame": 1148.0,
-    "cue": "logo forms: boom (hit 3)",
+    "cue": "bell: room for the name (F5)",
     "target_lu": 0,
     "window_s": 0.4,
-    "under_lufs": 1.9,
-    "gain_db": 8.5,
+    "under_lufs": -4.9,
+    "gain_db": -3.3,
     "fx_limiter_db": -0.0,
     "master_limiter_db": -0.0
    },
    {
-    "frame": 1156.0,
-    "cue": "bell: mark (F5)",
-    "target_lu": 1,
+    "frame": 1068.0,
+    "cue": "sparkle: the name rises (A5 - A6)",
+    "target_lu": -7,
     "window_s": 0.4,
-    "under_lufs": -0.9,
-    "gain_db": 1.7,
+    "under_lufs": -5.1,
+    "gain_db": -13.8,
     "fx_limiter_db": -0.0,
     "master_limiter_db": -0.0
    },
    {
-    "frame": 1174.0,
-    "cue": "bell: Diablo (A5)",
-    "target_lu": 0,
+    "frame": 1088.0,
+    "cue": "bell: the tagline (A5)",
+    "target_lu": -1,
     "window_s": 0.4,
-    "under_lufs": -0.7,
-    "gain_db": 0.5,
+    "under_lufs": -7.0,
+    "gain_db": -6.7,
     "fx_limiter_db": -0.0,
     "master_limiter_db": -0.0
    }
   ],
-  "samples": 2088000,
-  "seconds": 43.5
+  "samples": 1944000,
+  "seconds": 40.5
  },
  "timing": {
   "fps": 30,
+  "duration": 1215,
   "lines": [
    {
     "key": "hook",
     "text": "One sentence.",
     "words": 2,
-    "inAt": -5,
-    "outAt": 196,
-    "legibleS": 6.733333333333333,
-    "settledS": 6.4,
+    "inAt": -2,
+    "outAt": 142,
+    "legibleS": 4.966666666666667,
+    "settledS": 4.666666666666667,
     "guidelineS": 1.1
    },
    {
     "key": "builds",
     "text": "Diablo builds the entire system.",
     "words": 5,
-    "inAt": 222,
-    "outAt": 304,
-    "legibleS": 2.8666666666666667,
-    "settledS": 2.433333333333333,
+    "inAt": 154,
+    "outAt": 226,
+    "legibleS": 2.3666666666666667,
+    "settledS": 2.066666666666667,
     "guidelineS": 2
    },
    {
     "key": "layers",
     "text": "Agents, tools, knowledge and infrastructure.",
     "words": 5,
-    "inAt": 310,
-    "outAt": 506,
-    "legibleS": 6.666666666666667,
-    "settledS": 6.233333333333333,
+    "inAt": 232,
+    "outAt": 314,
+    "legibleS": 2.7,
+    "settledS": 2.4,
     "guidelineS": 2
    },
    {
     "key": "code",
     "text": "All of it real code you own.",
     "words": 7,
-    "inAt": 512,
-    "outAt": 662,
-    "legibleS": 5.133333333333334,
-    "settledS": 4.7,
+    "inAt": 386,
+    "outAt": 530,
+    "legibleS": 4.633333333333334,
+    "settledS": 4.333333333333333,
     "guidelineS": 2.6
    },
    {
     "key": "tested",
     "text": "Tested before it goes live.",
     "words": 5,
-    "inAt": 672,
-    "outAt": 842,
-    "legibleS": 5.8,
-    "settledS": 5.366666666666666,
+    "inAt": 547,
+    "outAt": 706,
+    "legibleS": 5.266666666666667,
+    "settledS": 4.966666666666667,
     "guidelineS": 2
    },
    {
     "key": "live",
     "text": "Your own AI. Live.",
     "words": 4,
-    "inAt": 890,
-    "outAt": 1046,
-    "legibleS": 5.333333333333333,
-    "settledS": 4.9,
+    "inAt": 758,
+    "outAt": 856,
+    "legibleS": 3.3,
+    "settledS": 3,
     "guidelineS": 1.7
    },
    {
     "key": "change",
     "text": "Change it the same way.",
     "words": 5,
-    "inAt": 1054,
-    "outAt": 1110,
-    "legibleS": 2,
-    "settledS": 1.5666666666666667,
+    "inAt": 922,
+    "outAt": 1008,
+    "legibleS": 2.8333333333333335,
+    "settledS": 2.533333333333333,
     "guidelineS": 2
    }
   ],
   "endCard": {
-   "introS": 4.233333333333333,
-   "wordS": 3.7333333333333334,
-   "taglineS": 3.566666666666667,
-   "markFromRevealS": 5.233333333333333,
-   "lastFrame": 1304
+   "introSettled": 1065,
+   "introS": 5,
+   "wordSettled": 1084,
+   "wordS": 4.366666666666666,
+   "taglineSettled": 1110,
+   "taglineS": 3.5,
+   "markIn": 1050,
+   "markS": 5.5,
+   "lastFrame": 1214
+  }
+ },
+ "hit_check": {
+  "hits": {
+   "send (hit 1)": {
+    "cue_frame": 150,
+    "onset_frame": 150.27,
+    "offset_ms": 9.1
+   },
+   "Go live (hit 2)": {
+    "cue_frame": 750,
+    "onset_frame": 750.28,
+    "offset_ms": 9.4
+   },
+   "icon lands (hit 3)": {
+    "cue_frame": 1050,
+    "onset_frame": 1050.31,
+    "offset_ms": 10.4
+   }
+  },
+  "gap_before_hit_3": {
+   "frames": [
+    1047,
+    1050
+   ],
+   "master_rms_dbfs": -75.8,
+   "master_peak_dbfs": -58.5,
+   "mix_wav_peak_dbfs": -62.4
   }
  },
  "flashes": {
-  "frames": 1305,
+  "frames": 1215,
   "windows": 120,
   "max_flashes_in_1s": 1,
   "largest_transitions": [
    {
+    "swing": 0.844,
+    "from_frame": 1020,
+    "to_frame": 1072
+   },
+   {
     "swing": 0.843,
-    "from_frame": 991,
-    "to_frame": 1192
+    "from_frame": 1034,
+    "to_frame": 1073
    },
    {
-    "swing": 0.841,
-    "from_frame": 1141,
-    "to_frame": 1232
-   },
-   {
-    "swing": 0.84,
-    "from_frame": 1157,
-    "to_frame": 1233
+    "swing": 0.842,
+    "from_frame": 1034,
+    "to_frame": 1073
    }
   ],
-  "max_saturated_red_fraction": 0.0
+  "max_saturated_red_fraction": 0.00012
  },
  "loop": {
   "frames": 240,
-  "seam_last_to_first": 1.624,
-  "inner_median": 1.615,
-  "inner_max": 2.131
+  "seam_last_to_first": 1.641,
+  "inner_median": 1.546,
+  "inner_max": 1.921
  },
  "copy": {
   "strings_checked": 138,
   "banned_word_hits": [],
   "exclamation_marks": []
  },
+ "grain": {
+  "light field": {
+   "frames": [
+    400,
+    401
+   ],
+   "box": [
+    100,
+    200,
+    400,
+    330
+   ],
+   "std_levels": 2.17
+  },
+  "end card": {
+   "frames": [
+    1180,
+    1181
+   ],
+   "box": [
+    100,
+    800,
+    400,
+    1000
+   ],
+   "std_levels": 1.99
+  }
+ },
  "decode_check_field_rgb": [
-  243,
+  241,
   236,
-  231
+  233
  ],
  "contrast": [
   {
    "pair": "Hook on the field",
-   "frame": 100,
+   "frame": 20,
    "size": "96 px",
    "text": "#0C0A09",
    "background_rgb": [
-    242,
-    229,
-    222
+    240,
+    226,
+    219
    ],
-   "ratio": 16.03
+   "ratio": 15.62
+  },
+  {
+   "pair": "Typed sentence on clear glass",
+   "frame": 130,
+   "size": "36 px at 1.14x",
+   "text": "#0C0A09",
+   "background_rgb": [
+    243,
+    233,
+    229
+   ],
+   "ratio": 16.56
+  },
+  {
+   "pair": "Plan detail on glass",
+   "frame": 190,
+   "size": "26 px",
+   "text": "#4E4E4E",
+   "background_rgb": [
+    242,
+    233,
+    230
+   ],
+   "ratio": 6.96
   },
   {
    "pair": "Statement on the field",
@@ -1041,27 +1220,75 @@
    "size": "80 px",
    "text": "#0C0A09",
    "background_rgb": [
-    245,
-    234,
-    223
+    243,
+    233,
+    224
    ],
-   "ratio": 16.67
+   "ratio": 16.5
   },
   {
    "pair": "Agent name on glass",
-   "frame": 480,
+   "frame": 375,
    "size": "32 px",
    "text": "#0C0A09",
    "background_rgb": [
-    246,
-    225,
-    211
+    244,
+    227,
+    217
    ],
-   "ratio": 15.64
+   "ratio": 15.84
+  },
+  {
+   "pair": "Row label on the field",
+   "frame": 375,
+   "size": "26 px",
+   "text": "#4E4E4E",
+   "background_rgb": [
+    241,
+    236,
+    233
+   ],
+   "ratio": 7.1
+  },
+  {
+   "pair": "File chip on paper",
+   "frame": 375,
+   "size": "25 px mono",
+   "text": "#0C0A09",
+   "background_rgb": [
+    252,
+    252,
+    252
+   ],
+   "ratio": 19.26
+  },
+  {
+   "pair": "Slab name on glass",
+   "frame": 375,
+   "size": "26 px",
+   "text": "#0C0A09",
+   "background_rgb": [
+    242,
+    235,
+    233
+   ],
+   "ratio": 16.78
+  },
+  {
+   "pair": "Code on paper",
+   "frame": 415,
+   "size": "25 px mono",
+   "text": "#0C0A09",
+   "background_rgb": [
+    252,
+    252,
+    252
+   ],
+   "ratio": 19.26
   },
   {
    "pair": "Tests panel row",
-   "frame": 790,
+   "frame": 690,
    "size": "27 px",
    "text": "#0C0A09",
    "background_rgb": [
@@ -1073,7 +1300,7 @@
   },
   {
    "pair": "Test answer label",
-   "frame": 790,
+   "frame": 690,
    "size": "22 px",
    "text": "#4E4E4E",
    "background_rgb": [
@@ -1084,8 +1311,44 @@
    "ratio": 8.11
   },
   {
+   "pair": "40/40 on paper",
+   "frame": 690,
+   "size": "88 px",
+   "text": "#55021A",
+   "background_rgb": [
+    251,
+    250,
+    251
+   ],
+   "ratio": 14.31
+  },
+  {
+   "pair": "Preview/Demo tags",
+   "frame": 690,
+   "size": "22 px",
+   "text": "#4E4E4E",
+   "background_rgb": [
+    242,
+    236,
+    235
+   ],
+   "ratio": 7.12
+  },
+  {
+   "pair": "Go live on maroon glass",
+   "frame": 740,
+   "size": "36 px",
+   "text": "#FCF8EF",
+   "background_rgb": [
+    95,
+    17,
+    40
+   ],
+   "ratio": 12.4
+  },
+  {
    "pair": "Chat on paper",
-   "frame": 960,
+   "frame": 840,
    "size": "28-36 px",
    "text": "#0C0A09",
    "background_rgb": [
@@ -1096,52 +1359,52 @@
    "ratio": 19.09
   },
   {
-   "pair": "Preview/Demo tags",
-   "frame": 600,
-   "size": "22 px",
-   "text": "#4E4E4E",
+   "pair": "Version chip on glass",
+   "frame": 950,
+   "size": "28 px",
+   "text": "#0C0A09",
    "background_rgb": [
-    243,
-    236,
-    234
+    242,
+    219,
+    218
    ],
-   "ratio": 7.13
-  },
-  {
-   "pair": "Go live on maroon glass",
-   "frame": 870,
-   "size": "36 px",
-   "text": "#FCF8EF",
-   "background_rgb": [
-    103,
-    26,
-    38
-   ],
-   "ratio": 11.31
+   "ratio": 14.98
   },
   {
    "pair": "Introducing on the end card",
-   "frame": 1290,
+   "frame": 1200,
    "size": "40 px",
    "text": "#FCF8EF at 82%",
    "background_rgb": [
-    103,
-    27,
-    40
+    105,
+    33,
+    54
    ],
-   "ratio": 8.0
+   "ratio": 7.62
+  },
+  {
+   "pair": "Name on the end card",
+   "frame": 1200,
+   "size": "168 px",
+   "text": "#FCF8EF",
+   "background_rgb": [
+    98,
+    22,
+    44
+   ],
+   "ratio": 11.86
   },
   {
    "pair": "Tagline on the end card",
-   "frame": 1290,
+   "frame": 1200,
    "size": "44 px",
    "text": "#FCF8EF at 92%",
    "background_rgb": [
-    86,
-    11,
-    24
+    83,
+    4,
+    26
    ],
-   "ratio": 11.62
+   "ratio": 12.04
   },
   {
    "pair": "Code punctuation and line numbers (muted on paper)",
@@ -1157,15 +1420,15 @@
   }
  ],
  "pause_frames": [
-  72,
-  293,
-  391,
-  751,
-  810,
-  888,
-  1009,
-  1085,
-  1165,
-  1224
+  67,
+  273,
+  364,
+  699,
+  754,
+  826,
+  939,
+  1010,
+  1084,
+  1139
  ]
 }

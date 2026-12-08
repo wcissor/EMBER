@@ -12,8 +12,8 @@
 #   out/diablo-intro-preview.mp4    a light copy (about 5 Mbps) for sharing in chat
 #   out/diablo-system-loop.mp4      the 8 s loop of the built system, silent, as rendered
 #
-# The masters are never re-encoded: the sound is added to the picture as it is. Every stream is tagged BT.709 (the
-# render tags only the matrix), and the masters are tagged level 4.1, whose bitrate limit covers the grain's ~32 Mbps.
+# The masters are never re-encoded: the sound is added to the picture as it is. Every stream is tagged BT.709 in the
+# bitstream too, and the masters are tagged level 4.1, whose 62.5 Mbps limit covers the grain's peak (qa/report.md).
 # Each file is written under a temporary name that still ends in .mp4 and renamed once ffmpeg exits cleanly.
 set -euo pipefail
 cd "$(dirname "$0")/.."

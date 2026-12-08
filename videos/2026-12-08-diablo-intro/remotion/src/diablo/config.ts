@@ -1,22 +1,24 @@
 // Every on-screen string, the demo system and the timeline (frames at 30 fps).
-// The score runs at 100 BPM, so one beat is 18 frames; the build lands on the beats.
+// The score runs at 120 BPM, so one beat is 15 frames and one bar 60. Frames 0–29 are a two-beat pickup: the bars
+// start on frame 30 (beats 2, 6, 10, … are downbeats). The build, the hits and the end card land on the beats.
 
 export const FPS = 30;
 export const W = 1920;
 export const H = 1080;
-export const BPM = 100;
-export const BEAT = 18;
-export const DURATION = 1305; // 43.5 s
+export const BPM = 120;
+export const BEAT = 15;
+export const DOWNBEAT = 30; // bar 1
+export const DURATION = 1215; // 40.5 s
 
 export const SHOTS = [
-  {id: 's1', name: 'Hook', from: 0, to: 72},
-  {id: 's2', name: 'Typing', from: 72, to: 216},
-  {id: 's3', name: 'Plan', from: 216, to: 306},
-  {id: 's4', name: 'Build', from: 306, to: 666},
-  {id: 's5', name: 'Proof', from: 666, to: 846},
-  {id: 's6', name: 'Live', from: 846, to: 990},
-  {id: 's7', name: 'Change', from: 990, to: 1116},
-  {id: 's8', name: 'End card', from: 1116, to: 1305},
+  {id: 's1', name: 'Hook', from: 0, to: 34},
+  {id: 's2', name: 'Typing', from: 34, to: 150},
+  {id: 's3', name: 'Plan', from: 150, to: 225},
+  {id: 's4', name: 'Build', from: 225, to: 540},
+  {id: 's5', name: 'Proof', from: 540, to: 716},
+  {id: 's6', name: 'Live', from: 716, to: 866},
+  {id: 's7', name: 'Change', from: 866, to: 1016},
+  {id: 's8', name: 'End card', from: 1016, to: 1215},
 ] as const;
 
 // ---- On-screen text, verbatim from the brief (section 4). Curly apostrophe for type.
@@ -113,7 +115,7 @@ export const CODE_DB = {
   lines: ['export const db = database({', '  name: "clinic",', '  backups: "daily",', '  logs: true,', '});'],
 };
 
-// ---- Timeline (frames). Beat n starts at n × 18.
+// ---- Timeline (frames). Beat n starts at n × 15; downbeats are beats 2, 6, 10, …
 const typeSchedule = (text: string, start: number) => {
   const out: number[] = [];
   let t = start;
@@ -123,84 +125,84 @@ const typeSchedule = (text: string, start: number) => {
   }
   return out;
 };
-const L1 = typeSchedule(TEXT.prompt[0], 80);
+const L1 = typeSchedule(TEXT.prompt[0], 34);
 const NEWLINE = L1[L1.length - 1] + 3;
 const L2 = typeSchedule(TEXT.prompt[1], NEWLINE + 3);
-const P2 = typeSchedule(TEXT.prompt2, 1010);
+const P2 = typeSchedule(TEXT.prompt2, 878);
 
 export const TL = {
   // shot 1: hook
   barIn: 0,
-  hookIn: -5, // already rising on frame 0, so the first frame shows the words
-  caretFrom: 10,
-  // shot 2: typing
+  hookIn: -2, // the first word is already rising on frame 0
+  caretFrom: 16,
+  // shot 2: typing (the camera pushes in on the bar)
   line1: L1,
   newline: NEWLINE,
   line2: L2,
   typedEnd: L2[L2.length - 1],
-  send: 198, // beat 11, whole-frame hit 1
-  hookOut: 196,
+  hookOut: 142,
+  send: 150, // beat 10, the downbeat of bar 3: whole-frame hit 1 (the camera snaps back as the bar lifts)
   // shot 3: plan
-  chip: 200, // the bar lifts into the sentence chip
-  buildsIn: 222,
-  planIn: 228,
-  planRows: [240, 251, 260, 267, 272], // intervals tighten 11 → 5 frames
-  planPulse: 275,
-  // shot 4: the build
-  unfold: 294,
-  buildsOut: 304,
-  layersIn: 310,
-  agents: [324, 342, 360], // beats 18, 19, 20
-  chain: 372,
-  tools: 396, // beat 22: chips together
-  toolLines: 406, // +10: lines together
-  chamber: 426,
-  files: [432, 438, 444], // beat 24, 6 frames apart
-  knowLines: 450,
-  slabs: [468, 472, 476, 480, 484], // beat 26, 4 frames apart
-  infraLines: 490,
-  rest: 498, // 0.5 s rest
-  layersOut: 506,
-  codeIn: 512,
-  flip1: 512,
-  flip2: 594,
+  chip: 151, // the bar lifts into the sentence chip
+  buildsIn: 154,
+  planIn: 163,
+  planRows: [171, 179, 186, 192, 197], // intervals tighten 8 → 5 frames
+  planPulse: 201,
+  buildsOut: 226,
+  // shot 4: the build (the camera pushes in, tilts down to the foundation, pulls out to the complete system)
+  unfold: 225, // beat 15
+  layersIn: 232,
+  agents: [240, 255, 270], // beats 16, 17, 18 (the third on the downbeat of bar 5)
+  chain: 277,
+  tools: [285, 288, 290, 292], // beat 19: a cascade, faster and faster
+  chamber: 300, // beat 20
+  files: [304, 308, 311],
+  layersOut: 314,
+  slabs: [330, 333, 335, 337, 339], // beat 22, the downbeat of bar 6
+  infraLines: 341,
+  rest: 370, // the camera has pulled out: 0.5 s on the complete system
+  codeIn: 386,
+  flip1: 390, // beat 26, the downbeat of bar 7
+  flip2: 465, // beat 31
+  codeOut: 530,
   // shot 5: proof
-  codeOut: 662,
-  camLeft: 664,
-  testedIn: 672,
-  testsIn: 680,
-  sweep: 700,
-  replay: 712,
-  landed: 800,
+  camLeft: 540, // beat 36: the system moves left
+  testedIn: 547,
+  testsIn: 553,
+  sweep: 563,
+  replay: 585, // beat 39
+  landed: 660, // beat 44: 40/40
+  testedOut: 706,
+  testsOut: 706, // with the statement, so the panel has gone before Go live comes
   // shot 6: live
-  testedOut: 842,
-  testsOut: 846,
-  liveIn: 890,
-  goLiveIn: 852,
-  tap: 882, // beat 49, whole-frame hit 2
-  lights: 886,
-  chatIn: 906,
-  msgUser: 920,
-  dots: 930,
-  msgAgent: 948,
+  goLiveIn: 716,
+  tap: 750, // beat 50, the downbeat of bar 13: whole-frame hit 2
+  lights: 754,
+  liveIn: 758,
+  chatIn: 770,
+  msgUser: 786,
+  dots: 795,
+  msgAgent: 810, // beat 54, a downbeat
+  liveOut: 856,
+  chatOut: 862,
   // shot 7: change
-  chatOut: 990,
-  liveOut: 1046,
-  bar2In: 996,
+  bar2In: 866,
   prompt2: P2,
-  send2: 1044,
-  ripple: 1046,
-  changeIn: 1054, // as the Live statement finishes leaving (liveOut + D.exit): readable for 2.0 s
-  version: 1066,
-  // shot 8: end card
-  changeOut: 1110,
-  gather: 1114,
-  blob: 1144,
-  reveal: 1148, // whole-frame hit 3: the logo forms
-  markIn: 1156,
-  introIn: 1168,
-  wordIn: 1174,
-  taglineIn: 1188,
+  send2: 915, // beat 61
+  ripple: 917,
+  changeIn: 922,
+  version: 930,
+  push: 960, // beat 64: the camera starts towards the Live pill, slowly, then faster and faster
+  changeOut: 1008,
+  tagsOut: 1016,
+  liveLabelOut: 1030,
+  // shot 8: the dive and the end card
+  hit: 1050, // beat 70, the downbeat of bar 18: whole-frame hit 3, the pill fills the frame and becomes the field
+  markIn: 1050, // the icon flies in and brakes
+  introIn: 1059,
+  slide: 1066, // the icon moves left, the name rises beside it letter by letter
+  wordIn: 1068,
+  taglineIn: 1088,
 };
 
 // Cue frames derived from the timeline, shared by the picture and the sound (remotion/scripts/cues.mjs exports them).

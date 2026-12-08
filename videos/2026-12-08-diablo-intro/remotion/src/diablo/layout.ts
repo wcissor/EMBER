@@ -9,11 +9,12 @@ export const CX = 960;
 export const STATEMENT_TOP = 60;
 export const HOOK_TOP = 380;
 
-// Lab grid: 1 px lines at 3 % ink, 48 px apart; the frame centre sits on a crossing.
-export const GRID = {step: 48, ox: 0, oy: 12, alpha: 0.03};
+// Lab grid: 1 px lines at 3 % ink, 48 px apart; the frame centre sits on a crossing. The grid is the floor the
+// camera moves over, so it extends `pad` px past the frame on every side (enough for the widest shot, at 70 %).
+export const GRID = {step: 48, ox: 0, oy: 12, alpha: 0.03, pad: 1440};
 
 // ---- Prompt bar (shots 1–2) and the sentence chip it becomes (shot 3 on).
-export const BAR = {x: 328, y: 548, w: 1264, h1: 96, h2: 142, r: 48, padL: 88, padT: 25, lh: 46, size: 36, send: 56};
+export const BAR = {x: 328, y: 548, w: 1264, h1: 96, h2: 142, r: 48, padL: 40, padT: 25, lh: 46, size: 36, send: 56};
 export const CHIP = {x: 516, y: 196, w: 961, h: 112, r: 28, padL: 32, padT: 16, lh: 40, size: 30};
 // The three phrases on the sentence's second line, at 30 px: [start, end] from the line's left edge.
 export const PHRASE_SPANS = [
@@ -78,8 +79,9 @@ export const PLAN: Box & {rowY: number; rowH: number; titleX: number; detailX: n
   x: 470, y: 352, w: 980, h: 446, rowY: 104, rowH: 64, titleX: 80, detailX: 300,
 };
 
-// ---- Camera for shots 5–7: the system moves to the left, the right side holds tests, Go live, chat, the bar.
-export const CAM_LEFT = {s: 0.7, tx: 20, ty: 202};
+// ---- Camera for shots 5–7: the system moves to the left (70 %, its left edge at x 20 and top at y 202), the right
+// side holds tests, Go live, chat, the bar. As a camera: zoom 0.7 centred on this point of the system.
+export const CAM_LEFT = {z: 0.7, x: (960 - 20) / 0.7, y: (540 - 202) / 0.7};
 export const RIGHT = {x: 1150, w: 674, cx: 1487};
 export const TESTS_PANEL: Box = {x: 1150, y: 236, w: 670, h: 730};
 export const GO_LIVE: Box = {x: 1487 - 160, y: 548, w: 320, h: 104};
@@ -91,8 +93,19 @@ export const VERSION: Box = {x: 1487 - 245, y: 568, w: 490, h: 64};
 // ---- Corner truth labels (bottom right, inside title-safe).
 export const TAGS = {right: 1824, y: 984, h: 40};
 
-// ---- End card: the system gathers to the mark's place; a stacked lockup centred on the frame.
-export const GATHER = {x: 960, y: 360};
-export const END = {tile: 200, tileR: 45, wordSize: 168, introY: 498, wordY: 546, taglineY: 754};
+// ---- End card: the camera dives into the Live pill, whose maroon becomes the field. The icon lands in the centre,
+// then moves left as the name rises beside it: a horizontal lockup centred on the frame, "Introducing" above it,
+// the tagline below. "Diablo" at 168 px Inter Display Medium, tracking −3.5 %, is 441 px wide (measured).
+const LOCKUP = {tile: 164, gap: 50, wordW: 441};
+export const END = {
+  ...LOCKUP,
+  tileR: 37, // 22.5 %, the icon's own corner
+  wordSize: 168,
+  left: 960 - (LOCKUP.tile + LOCKUP.gap + LOCKUP.wordW) / 2,
+  cy: 530, // the lockup's centre line: the icon's centre and the middle of the name's glyphs
+  introTop: 350, // "Introducing", 40 px
+  taglineTop: 668, // the tagline, 44 px
+};
+export const PILL_CENTRE = {x: 1487, y: 282}; // LIVE_PILL's centre: where the camera dives
 
 export const AGENT_IDS = AGENTS.map((a) => a.id);

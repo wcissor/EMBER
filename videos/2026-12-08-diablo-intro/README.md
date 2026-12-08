@@ -1,6 +1,6 @@
 # Introducing Diablo
 
-The 43.5 s film that opens Diablo's pitch deck: one sentence is typed, and an AI system builds itself on screen. It is 1920×1080 at 30 fps, English and text-led, with music and interface sound.
+The 40.5 s film that opens Diablo's pitch deck: one sentence is typed, and an AI system builds itself on screen, on the beat, while the camera follows the build; then the camera dives into the Live pill and its maroon becomes the end card. It is 1920×1080 at 30 fps with motion blur, English and text-led, with music and interface sound.
 
 | Folder | What is in it |
 |---|---|
@@ -9,23 +9,32 @@ The 43.5 s film that opens Diablo's pitch deck: one sentence is typed, and an AI
 | `scripts/assemble.sh` | Joins the shots, adds the sound and makes the deliverables in `out/` (not in git). |
 | `scripts/qa.py` | Measures the finished files and writes `qa/measurements.md`. |
 | `qa/report.md` | The QA report: what was measured, and what still needs eyes and ears. |
-| `reference/style.md` | The design system (colour, type, glass, grain, motion, layout, logo, sound). `tokens.json` holds the same values. |
+| `reference/style.md` | The design system (colour, type, glass, grain, motion, layout, logo, sound). `tokens.json` holds the same values, written from the code by `remotion/scripts/tokens.mjs`. |
 | `licenses/` | What the film is made of and under what terms (fonts under the OFL; everything else made in code). |
 
 ## Rebuild
 
-You need Node 18+, Python 3 with NumPy, SciPy and Pillow, and FFmpeg with libx264. Run these from this folder:
+You need Node 18+, Python 3 with NumPy, SciPy, Pillow and OpenCV (`opencv-python`), and FFmpeg with libx264 and the `zscale` filter (the shots are encoded by the system ffmpeg, not Remotion's own). Run these from this folder:
 
 ```bash
 (cd remotion && npm install)
-(cd remotion && node scripts/render.mjs)                              # the eight shots, the loop and the poster (about 10 min on 4 cores)
+(cd remotion && node scripts/render.mjs)                              # the eight shots, the loop and the poster (about 25 min on 4 cores)
 (cd remotion && node scripts/cues.mjs && node scripts/qa-timing.mjs)  # cue frames for the sound, timing for the QA
-python3 scripts/audio/make_audio.py                                   # mix.wav and nomusic.wav (about 30 s)
+python3 scripts/audio/make_audio.py                                   # mix.wav and nomusic.wav (about a minute; not while a render runs)
 bash scripts/assemble.sh                                              # out/*.mp4
 python3 scripts/qa.py                                                 # qa/measurements.md and the QA images
 ```
 
-To change one shot, run `node scripts/render.mjs s4` (for example), then `bash scripts/assemble.sh`. Re-run the sound only if the timeline changed.
+To change one shot, run `node scripts/render.mjs s4` (for example), then `bash scripts/assemble.sh`. Re-run the sound only if the timeline changed. `--nomb` renders without motion blur (about five times faster, for checks); `--resume` carries on an interrupted render from the frames it left in `build/frames`.
+
+**Motion blur.** Each frame averages as many instants as its speed needs (1 when nothing moves, up to 64 in the dive), so that fast moves smear instead of stepping. The schedule is `remotion/src/diablo/shutter.ts`; `render.mjs` renders the instants and `remotion/scripts/mix-frames.py` averages them. If you change any motion, measure it again before the final render:
+
+```bash
+(cd remotion && node scripts/render.mjs --nomb && node scripts/screen-speed.mjs)  # a quick render to measure; the cameras and text from the code
+python3 scripts/motion_blur.py                                                  # optical flow plus code speeds → shutter.ts
+```
+
+Chrome's memory grows with every frame it renders, so `render.mjs` renders in chunks, each in a fresh browser, and starts a new browser early whenever free memory falls under 5 GB (`MIN_FREE_GB`). Rendering and the sound script each need several GB: run them one after the other.
 
 ## Deliverables (`out/`)
 

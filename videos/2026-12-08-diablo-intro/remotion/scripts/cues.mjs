@@ -24,6 +24,7 @@ const cues = {
   fps: m.FPS,
   bpm: m.BPM,
   beat: m.BEAT,
+  downbeat: m.DOWNBEAT,
   duration: m.DURATION,
   shots: m.SHOTS,
   tl: m.TL,
@@ -31,7 +32,8 @@ const cues = {
   tests: Array.from({length: m.TEST_COUNT}, (_, i) => m.testFrame(i)),
   testRows: m.TESTS.map((_, r) => m.testFrame(r * 5)),
   lights: Array.from({length: m.AGENTS.length + m.SLABS.length}, (_, n) => m.lightAt(n)),
-  // Screen x (px, camera at rest) of what makes each sound; shots 5–7 move the system with CAM_LEFT.
+  // Screen x (px, camera at rest) of what makes each sound; shots 5–7 move the system with CAM_LEFT
+  // (screen = (world − (x, y)) · z + (960, 540)).
   layout: {
     typeX: m.BAR.x + m.BAR.padL, // where the typed text starts, in the prompt bar and in the second bar
     type2X: m.BAR2.x + m.BAR.padL,

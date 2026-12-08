@@ -1,21 +1,23 @@
-// Motion tokens and helpers. Everything is computed from the frame number.
+// Motion tokens and helpers. Everything is computed from the frame number (fractional frames are fine: the
+// motion-blur render samples 1 to 64 instants inside each frame, as many as its speed needs: shutter.ts).
 import {Easing, interpolate} from 'remotion';
 
 export const EASE = {
-  enter: Easing.bezier(0.22, 1, 0.36, 1), // entrances, 0.5–0.7 s
-  camera: Easing.bezier(0.65, 0, 0.35, 1), // camera and layout moves, 0.8–1.2 s
-  exit: Easing.bezier(0.4, 0, 1, 1), // exits, 0.2–0.3 s
+  enter: Easing.bezier(0.16, 1, 0.3, 1), // entrances: fast start, long soft landing (0.3–0.45 s)
+  camera: Easing.bezier(0.65, 0, 0.35, 1), // camera and layout moves
+  snap: Easing.bezier(0.05, 0.75, 0.1, 1), // a snap: most of the move in the first frames
+  exit: Easing.bezier(0.7, 0, 0.84, 0), // exits: slow start, gone fast (0.25 s)
   linear: (t: number) => t,
 };
 
 export const D = {
-  enter: 16, // 0.53 s
-  text: 18, // statements rise 14 px over 0.6 s
-  textStagger: 2.4, // 0.08 s between lines
+  enter: 12, // 0.4 s
+  text: 12, // each word rises out of its line in 0.4 s
+  textStagger: 2, // frames between words
+  exitStagger: 1.5,
   exit: 8, // 0.27 s
-  camera: 30, // 1 s
-  draw: 16, // a connection draws in 16 frames, ease-out
-  lead: 8, // lines lead their nodes by 8 frames
+  draw: 9, // a connection draws in 9 frames
+  lead: 6, // a line leads its piece by 6 frames
 };
 
 export const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
@@ -38,6 +40,12 @@ export const inOut = (f: number, a: number, din: number, b: number, dout: number
 
 /** Smooth periodic drift; `period` in frames, so a loop of that length is seamless. */
 export const wave = (f: number, period: number, phase = 0) => Math.sin(((f / period) + phase) * Math.PI * 2);
+
+/** A short bump 0 → 1 → 0 over `len` frames from `t` (sine). */
+export const bump = (f: number, t: number, len: number) => {
+  const x = f - t;
+  return x < 0 || x > len ? 0 : Math.sin((x / len) * Math.PI);
+};
 
 /** Deterministic hash noise in [0, 1). */
 export const hash = (n: number) => {

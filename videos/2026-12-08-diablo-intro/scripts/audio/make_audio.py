@@ -3,12 +3,17 @@
 
 Reads the film's cues (build/cues.json, written by remotion/scripts/cues.mjs from the same config the picture
 reads) and writes, at 48 kHz:
-  build/audio/music.wav    the score: 100 BPM, F major, one chord a bar (Fmaj9, Dm9, Bbmaj9, C9sus4)
+  build/audio/music.wav    the score: 120 BPM house in F major, one chord a bar (Fmaj9, Dm9, Bbmaj9, C9sus4, and a
+                           Gm9 - C9sus4 - Fmaj9 cadence into the end card); the drums drop in on the send
   build/audio/sfx.wav      the interface sound: dry, quiet, one designed sound per reveal
   build/audio/mix.wav      the master: -14 LUFS integrated, true peak at most -1 dBTP
   build/audio/nomusic.wav  the sound effects alone at the master's gain, so music laid under them sits the same
   build/audio/report.json  loudness, true peak, limiter work and each cue's level against the music
 Music and nomusic stems are written at the master's gain, so music.wav + nomusic.wav is the mix before limiting.
+
+The three whole-frame hits each get their own way in: the send drops the beat in after one empty beat and a
+reversed cymbal; the Go live tap after a two-beat snare roll; the end card after a six-beat build (roll, riser, the
+pad's filter opening) that cuts to a tenth of a second of silence while the camera dives into the Live pill.
 
 Usage (from the project folder): python3 scripts/audio/make_audio.py
 Every random choice is seeded, so a run always gives the same sound.
@@ -31,10 +36,12 @@ with open(os.path.join(PROJECT, 'build', 'cues.json')) as fh:
 FPS = CUES['fps']
 TL = CUES['tl']
 LAY = CUES['layout']
-BEAT = CUES['beat']  # 18 frames = 0.6 s at 100 BPM
-BAR = 4 * BEAT  # 72 frames = 2.4 s
-END = CUES['duration']  # 1305 frames
-N = END * SR // FPS  # 2,088,000 samples
+BEAT = CUES['beat']  # 15 frames = 0.5 s at 120 BPM
+BAR = 4 * BEAT  # 60 frames = 2 s
+DOWN = CUES['downbeat']  # bar 1 starts on frame 30; the first second is a pickup
+S16 = BEAT / 4  # a sixteenth: 3.75 frames
+END = CUES['duration']  # 1215 frames
+N = END * SR // FPS  # 1,944,000 samples
 TAIL = 4 * SR  # room for tails past the end; the final fade trims them
 
 TARGET_LUFS = -14.0
@@ -71,7 +78,7 @@ def pan_x(x, width=0.5):
 def cam_x(x):
     """Screen x of a point of the system once the camera has moved left (shots 5-7)."""
     c = LAY['camLeft']
-    return c['tx'] + c['s'] * x
+    return (x - c['x']) * c['z'] + 960.0
 
 
 def stereo(y, pan=0.0):
@@ -193,7 +200,7 @@ def pad_chord(notes, dur, rng, attack=0.9, release=1.6, cutoff=2300.0):
             ph = 2 * np.pi * f * np.cumsum(vib) / SR + 2 * np.pi * rng.random()
             y = np.zeros(n)
             k = 1
-            while k <= 20 and k * f < 7000:
+            while k <= 20 and k * f < 9000:
                 y += np.sin(k * ph) / k ** 1.65
                 k += 1
             out += stereo(y, pan)
@@ -218,38 +225,103 @@ def keys(m, vel, rng, length=1.8):
     return fade(y * vel, a=0.003, r=0.08)
 
 
-def bass_note(m, dur, vel):
-    """Round bass: a sine with a little second and third harmonic, so it is heard on laptop speakers too."""
+def bass_note(m, dur, vel, decay=2.4):
+    """Round bass: a sine with its second, third and fourth harmonics, so it is heard on laptop speakers too."""
     f0 = hz(m)
-    n = int((dur + 0.15) * SR)
+    n = int((dur + 0.06) * SR)
     t = taxis(n)
-    y = np.sin(2 * np.pi * f0 * t) + 0.24 * np.sin(4 * np.pi * f0 * t + 0.4) + 0.08 * np.sin(6 * np.pi * f0 * t + 1.1)
-    y = np.tanh(1.25 * y) / np.tanh(1.25)
-    e = np.exp(-t / 2.4)
-    na, ns = int(0.012 * SR), int(dur * SR)
+    y = (np.sin(2 * np.pi * f0 * t) + 0.3 * np.sin(4 * np.pi * f0 * t + 0.4) + 0.12 * np.sin(6 * np.pi * f0 * t + 1.1)
+         + 0.05 * np.sin(8 * np.pi * f0 * t + 2.0))
+    y = np.tanh(1.35 * y) / np.tanh(1.35)
+    e = np.exp(-t / decay)
+    na, ns = int(0.004 * SR), int(dur * SR)
     e[:na] *= np.linspace(0, 1, na)
     e[ns:] *= np.linspace(1, 0, n - ns) ** 2
     return y * e * vel
 
 
-def kick(vel, rng):
-    """Soft felt kick: a short pitch drop, no click to speak of."""
-    n = int(0.5 * SR)
+def kick_drum(rng):
+    """House kick: a sine that drops from about 260 Hz to 47 Hz, a little saturation, a short bright click."""
+    n = int(0.42 * SR)
     t = taxis(n)
-    f = 44 + 70 * np.exp(-t / 0.03)
-    y = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t / 0.17)
+    f = 47 + 95 * np.exp(-t / 0.028) + 120 * np.exp(-t / 0.0035)
+    y = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t / 0.2)
+    y = np.tanh(1.8 * y) / np.tanh(1.8)
     nc = int(0.004 * SR)
-    y[:nc] += 0.05 * filt(rng.standard_normal(nc), 'highpass', 2500)
-    return fade(y * vel, a=0.001, r=0.05)
+    y[:nc] += 0.16 * filt(rng.standard_normal(nc), 'bandpass', [1800, 7000]) * np.linspace(1, 0, nc)
+    return fade(y, a=0.0003, r=0.03)
 
 
-def shaker(vel, rng):
-    n = int(0.12 * SR)
+def clap_drum(rng):
+    """Hand clap: three quick noise bursts and a fourth that rings a little, in the 1-3 kHz band."""
+    n = int(0.36 * SR)
     t = taxis(n)
-    e = np.exp(-t / 0.028)
-    na = int(0.006 * SR)
+    e = np.zeros(n)
+    for k, d in enumerate((0.0, 0.0105, 0.0215, 0.031)):
+        a = int(d * SR)
+        e[a:] += (0.85 if k < 3 else 1.0) * np.exp(-t[:n - a] / (0.0055 if k < 3 else 0.07))
+    w = rng.standard_normal(n) * e
+    y = filt(w, 'bandpass', [850, 3200]) + 0.25 * filt(w, 'bandpass', [3200, 9000])
+    return fade(peak1(y), a=0.0003, r=0.05)
+
+
+def snare_drum(rng, tune=1.0):
+    """Snare for the rolls: a short tuned body (a slight pitch drop) under bright noise."""
+    n = int(0.2 * SR)
+    t = taxis(n)
+    f = 190 * tune * (1 + 0.25 * np.exp(-t / 0.01))
+    body = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t / 0.045)
+    body += 0.45 * np.sin(2 * np.pi * 335 * tune * t) * np.exp(-t / 0.028)
+    nz = filt(rng.standard_normal(n), 'bandpass', [1800, 9500]) * np.exp(-t / 0.055)
+    return fade(peak1(0.55 * body + nz), a=0.0003, r=0.03)
+
+
+def bl_square(f, t, fmax=18000.0):
+    """Band-limited square (odd harmonics up to fmax), so the hats do not alias."""
+    y = np.zeros_like(t)
+    k = 1
+    while k * f < fmax:
+        y += np.sin(2 * np.pi * k * f * t) / k
+        k += 2
+    return y
+
+
+HAT_F = (205.3, 304.4, 369.6, 522.7, 540.0, 800.0)  # six detuned squares, as in the classic analogue hat circuit
+
+
+def hat(rng, open_=False):
+    """Hi-hat: the six squares through a high band, with a little noise; closed is a tick, open rings for 0.3 s."""
+    n = int((0.34 if open_ else 0.07) * SR)
+    t = taxis(n)
+    metal = sum(bl_square(f, t + rng.random() / f) for f in HAT_F)
+    y = filt(metal, 'bandpass', [7200, 15000]) + 0.35 * filt(rng.standard_normal(n), 'highpass', 9000)
+    e = np.exp(-t / (0.085 if open_ else 0.013))
+    na = int(0.0008 * SR)
     e[:na] *= np.linspace(0, 1, na)
-    return peak1(filt(rng.standard_normal(n), 'bandpass', [6000, 13000]) * e) * vel
+    return fade(peak1(y * e), a=0.0003, r=0.01)
+
+
+def shaker(rng):
+    n = int(0.1 * SR)
+    t = taxis(n)
+    e = np.exp(-t / 0.022)
+    na = int(0.007 * SR)
+    e[:na] *= np.linspace(0, 1, na)
+    return peak1(filt(rng.standard_normal(n), 'bandpass', [5000, 12000]) * e)
+
+
+def cymbal(rng, length=2.8):
+    """Soft crash: a cloud of high inharmonic partials over high noise, each partial with its own decay."""
+    n = int(length * SR)
+    t = taxis(n)
+    y = np.zeros(n)
+    for f in rng.uniform(2800, 12500, 70):
+        y += np.sin(2 * np.pi * f * t + 2 * np.pi * rng.random()) * np.exp(-t / rng.uniform(0.35, 1.3))
+    y = y / 12 + filt(rng.standard_normal(n), 'highpass', 4500) * np.exp(-t / 0.75)
+    y = filt(y, 'highpass', 2200)
+    na = int(0.002 * SR)
+    y[:na] *= np.linspace(0, 1, na)
+    return fade(peak1(y), a=0.0005, r=0.5)
 
 
 def bell(m, rng, tau=1.8, index=1.1, length=4.5):
@@ -262,6 +334,40 @@ def bell(m, rng, tau=1.8, index=1.1, length=4.5):
     y += 0.22 * np.sin(2 * np.pi * 2 * f0 * t + 1.0) * np.exp(-t / (tau * 0.45))
     y += 0.07 * np.sin(2 * np.pi * 3.01 * f0 * t) * np.exp(-t / (tau * 0.2))
     return fade(peak1(y), a=0.002, r=0.3)
+
+
+def tv_lowpass(x, points):
+    """Low-pass whose cutoff follows (frame, Hz) points, applied in the STFT domain (a gentle 12 dB/oct slope)."""
+    out = np.zeros_like(x)
+    for ch in range(x.shape[1]):
+        f, t, z = signal.stft(x[:, ch], SR, nperseg=2048, noverlap=1536)
+        fc = np.interp(t * FPS, [p[0] for p in points], [p[1] for p in points])
+        g = 1.0 / np.sqrt(1.0 + (f[:, None] / fc[None, :]) ** 4)
+        _, y = signal.istft(z * g, SR, nperseg=2048, noverlap=1536)
+        out[:, ch] = y[:len(x)]
+    return out
+
+
+def duck(kicks, depth, tau):
+    """Sidechain: the gain dips by `depth` on each kick and recovers with time constant `tau` (the pumping of house)."""
+    g = np.ones(N + TAIL)
+    n = int(tau * 7 * SR)
+    tt = taxis(n)
+    na = int(0.003 * SR)
+    for fr, d in kicks:
+        a = smp(fr)
+        env = d * depth * np.exp(-tt / tau)
+        env[:na] *= np.linspace(0, 1, na)
+        k = min(n, len(g) - a)
+        g[a:a + k] = np.minimum(g[a:a + k], 1.0 - env[:k])
+    return g
+
+
+def build_riser(dur, rng):
+    """Air rising through the dive: a noise band climbing from 220 Hz to 6 kHz, faster and faster."""
+    n = int(dur * SR)
+    y = moving_band(n, 220, 6000, rng, 1.0, curve=2.2) * np.linspace(0, 1, n) ** 2.4
+    return fade(peak1(y), a=0.05, r=0.008)
 
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -353,48 +459,27 @@ def press_click(rng):
 def send_hit(rng):
     """Whole-frame hit 1: the sentence leaves. A low whoomp with a breath of air, settling on F1 (the fifth of Bb)."""
     n = int(0.5 * SR)
-    return mix_down((1.0, thump(140, hz(29), 0.24, rng, length=0.9, air=0.25)),
+    return mix_down((1.0, thump(140, hz(29), 0.2, rng, length=0.8, air=0.25)),
                     (0.3, moving_band(n, 1600, 500, rng, 0.9) * arch(n, 0.06, 1.0, 2.2)))
 
 
 def tap_hit(rng):
     """Whole-frame hit 2: Go live. Warmer and longer than the send, on the same low F (the root of the chord here)."""
     n = int(0.6 * SR)
-    return mix_down((1.0, thump(120, hz(29), 0.3, rng, length=1.0, air=0.2)),
+    return mix_down((1.0, thump(120, hz(29), 0.26, rng, length=0.9, air=0.2)),
                     (0.25, moving_band(n, 1200, 420, rng, 0.9) * arch(n, 0.05, 1.0, 2.4)))
 
 
-def reveal_hit(rng):
-    """Whole-frame hit 3: the logo forms. A deep, round boom on F1 under the F chord (with its octave, for small
-    speakers) and a low bloom."""
+def logo_hit(rng):
+    """Whole-frame hit 3: the camera is inside the pill and the icon lands. A deep, round boom on F1 under the F chord
+    (with its octave, for small speakers) and a low bloom."""
     n = int(2.6 * SR)
     t = taxis(n)
     f = hz(29) + 52 * np.exp(-t / 0.09)
     y = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t / 0.9)
     y += 0.35 * np.sin(2 * np.pi * np.cumsum(2 * f) / SR) * np.exp(-t / 0.35)
     y += 0.18 * peak1(filt(rng.standard_normal(n), 'lowpass', 700)) * arch(n, 0.04, 1.0, 3.0)
-    return fade(peak1(y), a=0.003, r=0.4)
-
-
-def riser(dur, rng):
-    """The gather: air drawn in, rising, cut just before the logo forms."""
-    n = int(dur * SR)
-    y = moving_band(n, 260, 2600, rng, 1.0, curve=1.6) * np.linspace(0, 1, n) ** 2.6
-    return fade(peak1(y), a=0.05, r=0.012)
-
-
-# ---------------------------------------------------------------------------------------------------------------
-# The score: 100 BPM, F major, one chord a bar. Bar 1 starts on frame 0; bar 17 (Fmaj9) is the end card.
-
-PROG = ['F', 'Dm', 'Bb', 'C']
-PAD = {'F': [53, 60, 64, 67, 69], 'Dm': [50, 53, 60, 64, 69], 'Bb': [46, 53, 60, 62, 69], 'C': [48, 55, 58, 62, 65]}
-ARP = {'F': [65, 69, 72, 76, 79], 'Dm': [62, 65, 69, 72, 76], 'Bb': [58, 62, 65, 69, 72], 'C': [60, 65, 67, 70, 74]}
-ROOT = {'F': 41, 'Dm': 38, 'Bb': 34, 'C': 36}
-STEPS = [0, 2, 4, 2, 1, 3, 4, 3]  # chord-tone index per eighth
-ACCENT = [1.0, 0.5, 0.68, 0.92, 0.5, 0.68, 0.9, 0.58]  # a 3-3-2 lilt
-BASS = [(0.0, 1.4, 1.0), (1.5, 0.45, 0.62), (2.0, 1.9, 0.85)]  # (beat, length in beats, velocity)
-
-
+    return fade(peak1(y), a=0.002, r=0.4)
 
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -487,113 +572,237 @@ def clip(items):
 
 
 # ---------------------------------------------------------------------------------------------------------------
-# The arrangement
+# The score: 120 BPM house in F major, one chord a bar. Bar 1 starts on frame 30 (the first second is a pickup);
+# the send (bar 3), the Go live tap (bar 13) and the end card (bar 18) fall on downbeats.
 
+CHORD = {1: 'F', 2: 'Dm', 3: 'Bb', 4: 'C', 5: 'F', 6: 'Dm', 7: 'Bb', 8: 'C', 9: 'F', 10: 'Dm', 11: 'Bb', 12: 'C',
+         13: 'F', 14: 'Dm', 15: 'Bb', 16: 'Gm', 17: 'C', 18: 'F'}  # bars 16-18: ii - V - I into the end card
+PAD = {'F': [53, 60, 64, 67, 69], 'Dm': [50, 53, 60, 64, 69], 'Bb': [46, 53, 60, 62, 69], 'C': [48, 55, 58, 62, 65],
+       'Gm': [55, 58, 62, 65, 69]}
+ARP = {'F': [65, 69, 72, 76, 79], 'Dm': [62, 65, 69, 72, 76], 'Bb': [58, 62, 65, 69, 72], 'C': [60, 65, 67, 70, 74],
+       'Gm': [62, 65, 67, 70, 74]}
+ROOT = {'F': 41, 'Dm': 38, 'Bb': 34, 'C': 36, 'Gm': 31}  # the bass climbs G1 - C2 - F2 into the end card
+ARP8 = [0, 2, 4, 2, 1, 3, 4, 3]  # chord-tone index per eighth
+ACC8 = [1.0, 0.5, 0.68, 0.92, 0.5, 0.68, 0.9, 0.58]  # a 3-3-2 lilt
+ARP16 = [0, 2, 4, 2, 1, 3, 4, 3, 0, 2, 4, 3, 1, 4, 3, 2]
+ACC16 = [1.0, 0.42, 0.62, 0.45, 0.8, 0.42, 0.62, 0.45, 0.92, 0.42, 0.62, 0.45, 0.8, 0.42, 0.7, 0.5]
+BASS16 = [(2, 0, 1.7, 1.0), (6, 0, 1.7, 0.88), (10, 12, 1.5, 0.84), (14, 0, 1.4, 0.9), (15, 7, 0.7, 0.55)]  # offbeats
 
-def chord(bar):
-    return PROG[(bar - 1) % 4]
+SEND, TAP, PUSH, HIT = TL['send'], TL['tap'], TL['push'], TL['hit']
+TAP_ROLL = TAP - 2 * BEAT  # the two beats before the tap: a snare roll, no kick, no bass
+LAST = HIT - 2 * BEAT  # the last two beats of the dive: the roll and the riser alone
+CUT = HIT - 3  # a tenth of a second of silence before the end card
+TYPING2 = (TL['prompt2'][0] - 2, TL['send2'])  # the change is typed: the clap and the open hats rest
 
 
 def bar_at(bar):
-    return (bar - 1) * BAR
+    return DOWN + (bar - 1) * BAR
 
 
-def arp_vel(bar):
-    if bar == 4:
-        return 0.6  # enters softly after the send
-    if bar <= 6:
-        return 0.75
-    if bar <= 14:
-        return 0.9
-    return 0.68  # the change: thinner
+def bar_of(frame):
+    return int((frame - DOWN) // BAR) + 1
 
 
-# Balance where everything plays (bar 9), against the arpeggio; the end card and the swell against that bed.
-STEM_LU = {'pad': -5.0, 'bass': -3.0, 'drums': -7.0}
-END_LU = -3.0  # the end chord, against the build
-SWELL_LU = -6.0  # the reversed swell into the logo, at its loudest
-SENDS = {'pad': -9.0, 'arp': -8.0, 'bells': -4.0, 'end': -7.0}  # to the hall, dB
+def beat_frames(a, b, step=BEAT, offset=0.0):
+    """Frames on the grid (every `step` from the downbeat, plus `offset`) in [a, b)."""
+    k0 = int(np.ceil((a - DOWN - offset) / step - 1e-9))
+    out = []
+    k = k0
+    while DOWN + offset + k * step < b - 1e-9:
+        out.append(DOWN + offset + k * step)
+        k += 1
+    return out
+
+
+def in_any(fr, spans):
+    return any(a <= fr < b for a, b in spans)
+
+
+# Balance where everything plays (bar 9), against the kick; the moments around it are set against that groove.
+STEM_LU = {'kick': 0.0, 'bass': -1.5, 'clap': -7.5, 'hats': -10.5, 'pad': -6.0, 'arp': -8.5}
+PERC_LU = -13.0  # shaker and rim in bar 13, against the kick there
+KICK_LP_LU = -9.0  # the muffled kick under the typing (bars 1-2), against the kick in bar 9
+EVENT_LU = {'roll': -2.5, 'crash': -5.0, 'riser': -4.0, 'swell': -6.0}  # loudest 0.4 s, against the bar-9 groove
+END_LU = -3.0  # the end chord (bar 18), against the bar-9 groove
+SENDS = {'pad': -10.0, 'arp': -9.0, 'bells': -4.0, 'end': -7.0, 'clap': -14.0, 'roll': -12.0}  # to the reverbs, dB
 
 
 def score():
     rng = np.random.default_rng(1)
-    pad, arp, bass, drums, end, swell = (Bus(n) for n in ('pad', 'arp', 'bass', 'drums', 'end', 'swell'))
+    names = ('pad', 'arp', 'bass', 'kick', 'kicklp', 'clap', 'hats', 'perc', 'roll', 'crash', 'riser', 'swell', 'end')
+    B = {n: Bus(n) for n in names}
 
-    # Pad, bars 1-16: alone with the typing, swells into the send, sits under the build, gone before the gather.
-    for bar in range(1, 17):
-        pad.add(pad_chord(PAD[chord(bar)], BAR / FPS, rng, attack=0.35 if bar == 1 else 0.9), bar_at(bar))
-    pad.x *= automation([(0, -1), (150, -1), (196, 2), (208, 0), (216, -4), (1084, -4), (1104, -12), (1124, -60)])[:, None]
+    # ---- Drums. Bars 1-2: a muffled four-on-the-floor under the typing, then one empty beat before the send.
+    kick_s = kick_drum(rng)
+    kicks_lp = beat_frames(DOWN, SEND - BEAT)
+    for fr in kicks_lp:
+        B['kicklp'].add(kick_s, fr)
+    B['kicklp'].x = filt(B['kicklp'].x, 'lowpass', 260, order=4)
+    # From the send: the full kick on every beat, except the two beats before the tap and the last two of the dive.
+    kicks = [fr for fr in beat_frames(SEND, LAST) if not TAP_ROLL <= fr < TAP]
+    for fr in kicks:
+        B['kick'].add(kick_s, fr)
+    claps = [fr for fr in beat_frames(SEND, bar_at(17), offset=BEAT) if (fr - DOWN) % (2 * BEAT) == BEAT
+             and not TAP_ROLL <= fr < TAP and not TYPING2[0] <= fr < TYPING2[1]]
+    clap_s = [clap_drum(rng) for _ in range(2)]
+    for k, fr in enumerate(claps):
+        B['clap'].add(clap_s[k % 2], fr, db=-0.6 * (k % 2))
+    # A gentle saturator on the clap, as on a desk: its sharpest peaks come down about 2 dB and its loudness hardly
+    # moves, so the master limiter has less to do where the clap and the kick land together.
+    pk = np.abs(B['clap'].x).max()
+    B['clap'].x = np.tanh(B['clap'].x / pk) * pk
+    closed = [hat(rng) for _ in range(4)]
+    opened = [hat(rng, open_=True) for _ in range(3)]
+    for k, fr in enumerate(beat_frames(DOWN, SEND - BEAT, offset=BEAT / 2)):  # bars 1-2: quiet offbeat ticks
+        B['hats'].add(closed[k % 4], fr, db=-9 - 1.5 * (k % 2), pan=0.2)
+    for k, fr in enumerate(beat_frames(SEND, bar_at(17), offset=BEAT / 2)):  # the open hat on every offbeat
+        if not TAP_ROLL <= fr < TAP and not TYPING2[0] <= fr < TYPING2[1]:
+            B['hats'].add(opened[k % 3], fr, db=-2.5 - 0.8 * (k % 2), pan=0.12)
+    for k, fr in enumerate(beat_frames(TL['slabs'][0], LAST, step=S16)):  # 16ths from the infrastructure layer
+        step = int(round((fr - DOWN) / S16)) % 4
+        if step == 2 or TAP_ROLL <= fr < TAP:
+            continue
+        B['hats'].add(closed[k % 4], fr + 0.12 * (step == 1), db={0: -5.0, 1: -10.0, 3: -8.0}[step], pan=-0.15)
+    shk = [shaker(rng) for _ in range(2)]
+    for k, fr in enumerate(beat_frames(TL['replay'], TL['landed'], step=S16) + beat_frames(TAP, bar_at(15), step=S16)):
+        B['perc'].add(shk[k % 2], fr + 0.15 * (k % 2), db=-3.0 if k % 2 else 0.0, pan=0.3)
+    for fr in beat_frames(TAP, bar_at(15), step=BAR / 2, offset=3 * S16):  # a rim on the 'a' of beats 1 and 3
+        B['perc'].add(tock(hz(84), 0.018, rng, glide=0.0, glass=0.3, breath=0.6), fr, db=2.0, pan=-0.35)
 
-    # Arpeggio from bar 4 (after the send) to the change; quarter notes in the change; stops as the gather begins.
-    for bar in range(4, 17):
-        for step in range(8):
-            fr = bar_at(bar) + step * BEAT / 2
-            if fr > TL['changeOut'] - 4:
-                break
-            if bar >= 15 and step % 2:
-                continue
-            m = ARP[chord(bar)][STEPS[step]]
-            arp.add(keys(m, ACCENT[step] * arp_vel(bar), rng), fr, pan=0.18 if step % 2 else -0.18)
+    # Rolls: two beats into the tap (16ths, then 32nds); six beats into the end card (8ths, 16ths, 32nds), rising.
+    def roll(frames, tune0, tune1, label):
+        for k, fr in enumerate(frames):
+            u = k / max(1, len(frames) - 1)
+            s = snare_drum(rng, tune=tune0 + (tune1 - tune0) * u)
+            s = filt(s, 'highpass', 180 + 900 * u ** 2)
+            B['roll'].add(s, fr, db=-16 * (1 - u) ** 1.4, pan=0.0, label=label if k == 0 else None)
+    roll(beat_frames(TAP_ROLL, TAP_ROLL + BEAT, step=S16) + beat_frames(TAP_ROLL + BEAT, TAP - 1, step=S16 / 2),
+         1.0, 1.25, 'roll into the tap')
+    roll(beat_frames(PUSH, bar_at(17), step=BEAT / 2) + beat_frames(bar_at(17), LAST, step=S16)
+         + beat_frames(LAST, CUT, step=S16 / 2), 1.0, 1.6, 'roll into the end card')
 
-    # Bass from bar 5 (the plan unfolds into the system); one long note in bar 16 fades with the drop.
-    for bar in range(5, 16):
-        for beat, length, v in BASS:
-            bass.add(bass_note(ROOT[chord(bar)], length * BEAT / FPS, v), bar_at(bar) + beat * BEAT)
-    bass.add(bass_note(ROOT['C'], 1.5, 0.8), bar_at(16))
+    # Cymbals on the three hits; a reversed one draws the send in.
+    cym = [cymbal(rng), cymbal(rng)]
+    B['crash'].add(cym[0], SEND, db=-2.0, label='crash: send')
+    B['crash'].add(cym[1], TAP, db=-3.0, label='crash: tap')  # under the bells and the returning groove
+    B['crash'].add(cym[0], HIT, db=0.0, label='crash: end card')
+    rv = cym[1][:int(0.95 * SR)][::-1].copy()
+    rv = fade(rv * np.linspace(0.2, 1.0, len(rv)) ** 2, a=0.05, r=0.004)
+    B['crash'].add(rv, SEND - len(rv) * FPS / SR, db=-3.0, label='reversed cymbal into the send')
 
-    # Soft kick on 1 and 3 from the infrastructure layer (bar 7) through Live (bar 14); shaker from bar 8.
-    for bar in range(7, 15):
-        drums.add(kick(1.0, rng), bar_at(bar))
-        drums.add(kick(0.8, rng), bar_at(bar) + 2 * BEAT)
-    for bar in range(8, 15):
-        for step in range(8):
-            drums.add(shaker(0.7 if step % 2 else 0.35, rng), bar_at(bar) + step * BEAT / 2, db=-14, pan=0.25)
-
-    # End card: Fmaj9 blooms as the logo forms and holds to the end, with a low F under it that takes over from the boom.
-    hold = (END - TL['reveal']) / FPS
-    end.add(pad_chord(PAD['F'] + [72], hold, rng, attack=0.08, release=1.2, cutoff=3000), TL['reveal'])
-    low = bass_note(ROOT['F'], hold, 0.55)
-    nl = int(0.6 * SR)  # the boom (on the same F) carries the attack; the low F takes over as the boom fades
-    low[:nl] *= 0.5 - 0.5 * np.cos(np.linspace(0, np.pi, nl))
-    end.add(low, TL['reveal'])
-
-    # The gather: a short burst of the end chord, its reverb reversed, swells into the moment the logo forms.
+    # The dive: air rising, and the end chord's reverb reversed, both cut a tenth of a second before the hit.
+    B['riser'].add(build_riser((CUT - PUSH) / FPS, rng), PUSH, label='riser: the dive')
     burst = pad_chord(PAD['F'] + [72, 76], 0.06, rng, attack=0.005, release=0.08, cutoff=4200)
     wet = reverb(np.pad(burst, ((0, 3 * SR), (0, 0))), HALL)
-    rev = fade(wet[:smp(TL['reveal'] - TL['gather'])][::-1], a=0.25, r=0.015)
-    swell.add(rev / (np.abs(rev).max() + 1e-12), TL['gather'])
+    rev = fade(wet[:smp(CUT - LAST)][::-1], a=0.25, r=0.006)
+    B['swell'].add(rev / (np.abs(rev).max() + 1e-12), LAST, label='swell into the end card')
 
-    # Balance: measured in bar 9, against the arpeggio.
+    # ---- Bass: long soft notes under the typing, then offbeat eighths from the send; out for the tap's roll, a long
+    # C for the dive's first half, then nothing until the end card.
+    for bar in (1, 2):
+        B['bass'].add(bass_note(ROOT[CHORD[bar]], 1.9 if bar == 1 else 1.35, 0.42, decay=1.6), bar_at(bar))
+    for bar in range(3, 17):
+        for step, iv, length, v in BASS16:
+            fr = bar_at(bar) + step * S16
+            if TAP_ROLL <= fr < TAP:
+                continue
+            B['bass'].add(bass_note(ROOT[CHORD[bar]] + iv, length * S16 / FPS, v, decay=0.35), fr)
+    B['bass'].add(bass_note(ROOT['C'], 0.95, 0.9, decay=1.2), bar_at(17))
+
+    # ---- Pad: a chord a bar from frame 0 (the first one carries the pickup) to the dive.
+    for bar in range(1, 18):
+        start = 0 if bar == 1 else bar_at(bar)
+        dur = (bar_at(bar + 1) - start) / FPS if bar < 17 else (CUT - bar_at(17)) / FPS
+        B['pad'].add(pad_chord(PAD[CHORD[bar]], dur, rng, attack=0.35 if bar == 1 else (0.8 if bar == 2 else 0.12),
+                               release=1.2 if bar < 17 else 0.02, cutoff=9000), start)
+
+    # ---- Arpeggio: eighths from the unfold, sixteenths from the code flips, out for the tap's roll, eighths again for
+    # the change, gone for the dive's last two beats.
+    def arp_at(fr, step16):
+        bar = bar_of(fr)
+        if fr < TL['flip1'] or fr >= bar_at(15):
+            if step16 % 2:
+                return None
+            k = step16 // 2
+            return ARP[CHORD[bar]][ARP8[k]], ACC8[k], 1.6
+        return ARP[CHORD[bar]][ARP16[step16]], ACC16[step16], 0.9
+    for fr in beat_frames(TL['unfold'], LAST, step=S16):
+        if TAP_ROLL <= fr < TAP:
+            continue
+        step16 = int(round((fr - DOWN) / S16)) % 16
+        note = arp_at(fr, step16)
+        if note is None:
+            continue
+        m, acc, length = note
+        vel = acc * (0.62 if fr < TL['agents'][0] else 0.82 if fr < bar_at(15) else 0.7)
+        B['arp'].add(keys(m, vel, rng, length=length), fr + 0.1 * (step16 % 2), pan=0.18 if step16 % 4 >= 2 else -0.18)
+
+    # ---- The pumping: pad, bass and arpeggio dip on every kick (lightly under the muffled one).
+    kick_list = [(fr, 0.3) for fr in kicks_lp] + [(fr, 1.0) for fr in kicks]
+    B['pad'].x *= duck(kick_list, 0.5, 0.11)[:, None]
+    B['bass'].x *= duck([(fr, 1.0) for fr in kicks], 0.55, 0.07)[:, None]
+    B['arp'].x *= duck(kick_list, 0.25, 0.08)[:, None]
+    # The pad: dark under the typing, open from the send, opening right up through the dive.
+    B['pad'].x = tv_lowpass(B['pad'].x, [(0, 1200), (SEND - 2, 1500), (SEND + 1, 2800), (PUSH, 2800), (CUT, 8000), (END + 120, 8000)])
+    B['pad'].x *= automation([(0, -2), (SEND - 2, -2), (SEND, 0), (PUSH, 0), (CUT - 1, 2.5), (CUT, 2.5)])[:, None]
+    B['arp'].x *= automation([(0, 0), (TAP, 0), (TAP + 2, 1), (bar_at(15) - 1, 1), (bar_at(15), -2.5), (PUSH, -2.5), (LAST, 0)])[:, None]
+
+    # ---- End card: Fmaj9 (with C5 and E5) blooms on the hit and rings to the end, over a low F that takes over from
+    # the boom.
+    hold = (END - HIT) / FPS
+    B['end'].add(pad_chord(PAD['F'] + [72, 76], hold, rng, attack=0.03, release=1.2, cutoff=3400), HIT)
+    low = bass_note(ROOT['F'], hold, 0.55, decay=3.0)
+    nl = int(0.6 * SR)  # the boom (on the same F) carries the attack; the low F takes over as the boom fades
+    low[:nl] *= 0.5 - 0.5 * np.cos(np.linspace(0, np.pi, nl))
+    B['end'].add(low, HIT)
+
+    # ---- Balance: measured in bar 9 against the kick.
     a9, b9 = smp(bar_at(9)), smp(bar_at(10))
-    lv = {b.name: window_lufs(kpow(b.x), a9, b9) for b in (pad, arp, bass, drums)}
-    g = {'arp': 0.0, **{k: lv['arp'] + v - lv[k] for k, v in STEM_LU.items()}}
-    bed = sum(gain(g[b.name]) * b.x for b in (pad, arp, bass, drums))
-    build = window_lufs(kpow(bed), a9, b9)
-    g['end'] = build + END_LU - window_lufs(kpow(end.x), smp(bar_at(17)), smp(bar_at(18)))
-    g['swell'] = build + SWELL_LU - loudest(kpow(swell.x), len(swell.x), 0.4)[0]
-    bed = bed + gain(g['end']) * end.x + gain(g['swell']) * swell.x
+    lv = {k: window_lufs(kpow(B[k].x), a9, b9) for k in STEM_LU}
+    g = {k: lv['kick'] + v - lv[k] for k, v in STEM_LU.items()}
+    a13, b13 = smp(bar_at(13)), smp(bar_at(14))
+    g['perc'] = window_lufs(kpow(B['kick'].x), a13, b13) + PERC_LU - window_lufs(kpow(B['perc'].x), a13, b13)
+    g['kicklp'] = lv['kick'] + KICK_LP_LU - window_lufs(kpow(B['kicklp'].x), smp(bar_at(1)), smp(bar_at(3) - BEAT))
+    groove = sum(gain(g[k]) * B[k].x for k in STEM_LU)
+    level = window_lufs(kpow(groove), a9, b9)
+    for k, v in EVENT_LU.items():
+        g[k] = level + v - loudest(kpow(B[k].x), len(B[k].x), 0.4)[0]
+    g['end'] = level + END_LU - window_lufs(kpow(B['end'].x), smp(HIT), smp(HIT + BAR))
+
+    # The groove and everything before the end card stops a tenth of a second before the hit (reverbs included).
+    pre = ('pad', 'arp', 'bass', 'kick', 'kicklp', 'clap', 'hats', 'perc', 'roll', 'riser', 'swell')
+    gate = automation([(0, 0), (CUT - 0.6, 0), (CUT, -60), (HIT - 0.05, -60), (HIT, 0)])[:, None]
+    gate[smp(HIT):] = 0.0  # nothing of the groove rings on into the end card
+    bed_pre = sum(gain(g[k]) * B[k].x for k in pre)
+    sent_pre = (gain(g['pad'] + SENDS['pad']) * B['pad'].x + gain(g['arp'] + SENDS['arp']) * B['arp'].x)
+    room_pre = gain(g['clap'] + SENDS['clap']) * B['clap'].x + gain(g['roll'] + SENDS['roll']) * B['roll'].x
+    pre_mix = gate * (bed_pre + reverb(sent_pre, HALL) + reverb(room_pre, ROOM))
+    bed = pre_mix + gain(g['crash']) * B['crash'].x + gain(g['end']) * B['end'].x
 
     # Bells on the moments that matter, each a set number of LU over the bed at that moment. The end motif rises
-    # C-F-A as the logo forms, the mark lands and the name lands.
-    bells = Placer(bed, build)
+    # C - F - A: the icon lands, it moves aside for the name, the tagline; the name's letters sparkle in between.
+    bells = Placer(bed, level)
     bells.put(bell(81, rng), 0, -8, 0, 'bell: first frame (A5)', ref='global')  # the pad is only starting
-    bells.put(clip([(bell(84, rng), 0, 0, 0.2), (bell(89, rng), 2, -5, 0.25)]), TL['landed'], +2, label='bells: 40/40 (C6, F6)')
-    bells.put(clip([(bell(77, rng), 0, 0, 0.15), (bell(84, rng), 1, -5, 0.2)]), TL['tap'], +1, label='bells: Go live (F5, C6)')
-    bells.put(bell(72, rng, tau=2.4), TL['reveal'], +2, 0, 'bell: logo forms (C5)')
-    bells.put(bell(77, rng, tau=2.4), TL['markIn'], +1, 0, 'bell: mark (F5)')
-    bells.put(bell(81, rng, tau=2.6), TL['wordIn'], 0, 0, 'bell: Diablo (A5)')
+    bells.put(clip([(bell(84, rng), 0, 0, 0.2), (bell(89, rng), 2, -5, 0.25)]), TL['landed'], -0.5, label='bells: 40/40 (C6, F6)')
+    bells.put(clip([(bell(77, rng), 0, 0, 0.15), (bell(84, rng), 1, -5, 0.2)]), TAP, -2, label='bells: Go live (F5, C6)')
+    bells.put(bell(72, rng, tau=2.4), HIT, +1, 0, 'bell: the icon lands (C5)')
+    bells.put(bell(77, rng, tau=2.4), TL['slide'], 0, 0, 'bell: room for the name (F5)')
+    letters = [(bell(m, rng, tau=0.7, index=0.6, length=1.6), 2 * i, -1.5 * i, pan_x(860 + 80 * i))
+               for i, m in enumerate([81, 84, 88, 89, 91, 93])]
+    bells.put(clip(letters), TL['wordIn'], -7, label='sparkle: the name rises (A5 - A6)')
+    bells.put(bell(81, rng, tau=2.6), TL['taglineIn'], -1, 0, 'bell: the tagline (A5)')
 
-    # The hall, then the stems for the report.
-    sent = (gain(g['pad'] + SENDS['pad']) * pad.x + gain(SENDS['arp']) * arp.x + gain(SENDS['bells']) * bells.x
-            + gain(g['end'] + SENDS['end']) * end.x)
+    sent = (gain(SENDS['bells']) * bells.x + gain(g['end'] + SENDS['end']) * B['end'].x
+            + gain(g['crash'] - 12.0) * B['crash'].x)
     music = bed + bells.x + reverb(sent, HALL)
-    stems = {'pad': gain(g['pad']) * pad.x, 'arp': arp.x, 'bass': gain(g['bass']) * bass.x, 'drums': gain(g['drums']) * drums.x,
-             'bells': bells.x, 'end': gain(g['end']) * end.x}
+    stems = {k: gain(g[k]) * B[k].x for k in names}
+    stems['bells'] = bells.x
     return music, stems, bells.log, {k: round(float(v), 1) for k, v in g.items()}
 
 
 # ---------------------------------------------------------------------------------------------------------------
 # The interface sound, cue by cue: frames from the film's own timeline, levels against the music under each one.
+# Pieces land on the beat with the kick under them, so their sounds keep out of the kick's low end.
 
 
 def sound_effects(music):
@@ -611,54 +820,59 @@ def sound_effects(music):
             items.append((key_sound(ch, rng), max(0.0, fr - f0 + rng.uniform(-0.12, 0.12)), db, pan_x(x0 + 17 * (i % 62), 0.35)))
         return items
 
-    # Shot 2: the sentence is typed and sent.
+    def light(sig):
+        """Keep a sound that lands on a kick out of the kick's range."""
+        return filt(sig, 'highpass', 160)
+
+    # Shots 1-2: the sentence is typed and sent.
     keys1 = typing(TL['line1'], CUES['text']['prompt'][0], LAY['typeX'])
     keys1.append((key_sound('\n', rng), TL['newline'] - TL['line1'][0], 3, pan_x(LAY['typeX'] + 460, 0.35)))
     keys1 += [(s, f + TL['line2'][0] - TL['line1'][0], db, p) for s, f, db, p in typing(TL['line2'], CUES['text']['prompt'][1], LAY['typeX'])]
     fx.put(clip(keys1), TL['line1'][0], -1, label='typing: the sentence')
     fx.put(clip([(press_click(rng), 0, -9, pan_x(LAY['send'])), (send_hit(rng), 2, 0, pan_x(LAY['send'], 0.25))]),
-           TL['send'] - 2, +2, label='send: press and whoomp (hit 1)')
-    fx.put(whoosh(0.34, 500, 2200, rng, peak=0.35), TL['chip'] + 2, -8, 0.05, 'bar lifts into the chip')
+           TL['send'] - 2, -1, label='send: press and whoomp (hit 1)')
+    fx.put(whoosh(0.34, 500, 2200, rng, peak=0.35), TL['chip'] + 2, -9, 0.05, 'bar lifts into the chip')
 
     # Shot 3: the plan.
     fx.put(paper(rng, 0), TL['planIn'], -8, 0, 'plan card')
     for i, (fr, m) in enumerate(zip(TL['planRows'], [72, 74, 77, 79, 81])):
         fx.put(tock(hz(m), 0.045, rng, glide=0.0, glass=0.18, breath=0.2), fr, -7 - 0.5 * i, 0, f'plan row {i + 1}')
-    fx.put(whoosh(0.5, 320, 1300, rng, peak=0.45, width=1.0), TL['unfold'] - 2, -7, 0, 'plan unfolds')
+    fx.put(whoosh(0.5, 320, 1300, rng, peak=0.45, width=1.0), TL['unfold'] - 2, -8, 0, 'plan unfolds')
 
     # Shot 4: the build lands on the beats; repeats step down.
     for i, (fr, m) in enumerate(zip(TL['agents'], [65, 69, 72])):
-        fx.put(place(hz(m), 0.45, rng), fr, -4 - 0.5 * i, pan_x(LAY['agents'][i]), f'agent {i + 1} lands')
+        fx.put(light(place(hz(m), 0.3, rng)), fr, -4 - 0.5 * i, pan_x(LAY['agents'][i]), f'agent {i + 1} lands')
     fx.put(tock(hz(84), 0.03, rng, glide=0.0, glass=0.1, breath=0.25), TL['chain'], -12, 0, 'agents chain')
-    strum = [(tock(hz(m), 0.04, rng, glide=0.02, glass=0.2), j * 0.4, -0.5 * j, pan_x(x))
-             for j, (x, m) in enumerate(zip(LAY['tools'], [74, 77, 81, 84]))]  # all four chips together
-    fx.put(clip(strum), TL['tools'], -6, label='tools land (strum)')
-    fx.put(mix_down((1.0, thump(240, 150, 0.06, rng, length=0.35, air=0.3)), (0.3, whoosh(0.35, 700, 1800, rng, peak=0.2))),
-           TL['chamber'], -5, 0, 'knowledge chamber opens')
+    t0 = TL['tools'][0]
+    cascade = [(tock(hz(m), 0.04, rng, glide=0.02, glass=0.2), fr - t0, -0.5 * j, pan_x(x))
+               for j, (fr, x, m) in enumerate(zip(TL['tools'], LAY['tools'], [74, 77, 81, 84]))]
+    fx.put(clip(cascade), t0, -6, label='tools land (cascade)')
+    fx.put(light(mix_down((1.0, thump(240, 150, 0.06, rng, length=0.35, air=0.3)), (0.3, whoosh(0.35, 700, 1800, rng, peak=0.2)))),
+           TL['chamber'], -6, 0, 'knowledge chamber opens')
     for k, fr in enumerate(TL['files']):
-        fx.put(paper(rng, k % 2), fr, -7 - k, pan_x(LAY['files'][k]), f'file {k + 1}')
+        fx.put(paper(rng, k % 2), fr + 1, -7 - k, pan_x(LAY['files'][k]), f'file {k + 1}')
     for k, fr in enumerate(TL['slabs']):
-        fx.put(slab(rng, k % 2), fr, -5 - 0.5 * k, pan_x(LAY['slabs'][k]), f'slab {k + 1}')
+        fx.put(light(slab(rng, k % 2)), fr, -5 - 0.5 * k, pan_x(LAY['slabs'][k]), f'slab {k + 1}')
 
     # Code flips: the card turns to its code and back (two different turns, so they do not repeat).
-    for at, hold, x, k in ((TL['flip1'], 34, LAY['agents'][1], 0), (TL['flip2'], 24, LAY['db'], 1)):
-        fx.put(whoosh(0.36, 900 + 150 * k, 2600 + 200 * k, rng, peak=0.55, width=0.9), at + 6, -6, pan_x(x), f'flip {k + 1}: to code')
-        fx.put(paper(rng, k), at + 24, -9, pan_x(x), f'flip {k + 1}: settles')
-        fx.put(whoosh(0.32, 2300 - 150 * k, 850, rng, peak=0.5, width=0.9), at + 26 + hold, -9, pan_x(x), f'flip {k + 1}: back')
+    for at, hold, x, k in ((TL['flip1'], 42, LAY['agents'][1], 0), (TL['flip2'], 32, LAY['db'], 1)):
+        fx.put(whoosh(0.36, 900 + 150 * k, 2600 + 200 * k, rng, peak=0.55, width=0.9), at + 6, -7, pan_x(x), f'flip {k + 1}: to code')
+        fx.put(paper(rng, k), at + 20, -9, pan_x(x), f'flip {k + 1}: settles')
+        fx.put(whoosh(0.32, 2300 - 150 * k, 850, rng, peak=0.5, width=0.9), at + 18 + hold + 2, -9, pan_x(x), f'flip {k + 1}: back')
 
     # Shot 5: proof.
     fx.put(paper(rng, 1), TL['testsIn'], -8, pan_x(LAY['tests']), 'tests panel')
     sweep_n = int(34 / FPS * SR)
     sw = moving_band(sweep_n, 3800, 7200, rng, 0.8) * arch(sweep_n, 0.5, 1.6, 1.6)
-    fx.put(moving_pan(sw, pan_x(90), pan_x(1090)), TL['sweep'], -9, label='sweep across the system')
+    fx.put(moving_pan(sw, pan_x(cam_x(90)), pan_x(cam_x(1090))), TL['sweep'], -10, label='sweep across the system')
     for r, fr in enumerate(CUES['testRows']):
         fx.put(tock(hz(84 if r % 2 == 0 else 81), 0.03, rng, glide=0.0, glass=0.15, breath=0.3), fr, -7 - 0.3 * r,
                pan_x(LAY['tests']), f'test row {r + 1}')
 
     # Shot 6: live.
-    fx.put(place(hz(60), 0.7, rng), TL['goLiveIn'], -6, pan_x(LAY['goLive']), 'Go live appears')
+    fx.put(light(place(hz(60), 0.5, rng)), TL['goLiveIn'], -6, pan_x(LAY['goLive']), 'Go live appears')
     fx.put(clip([(press_click(rng), 0, -9, pan_x(LAY['goLive'])), (tap_hit(rng), 1, 0, pan_x(LAY['goLive'], 0.25))]),
-           TL['tap'] - 1, +1, label='Go live: press and whoomp (hit 2)')
+           TL['tap'] - 1, -2.5, label='Go live: press and whoomp (hit 2)')
     dots_x = [cam_x(x) for x in LAY['agents'] + LAY['slabs']]
     lights = [(tock(hz(m), 0.035, rng, glide=0.0, glass=0.15, breath=0.15), fr - CUES['lights'][0], 0, pan_x(dots_x[n]))
               for n, (fr, m) in enumerate(zip(CUES['lights'], [77, 79, 81, 84, 86, 89, 91, 93]))]
@@ -668,20 +882,19 @@ def sound_effects(music):
     fx.put(tock(hz(72), 0.05, rng, glide=0.15, glass=0.12, breath=0.2), TL['msgAgent'], -4, pan_x(LAY['chat']), 'reply')
 
     # Shot 7: the change.
-    fx.put(whoosh(0.3, 600, 1800, rng, peak=0.4), TL['bar2In'], -8, pan_x(LAY['bar2']), 'second bar')
+    fx.put(whoosh(0.3, 600, 1800, rng, peak=0.4), TL['bar2In'], -9, pan_x(LAY['bar2']), 'second bar')
     fx.put(clip(typing(TL['prompt2'], CUES['text']['prompt2'], LAY['type2X'])), TL['prompt2'][0], -2, label='typing: the change')
     fx.put(clip([(press_click(rng), 0, -6, pan_x(LAY['bar2'])), (thump(150, hz(34), 0.12, rng, length=0.5, air=0.3), 2, 0, pan_x(LAY['bar2'], 0.25))]),
-           TL['send2'] - 2, -1, label='send 2: press and small whoomp')
+           TL['send2'] - 2, -2, label='send 2: press and small whoomp')
     rip_n = int(0.95 * SR)
     rip = moving_band(rip_n, 2600, 900, rng, 0.9) * arch(rip_n, 0.25, 1.5, 1.8)
-    fx.put(moving_pan(rip, pan_x(1170), pan_x(125)), TL['ripple'], -5, label='ripple through the system')
+    fx.put(moving_pan(rip, pan_x(1170), pan_x(cam_x(125))), TL['ripple'], -6, label='ripple through the system')
     fx.put(clip([(tock(hz(81), 0.04, rng, glide=0.0, glass=0.15, breath=0.2), 0, 0, pan_x(LAY['bar2'])),
                  (tock(hz(84), 0.05, rng, glide=0.0, glass=0.15, breath=0.1), 1.6, -2, pan_x(LAY['bar2']))]),
-           TL['version'], -5, label='version chip')
+           TL['version'], -6, label='version chip')
 
-    # Shot 8: the music has dropped away; air is drawn in, then the logo forms.
-    fx.put(riser((TL['reveal'] - TL['gather'] - 1) / FPS, rng), TL['gather'], -3, 0, 'gather: air drawn in', ref='global')
-    fx.put(reveal_hit(rng), TL['reveal'], 0, 0, 'logo forms: boom (hit 3)')
+    # Shot 8: the camera is inside the pill; the icon lands with the boom.
+    fx.put(logo_hit(rng), TL['hit'], 0, 0, 'icon lands: boom (hit 3)')
     return fx.x + gain(-16.0) * reverb(fx.x, ROOM), fx.log
 
 
@@ -731,6 +944,9 @@ def main():
     os.makedirs(OUT, exist_ok=True)
     music, stems, bell_log, stem_gains = score()
     music = finish(music)
+    # Room for hit 2: the music dips 3 dB under the Go live whoomp and is back within half a second, as a sidechain
+    # would do; otherwise the kick, crash and bells landing with it make the master limiter pull the whole mix down.
+    music *= duck([(TAP, 1.0)], 1.0 - float(gain(-3.0)), 0.12)[:N, None]
     sfx, fx_log = sound_effects(music)
     sfx = finish(sfx)
 
@@ -759,10 +975,15 @@ def main():
     shots = []
     for s in CUES['shots']:
         sel = (centre >= s['from']) & (centre < s['to'])
+        nearest = not sel.any()  # a shot shorter than the windows' first centre (shot 1): the window nearest its middle
+        if nearest:
+            sel = np.zeros_like(sel)
+            sel[int(np.argmin(np.abs(centre - (s['from'] + s['to']) / 2)))] = True
         shots.append({'shot': f"{s['id']} {s['name']}", 'mix': round(float(np.max(st_mix[sel])), 1),
-                      'music': round(float(np.max(st_music[sel])), 1), 'sfx': round(float(np.max(st_sfx[sel])), 1)})
+                      'music': round(float(np.max(st_music[sel])), 1), 'sfx': round(float(np.max(st_sfx[sel])), 1),
+                      'window': 'nearest 3 s' if nearest else 'loudest 3 s'})
     a9, b9 = smp(bar_at(9)), smp(bar_at(10))
-    stems_bar9 = {k: round(window_lufs(kpow(v[:N] * gain(g_db)), a9, b9), 1) for k, v in stems.items() if k not in ('bells', 'end')}
+    stems_bar9 = {k: round(window_lufs(kpow(v[:N] * gain(g_db)), a9, b9), 1) for k, v in stems.items() if k in STEM_LU}
     gr_frames = np.flatnonzero(g_curve < gain(-0.1)) / (SR / FPS)
     report = {
         'integrated_lufs': round(integrated(mix), 2),
@@ -793,7 +1014,7 @@ def main():
     print('master limiter works (frames, max dB):', ', '.join(
         f"{a}-{b} ({20 * np.log10(g_curve[smp(a):smp(b + 1)].min()):.1f})" for a, b in runs) or 'nowhere')
     for s in shots:
-        print(f"  {s['shot']:<12} mix {s['mix']:6.1f}  music {s['music']:6.1f}  sfx {s['sfx']:6.1f}  (loudest 3 s, LUFS)")
+        print(f"  {s['shot']:<12} mix {s['mix']:6.1f}  music {s['music']:6.1f}  sfx {s['sfx']:6.1f}  ({s['window']}, LUFS)")
     for c in report['cues']:
         a = smp(c['frame'])
         c['fx_limiter_db'] = round(float(20 * np.log10(fx_curve[a:a + SR // 2].min())), 1)

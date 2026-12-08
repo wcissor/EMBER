@@ -1,10 +1,44 @@
 // Small shared pieces: statements, truth tags, status lights, the caret.
 import React from 'react';
 import {C, FONT, TYPE, rgba} from './theme';
-import {D, EASE, ease} from './motion';
+import {pieceIn, pieceOut} from './kinetic';
 import {STATEMENT_TOP} from './layout';
 
-/** A statement: rises 14 px over 0.6 s (f + 1, so the cue frame already shows it), leaves in 0.27 s. */
+/** Text that rises into place piece by piece (words, or letters), each out of its own line, and leaves upwards. */
+export const Kinetic: React.FC<{
+  f: number;
+  text: string;
+  inAt: number;
+  outAt?: number;
+  by?: 'word' | 'letter';
+  stagger?: number;
+  dur?: number;
+  style?: React.CSSProperties;
+}> = ({f, text, inAt, outAt = 1e9, by = 'word', stagger, dur, style}) => {
+  const pieces = by === 'word' ? text.split(' ') : text.split('');
+  const last = pieces.length - 1;
+  if (pieceIn(f, inAt, 0, stagger, dur) <= 0.001 || pieceOut(f, outAt, last) >= 0.999) return null;
+  return (
+    <div style={{whiteSpace: 'nowrap', ...style}}>
+      {pieces.map((w, i) => {
+        const a = pieceIn(f, inAt, i, stagger, dur);
+        const b = pieceOut(f, outAt, i);
+        const y = (1 - a) * 112 - b * 112; // % of the piece's own line height
+        const shown = a > 0.001 && b < 0.999;
+        return (
+          <React.Fragment key={i}>
+            {by === 'word' && i > 0 ? ' ' : null}
+            <span style={{display: 'inline-block', overflow: 'hidden', verticalAlign: 'top', padding: '0.06em 0.05em 0.22em', margin: '-0.06em -0.05em -0.22em'}}>
+              <span style={{display: 'inline-block', transform: `translateY(${y}%)`, visibility: shown ? 'visible' : 'hidden'}}>{w}</span>
+            </span>
+          </React.Fragment>
+        );
+      })}
+    </div>
+  );
+};
+
+/** A statement: each word rises out of its own line, 2 frames apart, and leaves upwards the same way. */
 export const Statement: React.FC<{f: number; text: string; inAt: number; outAt?: number; top?: number; kind?: 'statement' | 'hook'}> = ({
   f,
   text,
@@ -12,18 +46,7 @@ export const Statement: React.FC<{f: number; text: string; inAt: number; outAt?:
   outAt = 1e9,
   top = STATEMENT_TOP,
   kind = 'statement',
-}) => {
-  const tin = ease(f + 1, inAt, D.text);
-  const tout = ease(f, outAt, D.exit, EASE.exit);
-  const o = tin * (1 - tout);
-  if (o <= 0.001) return null;
-  const y = (1 - tin) * 14 - tout * 8;
-  return (
-    <div style={{position: 'absolute', left: 0, right: 0, top, textAlign: 'center', ...TYPE[kind], opacity: o, transform: `translateY(${y}px)`, whiteSpace: 'nowrap'}}>
-      {text}
-    </div>
-  );
-};
+}) => <Kinetic f={f} text={text} inAt={inAt} outAt={outAt} style={{position: 'absolute', left: 0, right: 0, top, textAlign: 'center', ...TYPE[kind]}} />;
 
 /** A small truth label ("Preview", "Demo"). */
 export const Tag: React.FC<{text: string; style?: React.CSSProperties; dark?: boolean}> = ({text, style, dark}) => (

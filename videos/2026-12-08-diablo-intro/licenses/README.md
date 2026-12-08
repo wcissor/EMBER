@@ -14,7 +14,7 @@ Both licences allow use in video and commercial work and redistribution of the f
 ## Music and sound
 
 **Score and interface sound** (all of it in `scripts/audio/make_audio.py`, written for this film):
-- Pad, keys, bass, kick, shaker and bells are synthesized from sine waves, soft saw waves and noise.
+- Pad, keys, bass, bells and every drum (kick, clap, hats, shaker, rim, snare rolls and cymbals) are synthesized from sine waves, soft saw waves and noise.
 - The interface sounds are synthesized the same way: keys, glass knocks, paper, slabs, air and the three hits.
 - The hall and room reverbs are synthetic impulse responses generated in the same script.
 
@@ -44,3 +44,4 @@ The no-music version (`out/diablo-intro-nomusic.mp4`) keeps the interface sound 
 - **Remotion 4.0.526** renders the picture. It has its own licence: free for individuals and for companies of up to three people; larger companies need a company licence. Check <https://www.remotion.dev/license> before re-rendering inside a larger company.
 - **FFmpeg and x264** join, encode and measure the files.
 - **NumPy and SciPy** synthesize and mix the sound.
+- **OpenCV** measures how fast the picture moves (optical flow), which sets how much motion blur each frame gets.

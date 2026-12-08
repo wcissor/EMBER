@@ -1,15 +1,15 @@
 // Shots 5–7, right side of the frame: the tests replay and land on 40/40, the Go live tap, the first live
-// conversation, and the second sentence that changes the system. Plus the measuring sweep, the whole-frame
-// rings, and the corner truth labels.
+// conversation, and the second sentence that changes the system. Plus the measuring sweep, the rings, and the
+// corner truth labels. These sit in screen space, under the shot camera (the tap punch and the dive move them too).
 import React from 'react';
-import {TEST_COUNT, TESTS, TEXT, TL, testFrame} from './config';
+import {BEAT, TEST_COUNT, TESTS, TEXT, TL, testFrame} from './config';
 import {BAR, BAR2, CHAT, GO_LIVE, LIVE_PILL, TAGS, TESTS_PANEL, VERSION} from './layout';
 import {C, FONT, TYPE} from './theme';
 import {Glass, paperShadow} from './Glass';
 import {Glyph} from './Glyph';
 import {Caret, Tag} from './ui';
-import {MarkTile} from './Mark';
-import {EASE, clamp01, crit, ease, inOut, lerp} from './motion';
+import {Cam} from './camera';
+import {D, EASE, clamp01, crit, ease, inOut, lerp} from './motion';
 
 const count = (frames: number[], f: number) => {
   let n = 0;
@@ -51,8 +51,8 @@ const Check: React.FC<{p: number; size?: number}> = ({p, size = 28}) => (
 );
 
 export const TestsPanel: React.FC<{f: number}> = ({f}) => {
-  const a = crit(f, TL.testsIn, 18);
-  const out = ease(f, TL.testsOut, 10, EASE.exit);
+  const a = ease(f, TL.testsIn, D.enter);
+  const out = ease(f, TL.testsOut, D.exit, EASE.exit);
   const o = a * (1 - out);
   if (o <= 0.001) return null;
   const passed = count(Array.from({length: TEST_COUNT}, (_, i) => testFrame(i)), f);
@@ -73,8 +73,8 @@ export const TestsPanel: React.FC<{f: number}> = ({f}) => {
         borderRadius: 28,
         background: C.surface,
         boxShadow: paperShadow(0.4),
-        opacity: o,
-        transform: `translate(${out * 30}px, ${(1 - a) * 24}px) scale(${0.97 + 0.03 * a})`,
+        opacity: clamp01(a * 1.6) * (1 - out),
+        transform: `translate(${(1 - a) * 70 + out * 40}px, 0px)`,
         overflow: 'hidden',
       }}
     >
@@ -97,9 +97,8 @@ export const TestsPanel: React.FC<{f: number}> = ({f}) => {
                 display: 'flex',
                 alignItems: 'center',
                 gap: 16,
-                opacity: rin,
-                transform: `translateY(${(1 - rin) * 18}px)`,
-                filter: rin < 1 ? `blur(${(1 - rin) * 6}px)` : undefined,
+                opacity: clamp01(rin * 2),
+                transform: `translateY(${(1 - rin) * 30}px)`,
                 borderBottom: '1px solid rgba(12,10,9,0.05)',
               }}
             >
@@ -121,18 +120,22 @@ export const TestsPanel: React.FC<{f: number}> = ({f}) => {
   );
 };
 
-/** Go live: a maroon glass button, one tap, then it becomes the "Live" status pill. */
+/** Go live: a maroon glass button, one tap, then it becomes the "Live" status pill, whose light beats with the music.
+ *  In shot 8 the camera dives into this pill: its label goes, the glass flattens, and its maroon becomes the end card. */
 export const GoLive: React.FC<{f: number}> = ({f}) => {
-  const a = crit(f, TL.goLiveIn, 18);
+  const a = ease(f, TL.goLiveIn, D.enter);
   if (a <= 0.001) return null;
   const press = Math.max(0, 1 - Math.abs(f - (TL.tap - 1)) / 4);
-  const m = crit(f, TL.tap + 6, 22); // button → pill
-  const out = ease(f, TL.gather - 6, 10, EASE.exit);
+  const m = crit(f, TL.tap + 4, 16); // button → pill
   const x = lerp(GO_LIVE.x, LIVE_PILL.x, m);
   const y = lerp(GO_LIVE.y, LIVE_PILL.y, m);
   const w = lerp(GO_LIVE.w, LIVE_PILL.w, m);
   const h = lerp(GO_LIVE.h, LIVE_PILL.h, m);
-  const blink = 0.55 + 0.45 * Math.cos(((f - TL.tap) / 36) * Math.PI * 2);
+  // the light: one soft beat on every beat of the music (15 frames), from the tap
+  const k = f - TL.tap;
+  const beat = k > 0 ? Math.exp(-(((k % BEAT) + BEAT) % BEAT) / 3.5) : 0;
+  const label = 1 - ease(f, TL.liveLabelOut, 10, EASE.exit);
+  const flat = ease(f, TL.liveLabelOut, 16, EASE.camera);
   return (
     <Glass
       x={x}
@@ -141,30 +144,33 @@ export const GoLive: React.FC<{f: number}> = ({f}) => {
       h={h}
       r={h / 2}
       kind="maroon"
-      opacity={clamp01(a * 1.4) * (1 - out)}
-      transform={`scale(${(1.25 - 0.25 * a) * (1 - 0.05 * press)})`}
+      opacity={clamp01(a * 1.6)}
+      flat={flat}
+      transform={`translateY(${(1 - a) * 26}px) scale(${(1.08 - 0.08 * a) * (1 - 0.05 * press)})`}
     >
       <div style={{position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: FONT.ui, fontWeight: 500, fontSize: 36, color: C.cream, opacity: 1 - clamp01(m * 2)}}>
         {TEXT.goLive}
       </div>
-      <div
-        style={{
-          position: 'absolute',
-          inset: 0,
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          gap: 12,
-          fontFamily: FONT.ui,
-          fontWeight: 500,
-          fontSize: 28,
-          color: C.cream,
-          opacity: clamp01(m * 2 - 1),
-        }}
-      >
-        <div style={{width: 12, height: 12, borderRadius: 6, background: C.cream, opacity: m >= 1 ? blink : 1}} />
-        {TEXT.isLive}
-      </div>
+      {label > 0.001 ? (
+        <div
+          style={{
+            position: 'absolute',
+            inset: 0,
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            gap: 12,
+            fontFamily: FONT.ui,
+            fontWeight: 500,
+            fontSize: 28,
+            color: C.cream,
+            opacity: clamp01(m * 2 - 1) * label,
+          }}
+        >
+          <div style={{width: 12, height: 12, borderRadius: 6, background: C.cream, opacity: 0.62 + 0.38 * beat, transform: `scale(${1 + 0.22 * beat})`}} />
+          {TEXT.isLive}
+        </div>
+      ) : null}
     </Glass>
   );
 };
@@ -255,22 +261,31 @@ export const Chat: React.FC<{f: number}> = ({f}) => {
   );
 };
 
-/** Shot 7: the prompt bar slides back, the second sentence is typed and sent; it becomes the version chip. */
-export const Bar2: React.FC<{f: number}> = ({f}) => {
-  const a = crit(f, TL.bar2In, 18);
+/** Shot 7: the prompt bar slides back, the second sentence is typed and sent; it becomes the version chip.
+ *  It is glass in screen space over the world's grid, so it is told how the world camera shows that grid. */
+export const Bar2: React.FC<{f: number; cam: Cam}> = ({f, cam}) => {
+  const a = ease(f, TL.bar2In, D.enter);
   if (a <= 0.001) return null;
   const n = count(TL.prompt2, f);
   const typing = f >= TL.prompt2[0] && f <= TL.prompt2[TL.prompt2.length - 1] + 1;
   const press = Math.max(0, 1 - Math.abs(f - (TL.send2 - 2)) / 4);
-  const m = crit(f, TL.version, 20); // bar → version chip
-  const out = ease(f, TL.gather - 4, 10, EASE.exit);
+  const m = crit(f, TL.version, 16); // bar → version chip
   const x = lerp(BAR2.x, VERSION.x, m);
   const y = lerp(BAR2.y, VERSION.y, m);
   const w = lerp(BAR2.w, VERSION.w, m);
   const h = lerp(BAR2.h, VERSION.h, m);
   return (
-    <Glass x={x} y={y} w={w} h={h} r={h / 2} kind="card" opacity={clamp01(a * 1.4) * (1 - out)} transform={`translateX(${(1 - a) * 60}px) scale(${1 - 0.02 * press})`}>
-      <MarkTile size={44} style={{position: 'absolute', left: 26, top: 26, opacity: 1 - clamp01(m * 2.2)}} />
+    <Glass
+      x={x}
+      y={y}
+      w={w}
+      h={h}
+      r={h / 2}
+      kind="card"
+      grid={cam}
+      opacity={clamp01(a * 1.6)}
+      transform={`translateX(${(1 - a) * 90}px) scale(${1 - 0.02 * press})`}
+    >
       <div style={{position: 'absolute', left: BAR.padL, top: BAR.padT, ...TYPE.prompt, whiteSpace: 'pre', opacity: 1 - clamp01(m * 2.2)}}>
         {TEXT.prompt2.slice(0, n)}
         {m < 0.05 && f >= TL.bar2In + 6 ? <Caret f={f} solid={typing} height={38} /> : null}
@@ -301,8 +316,8 @@ export const Bar2: React.FC<{f: number}> = ({f}) => {
   );
 };
 
-/** A ring across the whole frame: the send (white light), the Go live tap (maroon). */
-export const Ring: React.FC<{f: number; at: number; x: number; y: number; color: string; dur?: number; reach?: number}> = ({f, at, x, y, color, dur = 28, reach = 1900}) => {
+/** A crisp ring that runs out across the frame: the Go live tap (maroon), the change's ripple (white). */
+export const Ring: React.FC<{f: number; at: number; x: number; y: number; color: string; dur?: number; reach?: number}> = ({f, at, x, y, color, dur = 26, reach = 1900}) => {
   const p = ease(f, at, dur, EASE.enter);
   if (f < at || p >= 0.999) return null;
   const R = 30 + reach * p;
@@ -315,8 +330,8 @@ export const Ring: React.FC<{f: number; at: number; x: number; y: number; color:
         width: 2 * R,
         height: 2 * R,
         borderRadius: '50%',
-        boxShadow: `0 0 0 2px ${color}, inset 0 0 40px ${color}`,
-        opacity: (1 - p) * 0.9,
+        boxShadow: `0 0 0 2px ${color}`,
+        opacity: 1 - p,
         pointerEvents: 'none',
       }}
     />
@@ -324,7 +339,8 @@ export const Ring: React.FC<{f: number; at: number; x: number; y: number; color:
 };
 
 export const Tags: React.FC<{f: number; film: boolean}> = ({f, film}) => {
-  const out = film ? ease(f, TL.gather, 10, EASE.exit) : 0;
+  const out = film ? ease(f, TL.tagsOut, D.exit, EASE.exit) : 0;
+  if (out >= 0.999) return null;
   const pv = film ? ease(f + 1, 6, 12) : 1;
   const dm = film ? ease(f + 1, TL.planIn, 12) : 1;
   return (

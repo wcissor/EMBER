@@ -9,7 +9,8 @@
 import React from 'react';
 import {C, GLASS, GlassKind, rgba} from './theme';
 import {GRID} from './layout';
-import {gridLayer} from './Field';
+import {gridLayer, worldGridStyle} from './Field';
+import {H, W} from './config';
 
 export type GlassProps = {
   x: number;
@@ -22,9 +23,11 @@ export type GlassProps = {
   transform?: string; // about the centre
   light?: number; // CSS gradient angle: 135 = light from the top left
   lift?: number; // 0–1: the contact shadow grows as the piece lifts
-  gx?: number; // where the box really sits on the frame (for the refracted grid); defaults to x/y
+  gx?: number; // where the box sits relative to the grid's origin (for the refracted grid); defaults to x/y
   gy?: number;
+  grid?: {s: number; tx: number; ty: number}; // for glass outside the world camera: how that camera shows the grid
   glow?: number; // 0–1: a brighter rim, for a ripple passing through
+  flat?: number; // 0–1: fades the rim, sheen, inner shadow and frost, and makes the tint opaque (the dive into the pill)
   children?: React.ReactNode;
   style?: React.CSSProperties;
   contentStyle?: React.CSSProperties;
@@ -39,7 +42,7 @@ const band = (b: number) =>
   ].join(', ');
 
 export const Glass: React.FC<GlassProps> = ({
-  x, y, w, h, r, kind = 'card', opacity = 1, transform, light = 135, lift = 0, gx, gy, glow = 0, children, style, contentStyle,
+  x, y, w, h, r, kind = 'card', opacity = 1, transform, light = 135, lift = 0, gx, gy, grid, glow = 0, flat = 0, children, style, contentStyle,
 }) => {
   if (opacity <= 0.001) return null;
   const g = GLASS[kind];
@@ -58,8 +61,8 @@ export const Glass: React.FC<GlassProps> = ({
     `0 ${8 + 18 * lift}px ${24 + 22 * lift}px rgba(0,0,0,${0.06 + 0.05 * lift})`,
     kind === 'slab' ? '0 14px 34px rgba(0,0,0,0.05)' : '',
     g.hair > 0 ? `0 0 0 0.5px rgba(12,10,9,${g.hair})` : '',
-    `inset ${-1.2 * fx}px ${-1.2 * fy}px 1px rgba(12,10,9,${maroon ? 0.25 : 0.05})`,
-    `inset ${-6 * fx}px ${-8 * fy}px 18px rgba(12,10,9,${maroon ? 0.18 : 0.025})`,
+    `inset ${-1.2 * fx}px ${-1.2 * fy}px 1px rgba(12,10,9,${(maroon ? 0.25 : 0.05) * (1 - flat)})`,
+    `inset ${-6 * fx}px ${-8 * fy}px 18px rgba(12,10,9,${(maroon ? 0.18 : 0.025) * (1 - flat)})`,
   ]
     .filter(Boolean)
     .join(', ');
@@ -75,9 +78,9 @@ export const Glass: React.FC<GlassProps> = ({
         opacity,
         transform,
         transformOrigin: '50% 50%',
-        backdropFilter: `blur(${g.frost}px) saturate(1.15)`,
-        WebkitBackdropFilter: `blur(${g.frost}px) saturate(1.15)`,
-        background: g.tint,
+        backdropFilter: flat >= 1 ? undefined : `blur(${g.frost * (1 - flat)}px) saturate(1.15)`,
+        WebkitBackdropFilter: flat >= 1 ? undefined : `blur(${g.frost * (1 - flat)}px) saturate(1.15)`,
+        background: flat > 0 && maroon ? rgba(C.maroon, 0.94 + 0.06 * flat) : g.tint,
         boxShadow: shadow,
         ...style,
       }}
@@ -85,15 +88,15 @@ export const Glass: React.FC<GlassProps> = ({
       {/* refraction: the grid bends in the edge band */}
       {!maroon ? (
         <div style={{position: 'absolute', inset: 0, borderRadius: r, overflow: 'hidden', maskImage: band(b), WebkitMaskImage: band(b)}}>
-          <div
-            style={{
-              ...gridLayer(GRID.alpha * 1.7),
-              left: -ax,
-              top: -ay,
-              transformOrigin: `${ax + w / 2}px ${ay + h / 2}px`,
-              transform: `scale(${sx}, ${sy})`,
-            }}
-          />
+          <div style={{position: 'absolute', left: -ax, top: -ay, width: W, height: H, transformOrigin: `${ax + w / 2}px ${ay + h / 2}px`, transform: `scale(${sx}, ${sy})`}}>
+            {grid ? (
+              <div style={{position: 'absolute', left: 0, top: 0, transformOrigin: '0 0', transform: `translate(${grid.tx}px, ${grid.ty}px) scale(${grid.s})`}}>
+                <div style={worldGridStyle(GRID.alpha * 1.7)} />
+              </div>
+            ) : (
+              <div style={{...gridLayer(GRID.alpha * 1.7), left: 0, top: 0}} />
+            )}
+          </div>
         </div>
       ) : null}
       {/* sheen from the light */}
@@ -102,6 +105,7 @@ export const Glass: React.FC<GlassProps> = ({
           position: 'absolute',
           inset: 0,
           borderRadius: r,
+          opacity: 1 - flat,
           background: maroon
             ? `linear-gradient(${light}deg, ${rgba(C.cream, 0.16)} 0%, ${rgba(C.cream, 0)} 45%)`
             : `linear-gradient(${light}deg, rgba(255,255,255,${0.34 + 0.3 * glow}) 0%, rgba(255,255,255,0) 48%)`,
@@ -114,6 +118,7 @@ export const Glass: React.FC<GlassProps> = ({
           inset: 0,
           borderRadius: r,
           padding: g.rim + 0.5 * glow,
+          opacity: 1 - flat,
           background: `linear-gradient(${light}deg, ${rimHi} 0%, ${maroon ? rgba(C.cream, 0.22) : 'rgba(255,255,255,0.4)'} 28%, ${rimLo} 58%, ${maroon ? rgba(C.cream, 0.2) : 'rgba(255,255,255,0.5)'} 100%)`,
           mask: 'linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0)',
           WebkitMask: 'linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0)',
