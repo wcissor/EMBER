@@ -182,6 +182,6 @@ Rules:
 - The three hits are low whoomps and a boom, tuned to the chord under them (F1, and Bb1 for the second send).
 
 **Master:**
-- −14 LUFS integrated, true peak −1.3 dBTP, loudness range 4.4 LU, AAC 320 kbps 48 kHz.
+- −14 LUFS integrated, true peak −1.3 dBTP, loudness range 4.3 LU, AAC 320 kbps 48 kHz.
 - The reverb rings nothing below 150 Hz.
 - The no-music version keeps the effects at their level in the full mix (−20.2 LUFS), so new music can be laid under them.
