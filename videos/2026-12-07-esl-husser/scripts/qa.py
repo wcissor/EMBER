@@ -651,7 +651,8 @@ def main():
     t_lines.append(f'the frenzy\'s pulse (runs stem, 60–250 Hz onsets) against the {len(sixteenths)} 16th notes from '
                    f'f{EV["frenzy"][0]} to the cut at f{EV["sitCut"]}: {lag:+.1f} frames (searched ±3; that lag scores '
                    f'{contrast:.1f}× the median), with the 16th-note clicks on f{", f".join(map(str, EV["frenzy"]))}')
-    calm_end = np.nonzero(np.abs(runs[:int(EV['frenzy'][0] / FPS * SR)]) > 1e-4)[0][-1] / SR * FPS
+    # searched up to a frame before the frenzy: its 8 ms ahead of f386 would otherwise read as the calm run's end
+    calm_end = np.nonzero(np.abs(runs[:int((EV['frenzy'][0] - 1) / FPS * SR)]) > 1e-4)[0][-1] / SR * FPS
     t_lines.append(f'the calm run stops at f{calm_end:.1f}, on the beat at f154, before the reference ad\'s seventh «huss» '
                    '(the counter counts six); the frenzy stops on the cut at f'
                    + f'{np.nonzero(np.abs(runs) > 1e-4)[0][-1] / SR * FPS:.1f}')
