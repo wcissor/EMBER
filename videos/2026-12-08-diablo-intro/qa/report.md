@@ -21,7 +21,7 @@ Checked on 2026-12-08 against the brief and the QA gate:
 | No-music version | −20.2 LUFS, −4.0 dBTP: the effects at their level in the full mix, so music can be laid under them | a version without music | pass |
 | Sync | The decoded sound against the mix it was made from: 0 samples offset, correlation 0.9999. Every cue is generated from the film's own frame numbers (`build/cues.json`). | in sync | pass |
 | Flashes (WCAG 2.3.1) | At most 1 in any second. No saturated red anywhere (the maroon's red share is 0.75). | at most 3 a second | pass |
-| Text contrast | All 11 pairs pass. Lowest: code punctuation and line numbers at 4.7:1. Labels and tags 7.1–8.1:1, interface text 15.7–19.3:1, statements 16:1, end card 8.0–11.6:1. | at least 4.5:1 | pass |
+| Text contrast | All 11 pairs pass. Lowest: code punctuation and line numbers at 4.7:1. Labels and tags 7.1–8.1:1, interface text 15.6–19.3:1, statements 16:1, end card 8.0–11.6:1. | at least 4.5:1 | pass |
 | Statement holds | Every statement is legible (opacity ≥ 0.5) for at least the read-twice time of 0.3 s a word + 0.5 s. The shortest, "Change it the same way.", is legible for 2.0 s. | at least 0.8 s (brief) | pass |
 | End card | Settled until the last frame: "Introducing" 4.2 s, the name 3.7 s, the tagline 3.6 s. The mark is on screen for 5.2 s. | at least 2 s | pass |
 | Whole-frame hits | 3: the send (frame 198, a 1.2 % scale pump), the Go-live tap (882, 1.4 %), the logo forming (1148). Checked in `state.ts`. | at most 3 | pass |

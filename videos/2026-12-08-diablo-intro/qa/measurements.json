@@ -2,7 +2,7 @@
  "files": [
   {
    "file": "diablo-intro-1080p.mp4",
-   "size_mb": 174.6,
+   "size_mb": 174.7,
    "duration_s": 43.5,
    "bitrate_mbps": 32.1,
    "video": "h264 High L4.1, 1920x1080, yuv420p, 30/1 (avg 30/1)",
@@ -968,10 +968,10 @@
     "key": "change",
     "text": "Change it the same way.",
     "words": 5,
-    "inAt": 1056,
+    "inAt": 1054,
     "outAt": 1110,
-    "legibleS": 1.9333333333333333,
-    "settledS": 1.5,
+    "legibleS": 2,
+    "settledS": 1.5666666666666667,
     "guidelineS": 2
    }
   ],
@@ -1053,11 +1053,11 @@
    "size": "32 px",
    "text": "#0C0A09",
    "background_rgb": [
-    247,
+    246,
     225,
     211
    ],
-   "ratio": 15.68
+   "ratio": 15.64
   },
   {
    "pair": "Tests panel row",
@@ -1147,13 +1147,13 @@
    "pair": "Code punctuation and line numbers (muted on paper)",
    "frame": null,
    "size": "20-25 px",
-   "text": "#8A8480",
+   "text": "#78726E",
    "background_rgb": [
     255,
     255,
     255
    ],
-   "ratio": 3.69
+   "ratio": 4.74
   }
  ],
  "pause_frames": [
