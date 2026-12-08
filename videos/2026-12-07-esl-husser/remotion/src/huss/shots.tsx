@@ -7,7 +7,7 @@ import {clamp01, ease, EASE, lerp, noise1D, springAt, T} from './motion';
 import {ANA, BASE, Figure, handAt, joints, makeKid, secondary, withBlink, type Build, type Pose, type Rim, type Secondary} from './chars/rig';
 import {Defs, Door, Lamp, NightWindow, Pool, Tea} from './room';
 import {Screen, cursorFor} from './ui';
-import {SCREEN} from './layout';
+import {END, SCREEN} from './layout';
 import {APPLY_CLICKS, CHIP_CLICKS, DOOR_OPENS, FRENZY_CLICKS, GLASS_DOWN, HITS, LINE_CUES, MUM_ENTERS, SHOW_CLICK} from './grid';
 import {LOGO, LOGO_DIAMONDS, LOGO_MONOGRAM, LOGO_POINTS} from './logoData';
 
@@ -558,7 +558,7 @@ export const S6: React.FC<{f: number}> = ({f}) => {
 };
 
 // ───────────────────────────── End card ─────────────────────────────
-export const LOGO_AT = {cx: 540, cy: 720, r: 170};
+export const LOGO_AT = END.logo; // higher than before, to make room for the QR code under it
 export const EndLogo: React.FC<{f: number; at: number}> = ({f, at}) => {
   const t = ease(f + 1, at, T.logoIn, EASE.ui); // visible from the cut's own frame
   const k = (LOGO_AT.r / 100) * (0.96 + 0.04 * t);

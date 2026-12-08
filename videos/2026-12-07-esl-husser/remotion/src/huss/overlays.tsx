@@ -2,7 +2,8 @@
 // No outlines, shadows or glow on any text.
 import React from 'react';
 import {LABEL, TYPE, VT} from './theme';
-import {TOP, COUNTER_GAP} from './layout';
+import {END, TOP, COUNTER_GAP} from './layout';
+import {QR} from './qr';
 import {EASE, ease, labelIn, pop, T} from './motion';
 
 const labelBox: React.CSSProperties = {
@@ -104,23 +105,37 @@ export const Bubble: React.FC<{f: number; at: number; until: number; x: number; 
   );
 };
 
-/** End card text: the URL, then the CTA, 0.15 s apart; the arrow drops into place (the soft tap lands with it). */
+/** End card text: the site's QR code with its URL under it as a caption, then the CTA 0.15 s later; the arrow drops into
+ *  place (the soft tap lands with it). The QR tile settles at scale 1 on whole pixels (END.qr), so its modules are crisp. */
 export const EndText: React.FC<{f: number; urlAt: number; ctaAt: number; url: string; cta: string; arrowLand: number}> = ({f, urlAt, ctaAt, url, cta, arrowLand}) => {
   const u = labelIn(f, urlAt);
   const c = labelIn(f, ctaAt);
   const arrow = cta.endsWith('↓') ? '↓' : '';
   const body = arrow ? cta.slice(0, -1) : cta; // keeps the space before the arrow: the text stays char for char
   const drop = 1 - ease(f, arrowLand - 7, 7, EASE.ui);
+  const units = QR.size + 8; // the modules and a 4-module quiet zone each side
+  const px = units * END.qr.module;
+  const row = {position: 'absolute' as const, left: 65, width: 950, display: 'flex', justifyContent: 'center', color: '#FFFFFF'};
   return (
-    <div style={{position: 'absolute', left: 65, width: 950, top: 960, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 34, color: '#FFFFFF'}}>
-      <div style={{...TYPE.url, opacity: u.opacity, transform: `scale(${u.scale})`}}>{url}</div>
-      <div lang="az" style={{...TYPE.cta, opacity: c.opacity, transform: `scale(${c.scale})`, whiteSpace: 'nowrap'}}>
-        {body}
-        {arrow && (
-          <span style={{display: 'inline-block', transform: `translateY(${-16 * drop}px)`}}>{arrow}</span>
-        )}
+    <>
+      <div style={{position: 'absolute', left: END.qr.left, top: END.qr.top, width: px, height: px, opacity: u.opacity, transform: `scale(${u.scale})`}}>
+        <svg width={px} height={px} viewBox={`-4 -4 ${units} ${units}`} shapeRendering="crispEdges" style={{display: 'block'}}>
+          <rect x={-4} y={-4} width={units} height={units} rx={END.qr.radius / END.qr.module} fill="#FFFFFF" shapeRendering="geometricPrecision" />
+          <path d={QR.path} fill={VT.navy} />
+        </svg>
       </div>
-    </div>
+      <div style={{...row, top: END.url.top}}>
+        <div style={{...TYPE.url, opacity: u.opacity, transform: `scale(${u.scale})`}}>{url}</div>
+      </div>
+      <div style={{...row, top: END.cta.top}}>
+        <div lang="az" style={{...TYPE.cta, opacity: c.opacity, transform: `scale(${c.scale})`, whiteSpace: 'nowrap'}}>
+          {body}
+          {arrow && (
+            <span style={{display: 'inline-block', transform: `translateY(${-16 * drop}px)`}}>{arrow}</span>
+          )}
+        </div>
+      </div>
+    </>
   );
 };
 

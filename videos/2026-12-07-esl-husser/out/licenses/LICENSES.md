@@ -7,6 +7,10 @@ with demo data only: four invented organisations, no counts, no real people (see
 **VolunTrack logo:** VolunTrack's own 2026 logo (supplied by the team), traced to vectors for part 1 and reused here
 (`remotion/src/huss/logoData.ts`). It appears on the end card only.
 
+**QR code:** encodes https://voluntrack.site (error correction M). It was made with the `qrcode` package (MIT) for
+«Qonşunun oğlu» and reused here as an SVG path (`remotion/src/huss/qr.ts`). It is drawn on the end card, navy on white,
+with the URL under it.
+
 **Fonts:** both under the SIL Open Font License 1.1, from the `@fontsource` packages, served locally from
 `remotion/public/fonts/`:
 

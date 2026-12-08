@@ -79,7 +79,7 @@ Your Meme, as given in the brief). Nothing from that clip or from the reference 
 
 | file | what |
 |---|---|
-| `voluntrack-huss-az-A-orig.mp4`, `-B-orig`, `-C-orig` | 19.13 s, 1080×1920, 30 fps, our own sound (−14 LUFS) |
+| `voluntrack-huss-az-A-orig.mp4`, `-B-orig`, `-C-orig` | 19.13 s, 1080×1920, 30 fps, our own sound (−14 LUFS); the end card carries the QR code for voluntrack.site |
 | `voluntrack-huss-az-A-trend.mp4`, `-B-trend`, `-C-trend` | the same picture, the mix for the trending sound (no breaths, 3 dB lower) |
 | `cover-A.jpg`, `cover-B.jpg`, `cover-C.jpg` | covers (also attached inside each MP4) |
 | `captions-az.srt` | mum's three lines and his two «huss» replies, the same timing in every version |

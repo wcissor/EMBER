@@ -16,3 +16,14 @@ export const BUBBLE = {x: 560, y: 520, w: 450}; // row 12, above mum's phone, cl
 
 /** The laptop screen in the POV (S1). The UI (ui.tsx) is laid out in screen px, as a browser zoomed in so it reads. */
 export const SCREEN = {x: 70, y: 560, w: 940, h: 587.5};
+
+/** The end card (row 13), top to bottom, inside the box: the logo; the site's QR code (https://voluntrack.site, qr.ts)
+ *  with the URL under it as its caption; then the CTA, whose arrow points down to the comments. The QR tile is 25
+ *  modules plus a 4-module quiet zone each side, 7 px a module (231 px), on whole pixels so its edges stay crisp. */
+export const END = {
+  logo: {cx: 540, cy: 560, r: 170}, // the logo spans about y 395–725
+  qr: {left: 424, top: 778, module: 7, radius: 16}, // y 778–1009; 424 = 540 − 116
+  url: {top: 1020}, // its letters start 22 px under the tile: a caption sits tight on what it labels
+  cta: {top: 1107}, // 53 px under the URL's letters, the same gap as from the logo to the tile
+};
+

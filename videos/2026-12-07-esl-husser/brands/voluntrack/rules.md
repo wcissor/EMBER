@@ -22,3 +22,4 @@
 - 2026-12-07: Video copy: no hype words, no exclamation marks, no emoji; the arrow ↓ is allowed
 - 2026-12-07: Logo only on the end card; text on labels is navy #0B1530 on white; VolunTrack blue #1F5BC4 only as a small accent (counter pill), never as text on navy
 - 2026-12-07: No outlines, shadows or glow on text
+- 2026-12-08: End card (asked for on «Əsl husser»): the site's QR code for https://voluntrack.site, navy modules on a white tile with a 4-module quiet zone, 7 px a module on whole pixels; the URL under it as its caption; the CTA last, its arrow pointing to the comments; all inside the safe box

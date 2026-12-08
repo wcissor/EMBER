@@ -3,7 +3,8 @@
 
 Measured on the six delivered files: specs, loudness and true peak (and the kit's acceptance check), faststart, stream
 start times, each file's sound against its master, brightness jumps, motion from frame 0, the kit's face scan, where
-every label sits, and the counter's pixels around frame 431.
+every label sits, the counter's pixels around frame 431, and the end card's QR code (decoded with OpenCV on every file, and
+read back module by module against qr.ts).
 Measured on the stems (build/audio): the onset of every hit against its grid frame, and what plays in rows 7 and 9.
 From the composition's own code: the counter's value on each frame (counterAt, bundled with esbuild).
 As text: every on-screen string against the brief, the captions against config.ts, lookalike characters, copy rules.
@@ -13,6 +14,7 @@ Usage: python3 scripts/qa.py   (from the video folder, after assemble.py and cap
 import json, os, re, statistics, subprocess, sys, tempfile, unicodedata
 from pathlib import Path
 
+import cv2
 import numpy as np
 from PIL import Image, ImageDraw
 from scipy import ndimage
@@ -224,7 +226,7 @@ def plates(im, skip=()):
 
 
 def bright_box(im):
-    """Everything light (min channel ≥ 200) on a dark card, as one box: the end card's logo, URL and CTA."""
+    """Everything light (min channel ≥ 200) on a dark card, as one box: the end card's logo, QR tile, URL and CTA."""
     lab, _ = ndimage.label(np.asarray(im).min(axis=2) >= 200)
     boxes = [(sl[1].start, sl[0].start, sl[1].stop, sl[0].stop) for i, sl in enumerate(ndimage.find_objects(lab), 1)
              if (lab[sl] == i).sum() >= 30]
@@ -233,6 +235,56 @@ def bright_box(im):
 
 def inside(b, box=BOX):
     return b[0] >= box[0] and b[1] >= box[1] and b[2] <= box[2] and b[3] <= box[3]
+
+
+# ── the end card's QR code ──
+QR_URL = 'https://voluntrack.site'
+
+
+def qr_drawn():
+    """The QR code as drawn: its modules (qr.ts, one 'M x y h w v1 h-w z' run per row segment) and its tile (layout.ts END.qr)."""
+    src = (SRC / 'qr.ts').read_text(encoding='utf-8')
+    size = int(re.search(r'size:\s*(\d+)', src).group(1))
+    path = re.search(r'path:\s*"([^"]+)"', src).group(1)
+    runs = re.findall(r'M(\d+) (\d+)h(\d+)v1h-\d+z', path)
+    assert len(runs) == path.count('M'), 'qr.ts: a path segment this parser does not read'
+    m = np.zeros((size, size), bool)
+    for x, y, w in runs:
+        m[int(y), int(x):int(x) + int(w)] = True
+    left, top, mod = (int(v) for v in re.search(r'qr: \{left: (\d+), top: (\d+), module: (\d+)', LAYOUT).groups())
+    return m, left, top, mod
+
+
+def rel_lum(rgb):
+    """WCAG relative luminance of sRGB pixels (… × 3, 0–255)."""
+    c = np.asarray(rgb, float) / 255
+    return np.where(c <= 0.04045, c / 12.92, ((c + 0.055) / 1.055) ** 2.4) @ np.array([0.2126, 0.7152, 0.0722])
+
+
+def qr_scan(im, det):
+    """What OpenCV reads in a frame, at full size and at half size (540×960, like a small screenshot)."""
+    bgr = np.ascontiguousarray(im[:, :, ::-1])
+    return (det.detectAndDecode(bgr)[0],
+            det.detectAndDecode(cv2.resize(bgr, (W // 2, H // 2), interpolation=cv2.INTER_AREA))[0])
+
+
+def qr_readback(im, m, left, top, mod):
+    """The centre pixel of every module of the tile, quiet zone included: the modules that read back unlike qr.ts, the quiet
+    zone's light cells (the four corner cells left out: the tile's rounded corners take them), and the contrast between
+    the dark and the light modules (WCAG ratio of the medians)."""
+    n = m.shape[0]
+    want = np.zeros((n + 8, n + 8), bool)
+    want[4:4 + n, 4:4 + n] = m
+    c = np.arange(n + 8) * mod + mod // 2
+    lum = rel_lum(im[top + c[:, None], left + c[None, :]])
+    dark = lum < 0.18
+    symbol = np.zeros_like(want)
+    symbol[4:4 + n, 4:4 + n] = True
+    quiet = ~symbol
+    for y, x in ((0, 0), (0, n + 7), (n + 7, 0), (n + 7, n + 7)):
+        quiet[y, x] = False
+    ratio = (float(np.median(lum[~want])) + 0.05) / (float(np.median(lum[want])) + 0.05)
+    return int((dark != want)[symbol].sum()), int(symbol.sum()), int((~dark)[quiet].sum()), int(quiet.sum()), ratio
 
 
 # ── when each graphic arrives ──
@@ -438,7 +490,7 @@ def main():
                  f'z: {len(no_hits)} files{" (" + ", ".join(no_hits) + ")" if no_hits else ""}', 'measured'))
 
     # 11 loop
-    gate.append((11, 'Loop', 'N/A', 'not a seamless loop by design: the reel ends on the end card (logo, voluntrack.site, CTA) '
+    gate.append((11, 'Loop', 'N/A', 'not a seamless loop by design: the reel ends on the end card (logo, QR code and voluntrack.site, CTA) '
                  'and starts again on the hook\'s first «huss»', 'by design'))
 
     # 12 specs, loudness, comfort
@@ -493,7 +545,7 @@ def main():
                               f'y {txt[1]}–{txt[3]}')
     end = bright_box(full['A'][545])
     zone_ok &= inside(end)
-    zone_lines.append(f'end card, f545: logo, URL and CTA within x {end[0]}–{end[2]}, y {end[1]}–{end[3]}')
+    zone_lines.append(f'end card, f545: logo, QR tile, URL and CTA within x {end[0]}–{end[2]}, y {end[1]}–{end[3]}')
     extra.append(('Screens', 'PASS', 'every laptop frame shows only the four invented roles and the site\'s interface strings: no real '
                   'organisation, person, user data or live count. The counter never sits on product content: in rows 1–5 it is '
                   'above the laptop, in rows 10 and 12 above the room, and in row 11\'s close-up it rests on the laptop\'s top '
@@ -504,6 +556,34 @@ def main():
                      + '; '.join(f'{w}: its text reaches x {t[2]} at y {t[1]}–{t[3]}' for w, t in right_text)
                      + '. The brief\'s box allows it; check on a phone that the like column clears it' if right_text
                      else '<br>no text in it-reelsmaker\'s right column (x 960–1080)'), 'measured'))
+
+    # QR code: every file reads https://voluntrack.site on the end card; A-orig frame by frame; the modules against qr.ts
+    det = cv2.QRCodeDetector()
+    qm, qx, qy, qk = qr_drawn()
+    tile = (qm.shape[0] + 8) * qk  # the modules and a 4-module quiet zone each side
+    reads = {k: {f: qr_scan(im, det) for f, im in frames(p, [545, 573]).items()} for k, p in FILES.items()}
+    reads_ok = all(r == (QR_URL, QR_URL) for got_k in reads.values() for r in got_k.values()) and all(
+        len(got_k) == 2 for got_k in reads.values())
+    span = []
+    for a in range(514, FRAMES, 15):  # in chunks, so only 15 full frames are held at a time
+        span += [f for f, im in sorted(frames(FILES['A', 'orig'], range(a, min(a + 15, FRAMES))).items())
+                 if qr_scan(im, det)[0] == QR_URL]
+    first = span[0] if span else None
+    steady = bool(span) and span == list(range(first, FRAMES)) and FRAMES - first >= 45
+    off, n_sym, light, n_quiet, ratio = qr_readback(full['A'][545], qm, qx, qy, qk)
+    qr_ok = reads_ok and steady and off == 0 and light == n_quiet and ratio >= 7
+    extra.append(('QR code', 'PASS' if qr_ok else 'FAIL',
+                  f'the end card\'s QR code (qr.ts, {qm.shape[0]}×{qm.shape[0]} modules, error correction M; the same code as the '
+                  f'Qonşunun oğlu reel) sits above the URL as one unit: a white tile x {qx}–{qx + tile}, y {qy}–{qy + tile}, '
+                  f'{qk} px a module with a 4-module quiet zone, navy modules. OpenCV reads «{QR_URL}» in all six files on f545 and '
+                  'f573, at full size and at half size (540×960): '
+                  + ', '.join(f'{h}-{m} ' + ('yes' if all(r == (QR_URL, QR_URL) for r in reads[h, m].values()) else
+                                             'NO ' + repr(reads[h, m])) for h, m in FILES)
+                  + (f'. In A-orig it reads on every frame from f{first} to f{FRAMES - 1} ({FRAMES - first} frames, '
+                     f'{(FRAMES - first) / FPS:.2f} s)' if steady else f'. In A-orig it reads on: {span}')
+                  + f'. Read back on A-orig f545, the centre pixel of each module: {off} of {n_sym} differ from qr.ts; the quiet '
+                  f'zone is light on {light} of {n_quiet} cells (the four corner cells are left out: the rounded corners take '
+                  f'them); dark against light modules {ratio:.1f}:1', 'measured'))
 
     # Timing: the stems against the grid, the files against their masters, the counter
     hits = {k: [int(x) for x in re.search(rf"\b{k}: \[([\d, ]+)\]", GRID).group(1).split(',')]
@@ -595,7 +675,8 @@ def main():
     arrive_ok = all(fr is not None and fr[0] >= 0.25 and fr[2] >= 0.75 for _, _, fr in arr)
     kitlist = [
         ('Only what the brief chose; the brand from its profile', 'PASS', 'brand voluntrack: the site\'s colours, Plus Jakarta '
-         'Sans, the logo on the end card only; the brief\'s rules are recorded in brands/voluntrack/rules.md'),
+         'Sans, the logo on the end card only; the brief\'s rules are recorded in brands/voluntrack/rules.md. The QR code '
+         'for voluntrack.site on the end card was asked for after delivery (8 Dec 2026)'),
         ('No text on a face; nothing in the UI zones', 'PASS' if zone_ok and not right_text else 'SEE',
          'the face scan finds no face (silhouettes), so the 60 px margin is kept by the layout (layout.ts: labels under or '
          'beside the chins, the bubble above mum\'s head); UI zones: Safe areas row'),
@@ -610,7 +691,8 @@ def main():
          f'pill; hooks: A {len(BRIEF["HOOKS.A"].split())}, B {len(BRIEF["HOOKS.B"].split())}, '
          f'C {len(BRIEF["HOOKS.C"].split())} words'),
         ('The logo is not distorted; one CTA', 'PASS', 'the traced 2026 logo at its own proportions on the dark end card; one '
-         'CTA, «Qonşunun oğlunu teq et ↓», the same as the pinned comment'),
+         'CTA, «Qonşunun oğlunu teq et ↓», the same as the pinned comment, last on the card so its arrow points down to the '
+         'comments; the QR code is the URL\'s, above it, not a second CTA (QR code row)'),
         ('Audio: −14 ±0.7 LUFS, peak ≤ −1, duration = video, faststart, start 0', 'PASS' if spec_ok else 'FAIL', 'Specs row'),
         ('Sound effects on their events', 'PASS' if timing_ok else 'FAIL', 'Timing row'),
         ('The video makes sense without sound', 'PASS', 'every line is on screen as a label, and his «huss» replies as the sticker'),
