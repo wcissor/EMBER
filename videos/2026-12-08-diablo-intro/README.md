@@ -20,7 +20,7 @@ You need Node 18+, Python 3 with NumPy, SciPy, Pillow and OpenCV (`opencv-python
 
 ```bash
 (cd remotion && npm install)
-(cd remotion && node scripts/render.mjs)                              # the eight shots, the loop and the poster (about 25 min on 4 cores)
+(cd remotion && node scripts/render.mjs)                              # the eight shots, the loop and the poster (about 12 min on 4 cores)
 (cd remotion && node scripts/cues.mjs && node scripts/qa-timing.mjs)  # cue frames for the sound, timing for the QA
 python3 scripts/audio/make_audio.py                                   # mix.wav and nomusic.wav (about a minute; not while a render runs)
 bash scripts/assemble.sh                                              # out/*.mp4
