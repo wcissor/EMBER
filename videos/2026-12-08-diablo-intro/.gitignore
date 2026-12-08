@@ -1,0 +1,14 @@
+# Renders, intermediate audio and installs stay out of git (the repo is public).
+out/*.mp4
+out/*.png
+out/*.jpg
+build/
+qa/stills/
+qa/*.png
+remotion/node_modules/
+remotion/public/grain/
+*.wav
+*.part.*
+reference/*.mp4
+__pycache__/
+*.pyc
