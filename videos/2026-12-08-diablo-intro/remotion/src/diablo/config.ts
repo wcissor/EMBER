@@ -194,7 +194,7 @@ export const TL = {
   version: 930,
   push: 960, // beat 64: the camera starts towards the Live pill, slowly, then faster and faster
   changeOut: 1008,
-  tagsOut: 1035, // gone by 1043, once the Live pill's label has faded and before the maroon reaches the corner
+  tagsOut: 1035, // a faint trace at 1043, gone at 1044: after the Live pill's label has faded (1041), before the maroon reaches the corner
   liveLabelOut: 1030,
   // shot 8: the dive and the end card
   hit: 1050, // beat 70, the downbeat of bar 18: whole-frame hit 3, the pill fills the frame and becomes the field

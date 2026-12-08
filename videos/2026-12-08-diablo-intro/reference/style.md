@@ -63,7 +63,7 @@ Both families are under the SIL Open Font License (`licenses/`).
 Every glass surface has:
 1. **Frost.** A real backdrop blur: σ 8–14 behind text, 2 on clear glass.
 2. **Refraction.** A copy of the grid, scaled about the glass centre and shown only in the outer edge band, so lines bend by up to 16 px where the edge curves.
-3. **One light from the top left.** A 1.25 px rim, bright on the lit edges and faint on the far ones. There is also a soft sheen and a faint inner shadow.
+3. **One light from the top left.** A 1.25 px rim, bright on the lit edges and faint on the far ones. There is also a soft sheen and a faint inner shadow. When light passes through a piece (the change in shot 7, an agent at work in shot 6), its sheen grows brighter and reaches further across it for about half a second, inside the piece only: never a halo around it.
 4. **Tint, hairline and shadow.** An 8–16 % white tint, a 0.5 px hairline (7–8 % ink) and a soft contact shadow (y 8–14, blur 24–34, 5–8.5 %).
 
 | Kind | Tint | Frost | Bend | Used for |
@@ -161,7 +161,7 @@ Rules:
 ## Truth labels
 
 **What the tags mark:**
-- A small "Preview" tag sits in the bottom-right corner on every frame from the first until the dive has filled the frame with maroon (it leaves at 1035 and is gone by 1043): the product interface is shown as a preview.
+- A small "Preview" tag sits in the bottom-right corner on every frame that shows the product, from the first until the Live pill's label has faded into the maroon (1041): the product interface is shown as a preview. The tags leave from 1035, leave a faint trace at 1043 and are gone at 1044, before the maroon reaches their corner.
 - A "Demo" tag joins it from the plan onwards, because the counts (agents, tools, 40/40 tests) are demo values.
 - All companies, people and conversations are fictional (a clinic, a patient booking a visit on Friday).
 - Integrations are text labels with glyphs drawn in code. There are no third-party logos, and no glyph traces one: WhatsApp is a plain phone outline.

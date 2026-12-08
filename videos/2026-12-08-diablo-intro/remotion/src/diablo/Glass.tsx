@@ -26,7 +26,7 @@ export type GlassProps = {
   gx?: number; // where the box sits relative to the grid's origin (for the refracted grid); defaults to x/y
   gy?: number;
   grid?: {s: number; tx: number; ty: number}; // for glass outside the world camera: how that camera shows the grid
-  glow?: number; // 0–1: a brighter rim, for a ripple passing through
+  glow?: number; // 0–1: light passing through the piece (the ripple in shot 7, an agent at work in shot 6): the sheen grows brighter and reaches further across, inside the piece only
   flat?: number; // 0–1: fades the rim, sheen, inner shadow and frost, and makes the tint opaque (the dive into the pill)
   children?: React.ReactNode;
   style?: React.CSSProperties;
@@ -108,7 +108,7 @@ export const Glass: React.FC<GlassProps> = ({
           opacity: 1 - flat,
           background: maroon
             ? `linear-gradient(${light}deg, ${rgba(C.cream, 0.16)} 0%, ${rgba(C.cream, 0)} 45%)`
-            : `linear-gradient(${light}deg, rgba(255,255,255,${0.34 + 0.3 * glow}) 0%, rgba(255,255,255,0) 48%)`,
+            : `linear-gradient(${light}deg, rgba(255,255,255,${0.34 + 0.4 * glow}) 0%, rgba(255,255,255,${0.16 * glow}) ${48 + 20 * glow}%, rgba(255,255,255,0) ${48 + 44 * glow}%)`,
         }}
       />
       {/* rim: lit edges bright, far edges faint */}
