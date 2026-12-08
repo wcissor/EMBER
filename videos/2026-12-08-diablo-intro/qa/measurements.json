@@ -2,9 +2,9 @@
  "files": [
   {
    "file": "diablo-intro-1080p.mp4",
-   "size_mb": 166.5,
+   "size_mb": 167.0,
    "duration_s": 40.5,
-   "bitrate_mbps": 32.9,
+   "bitrate_mbps": 33.0,
    "video": "h264 High L4.1, 1920x1080, yuv420p, 30/1 (avg 30/1)",
    "colour": "bt709/bt709/bt709, tv range",
    "video_mbps": 32.6,
@@ -18,13 +18,13 @@
    "cfr": true,
    "min_step_ms": 33.33,
    "max_step_ms": 33.33,
-   "peak_1s_mbps": 34.6
+   "peak_1s_mbps": 34.7
   },
   {
    "file": "diablo-intro-nomusic.mp4",
-   "size_mb": 165.7,
+   "size_mb": 166.2,
    "duration_s": 40.5,
-   "bitrate_mbps": 32.7,
+   "bitrate_mbps": 32.8,
    "video": "h264 High L4.1, 1920x1080, yuv420p, 30/1 (avg 30/1)",
    "colour": "bt709/bt709/bt709, tv range",
    "video_mbps": 32.6,
@@ -38,11 +38,11 @@
    "cfr": true,
    "min_step_ms": 33.33,
    "max_step_ms": 33.33,
-   "peak_1s_mbps": 34.6
+   "peak_1s_mbps": 34.7
   },
   {
    "file": "diablo-intro-deck.mp4",
-   "size_mb": 62.5,
+   "size_mb": 62.6,
    "duration_s": 40.5,
    "bitrate_mbps": 12.4,
    "video": "h264 High L4.1, 1920x1080, yuv420p, 30/1 (avg 30/1)",
@@ -58,7 +58,7 @@
    "cfr": true,
    "min_step_ms": 33.33,
    "max_step_ms": 33.33,
-   "peak_1s_mbps": 14.7
+   "peak_1s_mbps": 14.6
   },
   {
    "file": "diablo-intro-preview.mp4",
@@ -78,7 +78,7 @@
    "cfr": true,
    "min_step_ms": 33.33,
    "max_step_ms": 33.33,
-   "peak_1s_mbps": 8.2
+   "peak_1s_mbps": 8.3
   },
   {
    "file": "diablo-system-loop.mp4",
@@ -1003,10 +1003,10 @@
     "key": "hook",
     "text": "One sentence.",
     "words": 2,
-    "inAt": -2,
+    "inAt": -20,
     "outAt": 142,
-    "legibleS": 4.966666666666667,
-    "settledS": 4.666666666666667,
+    "legibleS": 5,
+    "settledS": 4.866666666666666,
     "guidelineS": 1.1
    },
    {
@@ -1023,10 +1023,10 @@
     "key": "layers",
     "text": "Agents, tools, knowledge and infrastructure.",
     "words": 5,
-    "inAt": 232,
+    "inAt": 242,
     "outAt": 314,
-    "legibleS": 2.7,
-    "settledS": 2.4,
+    "legibleS": 2.3666666666666667,
+    "settledS": 2.066666666666667,
     "guidelineS": 2
    },
    {
@@ -1116,31 +1116,31 @@
   "max_flashes_in_1s": 1,
   "largest_transitions": [
    {
-    "swing": 0.844,
-    "from_frame": 1020,
-    "to_frame": 1072
+    "swing": 0.84,
+    "from_frame": 1040,
+    "to_frame": 1183
    },
    {
-    "swing": 0.843,
-    "from_frame": 1034,
-    "to_frame": 1073
+    "swing": 0.84,
+    "from_frame": 1039,
+    "to_frame": 1183
    },
    {
-    "swing": 0.842,
-    "from_frame": 1034,
-    "to_frame": 1073
+    "swing": 0.84,
+    "from_frame": 1037,
+    "to_frame": 1151
    }
   ],
-  "max_saturated_red_fraction": 0.00012
+  "max_saturated_red_fraction": 6e-05
  },
  "loop": {
   "frames": 240,
-  "seam_last_to_first": 1.641,
-  "inner_median": 1.546,
-  "inner_max": 1.921
+  "seam_last_to_first": 1.57,
+  "inner_median": 1.559,
+  "inner_max": 2.044
  },
  "copy": {
-  "strings_checked": 138,
+  "strings_checked": 127,
   "banned_word_hits": [],
   "exclamation_marks": []
  },
@@ -1156,7 +1156,7 @@
     400,
     330
    ],
-   "std_levels": 2.17
+   "std_levels": 2.15
   },
   "end card": {
    "frames": [
@@ -1169,7 +1169,7 @@
     400,
     1000
    ],
-   "std_levels": 1.99
+   "std_levels": 2.02
   }
  },
  "decode_check_field_rgb": [
@@ -1270,9 +1270,9 @@
    "background_rgb": [
     242,
     235,
-    233
+    232
    ],
-   "ratio": 16.78
+   "ratio": 16.77
   },
   {
    "pair": "Code on paper",
@@ -1366,9 +1366,9 @@
    "background_rgb": [
     242,
     219,
-    218
+    219
    ],
-   "ratio": 14.98
+   "ratio": 14.99
   },
   {
    "pair": "Introducing on the end card",
@@ -1376,11 +1376,11 @@
    "size": "40 px",
    "text": "#FCF8EF at 82%",
    "background_rgb": [
-    105,
-    33,
-    54
+    84,
+    2,
+    26
    ],
-   "ratio": 7.62
+   "ratio": 9.67
   },
   {
    "pair": "Name on the end card",
@@ -1388,11 +1388,11 @@
    "size": "168 px",
    "text": "#FCF8EF",
    "background_rgb": [
-    98,
-    22,
-    44
+    86,
+    4,
+    27
    ],
-   "ratio": 11.86
+   "ratio": 13.87
   },
   {
    "pair": "Tagline on the end card",
@@ -1400,11 +1400,11 @@
    "size": "44 px",
    "text": "#FCF8EF at 92%",
    "background_rgb": [
-    83,
-    4,
+    84,
+    3,
     26
    ],
-   "ratio": 12.04
+   "ratio": 11.99
   },
   {
    "pair": "Code punctuation and line numbers (muted on paper)",

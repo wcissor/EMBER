@@ -278,12 +278,26 @@ def loop_seam(path, w=480, h=270):
 
 
 BANNED = ['llm', 'evals', 'orchestration', 'pipeline', 'revolutionary', 'seamless', 'unlock', 'the future of', 'game-changing',
-          'cutting-edge', 'supercharge', 'empower', 'unleash']
+          'groundbreaking', 'cutting-edge', 'next-level', 'supercharge', 'empower', 'unleash', 'elevate', 'delve', 'imagine']
+# Every string the film draws comes from config.ts. It is evaluated with esbuild and every exported value is walked, so
+# an apostrophe in a comment cannot pair with a quote and hide a string from the check.
+STRINGS_JS = r"""
+import path from 'node:path';
+import {build} from 'esbuild';
+const res = await build({stdin: {contents: "export * from './config';", resolveDir: path.join(process.cwd(), 'src/diablo'),
+  loader: 'ts'}, bundle: true, write: false, format: 'esm', platform: 'node'});
+const m = await import(`data:text/javascript;base64,${Buffer.from(res.outputFiles[0].text).toString('base64')}`);
+const out = [];
+const walk = (v) => { if (typeof v === 'string') out.push(v); else if (Array.isArray(v)) v.forEach(walk);
+  else if (v && typeof v === 'object') Object.values(v).forEach(walk); };
+Object.values(m).forEach(walk);
+console.log(JSON.stringify(out));
+"""
 
 
 def copy_check():
-    src = open(os.path.join(ROOT, 'remotion', 'src', 'diablo', 'config.ts'), encoding='utf-8').read()
-    strings = re.findall(r"'((?:[^'\\]|\\.)*)'", src) + re.findall(r'"((?:[^"\\]|\\.)*)"', src)
+    strings = json.loads(subprocess.run(['node', '--input-type=module', '-e', STRINGS_JS], cwd=os.path.join(ROOT, 'remotion'),
+                                        check=True, capture_output=True, text=True).stdout)
     hits = sorted({s for s in strings for b in BANNED if b in s.lower()})
     bangs = sorted({s for s in strings if '!' in s})
     return {'strings_checked': len(strings), 'banned_word_hits': hits, 'exclamation_marks': bangs}
@@ -427,7 +441,7 @@ def write_md(m):
         L.append(f"| {c['pair']} | {c['frame'] if c['frame'] is not None else '-'} | {c['size']} | {c['text']} | {tuple(c['background_rgb'])} "
                  f"| {c['ratio']}:1 |")
     cp = m['copy']
-    L += ['', f"Copy: {cp['strings_checked']} strings in `config.ts` checked; banned words found: {cp['banned_word_hits'] or 'none'}; "
+    L += ['', f"Copy: {cp['strings_checked']} strings exported by `config.ts` checked; banned words found: {cp['banned_word_hits'] or 'none'}; "
           f"exclamation marks: {cp['exclamation_marks'] or 'none'}.", '', '## Comfort and the loop', '']
     fl = m['flashes']
     big = '; '.join(f"{b['swing']} from frame {b['from_frame']} to {b['to_frame']}" for b in fl['largest_transitions']) or 'none'
