@@ -6,14 +6,14 @@
 import React from 'react';
 import {AbsoluteFill, useCurrentFrame} from 'remotion';
 import {TEXT, TL} from './config';
-import {GO_LIVE, HOOK_TOP} from './layout';
-import {C, rgba} from './theme';
+import {HOOK_TOP} from './layout';
+import {C} from './theme';
 import {ensureFonts} from './fonts';
 import {Atmosphere, WorldGrid} from './Field';
 import {Grain} from './Grain';
 import {Plan, Sentence} from './Prompt';
 import {Diagram} from './Diagram';
-import {Bar2, Chat, GoLive, Ring, Sweep, Tags, TestsPanel} from './Right';
+import {Bar2, Chat, GoLive, Sweep, Tags, TestsPanel} from './Right';
 import {End} from './End';
 import {SafeArea, Statement} from './ui';
 import {MB_SAMPLES, MB_SHUTTER} from './shutter';
@@ -73,8 +73,6 @@ export const Film: React.FC<FilmProps> = ({mode = 'film', safe = false, frameOff
                 <TestsPanel f={f} />
                 <Chat f={f} />
                 <Bar2 f={f} cam={cam} />
-                <Ring f={f} at={TL.tap} x={GO_LIVE.x + GO_LIVE.w / 2} y={GO_LIVE.y + GO_LIVE.h / 2} color={rgba(C.maroon, 0.5)} />
-                <Ring f={f} at={TL.ripple} x={1190} y={600} color="rgba(255,255,255,0.85)" dur={30} reach={1300} />
                 <GoLive f={f} />
               </>
             ) : null}

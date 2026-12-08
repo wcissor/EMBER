@@ -1,6 +1,6 @@
 // Shots 5–7, right side of the frame: the tests replay and land on 40/40, the Go live tap, the first live
-// conversation, and the second sentence that changes the system. Plus the measuring sweep, the rings, and the
-// corner truth labels. These sit in screen space, under the shot camera (the tap punch and the dive move them too).
+// conversation, and the second sentence that changes the system. Plus the measuring sweep and the corner truth
+// labels. These sit in screen space, under the shot camera (the tap punch and the dive move them too).
 import React from 'react';
 import {BEAT, TEST_COUNT, TESTS, TEXT, TL, testFrame} from './config';
 import {BAR, BAR2, CHAT, GO_LIVE, LIVE_PILL, TAGS, TESTS_PANEL, VERSION} from './layout';
@@ -55,7 +55,8 @@ export const TestsPanel: React.FC<{f: number}> = ({f}) => {
   const out = ease(f, TL.testsOut, D.exit, EASE.exit);
   const o = a * (1 - out);
   if (o <= 0.001) return null;
-  const passed = count(Array.from({length: TEST_COUNT}, (_, i) => testFrame(i)), f);
+  // whole frames only: every instant of a motion-blurred frame shows the same count, never two counts blended
+  const passed = count(Array.from({length: TEST_COUNT}, (_, i) => testFrame(i)), Math.round(f));
   const landed = ease(f, TL.landed, 10);
   const ROWH = 74;
   const VISIBLE = 6;
@@ -177,7 +178,7 @@ export const GoLive: React.FC<{f: number}> = ({f}) => {
 
 export const Chat: React.FC<{f: number}> = ({f}) => {
   const a = crit(f, TL.chatIn, 18);
-  const out = ease(f, TL.chatOut, 10, EASE.exit);
+  const out = ease(f, TL.chatOut, D.exit, EASE.exit);
   const o = a * (1 - out);
   if (o <= 0.001) return null;
   const u = crit(f, TL.msgUser, 10);
@@ -201,7 +202,7 @@ export const Chat: React.FC<{f: number}> = ({f}) => {
     >
       <div style={{position: 'absolute', left: 0, right: 0, top: 0, height: 96, display: 'flex', alignItems: 'center', gap: 16, padding: '0 30px', borderBottom: '1px solid rgba(12,10,9,0.07)'}}>
         <div style={{width: 48, height: 48, borderRadius: 24, background: 'rgba(12,10,9,0.055)', display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
-          <Glyph name="bubble" size={26} />
+          <Glyph name="phone" size={26} />
         </div>
         <div>
           <div style={{...TYPE.ui, fontWeight: 500, fontSize: 28, lineHeight: 1}}>{TEXT.chatTitle}</div>
@@ -316,38 +317,13 @@ export const Bar2: React.FC<{f: number; cam: Cam}> = ({f, cam}) => {
   );
 };
 
-/** A crisp ring that runs out across the frame: the Go live tap (maroon), the change's ripple (white). */
-export const Ring: React.FC<{f: number; at: number; x: number; y: number; color: string; dur?: number; reach?: number}> = ({f, at, x, y, color, dur = 26, reach = 1900}) => {
-  const p = ease(f, at, dur, EASE.enter);
-  if (f < at || p >= 0.999) return null;
-  const R = 30 + reach * p;
-  return (
-    <div
-      style={{
-        position: 'absolute',
-        left: x - R,
-        top: y - R,
-        width: 2 * R,
-        height: 2 * R,
-        borderRadius: '50%',
-        boxShadow: `0 0 0 2px ${color}`,
-        opacity: 1 - p,
-        pointerEvents: 'none',
-      }}
-    />
-  );
-};
-
 export const Tags: React.FC<{f: number; film: boolean}> = ({f, film}) => {
   const out = film ? ease(f, TL.tagsOut, D.exit, EASE.exit) : 0;
   if (out >= 0.999) return null;
-  const pv = film ? ease(f + 1, 6, 12) : 1;
   const dm = film ? ease(f + 1, TL.planIn, 12) : 1;
   return (
     <div style={{position: 'absolute', right: 1920 - TAGS.right, top: TAGS.y, display: 'flex', gap: 10, opacity: 1 - out}}>
-      <div style={{opacity: pv}}>
-        <Tag text={TEXT.preview} />
-      </div>
+      <Tag text={TEXT.preview} />
       <div style={{opacity: dm}}>
         <Tag text={TEXT.demo} />
       </div>

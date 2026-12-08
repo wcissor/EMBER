@@ -61,7 +61,7 @@ export const AGENTS = [
   {id: 'handoff', name: 'Hand-off', glyph: 'person'},
 ] as const;
 export const TOOLS = [
-  {id: 'whatsapp', name: 'WhatsApp', glyph: 'bubble', agent: 0},
+  {id: 'whatsapp', name: 'WhatsApp', glyph: 'phone', agent: 0},
   {id: 'calendar', name: 'Calendar', glyph: 'calendar', agent: 1},
   {id: 'records', name: 'Patient records', glyph: 'records', agent: 1},
   {id: 'email', name: 'Email', glyph: 'mail', agent: 2},
@@ -133,7 +133,7 @@ const P2 = typeSchedule(TEXT.prompt2, 878);
 export const TL = {
   // shot 1: hook
   barIn: 0,
-  hookIn: -2, // the first word is already rising on frame 0
+  hookIn: -20, // settled before frame 0, so the deck's still frame reads whole; the camera push keeps it moving
   caretFrom: 16,
   // shot 2: typing (the camera pushes in on the bar)
   line1: L1,
@@ -151,7 +151,7 @@ export const TL = {
   buildsOut: 226,
   // shot 4: the build (the camera pushes in, tilts down to the foundation, pulls out to the complete system)
   unfold: 225, // beat 15
-  layersIn: 232,
+  layersIn: 242, // once the last word of the previous statement has gone (240)
   agents: [240, 255, 270], // beats 16, 17, 18 (the third on the downbeat of bar 5)
   chain: 277,
   tools: [285, 288, 290, 292], // beat 19: a cascade, faster and faster
@@ -184,7 +184,7 @@ export const TL = {
   dots: 795,
   msgAgent: 810, // beat 54, a downbeat
   liveOut: 856,
-  chatOut: 862,
+  chatOut: 856, // with the statement; gone by 864, before the second bar comes in
   // shot 7: change
   bar2In: 866,
   prompt2: P2,
@@ -194,7 +194,7 @@ export const TL = {
   version: 930,
   push: 960, // beat 64: the camera starts towards the Live pill, slowly, then faster and faster
   changeOut: 1008,
-  tagsOut: 1016,
+  tagsOut: 1035, // gone by 1043, once the Live pill's label has faded and before the maroon reaches the corner
   liveLabelOut: 1030,
   // shot 8: the dive and the end card
   hit: 1050, // beat 70, the downbeat of bar 18: whole-frame hit 3, the pill fills the frame and becomes the field

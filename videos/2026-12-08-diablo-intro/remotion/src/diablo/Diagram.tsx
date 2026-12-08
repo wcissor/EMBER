@@ -5,7 +5,7 @@
 // Shots 5–7 reuse it: lights go live, a message runs along the lines, a ripple passes.
 import React from 'react';
 import {AGENTS, CODE_AGENT, CODE_DB, FILES, SLABS, TL, TOOLS, lightAt} from './config';
-import {AGENT_BOX, Box, CHAMBER, CHIP, DB_X, FILE_BOX, KNOW_X, PHRASE_X, ROW, SLAB_BOX, TOOL_BOX, TOOL_PORT_AGENT_X, UNDERLINE_Y} from './layout';
+import {AGENT_BOX, AGENT_CODE_BOX, Box, CHAMBER, CHIP, DB_CODE_BOX, DB_X, FILE_BOX, KNOW_X, PHRASE_X, ROW, SLAB_BOX, TOOL_BOX, TOOL_PORT_AGENT_X, UNDERLINE_Y} from './layout';
 import {C, FONT} from './theme';
 import {Glass, paperShadow} from './Glass';
 import {Glyph} from './Glyph';
@@ -19,28 +19,36 @@ type Pt = {x: number; y: number};
 /** A straight line from (x0, y0) on row r0 to (x1, y1) on row r1, drawn from frame t over `dur` frames. */
 type Conn = {id: string; x0: number; y0: number; x1: number; y1: number; r0: Row; r1: Row; t: number; dur: number};
 
-// Line style: hairline maroon, butt caps. While it draws, its last 28 px are brighter and heavier (the pen).
-const LINE = {width: 1.75, opacity: 0.55, pen: 28, penWidth: 2.5, pulse: 30, pulseWidth: 2.5};
+// Line style: a fine maroon line, butt caps, dense enough to read as the brand's maroon on the light field. While it
+// draws, its last 28 px are solid and heavier (the pen).
+const LINE = {width: 2, opacity: 0.85, pen: 28, penWidth: 3, pulse: 30, pulseWidth: 3};
 
 const NodeName: React.FC<{text: string; size: number}> = ({text, size}) => (
   <div style={{fontFamily: FONT.ui, fontWeight: 500, fontSize: size, lineHeight: 1, color: C.ink, letterSpacing: '-0.01em', whiteSpace: 'nowrap'}}>{text}</div>
 );
 
+// The status light is a badge on the piece's icon, as on an avatar, well away from where its lines leave the card.
 const AgentFace: React.FC<{i: number; live: number; pulse: number}> = ({i, live, pulse}) => (
   <div style={{position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', padding: '0 24px 0 22px', gap: 14}}>
-    <div style={{width: 44, height: 44, borderRadius: 22, background: 'rgba(12,10,9,0.055)', display: 'flex', alignItems: 'center', justifyContent: 'center', flex: 'none'}}>
+    <div style={{position: 'relative', width: 44, height: 44, borderRadius: 22, background: 'rgba(12,10,9,0.055)', display: 'flex', alignItems: 'center', justifyContent: 'center', flex: 'none'}}>
       <Glyph name={AGENTS[i].glyph} size={24} />
+      <div style={{position: 'absolute', right: -2, bottom: -2}}>
+        <StatusDot live={live} pulse={pulse} ring />
+      </div>
     </div>
     <NodeName text={AGENTS[i].name} size={32} />
-    <StatusDot live={live} pulse={pulse} />
   </div>
 );
 
 const SlabFace: React.FC<{k: number; live: number; pulse: number}> = ({k, live, pulse}) => (
-  <div style={{position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', padding: '0 22px', gap: 10}}>
-    <Glyph name={SLABS[k].glyph} size={28} />
+  <div style={{position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 10}}>
+    <div style={{position: 'relative', width: 38, height: 38, borderRadius: 10, background: 'rgba(12,10,9,0.055)', display: 'flex', alignItems: 'center', justifyContent: 'center', flex: 'none'}}>
+      <Glyph name={SLABS[k].glyph} size={24} />
+      <div style={{position: 'absolute', right: -3, bottom: -3}}>
+        <StatusDot live={live} pulse={pulse} size={11} ring />
+      </div>
+    </div>
     <NodeName text={SLABS[k].name} size={26} />
-    <StatusDot live={live} pulse={pulse} size={11} />
   </div>
 );
 
@@ -114,9 +122,6 @@ const Flip: React.FC<{from: Box; to: Box; lift: number; open: number; r: number;
     </div>
   );
 };
-
-export const AGENT_CODE_BOX: Box = {x: 960 - 330, y: 448, w: 660, h: 312};
-export const DB_CODE_BOX: Box = {x: 960 - 275, y: 470, w: 550, h: 274};
 
 /** Lift and seat: 0 → 1 over 12 frames from `t`; visible within 3 frames. */
 const seat = (f: number, t: number, film: boolean) =>

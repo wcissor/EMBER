@@ -2,13 +2,15 @@
 """Write remotion/src/diablo/shutter.ts, the motion-blur schedule: for each frame of the film, how many instants it
 averages and how long the shutter stays open, from how fast things move on screen in that frame.
 
-Speed (px per frame at 1920×1080) is the larger of two measurements:
+Speed (px per frame at 1920×1080) is the largest of three measurements:
   - optical flow (OpenCV DIS) between neighbouring frames of a render of the film (build/video/s1–s8.mp4; any render
     will do, blurred or not), at 960×540, on edges only (the grain is too faint to count as an edge), 99.5th
     percentile, and the frame's speed is the faster of its two neighbours. Flow is kept only where it is consistent
     both ways (a → b and back), so edges that appear, fade or leave the frame do not count as motion;
   - the film's own motion code (build/screen-speed.json, from remotion/scripts/screen-speed.mjs): the cameras plus
-    the kinetic text, which flow cannot follow behind its masks.
+    the kinetic text, which flow cannot follow behind its masks;
+  - the same code's corners of the two pieces that flip to show their code. Edge-on, where the face changes from
+    front to back, they move fastest, and flow's both-ways check throws that motion away.
 Rule: the shutter is open for half a frame (180°), and a frame's instants sit at most GAP px apart along the fastest
   motion, so edges smear instead of stepping: samples = ceil(speed × 0.5 / GAP), from 1 (no motion) to MAX.
 Usage (from the project folder, after a render and `node scripts/screen-speed.mjs` in remotion/):
@@ -72,7 +74,7 @@ def flow_speed(a, b, dis):
 
 def main():
     code = json.load(open(os.path.join(BUILD, 'screen-speed.json')))
-    cam, text = code['camera'], code['text']
+    cam, text, flips = code['camera'], code['text'], code['flips']
     if '--reuse-flow' in sys.argv:
         flow = json.load(open(os.path.join(BUILD, 'motion-speed.json')))['flow']
     else:
@@ -87,7 +89,7 @@ def main():
     n = len(flow)
     if n != len(cam):
         sys.exit(f'{n} frames rendered, {len(cam)} in screen-speed.json: render the film and the speeds again')
-    speed = [max(f, c + t) for f, c, t in zip(flow, cam, text)]
+    speed = [max(f, c + t, k) for f, c, t, k in zip(flow, cam, text, flips)]
     samples = [max(1, min(MAX, math.ceil(v * SHUTTER / GAP))) for v in speed]
     total = sum(samples)
     with open(OUT, 'w') as fh:
@@ -97,7 +99,7 @@ def main():
         fh.write(f'export const MB_SHUTTER = {SHUTTER}; // of a frame (180°)\n')
         fh.write(f'export const MB_SAMPLES: number[] = {json.dumps(samples, separators=(",", ":"))};\n')
     with open(os.path.join(BUILD, 'motion-speed.json'), 'w') as fh:
-        json.dump({'flow': [round(x, 1) for x in flow], 'camera': cam, 'text': text, 'samples': samples}, fh)
+        json.dump({'flow': [round(x, 1) for x in flow], 'camera': cam, 'text': text, 'flips': flips, 'samples': samples}, fh)
     print(f'{OUT}: {total} instants for {n} frames (was {4 * n} at 4 a frame)')
     top = sorted(range(n), key=lambda i: -speed[i])[:12]
     print('fastest:', ', '.join(f'{i} ({speed[i]:.0f} px/frame: {samples[i]})' for i in top))

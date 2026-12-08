@@ -29,7 +29,8 @@ The design system of the 40.5 s film, written down so the next piece (a deck, a 
 | cream | `#FCF8EF` | Text and marks on maroon |
 
 Maroon marks only what matters:
-- the connection lines: straight, vertical between rows and horizontal within a row, with no curves and no end dots;
+- the connection lines: straight, 2 px at 85 % so they read as maroon on the light field, vertical between rows and horizontal within a row, with no curves and no end dots;
+- the status lights: small badges on the pieces' icons (as on an avatar), well away from where the lines leave the cards;
 - Go live and the Live pill;
 - the key number (40/40);
 - the end-card field.
@@ -108,10 +109,11 @@ Rules:
 
 **Motion blur:**
 - Every frame is the average of several instants spread evenly over half a frame, centred on the frame (a 180° shutter).
-- How many depends on how fast the picture moves at that frame, so that the instants never land more than 2 px apart: 1 on a still frame, up to 64 in the send and the dive. The 1215 frames take 6008 instants.
-- The speed is measured, not guessed: the larger of
-  - optical flow between neighbouring frames (OpenCV DIS on edges, checked forwards and backwards), and
-  - the camera and kinetic-text speeds computed from the code (`remotion/scripts/screen-speed.mjs`), which catch moves the flow cannot see, such as words leaving through their masks.
+- How many depends on how fast the picture moves at that frame, so that the instants never land more than 2 px apart: 1 on a still frame, up to 64 in the send and the dive. The 1215 frames take 6540 instants.
+- The speed is measured, not guessed: the largest of
+  - optical flow between neighbouring frames (OpenCV DIS on edges, checked forwards and backwards);
+  - the camera and kinetic-text speeds computed from the code (`remotion/scripts/screen-speed.mjs`), which catch moves the flow cannot see, such as words leaving through their masks;
+  - the corners of the two pieces that flip to show their code, from the same code. They move fastest edge-on, where the face changes from front to back and the flow loses them, so the edge-on frames take 45–55 instants.
 - `scripts/motion_blur.py` writes the schedule to `remotion/src/diablo/shutter.ts`; `remotion/scripts/render.mjs` renders the instants and `remotion/scripts/mix-frames.py` averages them.
 - Fast moves (the snap, the cascade, the dive) smear the way a camera would; still frames stay sharp. The grain is not blurred.
 
@@ -119,13 +121,16 @@ Rules:
 - Pieces land in real slots with drawn lines; nothing floats.
 - At most three things move at once. The one exception is the build cascade, which accelerates and then rests.
 - Statements hold at least 0.8 s; the end card holds over 2 s.
+- A statement rises only once the one before it has gone, so two never share the line.
+- The hook is settled before frame 0, so the first frame, which a deck shows before it plays, reads whole; the camera's push keeps that frame moving.
+- A counter shows whole frames' values only: every instant of a blurred frame shows the same number.
 
 **Three whole-frame hits only:**
 - the send (frame 150, the downbeat of bar 3);
 - the Go live tap (750, bar 13);
 - the icon landing on the end card (1050, bar 18).
 
-**Never:** particles, glow, glitch, generic HUD, bounce or decorative transitions.
+**Never:** particles, glow, glitch, generic HUD (no rings running out across the frame: the tap is the button's press and the punch, and the change's ripple is the glass brightening as it passes), bounce or decorative transitions.
 
 ## Layout
 
@@ -149,17 +154,17 @@ Rules:
 - From the proof onwards the system moves left at 70 % scale, to make room for the tests, Go live and the chat on the right.
 
 **End card:**
-- The Live pill's maroon, become the field.
+- The Live pill's maroon, become the field: flat brand maroon, with no light, spotlight or vignette on it (only the grain).
 - The icon tile (164 px, radius 37) flies in and brakes in the centre on the hit, then slides left while "Diablo" (168 px) rises beside it letter by letter: a horizontal lockup centred on the frame.
 - "Introducing" (40 px) sits above it and the tagline (44 px) below; then the card holds for over 3 s while it drifts 3 % closer.
 
 ## Truth labels
 
 **What the tags mark:**
-- A small "Preview" tag sits in the bottom-right corner from the first frame until the dive (frame 1016): the product interface is shown as a preview.
+- A small "Preview" tag sits in the bottom-right corner on every frame from the first until the dive has filled the frame with maroon (it leaves at 1035 and is gone by 1043): the product interface is shown as a preview.
 - A "Demo" tag joins it from the plan onwards, because the counts (agents, tools, 40/40 tests) are demo values.
 - All companies, people and conversations are fictional (a clinic, a patient booking a visit on Friday).
-- Integrations are text labels with glyphs drawn in code. There are no third-party logos.
+- Integrations are text labels with glyphs drawn in code. There are no third-party logos, and no glyph traces one: WhatsApp is a plain phone outline.
 
 **Removing a tag:**
 - Do it once it is confirmed what is live and which numbers are real.

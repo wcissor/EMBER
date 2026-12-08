@@ -9,7 +9,7 @@ import {END} from './layout';
 import {C, FONT, rgba} from './theme';
 import {Glass} from './Glass';
 import {MarkGlyph} from './Mark';
-import {EASE, clamp01, ease, lerp, wave} from './motion';
+import {EASE, clamp01, ease, lerp} from './motion';
 import {Kinetic} from './ui';
 
 const EXPO_OUT = Easing.out(Easing.exp);
@@ -20,8 +20,6 @@ const WORD_LEFT = END.left + END.tile + END.gap;
 
 export const End: React.FC<{f: number}> = ({f}) => {
   if (f < TL.hit) return null;
-  const light = ease(f, TL.hit, 24, EASE.camera); // the field takes on its light after the cut
-  const breathe = 0.5 + 0.5 * wave(f, 240, 0.1);
   const push = 1 + 0.03 * ease(f, TL.hit, DURATION - TL.hit, Easing.out(Easing.quad));
   // the icon: flies in towards the camera and brakes (0.38 → 1), then slides left to make room for the name
   const fly = ease(f, TL.markIn, 12, EXPO_OUT);
@@ -32,17 +30,6 @@ export const End: React.FC<{f: number}> = ({f}) => {
   const clipLeft = Math.max(0, tileRight - WORD_LEFT);
   return (
     <div style={{position: 'absolute', inset: 0, background: C.maroon}}>
-      <div
-        style={{
-          position: 'absolute',
-          inset: 0,
-          opacity: light,
-          background: [
-            `radial-gradient(900px 560px at 960px ${300 + 20 * breathe}px, ${rgba(C.cream, 0.14 + 0.03 * breathe)}, ${rgba(C.cream, 0)} 70%)`,
-            `radial-gradient(1300px 800px at 960px 1180px, ${rgba(C.maroonDeep, 0.9)}, ${rgba(C.maroonDeep, 0)} 70%)`,
-          ].join(', '),
-        }}
-      />
       <div style={{position: 'absolute', inset: 0, transform: `scale(${push})`, transformOrigin: `960px ${END.cy}px`}}>
         <Kinetic
           f={f}

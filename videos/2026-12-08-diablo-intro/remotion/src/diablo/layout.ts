@@ -61,9 +61,10 @@ const FILE_W = FILES.map((f) => Math.round(22 + 10 + f.length * 15 + 36));
 const FILE_X = centreRow(FILE_W, 20, CHAMBER.x + CHAMBER.w / 2);
 export const FILE_BOX: Box[] = FILES.map((_, i) => ({x: FILE_X[i], y: CHAMBER.y + 22, w: FILE_W[i], h: 58}));
 
-// Infrastructure slabs: Inter Medium 26, glyph, status light.
+// Infrastructure slabs: a 38 px glyph tile (the status light is a badge on it), 10, the name (Inter Medium 26), and
+// 28 px each side.
 const SLAB_NAME_W = [82, 118, 198, 61, 107];
-const SLAB_W = SLAB_NAME_W.map((n) => 22 + 28 + 10 + n + 22 + 22);
+const SLAB_W = SLAB_NAME_W.map((n) => 28 + 38 + 10 + n + 28);
 const SLAB_X = centreRow(SLAB_W, 28);
 export const SLAB_BOX: Box[] = SLABS.map((_, i) => ({x: SLAB_X[i], y: ROW.infra.y, w: SLAB_W[i], h: ROW.infra.h}));
 
@@ -73,6 +74,10 @@ export const KNOW_X = [gapCentre(TOOL_BOX[0], TOOL_BOX[1]), gapCentre(TOOL_BOX[1
 export const PHRASE_X = PHRASE_SPANS.map(([a, b]) => CHIP.x + CHIP.padL + (a + b) / 2);
 export const TOOL_PORT_AGENT_X = [600, 870, 1050, 1340]; // on the agent's bottom edge, per tool
 export const DB_X = SLAB_BOX[1].x + SLAB_BOX[1].w / 2;
+
+// Where the two flipped pieces show their code (shot 4): the Booking agent, then the Database slab.
+export const AGENT_CODE_BOX: Box = {x: 960 - 330, y: 448, w: 660, h: 312};
+export const DB_CODE_BOX: Box = {x: 960 - 275, y: 470, w: 550, h: 274};
 
 // ---- Plan card (shot 3).
 export const PLAN: Box & {rowY: number; rowH: number; titleX: number; detailX: number} = {

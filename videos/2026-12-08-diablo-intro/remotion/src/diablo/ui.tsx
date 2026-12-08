@@ -72,8 +72,9 @@ export const Tag: React.FC<{text: string; style?: React.CSSProperties; dark?: bo
   </div>
 );
 
-/** Status light: a hollow ring until live, then maroon with one soft pulse ring. */
-export const StatusDot: React.FC<{live: number; pulse?: number; size?: number}> = ({live, pulse = 0, size = 12}) => (
+/** Status light: hidden until live, then maroon with one soft pulse ring. `ring`: a white keyline, for a badge that
+ *  sits on an icon. */
+export const StatusDot: React.FC<{live: number; pulse?: number; size?: number; ring?: boolean}> = ({live, pulse = 0, size = 12, ring = false}) => (
   <div style={{position: 'relative', width: size, height: size, flex: 'none'}}>
     <div
       style={{
@@ -81,6 +82,7 @@ export const StatusDot: React.FC<{live: number; pulse?: number; size?: number}> 
         inset: 0,
         borderRadius: '50%',
         background: C.maroon,
+        boxShadow: ring ? '0 0 0 2.5px rgba(255,255,255,0.92)' : undefined,
         opacity: live,
         transform: `scale(${0.4 + 0.6 * live})`,
       }}

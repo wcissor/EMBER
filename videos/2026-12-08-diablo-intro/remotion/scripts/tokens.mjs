@@ -42,7 +42,7 @@ const tokens = {
   colourRoles: {
     field: 'stone, with peach / rose / cream atmosphere',
     text: 'ink (statements, UI), body (labels), muted (code punctuation and line numbers only)',
-    accent: 'maroon only: connection lines, Go live, the Live pill, key numbers (40/40), the end-card field',
+    accent: 'maroon only: connection lines, status lights (badges on the icons), Go live, the Live pill, key numbers (40/40), the end-card field (flat)',
     onMaroon: 'cream',
   },
   font: m.FONT,

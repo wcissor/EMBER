@@ -30,7 +30,7 @@ To change one shot, run `node scripts/render.mjs s4` (for example), then `bash s
 **Motion blur.** Each frame averages as many instants as its speed needs (1 when nothing moves, up to 64 in the dive), so that fast moves smear instead of stepping. The schedule is `remotion/src/diablo/shutter.ts`; `render.mjs` renders the instants and `remotion/scripts/mix-frames.py` averages them. If you change any motion, measure it again before the final render:
 
 ```bash
-(cd remotion && node scripts/render.mjs --nomb && node scripts/screen-speed.mjs)  # a quick render to measure; the cameras and text from the code
+(cd remotion && node scripts/render.mjs --nomb && node scripts/screen-speed.mjs)  # a quick render to measure; the cameras, text and code flips from the code
 python3 scripts/motion_blur.py                                                  # optical flow plus code speeds → shutter.ts
 ```
 
