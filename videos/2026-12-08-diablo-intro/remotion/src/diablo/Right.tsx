@@ -197,10 +197,12 @@ export const Chat: React.FC<{f: number}> = ({f}) => {
   );
 };
 
-/** Shot 7: the second sentence is typed into a glass bar and sent; the bar becomes the version chip. */
+/** Shot 7: the second sentence is typed into a glass bar and sent; the bar becomes the version chip, which leaves to
+ *  the right (as the cards do) when the dive clears the page for the Live pill. */
 export const Bar2: React.FC<{f: number}> = ({f}) => {
   const a = ease(f, TL.bar2In, D.enter);
-  if (a <= 0.001) return null;
+  const out = ease(f, TL.clearVersion, D.exit, EASE.exit);
+  if (a <= 0.001 || out >= 0.999) return null;
   const n = count(TL.prompt2, f);
   const typing = f >= TL.prompt2[0] && f <= TL.prompt2[TL.prompt2.length - 1] + 1;
   const press = Math.max(0, 1 - Math.abs(f - (TL.send2 - 2)) / 4);
@@ -211,7 +213,7 @@ export const Bar2: React.FC<{f: number}> = ({f}) => {
   const h = lerp(BAR2.h, VERSION.h, m);
   const textTop = (BAR2.h - 38) / 2;
   return (
-    <Glass x={x} y={y} w={w} h={h} r={h / 2} kind="card" opacity={clamp01(a * 1.6)} transform={`translateX(${(1 - a) * 90}px) scale(${1 - 0.02 * press})`}>
+    <Glass x={x} y={y} w={w} h={h} r={h / 2} kind="card" opacity={clamp01(a * 1.6) * (1 - out)} transform={`translateX(${(1 - a) * 90 + out * 40}px) scale(${1 - 0.02 * press})`}>
       <div style={{position: 'absolute', left: BAR2.padL, top: textTop, ...TYPE.prompt, fontSize: BAR2.size, lineHeight: '38px', whiteSpace: 'pre', opacity: 1 - clamp01(m * 2.2)}}>
         {TEXT.prompt2.slice(0, n)}
         {m < 0.05 && f >= TL.bar2In + 6 ? <Caret f={f} solid={typing} height={32} /> : null}

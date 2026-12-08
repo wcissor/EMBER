@@ -376,7 +376,7 @@ def main():
         rows.append({'pair': name, 'frame': n, 'size': size, 'text': fg + (f' at {alpha:.0%}' if alpha < 1 else ''),
                      'background_rgb': [int(c) for c in bg], 'ratio': round(contrast(text, bg), 2)})
     for name, key in (('Line numbers and punctuation (muted on the card)', 'muted'), ('Strings in code (rose on the card)', 'rose')):
-        rows.append({'pair': name, 'frame': None, 'size': '20-25 px mono', 'text': tok[key], 'background_rgb': list(hexrgb(tok['field']).astype(int)),
+        rows.append({'pair': name, 'frame': None, 'size': '20-25 px mono', 'text': tok[key], 'background_rgb': [int(c) for c in hexrgb(tok['field'])],
                      'ratio': round(contrast(hexrgb(tok[key]), hexrgb(tok['field'])), 2)})
     m['contrast'] = rows
     Image.fromarray(fr[0]).save(os.path.join(QA, 'first.png'))

@@ -28,12 +28,13 @@ export const flipPhase = (f: number, at: number, hold: number) => {
   const open = ease(f, at + 4, 16, EASE.camera) - ease(f, at + 18 + hold, 14, EASE.camera);
   return {lift, open};
 };
-/** Focus on a flipped piece dims the rest. */
+/** Focus on a flipped piece dims the rest. In the dive the focus moves to the Live pill, and the system (which does not
+ *  hold the pill) dims all the way to nothing. */
 export const dimAt = (f: number, mode: Mode) => {
   if (mode !== 'film') return 1;
   let focus = 0;
   for (const fl of FLIPS) focus = Math.max(focus, inOut(f, fl.at + 3, 10, fl.at + 18 + fl.hold + 4, 12));
-  return 1 - 0.65 * focus;
+  return (1 - 0.65 * focus) * (1 - ease(f, TL.clearSystem, 14, EASE.camera));
 };
 
 /** Shot 7: a ripple runs from the second sentence (right) across the system; a piece brightens as it passes. */

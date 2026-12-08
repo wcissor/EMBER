@@ -1,6 +1,6 @@
 # Introducing Diablo
 
-The 40.5 s film that opens Diablo's pitch deck: one sentence is typed, and an AI system builds itself on screen, on the beat, while the camera follows the build; then the camera dives into the Live pill and its maroon becomes the end card. It is 1920×1080 at 30 fps with motion blur, English and text-led, with music and interface sound.
+The 40.5 s film that opens Diablo's pitch deck: one sentence is typed, and an AI system builds itself on screen, on the beat, while the camera follows the build; then the page clears, the camera dives into the Live pill and its maroon becomes the end card. It is 1920×1080 at 30 fps with motion blur, English and text-led, with music and interface sound.
 
 This is v3. It keeps v2's story, timeline, score and liquid glass, and takes its design language from Diablo's own explainer film: the cream page with its curve and bull, the textured half-square tiles, Newsreader and Geist Mono, the cards with a pink hard shadow, the mono labels and the end-card lockup. The explainer's script, data and frames are not used (`reference/style.md` says what was measured and how).
 

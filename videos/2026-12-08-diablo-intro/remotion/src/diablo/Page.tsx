@@ -2,7 +2,9 @@
 // half-square tiles down the left (2 × 2 cells of 116 px, one cell missing until it is earned), the bull standing on
 // the curve, the section label top right and the truth tag. It stays still while the world camera moves the system
 // over it (camera.ts); only the shot camera (the Go live punch, the dive) moves it. Glass copies it into its edge to
-// bend it (Glass.tsx), so it is drawn by one component, PageArt, in both places.
+// bend it (Glass.tsx), so it is drawn by one component, PageArt, in both places. While the dive is still slow, the
+// page clears for the Live pill (TL.clear…): the label deletes itself, the bull sinks into the curve, the tiles fold
+// away cell by cell and the curve fades; the truth tag stays where it is on the screen until the pill covers it.
 //
 // The tiles tell our story, not the explainer's: SYSTEM (a tangle that orders itself once the system is built, and
 // takes a ✓ when it goes live), TESTS (a halftone that fills as the tests pass, then 40), VERSION (waves that flow,
@@ -12,7 +14,7 @@ import {TEST_COUNT, TEXT, TL, testFrame} from './config';
 import {C, FONT, TYPE, monoW} from './theme';
 import {FULL, MarkFull} from './Mark';
 import {EASE, bump, clamp01, crit, ease, lerp} from './motion';
-import type {Mode} from './camera';
+import {type Mode, shotAt} from './camera';
 
 // ---- the curve: a cubic fitted to the explainer's horizon (within 0.9 px of every measured point)
 export const curveY = (x: number) => {
@@ -104,7 +106,8 @@ const DOTS = (() => {
   return out;
 })();
 
-// Waves: pink and ochre lines 22 px apart on the deep maroon, flowing (period 240 frames, so the loop is seamless).
+// Waves: pink and ochre lines 22 px apart on the deep maroon, flowing. Both swells turn a whole number of times in
+// 240 frames (once, and twice the other way), so the 8 s loop is seamless and the film's waves never jump.
 const WAVES = (() => {
   const r = rng(23);
   return Array.from({length: 12}, (_, k) => ({y: 4 + k * 21, c: k % 2 ? C.ochre : C.pink, p1: r() * 6.28, p2: r() * 6.28, a1: 6 + r() * 5, a2: 1.5 + r() * 2}));
@@ -112,7 +115,7 @@ const WAVES = (() => {
 const wavePath = (w: (typeof WAVES)[number], flow: number) => {
   let d = '';
   for (let x = -8; x <= TILE + 8; x += 8) {
-    const y = w.y + w.a1 * Math.sin((x / 250) * 6.283 + w.p1 + flow) + w.a2 * Math.sin((x / 96) * 6.283 + w.p2 - 1.7 * flow);
+    const y = w.y + w.a1 * Math.sin((x / 250) * 6.283 + w.p1 + flow) + w.a2 * Math.sin((x / 96) * 6.283 + w.p2 - 2 * flow);
     d += `${d ? 'L' : 'M'}${x} ${y.toFixed(1)}`;
   }
   return d;
@@ -207,109 +210,141 @@ export const tileState = (f: number, mode: Mode) => {
   };
 };
 
+/** The dive folds the tiles away cell by cell: each of a tile's four cells closes on its own centre (the left column
+ *  first, then the right, nearer the pill), 2 frames apart, in 7 frames. 1 = open, 0 = closed. */
+export const FOLD = {cells: [[0, 0], [0, 1], [1, 0], [1, 1]] as const, stagger: 2, dur: 7};
+export const cellOpen = (f: number, mode: Mode, tile: number, k: number) =>
+  mode === 'film' ? 1 - ease(f, TL.clearTiles[tile] + k * FOLD.stagger, FOLD.dur, EASE.exit) : 1;
+/** The tile's clip while it folds (undefined while whole, null once gone). */
+const foldClip = (f: number, mode: Mode, tile: number): string | undefined | null => {
+  const open = FOLD.cells.map((_, k) => cellOpen(f, mode, tile, k));
+  if (open.every((o) => o >= 0.9999)) return undefined;
+  if (open.every((o) => o <= 0.002)) return null;
+  const d = FOLD.cells
+    .map(([c, r], k) => {
+      const h = (CELL / 2) * open[k];
+      const cx = CELL * c + CELL / 2;
+      const cy = CELL * r + CELL / 2;
+      return h < 0.1 ? '' : `M${(cx - h).toFixed(2)} ${(cy - h).toFixed(2)}H${(cx + h).toFixed(2)}V${(cy + h).toFixed(2)}H${(cx - h).toFixed(2)}Z`;
+    })
+    .join('');
+  return `path('${d}')`;
+};
+
 const Tiles: React.FC<{f: number; mode: Mode; uid: string}> = ({f, mode, uid}) => {
   const s = tileState(f, mode);
   const [t1, t2, t3] = TILES;
   const flow = ((f % 240) / 240) * Math.PI * 2;
+  const clip = [0, 1, 2].map((k) => foldClip(f, mode, k));
   // the page is drawn again inside each glass (its refraction), so every copy names its clip paths apart
   const id = (k: string) => `tile-${k}-${uid}`;
   return (
     <>
       {/* SYSTEM: tangle → ordered lines (wiped in from the left) → ✓ */}
-      <div style={{position: 'absolute', left: t1.x, top: t1.y, width: TILE, height: TILE}}>
-        <svg width={TILE} height={TILE} style={{position: 'absolute', left: 0, top: 0, overflow: 'visible'}}>
-          <defs>
-            <clipPath id={id('l1')}>
-              <path d={lShape('br')} />
-            </clipPath>
-            <clipPath id={id('wipe1')}>
-              <rect x={0} y={0} width={TILE * s.order} height={TILE} />
-            </clipPath>
-          </defs>
-          <g clipPath={`url(#${id('l1')})`}>
-            <rect width={TILE} height={TILE} fill={C.maroon} />
-            {s.order < 1
-              ? TANGLE.map((t, i) => <path key={i} d={t.d} fill="none" stroke={t.c} strokeWidth={5} strokeLinecap="round" strokeLinejoin="round" />)
-              : null}
-            {s.order > 0 ? (
-              <g clipPath={`url(#${id('wipe1')})`}>
-                <rect width={TILE} height={TILE} fill={C.maroon} />
-                {Array.from({length: 10}, (_, k) => (
-                  <line key={k} x1={0} x2={TILE} y1={22 + k * 22} y2={22 + k * 22} stroke={C.ochre} strokeWidth={4} />
-                ))}
-                <line x1={46} x2={46} y1={0} y2={TILE} stroke={C.pink} strokeWidth={4} />
-              </g>
-            ) : null}
-          </g>
-        </svg>
-        <Cell x={CELL} y={CELL} p={s.check}>
-          <svg width={CELL} height={CELL} viewBox={`0 0 ${CELL} ${CELL}`} style={{display: 'block'}}>
-            <path
-              d="M35 60 L52 77 L82 40"
-              fill="none"
-              stroke={C.cream}
-              strokeWidth={9}
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              pathLength={1}
-              strokeDasharray="1 1"
-              strokeDashoffset={1 - (mode === 'film' ? ease(f, TL.lights + 6, 10, EASE.enter) : 1)}
-            />
+      {clip[0] === null ? null : (
+        <div style={{position: 'absolute', left: t1.x, top: t1.y, width: TILE, height: TILE, clipPath: clip[0]}}>
+          <svg width={TILE} height={TILE} style={{position: 'absolute', left: 0, top: 0, overflow: 'visible'}}>
+            <defs>
+              <clipPath id={id('l1')}>
+                <path d={lShape('br')} />
+              </clipPath>
+              <clipPath id={id('wipe1')}>
+                <rect x={0} y={0} width={TILE * s.order} height={TILE} />
+              </clipPath>
+            </defs>
+            <g clipPath={`url(#${id('l1')})`}>
+              <rect width={TILE} height={TILE} fill={C.maroon} />
+              {s.order < 1
+                ? TANGLE.map((t, i) => <path key={i} d={t.d} fill="none" stroke={t.c} strokeWidth={5} strokeLinecap="round" strokeLinejoin="round" />)
+                : null}
+              {s.order > 0 ? (
+                <g clipPath={`url(#${id('wipe1')})`}>
+                  <rect width={TILE} height={TILE} fill={C.maroon} />
+                  {Array.from({length: 10}, (_, k) => (
+                    <line key={k} x1={0} x2={TILE} y1={22 + k * 22} y2={22 + k * 22} stroke={C.ochre} strokeWidth={4} />
+                  ))}
+                  <line x1={46} x2={46} y1={0} y2={TILE} stroke={C.pink} strokeWidth={4} />
+                </g>
+              ) : null}
+            </g>
           </svg>
-        </Cell>
-        <Label text={t1.label} x={16} y={16} />
-      </div>
+          <Cell x={CELL} y={CELL} p={s.check}>
+            <svg width={CELL} height={CELL} viewBox={`0 0 ${CELL} ${CELL}`} style={{display: 'block'}}>
+              <path
+                d="M35 60 L52 77 L82 40"
+                fill="none"
+                stroke={C.cream}
+                strokeWidth={9}
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                pathLength={1}
+                strokeDasharray="1 1"
+                strokeDashoffset={1 - (mode === 'film' ? ease(f, TL.lights + 6, 10, EASE.enter) : 1)}
+              />
+            </svg>
+          </Cell>
+          <Label text={t1.label} x={16} y={16} />
+        </div>
+      )}
 
       {/* TESTS: halftone that fills as the tests pass → 40 */}
-      <div style={{position: 'absolute', left: t2.x, top: t2.y, width: TILE, height: TILE}}>
-        <svg width={TILE} height={TILE} style={{position: 'absolute', left: 0, top: 0}}>
-          <rect width={TILE} height={TILE} fill={C.ochre} />
-          {DOTS.map((d, i) => {
-            const g = EASE.enter(clamp01((s.fill - d.t) / 0.4));
-            return <circle key={i} cx={d.x} cy={d.y} r={lerp(1.8, d.r, g)} fill={C.maroon} />;
-          })}
-        </svg>
-        <Cell x={CELL} y={0} p={s.forty}>
-          <Digits f={f} values={[{at: -1, text: String(TEST_COUNT)}]} />
-        </Cell>
-        <Label text={t2.label} x={16} y={16} />
-      </div>
+      {clip[1] === null ? null : (
+        <div style={{position: 'absolute', left: t2.x, top: t2.y, width: TILE, height: TILE, clipPath: clip[1]}}>
+          <svg width={TILE} height={TILE} style={{position: 'absolute', left: 0, top: 0}}>
+            <rect width={TILE} height={TILE} fill={C.ochre} />
+            {DOTS.map((d, i) => {
+              const g = EASE.enter(clamp01((s.fill - d.t) / 0.4));
+              return <circle key={i} cx={d.x} cy={d.y} r={lerp(1.8, d.r, g)} fill={C.maroon} />;
+            })}
+          </svg>
+          <Cell x={CELL} y={0} p={s.forty}>
+            <Digits f={f} values={[{at: -1, text: String(TEST_COUNT)}]} />
+          </Cell>
+          <Label text={t2.label} x={16} y={16} />
+        </div>
+      )}
 
       {/* VERSION: flowing waves → 1 when live → 2 after the change */}
-      <div style={{position: 'absolute', left: t3.x, top: t3.y, width: TILE, height: TILE}}>
-        <svg width={TILE} height={TILE} style={{position: 'absolute', left: 0, top: 0}}>
-          <defs>
-            <clipPath id={id('l3')}>
-              <path d={lShape('tr')} />
-            </clipPath>
-          </defs>
-          <g clipPath={`url(#${id('l3')})`}>
-            <rect width={TILE} height={TILE} fill={C.deep} />
-            {WAVES.map((w, i) => (
-              <path key={i} d={wavePath(w, flow)} fill="none" stroke={w.c} strokeWidth={4.5} strokeLinecap="round" />
-            ))}
-          </g>
-        </svg>
-        <Cell x={CELL} y={0} p={s.one}>
-          <Digits f={f} values={s.version} />
-        </Cell>
-        <Label text={t3.label} x={16} y={TILE - 16 - LABEL_H} />
-      </div>
+      {clip[2] === null ? null : (
+        <div style={{position: 'absolute', left: t3.x, top: t3.y, width: TILE, height: TILE, clipPath: clip[2]}}>
+          <svg width={TILE} height={TILE} style={{position: 'absolute', left: 0, top: 0}}>
+            <defs>
+              <clipPath id={id('l3')}>
+                <path d={lShape('tr')} />
+              </clipPath>
+            </defs>
+            <g clipPath={`url(#${id('l3')})`}>
+              <rect width={TILE} height={TILE} fill={C.deep} />
+              {WAVES.map((w, i) => (
+                <path key={i} d={wavePath(w, flow)} fill="none" stroke={w.c} strokeWidth={4.5} strokeLinecap="round" />
+              ))}
+            </g>
+          </svg>
+          <Cell x={CELL} y={0} p={s.one}>
+            <Digits f={f} values={s.version} />
+          </Cell>
+          <Label text={t3.label} x={16} y={TILE - 16 - LABEL_H} />
+        </div>
+      )}
     </>
   );
 };
 
 // ---- the bull: the whole mark standing on the curve, its tail's tip on the line (as in the explainer: 205 px tall,
-// tip at x 1615). It rises over the curve when Diablo starts to build, and blinks now and then.
+// tip at x 1615). It rises over the curve when Diablo starts to build, blinks now and then, and sinks back into the
+// curve as the dive clears the page.
 export const BULL = {tipX: 1615, height: 205};
 const BULL_K = BULL.height / (FULL.tipY - -16.7);
 export const bullBox = () => {
   const tipY = curveY(BULL.tipX) - 0.5;
   return {x: BULL.tipX - (FULL.tipX - FULL.x) * BULL_K, y: tipY - (FULL.tipY - FULL.y) * BULL_K, w: FULL.w * BULL_K, h: FULL.h * BULL_K};
 };
-const BLINKS = [300, 688, 1012];
+/** How far the bull stands out of the curve (0 hidden under it, 1 standing on it). */
+export const bullRise = (f: number, mode: Mode) =>
+  mode === 'film' ? ease(f, TL.buildsIn, 18, EASE.enter) * (1 - ease(f, TL.clearBull, 10, EASE.exit)) : 1;
+const BLINKS = [300, 688];
 const Bull: React.FC<{f: number; mode: Mode}> = ({f, mode}) => {
-  const rise = mode === 'film' ? ease(f, TL.buildsIn, 18, EASE.enter) : 1;
+  const rise = bullRise(f, mode);
   if (rise <= 0.001) return null;
   const b = bullBox();
   const blink = mode === 'film' ? Math.max(...BLINKS.map((t) => bump(f, t, 7))) : bump(f % 240, 150, 7);
@@ -349,6 +384,9 @@ export const pageParts = (box: {x: number; y: number; w: number; h: number}): Pa
   };
 };
 
+/** The curve fades last as the dive clears the page, leaving the Live pill alone. */
+const curveOpacity = (f: number, mode: Mode) => (mode === 'film' ? 1 - ease(f, TL.clearCurve, 10, EASE.exit) : 1);
+
 /** The page's drawing: the tiles, the curve over them, the bull. Glass passes `parts` to copy only what lies under it,
  *  and a `uid` of its own. */
 export const PageArt: React.FC<{f: number; mode: Mode; uid?: string; parts?: PageParts}> = ({
@@ -359,9 +397,9 @@ export const PageArt: React.FC<{f: number; mode: Mode; uid?: string; parts?: Pag
 }) => (
   <>
     {parts.tiles ? <Tiles f={f} mode={mode} uid={uid} /> : null}
-    {parts.curve ? (
+    {parts.curve && curveOpacity(f, mode) > 0.001 ? (
       <svg width={1920} height={1080} style={{position: 'absolute', left: 0, top: 0, overflow: 'visible'}}>
-        <path d={CURVE_D} fill="none" stroke={C.maroon} strokeWidth={CURVE_W} />
+        <path d={CURVE_D} fill="none" stroke={C.maroon} strokeWidth={CURVE_W} strokeOpacity={curveOpacity(f, mode)} />
       </svg>
     ) : null}
     {parts.bull ? <Bull f={f} mode={mode} /> : null}
@@ -376,8 +414,10 @@ export const SECTIONS = [
   {at: TL.camLeft, text: TEXT.sections.test},
   {at: TL.goLiveIn, text: TEXT.sections.goLive},
   {at: TL.bar2In, text: TEXT.sections.change},
+  {at: TL.clearLabel, text: ''}, // the dive: deleted, and nothing typed after it
 ];
-/** What a typewriter shows at frame f: each change deletes the old text a character a frame, then types the new. */
+/** What a typewriter shows at frame f: each change deletes the old text a character a frame, then types the new
+ *  (an empty step only deletes, and its cursor goes with the last letter). */
 export const typewriter = (steps: {at: number; text: string}[], f: number) => {
   let shown = '';
   let busy = false;
@@ -394,7 +434,7 @@ export const typewriter = (steps: {at: number; text: string}[], f: number) => {
     }
     const n = k - s.at - prev.length + 1; // characters typed so far, unclamped
     shown = s.text.slice(0, Math.max(0, Math.min(s.text.length, n)));
-    busy = n < s.text.length + 12; // the cursor blinks on for a moment after the last letter, then goes
+    busy = s.text !== '' && n < s.text.length + 12; // the cursor blinks on for a moment after the last letter, then goes
   }
   return {shown, busy};
 };
@@ -418,10 +458,20 @@ export const Header: React.FC<{f: number; mode: Mode}> = ({f, mode}) => {
   // while the camera is pushed in on the build (TAG_AWAY), the rows below the chamber pass where the tag sits: it
   // steps aside and comes back once the infrastructure row is in frame above it
   const away = mode === 'film' ? ease(f, TAG_AWAY[0], 6, EASE.exit) * (1 - ease(f, TAG_AWAY[1], 8, EASE.enter)) : 0;
+  // in the dive the tag keeps its place on the screen (the shot camera's move is undone for it), under the Live pill,
+  // until the pill's maroon grows over it
+  const s = mode === 'film' && f > TL.push ? shotAt(f, mode) : null;
+  const pin = s ? `translate(${s.px}px, ${s.py}px) scale(${1 / s.z}) translate(${-s.ax}px, ${-s.ay}px)` : undefined;
   return (
     <>
-      <MonoLine text={sec.shown} cursor={sec.busy && Math.floor(f / 4) % 2 === 0} style={{right: 1920 - SECTION_RIGHT, top: 69.2, textAlign: 'right'}} />
-      {away < 0.999 ? <MonoLine text={tagText} cursor={false} style={{left: TAG_POS.x, top: TAG_POS.y, opacity: 1 - away}} /> : null}
+      {sec.shown || sec.busy ? (
+        <MonoLine text={sec.shown} cursor={sec.busy && Math.floor(f / 4) % 2 === 0} style={{right: 1920 - SECTION_RIGHT, top: 69.2, textAlign: 'right'}} />
+      ) : null}
+      {away < 0.999 ? (
+        <div style={{position: 'absolute', left: 0, top: 0, width: 1920, height: 1080, transform: pin, transformOrigin: '0 0'}}>
+          <MonoLine text={tagText} cursor={false} style={{left: TAG_POS.x, top: TAG_POS.y, opacity: 1 - away}} />
+        </div>
+      ) : null}
     </>
   );
 };

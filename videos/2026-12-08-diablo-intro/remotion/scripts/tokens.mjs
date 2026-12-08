@@ -12,7 +12,7 @@ const res = await build({
   stdin: {
     contents:
       "export * from './config'; export * from './theme'; export * from './layout'; export * from './motion'; export * from './shutter'; " +
-      "export {DIVE_ZOOM} from './camera'; export {TILES, TILE, CELL, CURVE_W, BULL, SECTIONS, SECTION_RIGHT, TAG_POS, TAG_AWAY, curveY, bullBox} from './Page';",
+      "export {DIVE_ZOOM} from './camera'; export {TILES, TILE, CELL, CURVE_W, BULL, FOLD, SECTIONS, SECTION_RIGHT, TAG_POS, TAG_AWAY, curveY, bullBox} from './Page';",
     resolveDir: src,
     loader: 'ts',
   },
@@ -57,7 +57,17 @@ const tokens = {
     tiles: {cell: m.CELL, tile: m.TILE, items: m.TILES},
     bull: {...m.BULL, box: Object.fromEntries(Object.entries(m.bullBox()).map(([k, v]) => [k, r1(v)]))},
     sectionLabel: {rightEdge: m.SECTION_RIGHT, steps: m.SECTIONS},
-    truthTag: {position: m.TAG_POS, text: `${m.TEXT.preview} · ${m.TEXT.demo}`, awayFrames: m.TAG_AWAY},
+    truthTag: {position: m.TAG_POS, text: `${m.TEXT.preview} · ${m.TEXT.demo}`, awayFrames: m.TAG_AWAY, inTheDive: 'keeps its place on the screen until the Live pill covers it'},
+    diveClears: {
+      _note: 'frames at which each part of the page goes while the dive is slow, farthest from the Live pill first',
+      sectionLabel: TL.clearLabel,
+      bull: TL.clearBull,
+      versionChip: TL.clearVersion,
+      tiles: Object.fromEntries(m.TILES.map((t, i) => [t.id, TL.clearTiles[i]])),
+      tileFold: {cellOrder: m.FOLD.cells.map(([c, r]) => (r ? 'bottom' : 'top') + '-' + (c ? 'right' : 'left')), stagger: m.FOLD.stagger, frames: m.FOLD.dur},
+      system: TL.clearSystem,
+      curve: TL.clearCurve,
+    },
   },
   grain: {opacity: grain, canvas: [960, 540], noise: 'triangular, monochrome, new seeded pattern every frame, normal blending'},
   motion: {

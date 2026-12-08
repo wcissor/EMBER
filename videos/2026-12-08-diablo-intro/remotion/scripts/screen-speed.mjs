@@ -6,8 +6,9 @@
 //           the cameras also scale), the six captions, and the end card's name and caption ("Introducing" and the
 //           mono tagline type on a letter a frame, which is not motion). Optical flow cannot follow these, since each
 //           piece slides behind its own mask. The same goes for the plan's lines (they rise out of their line boxes
-//           and leave the same way), the version digit in its tile, and the bull rising out of the curve; and for the
-//           tip of the end card's ring as it draws: flow sees a line grow, not move;
+//           and leave the same way), the version digit in its tile, the bull rising out of the curve and sinking back,
+//           the tiles' cells closing on their centres and the version chip fading out to the right as the dive clears
+//           the page; and for the tip of the end card's ring as it draws: flow sees a line grow, not move;
 //   flips:  the corners of the two pieces that turn to show their code (Diagram.tsx, Flip), under perspective and
 //           through both cameras. They move fastest edge-on, where the face changes from front to back, so flow
 //           (which keeps only motion it can follow both ways) misses them there.
@@ -20,7 +21,7 @@ const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..')
 const out = path.resolve(root, '..', 'build', 'screen-speed.json');
 const res = await build({
   stdin: {
-    contents: "export * from './config'; export * from './camera'; export * from './kinetic'; export * from './motion'; export * from './theme'; export * from './layout'; export * from './state'; export {CELL, bullBox, tileState} from './Page';",
+    contents: "export * from './config'; export * from './camera'; export * from './kinetic'; export * from './motion'; export * from './theme'; export * from './layout'; export * from './state'; export {CELL, FOLD, TILES, bullBox, bullRise, cellOpen, tileState} from './Page';",
     resolveDir: path.join(root, 'src/diablo'),
     loader: 'ts',
   },
@@ -31,7 +32,7 @@ const res = await build({
 });
 const m = await import(`data:text/javascript;base64,${Buffer.from(res.outputFiles[0].text).toString('base64')}`);
 const {DURATION, TL, TEXT, TYPE, END, D, EASE, W, H, camAt, shotAt, pieceIn, pieceOut, ease} = m;
-const {CELL, bullBox, tileState} = m;
+const {CELL, FOLD, TILES, bullBox, bullRise, cellOpen, tileState} = m;
 const {AGENT_BOX, SLAB_BOX, AGENT_CODE_BOX, DB_CODE_BOX, DEPTH, FLIPS, flipPhase, rowOffset} = m;
 
 const STEP = 1 / 16;
@@ -110,8 +111,14 @@ versions.forEach((v, i) => {
   const next = versions[i + 1];
   slides.push({at: 'page', fn: (t) => (1 - (i === 0 ? 1 : ease(t, v.at, 12, EASE.enter)) - (next ? ease(t, next.at, 8, EASE.exit) : 0)) * CELL});
 });
-// the bull rises out of the curve (Page.tsx, Bull), its height and 20 px more
-slides.push({at: 'page', fn: (t) => (1 - ease(t, TL.buildsIn, 18, EASE.enter)) * (bullBox().h + 20)});
+// the bull rises out of the curve (Page.tsx, Bull), its height and 20 px more, and sinks back in the dive
+slides.push({at: 'page', fn: (t) => (1 - bullRise(t, 'film')) * (bullBox().h + 20)});
+// the dive folds the tiles away: each cell's corners run in to its centre (Page.tsx, foldClip)
+TILES.forEach((_, tile) => {
+  FOLD.cells.forEach((_, k) => slides.push({at: 'page', fn: (t) => (1 - cellOpen(t, 'film', tile, k)) * (CELL / 2) * Math.SQRT2}));
+});
+// the version chip leaves 40 px to the right as it fades (Right.tsx, Bar2)
+slides.push({at: 'page', fn: (t) => ease(t, TL.clearVersion, D.exit, EASE.exit) * 40});
 // the tip of the end card's ring (End.tsx) runs round the circle as it draws
 slides.push({at: 'end', fn: (t) => ease(t, TL.slide, 20, EASE.camera) * 2 * Math.PI * END.ringR});
 const slidesAt = (n) => {

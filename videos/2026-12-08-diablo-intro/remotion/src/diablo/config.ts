@@ -199,8 +199,15 @@ export const TL = {
   changeIn: 922,
   version: 930,
   push: 960, // beat 64: the camera starts towards the Live pill, slowly, then faster and faster
+  // While the dive is still slow, the page clears for the Live pill, farthest first; the pill, the truth tag and the
+  // statement stay. Gone by beat 66 (990, the downbeat of bar 17), the curve by 1000, before the zoom gathers speed.
+  clearLabel: 960, // the section label deletes itself
+  clearBull: 962, // the bull sinks back into the curve
+  clearVersion: 966, // the version chip leaves to the right
+  clearTiles: [970, 976, 973], // in the tiles' order (System, Tests, Version): they fold away cell by cell, System first, then Version, then Tests, beside the pill
+  clearSystem: 978, // the system dims to nothing, as it dimmed for the code flips
+  clearCurve: 990, // the curve fades: the pill is alone on the page
   changeOut: 1008,
-  tagsOut: 1035, // a faint trace at 1043, gone at 1044: after the Live pill's label has faded (1041), before the maroon reaches the corner
   liveLabelOut: 1030,
   // shot 8: the dive and the end card
   hit: 1050, // beat 70, the downbeat of bar 18: whole-frame hit 3, the pill fills the frame and becomes the field

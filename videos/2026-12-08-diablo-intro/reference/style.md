@@ -79,7 +79,7 @@ Both families are under the SIL Open Font License (`licenses/`).
 
 ## The page
 
-The page stays still while the world camera moves the system over it. Only the shot camera (the two punches and the dive) moves it. Glass bends what it draws.
+The page stays still while the world camera moves the system over it. Only the shot camera (the two punches and the dive) moves it. Glass bends what it draws. While the dive is still slow, the page clears for the Live pill (see *The dive*).
 
 **The curve:**
 - One maroon line, 2.75 px, across the frame.
@@ -90,22 +90,24 @@ The page stays still while the world camera moves the system over it. Only the s
 - Three half-square tiles down the left: 2 × 2 cells of 116 px each, in a column at x 140–380.
 - One cell is missing until it is earned.
 - Each has a mono label in a paper box.
+- In the dive they fold away cell by cell (see *The dive*).
 - Their textures are drawn in code from seeded noise, and they tell our story:
 
 | Tile | Texture | How it changes |
 |---|---|---|
 | System | A tangle | Orders itself once the system is built; takes a ✓ when it goes live |
 | Tests | A halftone | Fills as the tests pass, then shows 40 |
-| Version | Waves that flow | Shows 1 when live, 2 after the change |
+| Version | Waves that flow (each swell turns a whole number of times in 8 s, so the loop has no seam) | Shows 1 when live, 2 after the change |
 
 **The bull:**
 - The whole Diablo mark standing on the curve, 205 px tall, with its tail's tip on the line at x 1615.
-- It rises out of the curve when Diablo starts to build (frame 154) and blinks now and then.
+- It rises out of the curve when Diablo starts to build (frame 154), blinks now and then, and sinks back into the curve as the dive begins (962).
 
 **The section label:**
 - Mono 26, muted, top right, its right edge at x 1798.
 - It names the step: Describe, Build (on the send), Test, Go live, Change.
 - Each change deletes the old word a character a frame, then types the new one. The cursor blinks for a moment after the last letter, then goes.
+- As the dive begins (960) it deletes itself, and nothing is typed after it.
 
 ## Cards and chips (the explainer's)
 
@@ -141,7 +143,7 @@ Every glass surface has:
 
 ## Grain
 
-- Monochrome triangular noise at 3.5 % in normal blending, so it is as strong on maroon as on cream.
+- Monochrome triangular noise at 3.5 % in normal blending, the same amount on every colour. On the maroon, whose green is almost zero, the darker half of the noise clips in that channel, so the end card measures smoother than the page (`qa/measurements.md`).
 - A new seeded pattern every frame, drawn at 960×540 and scaled up, outside both cameras.
 - The motion blur averages the picture, never the grain: each frame gets one fresh pattern at full strength.
 - Its measured strength in the master is in `qa/measurements.md`.
@@ -173,14 +175,27 @@ Every glass surface has:
 **The shot camera** moves the whole frame, page and all:
 - a 2 % punch on the send;
 - a 3 % punch on the Go live tap;
-- the dive: from frame 960 it closes on the Live pill, slowly and then faster and faster (to 26×), until the pill's maroon fills the frame and becomes the end card.
+- the dive: from frame 960 it closes on the Live pill, slowly and then faster and faster (zoom e^(ln 26 · d⁴), to 26×), until the pill's maroon fills the frame and becomes the end card.
+
+**The dive** clears the page for the Live pill while it is still slow, farthest from the pill first, so only the pill is left when the zoom gathers speed:
+
+| Frame | What goes |
+|---|---|
+| 960 | The section label deletes itself |
+| 962 | The bull sinks back into the curve |
+| 966 | The version chip leaves to the right |
+| 970, 973, 976 | The tiles fold away cell by cell (System, Version, then Tests beside the pill): each cell closes on its centre, the left column first, 2 frames apart |
+| 978 | The system dims to nothing over 14 frames, as it dimmed for the code flips |
+| 990 | The curve fades |
+
+The pill, the truth tag and the statement stay. Clearing the page keeps the dive inside the flash limit: the tiles, the bull and the system's maroon cells would otherwise sweep past the frame's edges several times a second as the zoom speeds up.
 
 **Motion blur:**
 - Every frame is the average of several instants spread evenly over half a frame, centred on the frame (a 180° shutter).
-- How many depends on how fast the picture moves at that frame, so that the instants never land more than 2 px apart: 1 on a still frame, up to 64 in the send and the dive. The 1215 frames take 6317 instants.
+- How many depends on how fast the picture moves at that frame, so that the instants never land more than 2 px apart: 1 on a still frame, up to 64 in the send and the dive. The 1215 frames take 6546 instants.
 - The speed is measured, not guessed. It is the largest of:
   - optical flow between neighbouring frames (OpenCV DIS on edges, checked forwards and backwards);
-  - the camera, kinetic-text and other slide speeds computed from the code (`remotion/scripts/screen-speed.mjs`), which catch moves the flow cannot see: words and plan rows leaving through their masks, the tiles' digits, the bull rising, the ring drawing;
+  - the camera, kinetic-text and other slide speeds computed from the code (`remotion/scripts/screen-speed.mjs`), which catch moves the flow cannot see: words and plan rows leaving through their masks, the tiles' digits, the bull rising and sinking, the tiles' cells closing, the version chip fading out, the ring drawing;
   - the corners of the two pieces that flip to show their code, from the same code. They move fastest edge-on, where the flow loses them.
 - `scripts/motion_blur.py` writes the schedule to `remotion/src/diablo/shutter.ts`; `remotion/scripts/render.mjs` renders the instants and `remotion/scripts/mix-frames.py` averages them.
 
@@ -250,7 +265,7 @@ The explainer's lockup, with our words:
 - "Preview" is there from the first frame: the product interface is shown as a preview.
 - "· Demo data" types on with the plan (frame 163), because the counts (agents, tools, 40 tests) are demo values.
 - It steps aside for frames 238–326, while the build camera brings the infrastructure label down to where it sits, and comes back once that label is clear.
-- It rides the shot camera into the dive, so it leaves with the page.
+- In the dive it keeps its place on the screen (the shot camera's move is undone for it), under the Live pill, until the pill's maroon grows over it (frame 1044). It never zooms into the caption line.
 
 **What is fictional:** all companies, people and conversations (a clinic, a patient booking a visit on Friday).
 

@@ -2,12 +2,12 @@
  "files": [
   {
    "file": "diablo-intro-1080p.mp4",
-   "size_mb": 167.0,
+   "size_mb": 107.6,
    "duration_s": 40.5,
-   "bitrate_mbps": 33.0,
+   "bitrate_mbps": 21.3,
    "video": "h264 High L4.1, 1920x1080, yuv420p, 30/1 (avg 30/1)",
    "colour": "bt709/bt709/bt709, tv range",
-   "video_mbps": 32.6,
+   "video_mbps": 20.9,
    "audio": "aac LC, 48000 Hz, 2 ch, 329 kbps",
    "audio_start_s": 0.0,
    "video_start_s": 0.0,
@@ -18,16 +18,16 @@
    "cfr": true,
    "min_step_ms": 33.33,
    "max_step_ms": 33.33,
-   "peak_1s_mbps": 34.7
+   "peak_1s_mbps": 24.4
   },
   {
    "file": "diablo-intro-nomusic.mp4",
-   "size_mb": 166.2,
+   "size_mb": 106.8,
    "duration_s": 40.5,
-   "bitrate_mbps": 32.8,
+   "bitrate_mbps": 21.1,
    "video": "h264 High L4.1, 1920x1080, yuv420p, 30/1 (avg 30/1)",
    "colour": "bt709/bt709/bt709, tv range",
-   "video_mbps": 32.6,
+   "video_mbps": 20.9,
    "audio": "aac LC, 48000 Hz, 2 ch, 171 kbps",
    "audio_start_s": 0.0,
    "video_start_s": 0.0,
@@ -38,7 +38,7 @@
    "cfr": true,
    "min_step_ms": 33.33,
    "max_step_ms": 33.33,
-   "peak_1s_mbps": 34.7
+   "peak_1s_mbps": 24.4
   },
   {
    "file": "diablo-intro-deck.mp4",
@@ -58,11 +58,11 @@
    "cfr": true,
    "min_step_ms": 33.33,
    "max_step_ms": 33.33,
-   "peak_1s_mbps": 14.6
+   "peak_1s_mbps": 16.7
   },
   {
    "file": "diablo-intro-preview.mp4",
-   "size_mb": 26.4,
+   "size_mb": 26.3,
    "duration_s": 40.5,
    "bitrate_mbps": 5.2,
    "video": "h264 High L4.1, 1920x1080, yuv420p, 30/1 (avg 30/1)",
@@ -78,16 +78,16 @@
    "cfr": true,
    "min_step_ms": 33.33,
    "max_step_ms": 33.33,
-   "peak_1s_mbps": 8.3
+   "peak_1s_mbps": 8.0
   },
   {
    "file": "diablo-system-loop.mp4",
-   "size_mb": 32.4,
+   "size_mb": 20.0,
    "duration_s": 8.0,
-   "bitrate_mbps": 32.4,
+   "bitrate_mbps": 20.0,
    "video": "h264 High L4.1, 1920x1080, yuv420p, 30/1 (avg 30/1)",
    "colour": "bt709/bt709/bt709, tv range",
-   "video_mbps": 32.4,
+   "video_mbps": 20.0,
    "audio": "none (silent)",
    "audio_start_s": null,
    "video_start_s": 0.0,
@@ -98,34 +98,34 @@
    "cfr": true,
    "min_step_ms": 33.33,
    "max_step_ms": 33.33,
-   "peak_1s_mbps": 32.8
+   "peak_1s_mbps": 20.9
   }
  ],
  "poster": {
   "size": "1920x1080",
   "mode": "RGB",
-  "mb": 2.61
+  "mb": 1.53
  },
  "loudness": {
   "diablo-intro-1080p.mp4": {
    "integrated_lufs": -14.0,
    "lra_lu": 4.0,
-   "true_peak_dbtp": -1.1
+   "true_peak_dbtp": -1.3
   },
   "diablo-intro-nomusic.mp4": {
    "integrated_lufs": -20.3,
-   "lra_lu": 9.2,
+   "lra_lu": 9.3,
    "true_peak_dbtp": -4.0
   },
   "diablo-intro-deck.mp4": {
    "integrated_lufs": -14.0,
    "lra_lu": 4.0,
-   "true_peak_dbtp": -1.1
+   "true_peak_dbtp": -1.3
   },
   "diablo-intro-preview.mp4": {
    "integrated_lufs": -14.1,
    "lra_lu": 4.0,
-   "true_peak_dbtp": -1.0
+   "true_peak_dbtp": -1.1
   }
  },
  "sync": {
@@ -153,7 +153,7 @@
   "diablo-intro-preview.mp4": {
    "lag_samples": 0,
    "lag_ms": 0.0,
-   "correlation": 0.998,
+   "correlation": 0.9982,
    "decoded_s": 40.512,
    "reference_s": 40.5
   }
@@ -161,9 +161,9 @@
  "mix_report": {
   "integrated_lufs": -14.02,
   "true_peak_dbtp": -1.3,
-  "master_gain_db": -10.54,
-  "limiter_max_reduction_db": -1.94,
-  "fx_limiter_max_reduction_db": -2.65,
+  "master_gain_db": -10.55,
+  "limiter_max_reduction_db": -1.91,
+  "fx_limiter_max_reduction_db": -2.5,
   "limiter_frames_over_0_1_db": [
    150,
    151,
@@ -228,12 +228,6 @@
    343,
    344,
    345,
-   584,
-   585,
-   586,
-   587,
-   588,
-   589,
    668,
    669,
    670,
@@ -315,10 +309,10 @@
    926,
    927
   ],
-  "nomusic_integrated_lufs": -20.28,
+  "nomusic_integrated_lufs": -20.25,
   "nomusic_true_peak_dbtp": -4.0,
   "nomusic_limiter_max_reduction_db": 0.0,
-  "music_integrated_lufs": -14.47,
+  "music_integrated_lufs": -14.48,
   "stem_gains_db": {
    "kick": 0.0,
    "bass": -1.2,
@@ -382,7 +376,7 @@
     "shot": "s6 Live",
     "mix": -12.1,
     "music": -12.5,
-    "sfx": -18.7,
+    "sfx": -18.6,
     "window": "loudest 3 s"
    },
    {
@@ -508,7 +502,7 @@
     "window_s": 0.4,
     "under_lufs": -3.9,
     "gain_db": 6.5,
-    "fx_limiter_db": 0.0,
+    "fx_limiter_db": -0.0,
     "master_limiter_db": -0.0
    },
    {
@@ -518,7 +512,7 @@
     "window_s": 0.4,
     "under_lufs": -4.0,
     "gain_db": 8.1,
-    "fx_limiter_db": -0.1,
+    "fx_limiter_db": -0.0,
     "master_limiter_db": -0.7
    },
    {
@@ -529,7 +523,7 @@
     "under_lufs": -3.2,
     "gain_db": 8.1,
     "fx_limiter_db": -0.1,
-    "master_limiter_db": -1.0
+    "master_limiter_db": -0.9
    },
    {
     "frame": 270.0,
@@ -538,7 +532,7 @@
     "window_s": 0.4,
     "under_lufs": -3.2,
     "gain_db": 8.7,
-    "fx_limiter_db": -0.2,
+    "fx_limiter_db": -0.1,
     "master_limiter_db": -1.1
    },
    {
@@ -608,7 +602,7 @@
     "window_s": 0.4,
     "under_lufs": -3.3,
     "gain_db": 10.2,
-    "fx_limiter_db": -2.1,
+    "fx_limiter_db": -1.8,
     "master_limiter_db": -1.6
    },
    {
@@ -618,7 +612,7 @@
     "window_s": 0.4,
     "under_lufs": -3.8,
     "gain_db": 11.1,
-    "fx_limiter_db": -0.8,
+    "fx_limiter_db": -0.6,
     "master_limiter_db": -1.6
    },
    {
@@ -628,8 +622,8 @@
     "window_s": 0.4,
     "under_lufs": -3.8,
     "gain_db": 9.1,
-    "fx_limiter_db": -0.8,
-    "master_limiter_db": -1.1
+    "fx_limiter_db": -0.6,
+    "master_limiter_db": -1.0
    },
    {
     "frame": 337.0,
@@ -638,7 +632,7 @@
     "window_s": 0.4,
     "under_lufs": -3.2,
     "gain_db": 10.4,
-    "fx_limiter_db": -0.8,
+    "fx_limiter_db": -0.6,
     "master_limiter_db": -0.7
    },
    {
@@ -648,7 +642,7 @@
     "window_s": 0.4,
     "under_lufs": -2.9,
     "gain_db": 9.0,
-    "fx_limiter_db": -0.3,
+    "fx_limiter_db": -0.2,
     "master_limiter_db": -0.4
    },
    {
@@ -668,7 +662,7 @@
     "window_s": 0.1,
     "under_lufs": -6.0,
     "gain_db": -2.6,
-    "fx_limiter_db": 0.0,
+    "fx_limiter_db": -0.0,
     "master_limiter_db": -0.0
    },
    {
@@ -678,7 +672,7 @@
     "window_s": 0.4,
     "under_lufs": -3.4,
     "gain_db": 3.3,
-    "fx_limiter_db": 0.0,
+    "fx_limiter_db": -0.0,
     "master_limiter_db": -0.0
    },
    {
@@ -688,7 +682,7 @@
     "window_s": 0.4,
     "under_lufs": -4.4,
     "gain_db": 2.4,
-    "fx_limiter_db": 0.0,
+    "fx_limiter_db": -0.0,
     "master_limiter_db": -0.0
    },
    {
@@ -698,7 +692,7 @@
     "window_s": 0.1,
     "under_lufs": -5.3,
     "gain_db": -0.7,
-    "fx_limiter_db": 0.0,
+    "fx_limiter_db": -0.0,
     "master_limiter_db": -0.0
    },
    {
@@ -708,7 +702,7 @@
     "window_s": 0.4,
     "under_lufs": -3.0,
     "gain_db": 3.6,
-    "fx_limiter_db": 0.0,
+    "fx_limiter_db": -0.0,
     "master_limiter_db": 0.0
    },
    {
@@ -718,7 +712,7 @@
     "window_s": 0.1,
     "under_lufs": -6.7,
     "gain_db": -1.3,
-    "fx_limiter_db": 0.0,
+    "fx_limiter_db": -0.0,
     "master_limiter_db": 0.0
    },
    {
@@ -728,7 +722,7 @@
     "window_s": 0.4,
     "under_lufs": -2.6,
     "gain_db": -4.4,
-    "fx_limiter_db": 0.0,
+    "fx_limiter_db": -0.0,
     "master_limiter_db": 0.0
    },
    {
@@ -738,8 +732,8 @@
     "window_s": 0.4,
     "under_lufs": -2.5,
     "gain_db": 4.5,
-    "fx_limiter_db": 0.0,
-    "master_limiter_db": -0.2
+    "fx_limiter_db": -0.0,
+    "master_limiter_db": -0.1
    },
    {
     "frame": 595.0,
@@ -748,7 +742,7 @@
     "window_s": 0.4,
     "under_lufs": -4.2,
     "gain_db": 1.9,
-    "fx_limiter_db": 0.0,
+    "fx_limiter_db": -0.0,
     "master_limiter_db": -0.0
    },
    {
@@ -758,7 +752,7 @@
     "window_s": 0.4,
     "under_lufs": -4.0,
     "gain_db": 1.5,
-    "fx_limiter_db": 0.0,
+    "fx_limiter_db": -0.0,
     "master_limiter_db": -0.0
    },
    {
@@ -768,7 +762,7 @@
     "window_s": 0.4,
     "under_lufs": -1.9,
     "gain_db": 4.0,
-    "fx_limiter_db": 0.0,
+    "fx_limiter_db": -0.0,
     "master_limiter_db": -0.0
    },
    {
@@ -778,7 +772,7 @@
     "window_s": 0.4,
     "under_lufs": -4.2,
     "gain_db": 1.2,
-    "fx_limiter_db": 0.0,
+    "fx_limiter_db": -0.0,
     "master_limiter_db": -0.0
    },
    {
@@ -788,7 +782,7 @@
     "window_s": 0.4,
     "under_lufs": -4.4,
     "gain_db": -0.2,
-    "fx_limiter_db": 0.0,
+    "fx_limiter_db": -0.0,
     "master_limiter_db": -0.0
    },
    {
@@ -798,7 +792,7 @@
     "window_s": 0.4,
     "under_lufs": -2.7,
     "gain_db": 2.2,
-    "fx_limiter_db": 0.0,
+    "fx_limiter_db": -0.0,
     "master_limiter_db": -0.0
    },
    {
@@ -808,7 +802,7 @@
     "window_s": 0.4,
     "under_lufs": -4.9,
     "gain_db": -0.7,
-    "fx_limiter_db": 0.0,
+    "fx_limiter_db": -0.0,
     "master_limiter_db": -0.0
    },
    {
@@ -818,7 +812,7 @@
     "window_s": 0.4,
     "under_lufs": -3.3,
     "gain_db": -3.9,
-    "fx_limiter_db": 0.0,
+    "fx_limiter_db": -0.0,
     "master_limiter_db": -0.2
    },
    {
@@ -828,7 +822,7 @@
     "window_s": 0.4,
     "under_lufs": -6.0,
     "gain_db": 4.7,
-    "fx_limiter_db": 0.0,
+    "fx_limiter_db": -0.0,
     "master_limiter_db": -0.0
    },
    {
@@ -838,8 +832,8 @@
     "window_s": 0.4,
     "under_lufs": -0.9,
     "gain_db": 5.1,
-    "fx_limiter_db": 0.0,
-    "master_limiter_db": -1.9
+    "fx_limiter_db": -0.0,
+    "master_limiter_db": -1.8
    },
    {
     "frame": 750.0,
@@ -848,8 +842,8 @@
     "window_s": 0.4,
     "under_lufs": -2.2,
     "gain_db": -3.8,
-    "fx_limiter_db": 0.0,
-    "master_limiter_db": -1.9
+    "fx_limiter_db": -0.0,
+    "master_limiter_db": -1.8
    },
    {
     "frame": 754.0,
@@ -858,7 +852,7 @@
     "window_s": 0.4,
     "under_lufs": 0.2,
     "gain_db": 0.4,
-    "fx_limiter_db": 0.0,
+    "fx_limiter_db": -0.0,
     "master_limiter_db": -1.9
    },
    {
@@ -868,7 +862,7 @@
     "window_s": 0.1,
     "under_lufs": -2.5,
     "gain_db": 1.3,
-    "fx_limiter_db": 0.0,
+    "fx_limiter_db": -0.0,
     "master_limiter_db": -0.7
    },
    {
@@ -878,7 +872,7 @@
     "window_s": 0.4,
     "under_lufs": -2.4,
     "gain_db": 6.3,
-    "fx_limiter_db": -1.3,
+    "fx_limiter_db": -0.9,
     "master_limiter_db": -0.9
    },
    {
@@ -888,7 +882,7 @@
     "window_s": 0.4,
     "under_lufs": -2.3,
     "gain_db": 6.7,
-    "fx_limiter_db": -2.0,
+    "fx_limiter_db": -1.6,
     "master_limiter_db": -0.6
    },
    {
@@ -898,7 +892,7 @@
     "window_s": 0.4,
     "under_lufs": -3.5,
     "gain_db": 3.1,
-    "fx_limiter_db": -1.8,
+    "fx_limiter_db": -1.6,
     "master_limiter_db": -0.0
    },
    {
@@ -908,7 +902,7 @@
     "window_s": 0.4,
     "under_lufs": -5.3,
     "gain_db": 8.0,
-    "fx_limiter_db": -2.6,
+    "fx_limiter_db": -2.4,
     "master_limiter_db": -0.0
    },
    {
@@ -919,7 +913,7 @@
     "under_lufs": -3.5,
     "gain_db": 5.6,
     "fx_limiter_db": -0.0,
-    "master_limiter_db": -1.5
+    "master_limiter_db": -1.4
    },
    {
     "frame": 917.0,
@@ -929,7 +923,7 @@
     "under_lufs": -4.5,
     "gain_db": -0.2,
     "fx_limiter_db": -0.0,
-    "master_limiter_db": -1.2
+    "master_limiter_db": -1.1
    },
    {
     "frame": 930.0,
@@ -943,7 +937,7 @@
    },
    {
     "frame": 1050.0,
-    "cue": "bell: the icon lands (C5)",
+    "cue": "bell: the mark lands (C5)",
     "target_lu": 1,
     "window_s": 0.4,
     "under_lufs": -6.3,
@@ -953,7 +947,7 @@
    },
    {
     "frame": 1050.0,
-    "cue": "icon lands: boom (hit 3)",
+    "cue": "mark lands: boom (hit 3)",
     "target_lu": 0,
     "window_s": 0.4,
     "under_lufs": -2.9,
@@ -963,7 +957,7 @@
    },
    {
     "frame": 1066.0,
-    "cue": "bell: room for the name (F5)",
+    "cue": "bell: the ring draws (F5)",
     "target_lu": 0,
     "window_s": 0.4,
     "under_lufs": -4.9,
@@ -1071,12 +1065,14 @@
    }
   ],
   "endCard": {
-   "introSettled": 1065,
-   "introS": 5,
+   "introSettled": 1069,
+   "introS": 4.866666666666666,
    "wordSettled": 1084,
    "wordS": 4.366666666666666,
-   "taglineSettled": 1110,
-   "taglineS": 3.5,
+   "taglineSettled": 1124,
+   "taglineS": 3.033333333333333,
+   "captionSettled": 1112,
+   "captionS": 3.433333333333333,
    "markIn": 1050,
    "markS": 5.5,
    "lastFrame": 1214
@@ -1092,9 +1088,9 @@
    "Go live (hit 2)": {
     "cue_frame": 750,
     "onset_frame": 750.28,
-    "offset_ms": 9.4
+    "offset_ms": 9.5
    },
-   "icon lands (hit 3)": {
+   "mark lands (hit 3)": {
     "cue_frame": 1050,
     "onset_frame": 1050.31,
     "offset_ms": 10.4
@@ -1106,57 +1102,57 @@
     1050
    ],
    "master_rms_dbfs": -75.8,
-   "master_peak_dbfs": -58.5,
+   "master_peak_dbfs": -57.8,
    "mix_wav_peak_dbfs": -62.4
   }
  },
  "flashes": {
   "frames": 1215,
   "windows": 120,
-  "max_flashes_in_1s": 1,
+  "max_flashes_in_1s": 5,
   "largest_transitions": [
    {
-    "swing": 0.84,
-    "from_frame": 1040,
-    "to_frame": 1183
+    "swing": 0.893,
+    "from_frame": 1038,
+    "to_frame": 1096
    },
    {
-    "swing": 0.84,
-    "from_frame": 1039,
-    "to_frame": 1183
+    "swing": 0.893,
+    "from_frame": 1038,
+    "to_frame": 1087
    },
    {
-    "swing": 0.84,
+    "swing": 0.893,
     "from_frame": 1037,
-    "to_frame": 1151
+    "to_frame": 1210
    }
   ],
-  "max_saturated_red_fraction": 6e-05
+  "max_saturated_red_fraction": 0.00491
  },
  "loop": {
   "frames": 240,
-  "seam_last_to_first": 1.57,
-  "inner_median": 1.559,
-  "inner_max": 2.044
+  "seam_last_to_first": 1.594,
+  "inner_median": 0.892,
+  "inner_max": 1.343
  },
  "copy": {
-  "strings_checked": 127,
+  "strings_checked": 137,
   "banned_word_hits": [],
   "exclamation_marks": []
  },
  "grain": {
-  "light field": {
+  "cream page": {
    "frames": [
     400,
     401
    ],
    "box": [
-    100,
-    200,
-    400,
-    330
+    1500,
+    660,
+    1850,
+    880
    ],
-   "std_levels": 2.15
+   "std_levels": 1.45
   },
   "end card": {
    "frames": [
@@ -1169,254 +1165,326 @@
     400,
     1000
    ],
-   "std_levels": 2.02
+   "std_levels": 0.83
   }
  },
  "decode_check_field_rgb": [
-  241,
-  236,
-  233
+  249,
+  245,
+  235
  ],
  "contrast": [
   {
-   "pair": "Hook on the field",
+   "pair": "Hook on the page",
    "frame": 20,
-   "size": "96 px",
-   "text": "#0C0A09",
+   "size": "128 px",
+   "text": "#550119",
    "background_rgb": [
-    240,
-    226,
-    219
+    248,
+    244,
+    234
    ],
-   "ratio": 15.62
+   "ratio": 13.61
   },
   {
-   "pair": "Typed sentence on clear glass",
+   "pair": "Typed sentence on glass",
    "frame": 130,
-   "size": "36 px at 1.14x",
-   "text": "#0C0A09",
+   "size": "36 px at 1.12x",
+   "text": "#550119",
    "background_rgb": [
-    243,
-    233,
-    229
+    250,
+    248,
+    244
    ],
-   "ratio": 16.56
+   "ratio": 14.09
   },
   {
-   "pair": "Plan detail on glass",
-   "frame": 190,
-   "size": "26 px",
-   "text": "#4E4E4E",
+   "pair": "Plan detail on the card",
+   "frame": 200,
+   "size": "24 px",
+   "text": "#7A394C",
    "background_rgb": [
-    242,
-    233,
-    230
+    249,
+    244,
+    235
    ],
-   "ratio": 6.96
+   "ratio": 7.61
   },
   {
-   "pair": "Statement on the field",
+   "pair": "Plan index on the card",
+   "frame": 200,
+   "size": "22 px mono",
+   "text": "#664650",
+   "background_rgb": [
+    249,
+    244,
+    235
+   ],
+   "ratio": 7.5
+  },
+  {
+   "pair": "Caption on the page",
    "frame": 280,
-   "size": "80 px",
-   "text": "#0C0A09",
+   "size": "52 px",
+   "text": "#550119",
    "background_rgb": [
-    243,
-    233,
-    224
+    249,
+    244,
+    235
    ],
-   "ratio": 16.5
+   "ratio": 13.65
+  },
+  {
+   "pair": "Section label on the page",
+   "frame": 280,
+   "size": "26 px mono",
+   "text": "#664650",
+   "background_rgb": [
+    249,
+    243,
+    235
+   ],
+   "ratio": 7.45
   },
   {
    "pair": "Agent name on glass",
    "frame": 375,
-   "size": "32 px",
-   "text": "#0C0A09",
+   "size": "30 px",
+   "text": "#550119",
    "background_rgb": [
-    244,
-    227,
-    217
+    250,
+    248,
+    244
    ],
-   "ratio": 15.84
+   "ratio": 14.09
   },
   {
-   "pair": "Row label on the field",
+   "pair": "Row label on the page",
    "frame": 375,
-   "size": "26 px",
-   "text": "#4E4E4E",
+   "size": "20 px mono",
+   "text": "#550119",
    "background_rgb": [
-    241,
-    236,
-    233
+    249,
+    243,
+    234
    ],
-   "ratio": 7.1
+   "ratio": 13.55
   },
   {
-   "pair": "File chip on paper",
+   "pair": "File chip (cream on maroon)",
    "frame": 375,
-   "size": "25 px mono",
-   "text": "#0C0A09",
+   "size": "22 px mono",
+   "text": "#FCF8EE",
    "background_rgb": [
-    252,
-    252,
-    252
+    84,
+    1,
+    24
    ],
-   "ratio": 19.26
+   "ratio": 14.2
   },
   {
    "pair": "Slab name on glass",
    "frame": 375,
-   "size": "26 px",
-   "text": "#0C0A09",
+   "size": "24 px",
+   "text": "#550119",
    "background_rgb": [
-    242,
-    235,
-    232
+    251,
+    248,
+    245
    ],
-   "ratio": 16.77
+   "ratio": 14.13
   },
   {
-   "pair": "Code on paper",
+   "pair": "Tile label on paper",
+   "frame": 375,
+   "size": "26 px mono",
+   "text": "#550119",
+   "background_rgb": [
+    249,
+    243,
+    236
+   ],
+   "ratio": 13.57
+  },
+  {
+   "pair": "Code on the card",
    "frame": 415,
    "size": "25 px mono",
-   "text": "#0C0A09",
+   "text": "#550119",
    "background_rgb": [
-    252,
-    252,
-    252
-   ],
-   "ratio": 19.26
-  },
-  {
-   "pair": "Tests panel row",
-   "frame": 690,
-   "size": "27 px",
-   "text": "#0C0A09",
-   "background_rgb": [
-    252,
-    252,
-    252
-   ],
-   "ratio": 19.26
-  },
-  {
-   "pair": "Test answer label",
-   "frame": 690,
-   "size": "22 px",
-   "text": "#4E4E4E",
-   "background_rgb": [
-    252,
-    252,
-    252
-   ],
-   "ratio": 8.11
-  },
-  {
-   "pair": "40/40 on paper",
-   "frame": 690,
-   "size": "88 px",
-   "text": "#55021A",
-   "background_rgb": [
-    251,
-    250,
-    251
-   ],
-   "ratio": 14.31
-  },
-  {
-   "pair": "Preview/Demo tags",
-   "frame": 690,
-   "size": "22 px",
-   "text": "#4E4E4E",
-   "background_rgb": [
-    242,
-    236,
+    249,
+    245,
     235
    ],
-   "ratio": 7.12
+   "ratio": 13.73
   },
   {
-   "pair": "Go live on maroon glass",
+   "pair": "Tests panel question",
+   "frame": 690,
+   "size": "24 px",
+   "text": "#550119",
+   "background_rgb": [
+    249,
+    244,
+    235
+   ],
+   "ratio": 13.65
+  },
+  {
+   "pair": "Test answer",
+   "frame": 690,
+   "size": "16 px mono",
+   "text": "#664650",
+   "background_rgb": [
+    249,
+    244,
+    235
+   ],
+   "ratio": 7.5
+  },
+  {
+   "pair": "Count on the card",
+   "frame": 690,
+   "size": "72 px",
+   "text": "#550119",
+   "background_rgb": [
+    249,
+    244,
+    235
+   ],
+   "ratio": 13.65
+  },
+  {
+   "pair": "Truth tag on the page",
+   "frame": 690,
+   "size": "26 px mono",
+   "text": "#664650",
+   "background_rgb": [
+    249,
+    243,
+    235
+   ],
+   "ratio": 7.45
+  },
+  {
+   "pair": "Go live (cream on maroon glass)",
    "frame": 740,
-   "size": "36 px",
-   "text": "#FCF8EF",
+   "size": "30 px mono",
+   "text": "#FCF8EE",
    "background_rgb": [
-    95,
-    17,
-    40
+    93,
+    14,
+    37
    ],
-   "ratio": 12.4
+   "ratio": 12.73
   },
   {
-   "pair": "Chat on paper",
+   "pair": "Chat, patient (maroon on the card)",
    "frame": 840,
-   "size": "28-36 px",
-   "text": "#0C0A09",
+   "size": "28 px",
+   "text": "#550119",
    "background_rgb": [
-    251,
-    251,
-    251
+    249,
+    244,
+    235
    ],
-   "ratio": 19.09
+   "ratio": 13.65
+  },
+  {
+   "pair": "Chat, agent (cream on maroon)",
+   "frame": 840,
+   "size": "28 px",
+   "text": "#FCF8EE",
+   "background_rgb": [
+    84,
+    1,
+    24
+   ],
+   "ratio": 14.2
   },
   {
    "pair": "Version chip on glass",
    "frame": 950,
    "size": "28 px",
-   "text": "#0C0A09",
+   "text": "#550119",
    "background_rgb": [
-    242,
-    219,
-    219
+    250,
+    247,
+    244
    ],
-   "ratio": 14.99
+   "ratio": 14.01
   },
   {
    "pair": "Introducing on the end card",
    "frame": 1200,
-   "size": "40 px",
-   "text": "#FCF8EF at 82%",
+   "size": "24 px mono",
+   "text": "#FCF8EE at 78%",
    "background_rgb": [
     84,
-    2,
-    26
+    1,
+    24
    ],
-   "ratio": 9.67
+   "ratio": 8.84
   },
   {
    "pair": "Name on the end card",
    "frame": 1200,
-   "size": "168 px",
-   "text": "#FCF8EF",
+   "size": "150 px",
+   "text": "#FCF8EE",
    "background_rgb": [
-    86,
-    4,
-    27
+    84,
+    1,
+    26
    ],
-   "ratio": 13.87
+   "ratio": 14.18
   },
   {
    "pair": "Tagline on the end card",
    "frame": 1200,
-   "size": "44 px",
-   "text": "#FCF8EF at 92%",
+   "size": "26 px mono",
+   "text": "#FCF8EE at 86%",
    "background_rgb": [
     84,
-    3,
-    26
+    2,
+    24
    ],
-   "ratio": 11.99
+   "ratio": 10.58
   },
   {
-   "pair": "Code punctuation and line numbers (muted on paper)",
-   "frame": null,
-   "size": "20-25 px",
-   "text": "#78726E",
+   "pair": "Caption on the end card",
+   "frame": 1200,
+   "size": "52 px",
+   "text": "#FCF8EE",
    "background_rgb": [
-    255,
-    255,
-    255
+    84,
+    1,
+    24
    ],
-   "ratio": 4.74
+   "ratio": 14.2
+  },
+  {
+   "pair": "Line numbers and punctuation (muted on the card)",
+   "frame": null,
+   "size": "20-25 px mono",
+   "text": "#664650",
+   "background_rgb": [
+    252,
+    248,
+    238
+   ],
+   "ratio": 7.74
+  },
+  {
+   "pair": "Strings in code (rose on the card)",
+   "frame": null,
+   "size": "20-25 px mono",
+   "text": "#7A394C",
+   "background_rgb": [
+    252,
+    248,
+    238
+   ],
+   "ratio": 7.87
   }
  ],
  "pause_frames": [
