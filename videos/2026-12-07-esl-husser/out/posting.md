@@ -45,6 +45,11 @@ matching `cover-*.jpg`.
 Gecə bir tələbə noutbukda VolunTrack-də könüllülük rollarına müraciət edir və hər dəfə "huss" deyir. Anası çay gətirir, qonşunun oğlunu misal çəkir, sonra yanında oturub qonşuya mesaj yazır.
 ```
 
+## AI label
+
+Mum's voice is synthetic (an ElevenLabs voice designed for this series, no real person). Turn on the app's AI label
+when you post (Instagram: Advanced settings → AI label; TikTok: "AI-generated content").
+
 ## Audio
 
 - **`orig`:** post it as it is. Every «huss» in it is cut from the reference ad you sent on 8 Dec: the calm run with
