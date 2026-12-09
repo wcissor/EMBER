@@ -9,15 +9,29 @@ ones). The voiced «huss» stay in voices/takes, unused: son-1 / son-2 (Abbas: 4
 breathless) and the «huss» at the end of ana-1.
 
 Stem (48 kHz mono, 574 frames): build/audio/lines.wav (both mixes).
+
+With --lang en: mum's English take (ana-en-1 unless --take names another, same voice, eleven_v3, the three lines
+without the «huss») → build/audio/lines-en.wav and cues-en.json. Its lines are found by the prompt's long pauses (a
+comma can split a line in two), then placed on the same frames as the Azerbaijani ones. cues-en.json starts as a
+provisional copy of the Azerbaijani cues (marked "provisional"), which this replaces.
+
+Usage: python3 scripts/voice/place.py [--lang en] [--take NAME]   (from the video folder)
 """
-import json, subprocess, wave
+import argparse, json, subprocess, wave
 import numpy as np
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 TAKES = ROOT / 'voices' / 'takes'
 OUT = ROOT / 'build' / 'audio'
-CUES = ROOT / 'remotion' / 'src' / 'huss' / 'cues.json'
+_ap = argparse.ArgumentParser()
+_ap.add_argument('--lang', choices=('az', 'en'), default='az')
+_ap.add_argument('--take', help='the take to place (default: ana-1, or ana-en-1 with --lang en)')
+ARGS = _ap.parse_args()
+LANG = ARGS.lang
+SFX = '' if LANG == 'az' else f'-{LANG}'  # the Azerbaijani files keep their names
+TAKE = ARGS.take or ('ana-1' if LANG == 'az' else 'ana-en-1')
+CUES = ROOT / 'remotion' / 'src' / 'huss' / f'cues{SFX}.json'
 SR = 48000
 FPS = 30
 N = int(round(574 / FPS * SR))
@@ -79,11 +93,29 @@ def put(bus, x, frame, pre=0.0):
     bus[i:j] += x[: j - i]
 
 
-ana = load('ana-1')
+def phrases(segs, long_gap=0.45):
+    """Segments grouped into lines: a gap of long_gap s or more (the prompt's [long pause]) starts a new line."""
+    out = [[segs[0]]]
+    for seg in segs[1:]:
+        if seg[0] - out[-1][-1][1] < long_gap:
+            out[-1].append(seg)
+        else:
+            out.append([seg])
+    return out
+
+
+ana = load(TAKE)
 A = segments(ana)
-# ana-1: tea, sleep, neighbour (two phrases), huss (unused: the «huss» come from the reference ad)
-assert len(A) == 5, A
-tea, sleep, nb1, nb2, _ = A
+if LANG == 'az':
+    # ana-1: tea, sleep, neighbour (two phrases), huss (unused: the «huss» come from the reference ad)
+    assert len(A) == 5, A
+    tea, sleep, nb1, nb2, _ = A
+    TEA, SLEEP, NB = [tea], [sleep], [nb1, nb2]
+else:
+    # the English take: tea, sleep, neighbour, split by the prompt's long pauses
+    LINES = phrases(A)
+    assert len(LINES) == 3, LINES
+    TEA, SLEEP, NB = LINES
 
 lines = np.zeros(N)
 PRE = 0.01  # 10 ms of pre-roll before the onset
@@ -97,13 +129,13 @@ def place_line(key, parts, start_frame, level=-20, gap=0.22):
     end = start_frame + (len(x) / SR - PRE) * FPS
     cues[key] = {'start': start_frame, 'end': int(round(end))}
 
-place_line('tea', [tea], 176)
-place_line('sleep', [sleep], 223)
-place_line('neighbour', [nb1, nb2], 276, gap=0.18)
+place_line('tea', TEA, 176)
+place_line('sleep', SLEEP, 223)
+place_line('neighbour', NB, 276, gap=0.18)
 
 OUT.mkdir(parents=True, exist_ok=True)
 y = np.clip(lines, -1, 1)
-with wave.open(str(OUT / 'lines.wav'), 'wb') as w:
+with wave.open(str(OUT / f'lines{SFX}.wav'), 'wb') as w:
     w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)
     w.writeframes((y * 32767).astype(np.int16).tobytes())
 
@@ -114,13 +146,13 @@ data = {
     'cut89': cut89,
     'glassDown': 174,
     'takes': {
-        'mum': 'ana-1 (Ana (Qonşunun qızı), designed voice, eleven_v3)',
+        'mum': f'{TAKE} (Ana (Qonşunun qızı), designed voice, eleven_v3{", English" if LANG == "en" else ""})',
         'huss': 'every «huss» from the reference ad (scripts/voice/huss_clip.py), since 8 Dec 2026',
     },
 }
 old = json.loads(CUES.read_text()) if CUES.exists() else None
 PICTURE = ('lines', 'cut89', 'glassDown')  # what the picture reads (grid.ts); 'note' and 'takes' are records
-if old is not None and any(old.get(k) != data[k] for k in PICTURE):
+if old is not None and not old.get('provisional') and any(old.get(k) != data[k] for k in PICTURE):
     raise SystemExit(f'cues.json would change (the rendered picture uses it): {old} → {data}')
 CUES.write_text(json.dumps(data, ensure_ascii=False, indent=2) + '\n')
 print(json.dumps(data['lines']), 'cut89', cut89)

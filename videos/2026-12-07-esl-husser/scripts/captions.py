@@ -2,17 +2,24 @@
 """out/captions-az.srt: the spoken lines, text from remotion/src/huss/config.ts (never from a transcript), timing from
 cues.json (the placed takes) and grid.ts (his «huss» replies). The rhythmic «huss» runs are left out: the trend mix has
 none, and one .srt serves both mixes. Each caption holds as long as its label stays on screen.
+With --lang en: out/captions-en.srt, from config.ts's English strings and cues-en.json.
 
-Usage: python3 scripts/captions.py   (from the video folder)
+Usage: python3 scripts/captions.py [--lang en]   (from the video folder)
 """
-import json, re
+import argparse, json, re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / 'remotion' / 'src' / 'huss'
-CFG = (SRC / 'config.ts').read_text(encoding='utf-8')
+_ap = argparse.ArgumentParser()
+_ap.add_argument('--lang', choices=('az', 'en'), default='az')
+LANG = _ap.parse_args().lang
+SFX = '' if LANG == 'az' else f'-{LANG}'
+# config.ts holds both languages: the Azerbaijani strings before the «// ── English ──» line, the English ones after it
+_AZ, _EN = re.split(r'^// ── English ──$', (SRC / 'config.ts').read_text(encoding='utf-8'), maxsplit=1, flags=re.M)
+CFG = _AZ if LANG == 'az' else _EN
 GRID = (SRC / 'grid.ts').read_text(encoding='utf-8')
-CUES = json.loads((SRC / 'cues.json').read_text(encoding='utf-8'))
+CUES = json.loads((SRC / f'cues{SFX}.json').read_text(encoding='utf-8'))
 FPS = 30
 
 
@@ -29,7 +36,7 @@ STICKER = re.search(r"sticker: '([^']*)'", CFG).group(1)
 L = CUES['lines']
 REPLY, BOTH = hit('reply'), hit('both')
 ROWS = [
-    (L['tea']['start'], REPLY, show('tea')),  # «Çay gətirmişəm.» until his reply
+    (L['tea']['start'], REPLY, show('tea')),  # «Çay gətirmişəm.» / «I brought you tea.» until his reply
     (REPLY, 219, [STICKER]),  # his «huss» (the sticker's span)
     (L['sleep']['start'], L['neighbour']['start'], show('sleep')),
     (L['neighbour']['start'], 386, show('neighbour')),  # holds to the cut, as the label does
@@ -46,7 +53,7 @@ def main():
     out = []
     for i, (a, b, lines) in enumerate(ROWS, 1):
         out.append(f'{i}\n{ts(a)} --> {ts(b)}\n' + '\n'.join(lines) + '\n')
-    p = ROOT / 'out' / 'captions-az.srt'
+    p = ROOT / 'out' / f'captions-{LANG}.srt'
     p.write_text('\n'.join(out), encoding='utf-8')
     print(p.read_text(encoding='utf-8'))
 

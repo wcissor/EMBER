@@ -2,6 +2,7 @@
 // No outlines, shadows or glow on any text.
 import React from 'react';
 import {LABEL, TYPE, VT} from './theme';
+import {LANG} from './config';
 import {END, TOP, COUNTER_GAP} from './layout';
 import {QR} from './qr';
 import {EASE, ease, labelIn, pop, T} from './motion';
@@ -26,7 +27,7 @@ export const TopBlock: React.FC<{
   return (
     <div style={{position: 'absolute', left: TOP.cx - TOP.maxW / 2, top: TOP.y, width: TOP.maxW, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: COUNTER_GAP}}>
       {text && (
-        <div lang="az" style={{...labelBox, ...TYPE.top, maxWidth: TOP.maxW, textAlign: 'center', textWrap: 'balance', opacity: enter.opacity, transform: `scale(${enter.scale})`, display: 'grid'} as React.CSSProperties}>
+        <div lang={LANG} style={{...labelBox, ...TYPE.top, maxWidth: TOP.maxW, textAlign: 'center', textWrap: 'balance', opacity: enter.opacity, transform: `scale(${enter.scale})`, display: 'grid'} as React.CSSProperties}>
           {from && swapT < 1 ? (
             <>
               <span style={{gridArea: '1 / 1', textAlign: 'left', opacity: 1 - swapT}}>{from}</span>
@@ -63,7 +64,7 @@ export const DialogueLabel: React.FC<{
   const block = (ls: string[]) => ls.map((l, i) => <div key={i}>{l}</div>);
   return (
     <div style={{position: 'absolute', ...pos, opacity: enter.opacity, transform: `scale(${enter.scale})`}}>
-      <div lang="az" style={{...labelBox, ...TYPE.dialogue, textAlign: 'center', display: 'grid'}}>
+      <div lang={LANG} style={{...labelBox, ...TYPE.dialogue, textAlign: 'center', display: 'grid'}}>
         {from && swapT < 1 ? (
           <>
             <div style={{gridArea: '1 / 1', opacity: 1 - swapT}}>{block(from)}</div>
@@ -94,7 +95,7 @@ export const Bubble: React.FC<{f: number; at: number; until: number; x: number; 
   const s = pop(f, at, until + 99);
   return (
     <div style={{position: 'absolute', left: x, top: y, width: w, transform: `scale(${s.scale})`, transformOrigin: '30% 100%', opacity: s.opacity}}>
-      <div lang="az" style={{...labelBox, borderRadius: 28, padding: '20px 30px 24px'}}>
+      <div lang={LANG} style={{...labelBox, borderRadius: 28, padding: '20px 30px 24px'}}>
         <div style={{...TYPE.bubbleFrom, opacity: 0.6}}>{from}</div>
         <div style={{...TYPE.bubbleText, marginTop: 6, textWrap: 'balance'} as React.CSSProperties}>{text}</div>
       </div>
@@ -128,7 +129,7 @@ export const EndText: React.FC<{f: number; urlAt: number; ctaAt: number; url: st
         <div style={{...TYPE.url, opacity: u.opacity, transform: `scale(${u.scale})`}}>{url}</div>
       </div>
       <div style={{...row, top: END.cta.top}}>
-        <div lang="az" style={{...TYPE.cta, opacity: c.opacity, transform: `scale(${c.scale})`, whiteSpace: 'nowrap'}}>
+        <div lang={LANG} style={{...TYPE.cta, opacity: c.opacity, transform: `scale(${c.scale})`, whiteSpace: 'nowrap'}}>
           {body}
           {arrow && (
             <span style={{display: 'inline-block', transform: `translateY(${-16 * drop}px)`}}>{arrow}</span>

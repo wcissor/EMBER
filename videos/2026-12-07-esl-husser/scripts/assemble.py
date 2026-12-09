@@ -6,10 +6,12 @@
   + out/cover-{A|B|C}.jpg as cover art                  →  it-reelsmaker poster.py attach (nothing re-encoded)
   →  out/voluntrack-huss-az-{A|B|C}-{orig|trend}.mp4
 
+With --lang en, the English version from the files named with -en (hook-en-A.mp4, body-en.mp4, master-en-orig.wav,
+cover-en-A.jpg) → out/voluntrack-huss-en-{A|B|C}-{orig|trend}.mp4.
 Every step writes under a temporary name that still ends in .mp4 and renames it only after the tool exits with 0.
-Usage: python3 scripts/assemble.py   (from the video folder)
+Usage: python3 scripts/assemble.py [--lang en]   (from the video folder)
 """
-import json, os, subprocess, sys, tempfile
+import argparse, json, os, subprocess, sys, tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -48,24 +50,28 @@ def safe(final, make):
 
 
 def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--lang', choices=('az', 'en'), default='az')
+    lang = ap.parse_args().lang
+    sfx = '' if lang == 'az' else f'-{lang}'  # the Azerbaijani files keep their names
     OUT.mkdir(exist_ok=True)
     made = []
     for h in 'ABC':
-        joined = V / f'joined-{h}.mp4'
+        joined = V / f'joined{sfx}-{h}.mp4'
         with tempfile.NamedTemporaryFile('w', suffix='.txt', delete=False) as lst:
-            lst.write(f"file '{V / f'hook-{h}.mp4'}'\nfile '{V / 'body.mp4'}'\n")
+            lst.write(f"file '{V / f'hook{sfx}-{h}.mp4'}'\nfile '{V / f'body{sfx}.mp4'}'\n")
         safe(joined, lambda tmp: run(['ffmpeg', '-y', '-hide_banner', '-loglevel', 'error', '-f', 'concat', '-safe', '0',
                                       '-i', lst.name, '-c', 'copy', '-bsf:v', BT709, '-movflags', '+faststart', str(tmp)]))
         os.unlink(lst.name)
         for mix in ('orig', 'trend'):
-            final = OUT / f'voluntrack-huss-az-{h}-{mix}.mp4'
-            muxed = V / f'muxed-{h}-{mix}.mp4'
+            final = OUT / f'voluntrack-huss-{lang}-{h}-{mix}.mp4'
+            muxed = V / f'muxed{sfx}-{h}-{mix}.mp4'
             safe(muxed, lambda tmp: run(['ffmpeg', '-y', '-hide_banner', '-loglevel', 'error', '-i', str(joined),
-                                         '-i', str(AUD / f'master-{mix}.wav'), '-map', '0:v:0', '-map', '1:a:0',
+                                         '-i', str(AUD / f'master{sfx}-{mix}.wav'), '-map', '0:v:0', '-map', '1:a:0',
                                          '-c:v', 'copy', '-c:a', 'aac', '-b:a', '320k', '-ar', '48000',
                                          '-movflags', '+faststart', str(tmp)]))
             safe(final, lambda tmp: run([sys.executable, str(kit_scripts() / 'poster.py'), 'attach', str(muxed),
-                                         '--cover', str(OUT / f'cover-{h}.jpg'), '-o', str(tmp)]))
+                                         '--cover', str(OUT / f'cover{sfx}-{h}.jpg'), '-o', str(tmp)]))
             made.append(final)
             print(final.relative_to(ROOT))
     return made

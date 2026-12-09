@@ -1,10 +1,10 @@
-// The laptop screen: a drawn replica of voluntrack.site's role page and filter panel (AZ), laid out from the site's
+// The laptop screen: a drawn replica of voluntrack.site's role page and filter panel (in the render's language), laid out from the site's
 // own HTML and CSS (saved 7 Dec 2026: opp page, catalog page, site.css). Demo data only: the four roles in config.ts
 // belong to invented organisations. Nothing on screen is a count (the catalog's "N elan" and the filter badge are left
 // out). The page is drawn as a browser zoomed in, so its text reads on a phone. Screen px = UI px (940 × 587.5).
 import React from 'react';
 import {FONT} from './theme';
-import {CATS, ROLES, UI, cat, type CatKey} from './config';
+import {CATS, LANG, ROLES, UI, cat, catName, type CatKey} from './config';
 import {CHIP_CLICKS, SHOW_CLICK, APPLY_CLICKS} from './grid';
 import {EASE, ease, lerp} from './motion';
 
@@ -44,7 +44,7 @@ const RolePage: React.FC<{i: number; press: boolean}> = ({i, press}) => {
   const role = ROLES[i % ROLES.length];
   const c = cat(role.cat);
   return (
-    <div lang="az" style={{...base, position: 'absolute', inset: 0, background: P.paper}}>
+    <div lang={LANG} style={{...base, position: 'absolute', inset: 0, background: P.paper}}>
       {/* page-head page-head--role on-night */}
       <div style={{position: 'absolute', left: 0, top: 0, width: SW, height: 244, background: P.night, overflow: 'hidden'}}>
         <div style={{position: 'absolute', left: 520, top: -190, width: 620, height: 620, borderRadius: '50%', background: `radial-gradient(closest-side, ${c.b}, rgba(0,0,0,0))`, opacity: 0.2}} />
@@ -55,7 +55,7 @@ const RolePage: React.FC<{i: number; press: boolean}> = ({i, press}) => {
           </g>
         </svg>
         <div style={{position: 'absolute', left: 40, top: 26, width: 600, display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 12}}>
-          <div style={{padding: '5px 15px', borderRadius: 999, background: c.b, color: P.night, fontSize: 15, fontWeight: 700}}>{c.az}</div>
+          <div style={{padding: '5px 15px', borderRadius: 999, background: c.b, color: P.night, fontSize: 15, fontWeight: 700}}>{catName(c)}</div>
           <div style={{fontSize: 37, fontWeight: 800, lineHeight: 0.98, letterSpacing: '-0.03em', textTransform: 'uppercase', color: P.onNight, maxWidth: 600}}>
             {role.title}
           </div>
@@ -75,7 +75,7 @@ const RolePage: React.FC<{i: number; press: boolean}> = ({i, press}) => {
             [UI.deadline, UI.untilFilled],
             [UI.age, role.age],
             [UI.format, role.format],
-            [UI.category, c.az],
+            [UI.category, catName(c)],
           ].map(([dt, dd]) => (
             <div key={dt} style={{height: 42, overflow: 'hidden'}}>
               <div style={{fontSize: 13.5, lineHeight: '17px', fontWeight: 500, color: P.inkSoft}}>{dt}</div>
@@ -125,7 +125,7 @@ const CHIP_ROWS = [
 const CHIP_TOP = PANEL.y + 186; // first chip row (top)
 const CHIP_H = 38;
 const CHIP_GAP = 6;
-const chipLabel = (k: string) => (k === 'all' ? UI.all : CATS.find((c) => c.key === k)!.az);
+const chipLabel = (k: string) => (k === 'all' ? UI.all : catName(CATS.find((c) => c.key === k)!));
 export const CHIP_POS: Record<string, {x: number; y: number}> = (() => {
   const out: Record<string, {x: number; y: number}> = {};
   CHIP_ROWS.forEach((row, r) => {
@@ -154,7 +154,7 @@ const RoleCard: React.FC<{i: number}> = ({i}) => {
       <div style={{minWidth: 0}}>
         <div style={{fontSize: 16.5, fontWeight: 700, lineHeight: 1.3, textDecoration: 'underline', textDecorationThickness: 2}}>{role.title}</div>
         <div style={{fontSize: 15, fontWeight: 500, marginTop: 2}}>{role.org}</div>
-        <div style={{fontSize: 13.5, fontWeight: 500, marginTop: 6, color: c.cat}}>{`${c.az} · ${role.age} · ${role.format}`}</div>
+        <div style={{fontSize: 13.5, fontWeight: 500, marginTop: 6, color: c.cat}}>{`${catName(c)} · ${role.age} · ${role.format}`}</div>
         <div style={{fontSize: 13.5, fontWeight: 500, marginTop: 4, color: P.inkSoft}}>{`${UI.deadline} ${UI.untilFilled}`}</div>
       </div>
     </div>
@@ -162,7 +162,7 @@ const RoleCard: React.FC<{i: number}> = ({i}) => {
 };
 
 const Catalog: React.FC = () => (
-  <div lang="az" style={{...base, position: 'absolute', inset: 0, background: P.paper}}>
+  <div lang={LANG} style={{...base, position: 'absolute', inset: 0, background: P.paper}}>
     <div style={{position: 'absolute', left: 0, top: 0, width: SW, height: 226, background: P.night, overflow: 'hidden'}}>
       <div style={{position: 'absolute', left: 40, top: 34, fontSize: 60, fontWeight: 800, lineHeight: 0.95, letterSpacing: '-0.03em', color: P.onNight}}>
         <div>{UI.pageTitle[0]}</div>
@@ -192,7 +192,7 @@ const Filters: React.FC<{f: number}> = ({f}) => {
   const pressAt = (at: number) => f >= at && f < at + 2;
   const label: React.CSSProperties = {fontSize: 15, fontWeight: 500, marginBottom: 8};
   return (
-    <div lang="az" style={{...base, position: 'absolute', left: PANEL.x, top: PANEL.y, width: PANEL.w, height: PANEL.h, boxSizing: 'border-box', padding: PANEL.pad, borderRadius: 26, background: P.paper, boxShadow: '0 24px 64px -16px rgba(8,13,28,0.5)', overflow: 'hidden'}}>
+    <div lang={LANG} style={{...base, position: 'absolute', left: PANEL.x, top: PANEL.y, width: PANEL.w, height: PANEL.h, boxSizing: 'border-box', padding: PANEL.pad, borderRadius: 26, background: P.paper, boxShadow: '0 24px 64px -16px rgba(8,13,28,0.5)', overflow: 'hidden'}}>
       <div style={{display: 'flex', alignItems: 'center', justifyContent: 'space-between'}}>
         <div style={{fontSize: 26, fontWeight: 800, letterSpacing: '-0.02em', lineHeight: 1.08}}>{UI.filters}</div>
         <svg width={36} height={36}>

@@ -1,6 +1,11 @@
 // The beat grid (70 BPM) and the rows of the script. Frames 0–129 and 386+ are locked to the grid; the dialogue
-// (129–386) follows the takes, within one beat of the plan. Voice cues come from cues.json (scripts/voice/place.py).
-import CUES from './cues.json';
+// (129–386) follows the takes, within one beat of the plan. Voice cues come from cues.json, or cues-en.json for the
+// English version (scripts/voice/place.py).
+import CUES_AZ from './cues.json';
+import CUES_EN from './cues-en.json';
+import {LANG} from './config';
+
+const CUES = LANG === 'en' ? CUES_EN : CUES_AZ;
 
 export const BPM = 70;
 export const BEAT = (30 * 60) / BPM; // 25.714 frames

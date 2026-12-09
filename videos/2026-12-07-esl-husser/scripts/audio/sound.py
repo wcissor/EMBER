@@ -13,10 +13,12 @@ runs under the scenes, −6 dB in row 9 (nothing else plays there), and fades do
   build/audio/levels.json           both masters measured with ffmpeg ebur128 (integrated LUFS, true peak)
 
 The «huss» stems come from scripts/voice/huss_clip.py (cut from the reference ad), mum's lines from scripts/voice/place.py.
+With --lang en, the English version: its cues (cues-en.json) and mum's English lines (lines-en.wav), written as
+foley-en.wav, room-en.wav, master-en-orig.wav, master-en-trend.wav and levels-en.json. The «huss» stems are shared.
 
-Usage: python3 scripts/audio/sound.py   (from the video folder)
+Usage: python3 scripts/audio/sound.py [--lang en]   (from the video folder)
 """
-import json, subprocess, tempfile
+import argparse, json, subprocess, tempfile
 import numpy as np
 from pathlib import Path
 from scipy.io import wavfile
@@ -25,7 +27,11 @@ from scipy.signal import butter, sosfilt, resample_poly
 
 ROOT = Path(__file__).resolve().parents[2]
 A = ROOT / 'build' / 'audio'
-CUES = json.loads((ROOT / 'remotion' / 'src' / 'huss' / 'cues.json').read_text())
+_ap = argparse.ArgumentParser()
+_ap.add_argument('--lang', choices=('az', 'en'), default='az')
+LANG = _ap.parse_args().lang
+SFX = '' if LANG == 'az' else f'-{LANG}'  # the Azerbaijani files keep their names
+CUES = json.loads((ROOT / 'remotion' / 'src' / 'huss' / f'cues{SFX}.json').read_text())
 SR = 48000
 FPS = 30
 FRAMES = 574
@@ -332,11 +338,11 @@ def write(name, x):
 def main():
     fol = foley()
     room = room_tone()
-    write('foley', fol)
-    write('room', room)
+    write(f'foley{SFX}', fol)
+    write(f'room{SFX}', room)
     runs = load_mono('huss_runs')
     replies = load_mono('huss_replies')
-    lines = load_mono('lines')
+    lines = load_mono(f'lines{SFX}')
     # row 9 carries only the room tone: make sure nothing else rings into it
     i0, i1 = int(t_(ROW9[0]) * SR), int(t_(ROW9[1]) * SR)
     for s in (fol, runs, replies, lines):
@@ -349,8 +355,8 @@ def main():
     # gain, and the trend mix has none of them, so its gain stays put: its files change only in the two replies.
     m_trend = limit(trend * 10 ** (TREND_GAIN / 20))
     lufs_t, tp_t = measure(m_trend)
-    write('master-orig', m_orig)
-    write('master-trend', m_trend)
+    write(f'master{SFX}-orig', m_orig)
+    write(f'master{SFX}-trend', m_trend)
     rep = {
         'orig': {'integrated_lufs': lufs_o, 'true_peak_dbtp': tp_o, 'gain_db': round(gain, 2)},
         'trend': {'integrated_lufs': lufs_t, 'true_peak_dbtp': tp_t, 'gain_db': TREND_GAIN},
@@ -358,7 +364,7 @@ def main():
         'events': {'apply': APPLY, 'softApply': SOFT_APPLY, 'frenzy': FRENZY, 'chips': CHIPS, 'show': SHOW, 'door': DOOR,
                    'steps': STEPS, 'glass': GLASS, 'sitCut': SIT_CUT, 'taps': list(TAPS), 'arrow': ARROW, 'row9': list(ROW9)},
     }
-    (A / 'levels.json').write_text(json.dumps(rep, indent=2) + '\n')
+    (A / f'levels{SFX}.json').write_text(json.dumps(rep, indent=2) + '\n')
     print(json.dumps(rep, indent=2))
 
 

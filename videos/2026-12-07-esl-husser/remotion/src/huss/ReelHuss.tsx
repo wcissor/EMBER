@@ -2,7 +2,7 @@
 // frame-identical, so the body renders once. Audio is muxed after the render (scripts/audio), so this has no sound.
 import React from 'react';
 import {AbsoluteFill, useCurrentFrame} from 'remotion';
-import {HOOKS, LINES, TEXT, type Hook} from './config';
+import {HOOKS, LANG, LINES, TEXT, type Hook} from './config';
 import {COUNTER, HITS, LINE_CUES, rowAt} from './grid';
 import {VT} from './theme';
 import {DIALOGUE, STICKER, BUBBLE, SCREEN} from './layout';
@@ -133,7 +133,7 @@ export const HussCover: React.FC<ReelHussProps> = ({hook}) => {
       <S5 f={f} extra from={355} to={386} />
       <TopBlock text={HOOKS[hook]} counter={null} />
       <div style={{position: 'absolute', left: 0, right: 0, top: 1110, display: 'flex', justifyContent: 'center'}}>
-        <div lang="az" style={{background: '#FFFFFF', color: VT.navy, borderRadius: 26, padding: '22px 44px', fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif", fontWeight: 700, fontSize: 104, lineHeight: 1.05, letterSpacing: '-0.02em'}}>
+        <div lang={LANG} style={{background: '#FFFFFF', color: VT.navy, borderRadius: 26, padding: '22px 44px', fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif", fontWeight: 700, fontSize: 104, lineHeight: 1.05, letterSpacing: '-0.02em'}}>
           {TEXT.frenzy}
         </div>
       </div>

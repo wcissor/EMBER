@@ -1,0 +1,24 @@
+{
+  "note": "Provisional: the Azerbaijani cues, as targets, until mum's English takes are placed by scripts/voice/place.py --lang en (which then rewrites this file). Frames at 30 fps.",
+  "lines": {
+    "tea": {
+      "start": 176,
+      "end": 203
+    },
+    "sleep": {
+      "start": 223,
+      "end": 255
+    },
+    "neighbour": {
+      "start": 276,
+      "end": 353
+    }
+  },
+  "cut89": 355,
+  "glassDown": 174,
+  "takes": {
+    "mum": "none yet: the English takes wait on ElevenLabs",
+    "huss": "every «huss» from the reference ad (scripts/voice/huss_clip.py), since 8 Dec 2026"
+  },
+  "provisional": true
+}
