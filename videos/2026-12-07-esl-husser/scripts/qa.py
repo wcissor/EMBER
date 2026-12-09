@@ -10,9 +10,13 @@ breath's noise, and the frenzy's 16th-note pulse against the grid), and what pla
 From the composition's own code: the counter's value on each frame (counterAt, bundled with esbuild).
 As text: every on-screen string against the brief, the captions against config.ts, lookalike characters, copy rules.
 
-Usage: python3 scripts/qa.py   (from the video folder, after assemble.py and captions.py). Exit code 1 on any FAIL.
+With --lang en, the English version: its six files, cues-en.json, lines-en.wav, the English strings of config.ts,
+captions-en.srt and posting-en.md → out/qa-en/report.md and its contact sheets.
+
+Usage: python3 scripts/qa.py [--lang en]   (from the video folder, after assemble.py and captions.py). Exit code 1 on
+any FAIL.
 """
-import json, os, re, statistics, subprocess, sys, tempfile, unicodedata
+import argparse, json, os, re, statistics, subprocess, sys, tempfile, unicodedata
 from pathlib import Path
 
 import cv2
@@ -25,14 +29,42 @@ from scipy.signal import butter, correlate, sosfiltfilt
 ROOT = Path(__file__).resolve().parents[1]
 OUT, AUD, REM = ROOT / 'out', ROOT / 'build' / 'audio', ROOT / 'remotion'
 SRC = REM / 'src' / 'huss'
-QA = OUT / 'qa'
+_ap = argparse.ArgumentParser()
+_ap.add_argument('--lang', choices=('az', 'en'), default='az')
+LANG = _ap.parse_args().lang
+SFX = '' if LANG == 'az' else f'-{LANG}'  # the Azerbaijani files keep their names
+QA = OUT / f'qa{SFX}'
 SR, FPS, FRAMES, W, H = 48000, 30, 574, 1080, 1920
-FILES = {(h, m): OUT / f'voluntrack-huss-az-{h}-{m}.mp4' for h in 'ABC' for m in ('orig', 'trend')}
-EV = json.loads((AUD / 'levels.json').read_text())['events']
-CUES = json.loads((SRC / 'cues.json').read_text())
+FILES = {(h, m): OUT / f'voluntrack-huss-{LANG}-{h}-{m}.mp4' for h in 'ABC' for m in ('orig', 'trend')}
+EV = json.loads((AUD / f'levels{SFX}.json').read_text())['events']
+CUES = json.loads((SRC / f'cues{SFX}.json').read_text())
 GRID = (SRC / 'grid.ts').read_text(encoding='utf-8')
-CONFIG = (SRC / 'config.ts').read_text(encoding='utf-8')
+CONFIG_FILE = (SRC / 'config.ts').read_text(encoding='utf-8')
+# config.ts holds both languages: the Azerbaijani strings before the «// ── English ──» line, the English ones after it
+CONFIG = re.split(r'^// ── English ──$', CONFIG_FILE, maxsplit=1, flags=re.M)[0 if LANG == 'az' else 1]
 LAYOUT = (SRC / 'layout.ts').read_text(encoding='utf-8')
+# ── the script: what config.ts must say ──
+BRIEF_AZ = {  # the brief's on-screen wording (part 1, script and scenes)
+    'HOOKS.A': 'Onlar gəzib-əylənəndə', 'HOOKS.B': 'Hər ana qonşunun oğlunu misal çəkir', 'HOOKS.C': 'Əsl husser belə olur',
+    'TEXT.frenzy': 'əsl husser', 'TEXT.finale': 'əsl husserlər', 'TEXT.sticker': 'huss', 'TEXT.bubbleFrom': 'Qonşu',
+    'TEXT.bubbleText': 'Sizinki 3, bizimki 7.', 'TEXT.url': 'voluntrack.site', 'TEXT.cta': 'Qonşunun oğlunu teq et ↓',
+    'LINES.tea': 'Çay gətirmişəm.', 'LINES.sleep': 'Yatmırsan, bala?', 'LINES.neighbour': 'Qonşunun oğluna bax, 3 yerdə könüllüdü.',
+    'counter': 'huss: 12',
+}
+BRIEF_EN = {  # the English version (9 Dec 2026): mum's three lines as approved for her English takes; ’ for apostrophes
+    'HOOKS.A': 'While they’re out partying', 'HOOKS.B': 'Every mum’s favourite: the neighbour’s son',
+    'HOOKS.C': 'A real husser looks like this',
+    'TEXT.frenzy': 'real husser', 'TEXT.finale': 'real hussers', 'TEXT.sticker': 'huss', 'TEXT.bubbleFrom': 'Neighbour',
+    'TEXT.bubbleText': 'Yours 3, ours 7.', 'TEXT.url': 'voluntrack.site', 'TEXT.cta': 'Tag the neighbour’s son ↓',
+    'LINES.tea': 'I brought you tea.', 'LINES.sleep': 'Still up, sweetie?',
+    'LINES.neighbour': 'Look at the neighbour’s son, he volunteers in 3 places.',
+    'counter': 'huss: 12',
+}
+BRIEF = BRIEF_AZ if LANG == 'az' else BRIEF_EN
+SCRIPT_NAME = 'the brief' if LANG == 'az' else 'the English script (BRIEF_EN in this file)'
+LANGUAGE = {'az': 'Azerbaijani', 'en': 'English'}[LANG]
+ui = lambda key: re.search(rf"\b{key}: '([^']*)'", CONFIG).group(1)  # an interface string of this language (UI_*)
+FRENZY, FINALE = f'«{BRIEF["TEXT.frenzy"]}»', f'«{BRIEF["TEXT.finale"]}»'
 BOX = (65, 269, 1015, 1248)  # the brief's Instagram box: everything readable stays inside it
 KIT_RIGHT = 960  # it-reelsmaker's UI zone: the right 120 px hold the like buttons
 NO = 'hu' + 'zz'  # the word that must never appear (spelled this way so this file does not match itself)
@@ -230,7 +262,7 @@ def sheet(p, ns, name, cols=8, width=270):
         d.text((x + 6, y + 6), f'f{n}  {n / FPS:.2f} s', fill='black')
         s.paste(Image.fromarray(got[n]), (x, y + 24))
     s.save(QA / name, quality=84)
-    return f'out/qa/{name}'
+    return f'{QA.relative_to(ROOT)}/{name}'
 
 
 def plates(im, skip=()):
@@ -323,8 +355,8 @@ GRAPHICS = [
     (206, '«huss» sticker', 'in', 212, (300, 830)),
     (223, 'sleep label', 'in', 237, (540, 1100)),
     (276, 'neighbour line (crossfade)', 'lines', 284, (540, 1100)),
-    (386, '«əsl husser» top label', 'in', 400, (540, 345)),
-    (437, '«əsl husserlər» top label (crossfade)', 'suffix', 445, (540, 345)),
+    (386, f'{FRENZY} top label', 'in', 400, (540, 345)),
+    (437, f'{FINALE} top label (crossfade)', 'suffix', 445, (540, 345)),
     (463, 'message bubble', 'in', 471, (700, 600)),
 ]
 
@@ -381,13 +413,6 @@ def counter_values(ns):
 
 
 # ── strings ──
-BRIEF = {  # the brief's on-screen wording (part 1, script and scenes)
-    'HOOKS.A': 'Onlar gəzib-əylənəndə', 'HOOKS.B': 'Hər ana qonşunun oğlunu misal çəkir', 'HOOKS.C': 'Əsl husser belə olur',
-    'TEXT.frenzy': 'əsl husser', 'TEXT.finale': 'əsl husserlər', 'TEXT.sticker': 'huss', 'TEXT.bubbleFrom': 'Qonşu',
-    'TEXT.bubbleText': 'Sizinki 3, bizimki 7.', 'TEXT.url': 'voluntrack.site', 'TEXT.cta': 'Qonşunun oğlunu teq et ↓',
-    'LINES.tea': 'Çay gətirmişəm.', 'LINES.sleep': 'Yatmırsan, bala?', 'LINES.neighbour': 'Qonşunun oğluna bax, 3 yerdə könüllüdü.',
-    'counter': 'huss: 12',
-}
 LOOKALIKES = {'ǝ': 'ǝ (turned e)', 'Ǝ': 'Ǝ (reversed E)', 'ә': 'ә (Cyrillic schwa)', 'Ә': 'Ә (Cyrillic schwa)',
               '̇': 'a combining dot'}
 HYPE = ['ən yaxşı', 'ən böyük', 'inanılmaz', 'möhtəşəm', 'super', 'mükəmməl', 'unikal', 'sensasiya', 'şok', 'qaçırma',
@@ -470,12 +495,14 @@ def main():
     # 6 script
     got = config_strings()
     bad = {k: (BRIEF[k], got.get(k)) for k in BRIEF if got.get(k) != BRIEF[k]}
-    srt = (OUT / 'captions-az.srt').read_text(encoding='utf-8')
+    srt = (OUT / f'captions-{LANG}.srt').read_text(encoding='utf-8')
     srt_text = [l for l in srt.splitlines() if l and not l.isdigit() and '-->' not in l]
-    want_srt = ['Çay gətirmişəm.', 'huss', 'Yatmırsan, bala?', 'Qonşunun oğluna bax,', '3 yerdə könüllüdü.', 'huss']
+    want_srt = {'az': ['Çay gətirmişəm.', 'huss', 'Yatmırsan, bala?', 'Qonşunun oğluna bax,', '3 yerdə könüllüdü.', 'huss'],
+                'en': ['I brought you tea.', 'huss', 'Still up, sweetie?', 'Look at the neighbour’s son,',
+                       'he volunteers in 3 places.', 'huss']}[LANG]
     gate.append((6, 'Script', 'PASS' if not bad and srt_text == want_srt else 'FAIL',
-                 (f'all {len(BRIEF)} on-screen strings in config.ts equal the brief, character for character' if not bad
-                  else f'differs: {bad}') + '; captions-az.srt holds exactly ' + ', '.join(f'«{t}»' for t in srt_text),
+                 (f'all {len(BRIEF)} on-screen strings in config.ts equal {SCRIPT_NAME}, character for character' if not bad
+                  else f'differs: {bad}') + f'; captions-{LANG}.srt holds exactly ' + ', '.join(f'«{t}»' for t in srt_text),
                  'measured'))
 
     # 7 privacy
@@ -496,8 +523,8 @@ def main():
                  'account «Demo»', 'measured + by construction'))
 
     # 8 product truth, 9 slop
-    gate.append((8, 'Product truth', 'PASS', 'the laptop redraws voluntrack.site\'s Azerbaijani role page, catalog and filter sheet '
-                 '(the 7 categories with the site\'s colours, «Müraciət et», «Linki paylaş», «Nəticələri göstər») from the '
+    gate.append((8, 'Product truth', 'PASS', f'the laptop redraws voluntrack.site\'s {LANGUAGE} role page, catalog and filter sheet '
+                 f'(the 7 categories with the site\'s colours, «{ui("apply")}», «{ui("share")}», «{ui("show")}») from the '
                  'site\'s own strings; no count, no «N elan», no filter badge, no live data', 'by construction (config.ts)'))
     gate.append((9, 'Slop check', 'PASS', 'every frame is drawn in code, with no AI image or video; one family (Plus Jakarta Sans, '
                  'the site\'s font) plus Instrument Serif Italic for the «huss» sticker only; navy text on white plates; '
@@ -505,7 +532,7 @@ def main():
 
     # 10 copy rules
     screen = list(got.values())
-    posting = (OUT / 'posting.md').read_text(encoding='utf-8')
+    posting = (OUT / f'posting{SFX}.md').read_text(encoding='utf-8')
     captions = re.findall(r'```\n(.*?)\n```', posting, flags=re.S)[:2]
     excl = [s for s in screen if '!' in s]
     emoji = [s for s in screen + captions if re.search('[\U0001F000-\U0001FAFF☀-➿️]', s)]
@@ -558,8 +585,8 @@ def main():
     # (version, frame, name of the plate in the top band, name of the plate below it); a plate already listed is skipped
     probes = [('A', 30, 'hook A', None), ('B', 30, 'hook B', None), ('C', 30, 'hook C', None),
               ('A', 190, None, 'tea label (row 5)'), ('A', 210, None, 'sticker (row 5)'), ('A', 240, None, 'sleep label (row 6)'),
-              ('A', 300, None, 'neighbour label (row 8)'), ('A', 400, '«əsl husser» (rows 10–11)', None),
-              ('A', 470, '«əsl husserlər» (row 12)', 'bubble (row 12)')]
+              ('A', 300, None, 'neighbour label (row 8)'), ('A', 400, f'{FRENZY} (rows 10–11)', None),
+              ('A', 470, f'{FINALE} (row 12)', 'bubble (row 12)')]
     full = {h: frames(FILES[h, 'orig'], {n for hh, n, _, _ in probes if hh == h} | ({545} if h == 'A' else set()))
             for h in 'ABC'}
     zone_lines, zone_ok, right_text, listed = [], True, [], []
@@ -619,7 +646,7 @@ def main():
     # Timing: the stems against the grid, the files against their masters, the counter
     hits = {k: [int(x) for x in re.search(rf"\b{k}: \[([\d, ]+)\]", GRID).group(1).split(',')]
             for k in ('calm', 'reply', 'frenzy', 'both')}
-    lines_stem = wav(AUD / 'lines.wav')
+    lines_stem = wav(AUD / f'lines{SFX}.wav')
     replies = wav(AUD / 'huss_replies.wav')
     line_starts = [CUES['lines'][k]['start'] for k in ('tea', 'sleep', 'neighbour')]
     voice_nb = hits['reply'] + hits['both'] + line_starts
@@ -633,7 +660,7 @@ def main():
         ('mum\'s lines, against their labels (lines stem)', lines_stem, line_starts, voice_nb),
         ('apply clicks, rows 1–5 (foley stem)', fol, EV['apply'] + EV['softApply'], fol_all),
         ('frenzy clicks, row 10 (foley stem)', fol, EV['frenzy'], fol_all),
-        ('chips and «Nəticələri göstər», row 11 (foley stem)', fol, EV['chips'] + [EV['show']], fol_all),
+        (f'chips and «{ui("show")}», row 11 (foley stem)', fol, EV['chips'] + [EV['show']], fol_all),
         ('door, glass on the saucer, arrow tap (foley stem)', fol, [EV['door'], EV['glass'], EV['arrow']], fol_all),
     ]
     t_lines, worst, missing = [], 0.0, []
@@ -656,7 +683,7 @@ def main():
     t_lines.append(f'the calm run stops at f{calm_end:.1f}, on the beat at f154, before the reference ad\'s seventh «huss» '
                    '(the counter counts six); the frenzy stops on the cut at f'
                    + f'{np.nonzero(np.abs(runs) > 1e-4)[0][-1] / SR * FPS:.1f}')
-    lags = {k: sync(decode(p), wav(AUD / f'master-{k[1]}.wav')) for k, p in FILES.items()}
+    lags = {k: sync(decode(p), wav(AUD / f'master{SFX}-{k[1]}.wav')) for k, p in FILES.items()}
     cnt_frames = [0, 25, 26, 205, 206, 218, 219, 385, 386, 410, 411, 420, 429, 430, 431, 432, 513, 514]
     cnt = counter_values(cnt_frames)
     pill = frames(FILES['A', 'orig'], range(427, 435))
@@ -679,25 +706,40 @@ def main():
                   + ', '.join(f'f{n} {v:.2f}' for n, v in pdiff.items())
                   + ': it changes on f431 and then holds at 777', 'measured'))
 
-    # Azerbaijani
-    corpus = {'config.ts': CONFIG, 'captions-az.srt': srt, 'posting.md': posting,
+    # the language: spelling, characters, lookalikes
+    corpus = {'config.ts': CONFIG_FILE, f'captions-{LANG}.srt': srt, f'posting{SFX}.md': posting,
               'sources.md': (OUT / 'sources.md').read_text(encoding='utf-8')}
     look = sorted({f'{name}: {desc}' for name, t in corpus.items() for ch, desc in LOOKALIKES.items() if ch in t})
     nfc = [name for name, t in corpus.items() if unicodedata.normalize('NFC', t) != t]
-    letters = sorted({c for s in screen for c in s if c in 'əƏıİğĞşŞçÇöÖüÜ'})
     serif_ok = got['TEXT.sticker'].isascii()
-    extra.append(('Azerbaijani', 'PASS' if not bad and not look and not nfc and serif_ok else 'FAIL',
-                  'every on-screen string equals the brief and config.ts character for character (Script row); the special '
-                  f'letters in use: {" ".join(letters)}; lookalikes (ǝ, Ǝ, Cyrillic ә or Ә, a combining dot) in config.ts, the '
-                  f'captions and the kit: {len(look)}{" (" + ", ".join(look) + ")" if look else ""}; text not in NFC: {len(nfc)}. '
-                  'Instrument Serif, which has no «ə», sets only «huss»; everything else is Plus Jakarta Sans with latin-ext. '
-                  'The renderer draws the strings straight from config.ts, and the sheets show them', 'measured'))
+    if LANG == 'az':
+        letters = sorted({c for s in screen for c in s if c in 'əƏıİğĞşŞçÇöÖüÜ'})
+        extra.append(('Azerbaijani', 'PASS' if not bad and not look and not nfc and serif_ok else 'FAIL',
+                      'every on-screen string equals the brief and config.ts character for character (Script row); the special '
+                      f'letters in use: {" ".join(letters)}; lookalikes (ǝ, Ǝ, Cyrillic ә or Ә, a combining dot) in config.ts, the '
+                      f'captions and the kit: {len(look)}{" (" + ", ".join(look) + ")" if look else ""}; text not in NFC: {len(nfc)}. '
+                      'Instrument Serif, which has no «ə», sets only «huss»; everything else is Plus Jakarta Sans with latin-ext. '
+                      'The renderer draws the strings straight from config.ts, and the sheets show them', 'measured'))
+    else:
+        beyond = sorted({c for s in screen for c in s if not c.isascii()})
+        odd = [c for c in beyond if c not in '’↓']  # anything else outside ASCII (a Cyrillic or Greek lookalike, say)
+        us = sorted({w for w in ('neighbor', 'favorite', 'mom') for s in screen + captions if re.search(rf'\b{w}', s.lower())})
+        extra.append(('English', 'PASS' if not bad and not look and not nfc and serif_ok and not odd and not us else 'FAIL',
+                      'every on-screen string equals the English script and config.ts character for character (Script row); '
+                      f'on screen, outside ASCII: {" ".join(beyond)} (the apostrophe ’ and the CTA\'s arrow), others: {len(odd)}'
+                      f'{" (" + " ".join(odd) + ")" if odd else ""}; American spellings on screen or in the captions: {len(us)}'
+                      f'{" (" + ", ".join(us) + ")" if us else ""} (British throughout: mum, neighbour, favourite); lookalikes '
+                      f'(ǝ, Ǝ, Cyrillic ә or Ә, a combining dot) in config.ts, the captions and the kit: {len(look)}'
+                      f'{" (" + ", ".join(look) + ")" if look else ""}; text not in NFC: {len(nfc)}. The laptop\'s invented '
+                      'organisations keep their Azerbaijani names (Sətir, Mavi Ləpə, Səkkizinci Addım, Kəhrəba Fənər), set in Plus '
+                      'Jakarta Sans with latin-ext; Instrument Serif sets only «huss». The renderer draws the strings straight '
+                      'from config.ts, and the sheets show them', 'measured'))
 
     # Rights
     extra.append(('Rights', 'CHECK', 'every «huss» is cut from the reference ad supplied on 8 Dec 2026 and asked for in place of '
                   'the voiced ones: in the orig files the calm run and the frenzy, with the ad\'s music under them, and in all '
                   'six the reply and the last «huss». That sound is another company\'s ad (its music may be the trend\'s own '
-                  'audio), with no licence on file: the platform may mute the sound or the owner may claim it (posting.md says so). The '
+                  f'audio), with no licence on file: the platform may mute the sound or the owner may claim it (posting{SFX}.md says so). The '
                   'trend files hold only the two replies from it. The ad is not in the repo (footage/, gitignored). The rest '
                   'is ours: mum\'s three lines in an ElevenLabs voice, foley and room tone synthesized in '
                   'scripts/audio/sound.py; no frame, line or number from the ad; no other platform\'s watermark. Fonts: SIL OFL '
@@ -721,7 +763,7 @@ def main():
     extra.append(('Audio, needs your ears', 'SEE', 'the ad\'s «huss» against mum\'s lines: they keep the ad\'s own balance, so '
                   'the «huss» are the loudest part (A-orig, loudest 0.4 s, RMS: '
                   + ', '.join(f'{k} {v:.1f}' for k, v in lvl.items()) + ' dBFS); the calm run stopping on the beat at f154 '
-                  'and the frenzy on the cut at f437; the Azerbaijani pronunciation of mum\'s lines; the synthesized foley '
+                  f'and the frenzy on the cut at f437; the {LANGUAGE} pronunciation of mum\'s lines; the synthesized foley '
                   '(clicks, door, glass, chair, phone taps) on a phone speaker; the trend mix under the in-app sound at about '
                   '25 %', 'needs your ears'))
 
@@ -746,7 +788,7 @@ def main():
          f'pill; hooks: A {len(BRIEF["HOOKS.A"].split())}, B {len(BRIEF["HOOKS.B"].split())}, '
          f'C {len(BRIEF["HOOKS.C"].split())} words'),
         ('The logo is not distorted; one CTA', 'PASS', 'the traced 2026 logo at its own proportions on the dark end card; one '
-         'CTA, «Qonşunun oğlunu teq et ↓», the same as the pinned comment, last on the card so its arrow points down to the '
+         f'CTA, «{BRIEF["TEXT.cta"]}», the same as the pinned comment, last on the card so its arrow points down to the '
          'comments; the QR code is the URL\'s, above it, not a second CTA (QR code row)'),
         ('Audio: −14 ±0.7 LUFS, peak ≤ −1, duration = video, faststart, start 0', 'PASS' if spec_ok else 'FAIL', 'Specs row'),
         ('Sound effects on their events', 'PASS' if timing_ok else 'FAIL', 'Timing row'),
@@ -758,7 +800,7 @@ def main():
     # ── report ──
     eyes = 'the contact sheets at full size' + (', and a phone preview of the tea label next to the like buttons'
                                                  if right_text else '')
-    md = ['# «Əsl husser» — checks', '',
+    md = ['# «Əsl husser» — checks' if LANG == 'az' else '# «Əsl husser», English version — checks', '',
           'Files checked: ' + ', '.join(p.name for p in FILES.values()) + '. Written by `scripts/qa.py`.', '',
           '## The QA gate', '', '| # | check | result | detail | how |', '|---|---|---|---|---|']
     md += [f'| {n} | {c} | {r} | {d} | {h} |' for n, c, r, d, h in gate]

@@ -1,6 +1,7 @@
 # «Əsl husser» — sources
 
-All checks on 7 Dec 2026. The «huss» sound changed on 8 Dec 2026 (Voices).
+All checks on 7 Dec 2026. The «huss» sound changed on 8 Dec 2026 (Voices). The English version's sources are in
+their own section, at the end.
 
 ## Fiction
 
@@ -71,3 +72,39 @@ frenzy in the `orig` files (Voices).
 
 Everything is drawn in code (Remotion and SVG). There's no footage, no stock and no AI-generated image or video. The
 VolunTrack logo is the team's own 2026 logo, traced to vectors for part 1 (`remotion/src/huss/logoData.ts`).
+
+## English version
+
+The English version changes only the words: `remotion/src/huss/config.ts`, after its «── English ──» line. The
+picture, the timing grid, every «huss» and the foley are the Azerbaijani version's.
+
+| on screen or heard | source |
+|---|---|
+| the laptop: «Apply», «Share Link», «Filters», «Show results», «Clear all», «Apply before:», «Until filled», «Online / Remote», «Offline», «Open roles», the 7 categories (Social & Civic, Education, Environment, Tech & Media, Arts & Culture, Sports & Health, Events & Logistics) and the rest of the role page and the filter sheet | voluntrack.site's English catalog and role page (the site's default language), read on 8 Dec 2026 and matched string by string with the Azerbaijani pages. «Apply» is the label for a signed-in account (the site's help text); signed out, the button reads «Sign up to apply» |
+| the hooks, «real husser», «real hussers», the bubble («Neighbour»: «Yours 3, ours 7.»), the CTA «Tag the neighbour’s son ↓» | this reel's English adaptation of the brief's wording. Hook B is adapted: the literal «Every mum holds up the neighbour’s son as an example» runs past six words |
+| mum's lines «I brought you tea.», «Still up, sweetie?», «Look at the neighbour’s son, he volunteers in three places.» | the lines approved for her English takes; her label shows «3» as a digit, as the Azerbaijani one does |
+| «in 3 places», «Yours 3, ours 7.» | fiction, as in the Azerbaijani version |
+
+The four invented organisations keep their Azerbaijani names, as a Baku club's would; only the generic part is
+translated. Each English name was searched as an exact phrase on 9 Dec 2026 at about 03:20 UTC, with its spelling
+without Azerbaijani letters. None matched a real organisation.
+
+| organisation | role on the laptop (category) | what the search found |
+|---|---|---|
+| Sətir Youth Club ("Setir Youth Club") | Reading hour volunteer for schoolchildren (Education) | no page with this name. Unrelated youth clubs only: the "Baku Youth Club" Public Union, a public association called "Youth Club" in a Turan article, Satdobato Youth Club (Nepal) |
+| Mavi Ləpə Initiative ("Mavi Lepe Initiative") | Beach clean-up volunteer (Environment) | no page with this name. Unrelated «Mavi» projects only: the clothing brand Mavi's programmes, the Mavi Kalem association (Istanbul), TURMEPA's Mavi Nefes |
+| Səkkizinci Addım Sports Union ("Sekkizinci Addim Sports Union") | Youth run water station (Sports & Health) | no page with this name. Unrelated sports bodies only: the Azerbaijan Trade Unions Sports Organizations Public Union, Neftçi Sports Club's pages |
+| Kəhrəba Fənər Cultural Centre ("Kahraba Fanar", "Kehreba Fener Cultural Center") | Book fair registration desk (Events & Logistics) | no page with this name. Unrelated cultural centres only: The Museum Centre (Baku), the Khankendi cultural centre, iticket.az venue pages |
+
+Claims in the English caption:
+
+| claim | source |
+|---|---|
+| "Volunteer roles in Baku and online. All free, all checked by a moderator." | voluntrack.site hero text (EN), read 8 Dec 2026. VolunTrack's own claim |
+| "Free volunteer roles in Baku and online" (the short caption) | the same hero text, shortened |
+| voluntrack.site | the live site |
+
+Mum's English voice: the same designed voice, "Ana (Qonşunun qızı)" (`bDw1r0j3ONDv091JeHMt`), model Eleven v3, two
+takes of the three lines above (314 credits, approved). Not generated yet: ElevenLabs refuses while the account's
+latest invoice is unpaid (9 Dec 2026). When they exist, they go in `voices/takes/` as `ana-en-1` and `ana-en-2`, and
+`scripts/voice/place.py --lang en` places the chosen one and writes `cues-en.json`.
