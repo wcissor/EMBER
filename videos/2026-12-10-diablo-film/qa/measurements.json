@@ -1,0 +1,2075 @@
+{
+ "files": [
+  {
+   "file": "diablo-film-1080.mp4",
+   "size_mb": 77.8,
+   "duration_s": 60.0,
+   "bitrate_mbps": 10.4,
+   "video": "h264 High L4.1, 1080x1080, yuv420p, 30/1 (avg 30/1)",
+   "colour": "bt709/bt709/bt709, tv range",
+   "video_mbps": 10.0,
+   "audio": "aac LC, 48000 Hz, 2 ch, 320 kbps",
+   "audio_start_s": 0.0,
+   "video_start_s": 0.0,
+   "faststart": true,
+   "atoms": "ftyp moov free mdat",
+   "frames": 1800,
+   "first_pts": 0.0,
+   "cfr": true,
+   "min_step_ms": 33.33,
+   "max_step_ms": 33.33,
+   "peak_1s_mbps": 11.2
+  },
+  {
+   "file": "diablo-film-nomusic.mp4",
+   "size_mb": 76.8,
+   "duration_s": 60.0,
+   "bitrate_mbps": 10.2,
+   "video": "h264 High L4.1, 1080x1080, yuv420p, 30/1 (avg 30/1)",
+   "colour": "bt709/bt709/bt709, tv range",
+   "video_mbps": 10.0,
+   "audio": "aac LC, 48000 Hz, 2 ch, 187 kbps",
+   "audio_start_s": 0.0,
+   "video_start_s": 0.0,
+   "faststart": true,
+   "atoms": "ftyp moov free mdat",
+   "frames": 1800,
+   "first_pts": 0.0,
+   "cfr": true,
+   "min_step_ms": 33.33,
+   "max_step_ms": 33.33,
+   "peak_1s_mbps": 11.2
+  },
+  {
+   "file": "diablo-film-preview.mp4",
+   "size_mb": 39.1,
+   "duration_s": 60.0,
+   "bitrate_mbps": 5.2,
+   "video": "h264 High L4.1, 1080x1080, yuv420p, 30/1 (avg 30/1)",
+   "colour": "bt709/bt709/bt709, tv range",
+   "video_mbps": 5.0,
+   "audio": "aac LC, 48000 Hz, 2 ch, 204 kbps",
+   "audio_start_s": 0.0,
+   "video_start_s": 0.0,
+   "faststart": true,
+   "atoms": "ftyp moov free mdat",
+   "frames": 1800,
+   "first_pts": 0.0,
+   "cfr": true,
+   "min_step_ms": 33.33,
+   "max_step_ms": 33.33,
+   "peak_1s_mbps": 7.7
+  }
+ ],
+ "poster": {
+  "size": "1080x1080",
+  "mode": "RGB",
+  "mb": 0.7
+ },
+ "loudness": {
+  "diablo-film-1080.mp4": {
+   "integrated_lufs": -14.0,
+   "lra_lu": 6.6,
+   "true_peak_dbtp": -1.2
+  },
+  "diablo-film-nomusic.mp4": {
+   "integrated_lufs": -21.7,
+   "lra_lu": 11.1,
+   "true_peak_dbtp": -4.0
+  },
+  "diablo-film-preview.mp4": {
+   "integrated_lufs": -14.1,
+   "lra_lu": 6.6,
+   "true_peak_dbtp": -1.0
+  }
+ },
+ "sync": {
+  "diablo-film-1080.mp4": {
+   "lag_samples": 0,
+   "lag_ms": 0.0,
+   "correlation": 0.9999,
+   "decoded_s": 60.011,
+   "reference_s": 60.0
+  },
+  "diablo-film-nomusic.mp4": {
+   "lag_samples": 0,
+   "lag_ms": 0.0,
+   "correlation": 1.0,
+   "decoded_s": 60.011,
+   "reference_s": 60.0
+  },
+  "diablo-film-preview.mp4": {
+   "lag_samples": 0,
+   "lag_ms": 0.0,
+   "correlation": 0.9987,
+   "decoded_s": 60.011,
+   "reference_s": 60.0
+  }
+ },
+ "mix_report": {
+  "integrated_lufs": -14.0,
+  "true_peak_dbtp": -1.3,
+  "master_gain_db": -10.4,
+  "limiter_max_reduction_db": -1.66,
+  "fx_limiter_max_reduction_db": -3.28,
+  "limiter_frames_over_0_1_db": [
+   368,
+   369,
+   370,
+   371,
+   372,
+   373,
+   374,
+   563,
+   564,
+   565,
+   566,
+   567,
+   568,
+   569,
+   570,
+   587,
+   588,
+   589,
+   590,
+   591,
+   592,
+   593,
+   594,
+   595,
+   596,
+   597,
+   598,
+   599,
+   600,
+   624,
+   625,
+   626,
+   735,
+   736,
+   737,
+   738,
+   739,
+   740,
+   741,
+   742,
+   743,
+   744,
+   745,
+   746,
+   915,
+   916,
+   917,
+   918,
+   919,
+   920,
+   921,
+   922,
+   923,
+   924,
+   1049,
+   1050,
+   1051,
+   1052,
+   1053,
+   1054,
+   1055,
+   1056,
+   1057,
+   1058,
+   1059,
+   1060,
+   1061,
+   1124,
+   1125,
+   1126,
+   1127,
+   1128,
+   1129,
+   1130,
+   1131,
+   1132,
+   1149,
+   1150,
+   1151,
+   1152,
+   1153,
+   1154,
+   1155,
+   1156,
+   1157,
+   1158,
+   1364,
+   1365,
+   1366,
+   1367,
+   1368,
+   1369,
+   1370,
+   1371,
+   1395,
+   1396,
+   1397,
+   1398,
+   1399,
+   1400,
+   1401,
+   1674
+  ],
+  "nomusic_integrated_lufs": -21.64,
+  "nomusic_true_peak_dbtp": -4.0,
+  "nomusic_limiter_max_reduction_db": 0.0,
+  "music_integrated_lufs": -14.5,
+  "stem_gains_db": {
+   "kick": 0.0,
+   "bass": -0.8,
+   "clap": 4.0,
+   "hats": -0.9,
+   "pad": -1.1,
+   "arp": -10.2,
+   "kicklp": -8.9,
+   "heart": -12.9,
+   "perc": -5.7,
+   "roll": 4.5,
+   "crash": -2.4,
+   "riser": 3.3,
+   "swell": 0.8,
+   "end": 1.9
+  },
+  "stems_bar7_lufs": {
+   "pad": -24.0,
+   "arp": -26.5,
+   "bass": -19.5,
+   "kick": -18.0,
+   "clap": -25.5,
+   "hats": -28.5
+  },
+  "scenes_loudest_3s_lufs": [
+   {
+    "scene": "A Open",
+    "mix": -19.2,
+    "music": -19.7,
+    "sfx": -29.3,
+    "window": "loudest 3 s"
+   },
+   {
+    "scene": "B Code",
+    "mix": -18.2,
+    "music": -18.8,
+    "sfx": -28.0,
+    "window": "loudest 3 s"
+   },
+   {
+    "scene": "C Parts",
+    "mix": -18.4,
+    "music": -19.0,
+    "sfx": -26.5,
+    "window": "loudest 3 s"
+   },
+   {
+    "scene": "D Headline",
+    "mix": -17.0,
+    "music": -18.3,
+    "sfx": -22.9,
+    "window": "loudest 3 s"
+   },
+   {
+    "scene": "E Bar",
+    "mix": -14.7,
+    "music": -15.7,
+    "sfx": -21.2,
+    "window": "loudest 3 s"
+   },
+   {
+    "scene": "F Plan",
+    "mix": -13.0,
+    "music": -13.9,
+    "sfx": -20.1,
+    "window": "loudest 3 s"
+   },
+   {
+    "scene": "G Agents",
+    "mix": -13.2,
+    "music": -13.9,
+    "sfx": -20.5,
+    "window": "loudest 3 s"
+   },
+   {
+    "scene": "H Tools",
+    "mix": -12.9,
+    "music": -13.5,
+    "sfx": -20.3,
+    "window": "loudest 3 s"
+   },
+   {
+    "scene": "I Tests",
+    "mix": -11.6,
+    "music": -11.9,
+    "sfx": -22.2,
+    "window": "loudest 3 s"
+   },
+   {
+    "scene": "J Channels",
+    "mix": -11.4,
+    "music": -11.8,
+    "sfx": -19.1,
+    "window": "loudest 3 s"
+   },
+   {
+    "scene": "K Chat",
+    "mix": -13.0,
+    "music": -14.2,
+    "sfx": -19.5,
+    "window": "loudest 3 s"
+   },
+   {
+    "scene": "L Topics",
+    "mix": -12.9,
+    "music": -13.5,
+    "sfx": -21.1,
+    "window": "loudest 3 s"
+   },
+   {
+    "scene": "M Chart",
+    "mix": -12.3,
+    "music": -12.6,
+    "sfx": -22.6,
+    "window": "loudest 3 s"
+   },
+   {
+    "scene": "N Change",
+    "mix": -12.4,
+    "music": -12.6,
+    "sfx": -22.6,
+    "window": "loudest 3 s"
+   },
+   {
+    "scene": "O Tracks",
+    "mix": -12.1,
+    "music": -12.4,
+    "sfx": -22.2,
+    "window": "loudest 3 s"
+   },
+   {
+    "scene": "P Infrastructure",
+    "mix": -12.3,
+    "music": -12.5,
+    "sfx": -23.0,
+    "window": "loudest 3 s"
+   },
+   {
+    "scene": "Q Files",
+    "mix": -13.0,
+    "music": -13.3,
+    "sfx": -23.6,
+    "window": "loudest 3 s"
+   },
+   {
+    "scene": "R Key",
+    "mix": -13.3,
+    "music": -13.9,
+    "sfx": -21.7,
+    "window": "loudest 3 s"
+   },
+   {
+    "scene": "S Versions",
+    "mix": -12.9,
+    "music": -13.5,
+    "sfx": -21.3,
+    "window": "loudest 3 s"
+   },
+   {
+    "scene": "T Belt",
+    "mix": -14.7,
+    "music": -15.1,
+    "sfx": -25.8,
+    "window": "loudest 3 s"
+   },
+   {
+    "scene": "U Your turn",
+    "mix": -13.1,
+    "music": -14.0,
+    "sfx": -19.5,
+    "window": "loudest 3 s"
+   },
+   {
+    "scene": "V Mark",
+    "mix": -12.5,
+    "music": -13.3,
+    "sfx": -19.4,
+    "window": "loudest 3 s"
+   },
+   {
+    "scene": "W End card",
+    "mix": -12.8,
+    "music": -13.5,
+    "sfx": -21.3,
+    "window": "loudest 3 s"
+   }
+  ],
+  "cues": [
+   {
+    "frame": 18.0,
+    "cue": "bell: the mark sharpens (A5)",
+    "target_lu": -8,
+    "window_s": 0.4,
+    "under_lufs": -3.9,
+    "gain_db": -10.4,
+    "fx_limiter_db": 0.0,
+    "master_limiter_db": 0.0
+   },
+   {
+    "frame": 24.0,
+    "cue": "sparkle: the name types (A5 - A6)",
+    "target_lu": -9,
+    "window_s": 0.4,
+    "under_lufs": -3.9,
+    "gain_db": -13.7,
+    "fx_limiter_db": 0.0,
+    "master_limiter_db": 0.0
+   },
+   {
+    "frame": 75.0,
+    "cue": "the hard cut: a soft low knock",
+    "target_lu": -5,
+    "window_s": 0.4,
+    "under_lufs": -8.0,
+    "gain_db": 6.9,
+    "fx_limiter_db": 0.0,
+    "master_limiter_db": 0.0
+   },
+   {
+    "frame": 78.0,
+    "cue": "the pill grows into the code card",
+    "target_lu": -11,
+    "window_s": 0.4,
+    "under_lufs": -8.0,
+    "gain_db": -2.4,
+    "fx_limiter_db": 0.0,
+    "master_limiter_db": 0.0
+   },
+   {
+    "frame": 92.0,
+    "cue": "code line 1",
+    "target_lu": -11.0,
+    "window_s": 0.4,
+    "under_lufs": -8.9,
+    "gain_db": -7.5,
+    "fx_limiter_db": 0.0,
+    "master_limiter_db": 0.0
+   },
+   {
+    "frame": 96.0,
+    "cue": "code line 2",
+    "target_lu": -11.4,
+    "window_s": 0.4,
+    "under_lufs": -8.8,
+    "gain_db": -7.2,
+    "fx_limiter_db": 0.0,
+    "master_limiter_db": 0.0
+   },
+   {
+    "frame": 100.0,
+    "cue": "code line 3",
+    "target_lu": -11.8,
+    "window_s": 0.4,
+    "under_lufs": -8.7,
+    "gain_db": -7.9,
+    "fx_limiter_db": 0.0,
+    "master_limiter_db": 0.0
+   },
+   {
+    "frame": 104.0,
+    "cue": "code line 4",
+    "target_lu": -12.2,
+    "window_s": 0.4,
+    "under_lufs": -9.3,
+    "gain_db": -9.0,
+    "fx_limiter_db": 0.0,
+    "master_limiter_db": 0.0
+   },
+   {
+    "frame": 108.0,
+    "cue": "code line 5",
+    "target_lu": -12.6,
+    "window_s": 0.4,
+    "under_lufs": -10.3,
+    "gain_db": -10.4,
+    "fx_limiter_db": 0.0,
+    "master_limiter_db": 0.0
+   },
+   {
+    "frame": 112.0,
+    "cue": "code line 6",
+    "target_lu": -13.0,
+    "window_s": 0.4,
+    "under_lufs": -10.7,
+    "gain_db": -10.6,
+    "fx_limiter_db": 0.0,
+    "master_limiter_db": 0.0
+   },
+   {
+    "frame": 116.0,
+    "cue": "code line 7",
+    "target_lu": -13.4,
+    "window_s": 0.4,
+    "under_lufs": -7.7,
+    "gain_db": -8.4,
+    "fx_limiter_db": 0.0,
+    "master_limiter_db": 0.0
+   },
+   {
+    "frame": 132.0,
+    "cue": "the card shrinks to a square",
+    "target_lu": -12,
+    "window_s": 0.4,
+    "under_lufs": -7.8,
+    "gain_db": -2.0,
+    "fx_limiter_db": 0.0,
+    "master_limiter_db": 0.0
+   },
+   {
+    "frame": 151.0,
+    "cue": "the three parts appear",
+    "target_lu": -8,
+    "window_s": 0.4,
+    "under_lufs": -8.3,
+    "gain_db": -7.4,
+    "fx_limiter_db": 0.0,
+    "master_limiter_db": 0.0
+   },
+   {
+    "frame": 200.0,
+    "cue": "the camera flies through the square",
+    "target_lu": -6,
+    "window_s": 0.4,
+    "under_lufs": -10.7,
+    "gain_db": -3.8,
+    "fx_limiter_db": 0.0,
+    "master_limiter_db": 0.0
+   },
+   {
+    "frame": 225.0,
+    "cue": "the page",
+    "target_lu": -13,
+    "window_s": 0.1,
+    "under_lufs": -8.2,
+    "gain_db": -9.4,
+    "fx_limiter_db": 0.0,
+    "master_limiter_db": 0.0
+   },
+   {
+    "frame": 226.0,
+    "cue": "typing: the sentence, large",
+    "target_lu": -4,
+    "window_s": 0.4,
+    "under_lufs": -6.6,
+    "gain_db": 7.0,
+    "fx_limiter_db": 0.0,
+    "master_limiter_db": 0.0
+   },
+   {
+    "frame": 262.0,
+    "cue": "the line drops into the bar",
+    "target_lu": -9,
+    "window_s": 0.4,
+    "under_lufs": -9.0,
+    "gain_db": -1.4,
+    "fx_limiter_db": -0.2,
+    "master_limiter_db": 0.0
+   },
+   {
+    "frame": 269.0,
+    "cue": "typing: the rest, fast",
+    "target_lu": -3,
+    "window_s": 0.4,
+    "under_lufs": -8.5,
+    "gain_db": 2.3,
+    "fx_limiter_db": -0.0,
+    "master_limiter_db": 0.0
+   },
+   {
+    "frame": 281.0,
+    "cue": "the send button turns on",
+    "target_lu": -15,
+    "window_s": 0.1,
+    "under_lufs": -9.6,
+    "gain_db": -13.9,
+    "fx_limiter_db": -0.0,
+    "master_limiter_db": 0.0
+   },
+   {
+    "frame": 283.0,
+    "cue": "send: press and whoomp",
+    "target_lu": -1,
+    "window_s": 0.4,
+    "under_lufs": -9.7,
+    "gain_db": -1.7,
+    "fx_limiter_db": -0.0,
+    "master_limiter_db": 0.0
+   },
+   {
+    "frame": 288.0,
+    "cue": "the bar gathers into its button",
+    "target_lu": -13,
+    "window_s": 0.4,
+    "under_lufs": -9.8,
+    "gain_db": -6.4,
+    "fx_limiter_db": -0.0,
+    "master_limiter_db": 0.0
+   },
+   {
+    "frame": 294.0,
+    "cue": "the button opens into the plan",
+    "target_lu": -10,
+    "window_s": 0.4,
+    "under_lufs": -9.3,
+    "gain_db": -6.2,
+    "fx_limiter_db": -0.0,
+    "master_limiter_db": 0.0
+   },
+   {
+    "frame": 304.0,
+    "cue": "plan row 1",
+    "target_lu": -7.0,
+    "window_s": 0.4,
+    "under_lufs": -3.4,
+    "gain_db": 2.3,
+    "fx_limiter_db": -0.0,
+    "master_limiter_db": 0.0
+   },
+   {
+    "frame": 310.0,
+    "cue": "plan row 2",
+    "target_lu": -7.5,
+    "window_s": 0.4,
+    "under_lufs": -2.8,
+    "gain_db": 2.5,
+    "fx_limiter_db": -0.0,
+    "master_limiter_db": 0.0
+   },
+   {
+    "frame": 316.0,
+    "cue": "plan row 3",
+    "target_lu": -8.0,
+    "window_s": 0.4,
+    "under_lufs": -3.2,
+    "gain_db": 2.0,
+    "fx_limiter_db": -0.0,
+    "master_limiter_db": 0.0
+   },
+   {
+    "frame": 322.0,
+    "cue": "plan row 4",
+    "target_lu": -8.5,
+    "window_s": 0.4,
+    "under_lufs": -3.6,
+    "gain_db": 0.9,
+    "fx_limiter_db": -0.0,
+    "master_limiter_db": 0.0
+   },
+   {
+    "frame": 327.0,
+    "cue": "plan row 5",
+    "target_lu": -9.0,
+    "window_s": 0.4,
+    "under_lufs": -4.5,
+    "gain_db": -0.8,
+    "fx_limiter_db": 0.0,
+    "master_limiter_db": 0.0
+   },
+   {
+    "frame": 332.0,
+    "cue": "plan row 6",
+    "target_lu": -9.5,
+    "window_s": 0.4,
+    "under_lufs": -3.6,
+    "gain_db": -0.5,
+    "fx_limiter_db": 0.0,
+    "master_limiter_db": 0.0
+   },
+   {
+    "frame": 337.0,
+    "cue": "plan row 7",
+    "target_lu": -10.0,
+    "window_s": 0.4,
+    "under_lufs": -2.5,
+    "gain_db": -0.0,
+    "fx_limiter_db": 0.0,
+    "master_limiter_db": 0.0
+   },
+   {
+    "frame": 346.0,
+    "cue": "the plan blurs away",
+    "target_lu": -11,
+    "window_s": 0.4,
+    "under_lufs": -3.3,
+    "gain_db": 3.1,
+    "fx_limiter_db": 0.0,
+    "master_limiter_db": 0.0
+   },
+   {
+    "frame": 368.0,
+    "cue": "the patient's message",
+    "target_lu": -6,
+    "window_s": 0.4,
+    "under_lufs": -2.4,
+    "gain_db": 4.2,
+    "fx_limiter_db": 0.0,
+    "master_limiter_db": -0.4
+   },
+   {
+    "frame": 378.0,
+    "cue": "the line branches",
+    "target_lu": -15,
+    "window_s": 0.4,
+    "under_lufs": -4.3,
+    "gain_db": -7.1,
+    "fx_limiter_db": 0.0,
+    "master_limiter_db": -0.0
+   },
+   {
+    "frame": 384.0,
+    "cue": "agent 1 lands",
+    "target_lu": -5.0,
+    "window_s": 0.4,
+    "under_lufs": -4.4,
+    "gain_db": 6.7,
+    "fx_limiter_db": 0.0,
+    "master_limiter_db": -0.0
+   },
+   {
+    "frame": 389.0,
+    "cue": "agent 2 lands",
+    "target_lu": -5.5,
+    "window_s": 0.4,
+    "under_lufs": -4.0,
+    "gain_db": 6.3,
+    "fx_limiter_db": 0.0,
+    "master_limiter_db": -0.0
+   },
+   {
+    "frame": 394.0,
+    "cue": "agent 3 lands",
+    "target_lu": -6.0,
+    "window_s": 0.4,
+    "under_lufs": -4.3,
+    "gain_db": 6.3,
+    "fx_limiter_db": 0.0,
+    "master_limiter_db": -0.0
+   },
+   {
+    "frame": 430.0,
+    "cue": "tool 1 lands",
+    "target_lu": -5.0,
+    "window_s": 0.4,
+    "under_lufs": -3.6,
+    "gain_db": 8.6,
+    "fx_limiter_db": 0.0,
+    "master_limiter_db": -0.0
+   },
+   {
+    "frame": 445.0,
+    "cue": "tool 2 lands",
+    "target_lu": -5.5,
+    "window_s": 0.4,
+    "under_lufs": -4.4,
+    "gain_db": 6.5,
+    "fx_limiter_db": 0.0,
+    "master_limiter_db": -0.0
+   },
+   {
+    "frame": 460.0,
+    "cue": "tool 3 lands",
+    "target_lu": -6.0,
+    "window_s": 0.4,
+    "under_lufs": -3.2,
+    "gain_db": 7.0,
+    "fx_limiter_db": 0.0,
+    "master_limiter_db": -0.0
+   },
+   {
+    "frame": 468.0,
+    "cue": "the tests appear",
+    "target_lu": -13,
+    "window_s": 0.1,
+    "under_lufs": -4.0,
+    "gain_db": -4.0,
+    "fx_limiter_db": 0.0,
+    "master_limiter_db": -0.0
+   },
+   {
+    "frame": 486.0,
+    "cue": "the counter: 40 passes",
+    "target_lu": -17,
+    "window_s": 0.4,
+    "under_lufs": -1.4,
+    "gain_db": -6.1,
+    "fx_limiter_db": 0.0,
+    "master_limiter_db": -0.0
+   },
+   {
+    "frame": 496.0,
+    "cue": "test row 1 passes",
+    "target_lu": -8.0,
+    "window_s": 0.4,
+    "under_lufs": -2.6,
+    "gain_db": 1.8,
+    "fx_limiter_db": 0.0,
+    "master_limiter_db": -0.0
+   },
+   {
+    "frame": 513.0,
+    "cue": "test row 2 passes",
+    "target_lu": -8.3,
+    "window_s": 0.4,
+    "under_lufs": -3.3,
+    "gain_db": 1.2,
+    "fx_limiter_db": 0.0,
+    "master_limiter_db": -0.0
+   },
+   {
+    "frame": 530.0,
+    "cue": "test row 3 passes",
+    "target_lu": -8.6,
+    "window_s": 0.4,
+    "under_lufs": -3.6,
+    "gain_db": 0.0,
+    "fx_limiter_db": 0.0,
+    "master_limiter_db": -0.0
+   },
+   {
+    "frame": 547.0,
+    "cue": "test row 4 passes",
+    "target_lu": -8.9,
+    "window_s": 0.4,
+    "under_lufs": -0.7,
+    "gain_db": 4.5,
+    "fx_limiter_db": 0.0,
+    "master_limiter_db": -0.1
+   },
+   {
+    "frame": 548.0,
+    "cue": "the list runs into the channels",
+    "target_lu": -10,
+    "window_s": 0.4,
+    "under_lufs": -0.1,
+    "gain_db": 1.9,
+    "fx_limiter_db": 0.0,
+    "master_limiter_db": -0.1
+   },
+   {
+    "frame": 551.0,
+    "cue": "bells: 40/40 (C6, F6)",
+    "target_lu": -1,
+    "window_s": 0.4,
+    "under_lufs": -2.9,
+    "gain_db": -4.0,
+    "fx_limiter_db": 0.0,
+    "master_limiter_db": -0.5
+   },
+   {
+    "frame": 572.0,
+    "cue": "the line branches into the channels",
+    "target_lu": -15,
+    "window_s": 0.4,
+    "under_lufs": -1.0,
+    "gain_db": -4.0,
+    "fx_limiter_db": 0.0,
+    "master_limiter_db": -0.1
+   },
+   {
+    "frame": 584.0,
+    "cue": "channel tile 1",
+    "target_lu": -9.0,
+    "window_s": 0.4,
+    "under_lufs": -1.3,
+    "gain_db": 2.3,
+    "fx_limiter_db": 0.0,
+    "master_limiter_db": -1.7
+   },
+   {
+    "frame": 588.0,
+    "cue": "channel tile 2",
+    "target_lu": -9.5,
+    "window_s": 0.4,
+    "under_lufs": -2.3,
+    "gain_db": 0.2,
+    "fx_limiter_db": -1.9,
+    "master_limiter_db": -1.7
+   },
+   {
+    "frame": 592.0,
+    "cue": "channel tile 3",
+    "target_lu": -10.0,
+    "window_s": 0.4,
+    "under_lufs": -2.7,
+    "gain_db": -0.0,
+    "fx_limiter_db": -1.9,
+    "master_limiter_db": -0.7
+   },
+   {
+    "frame": 596.0,
+    "cue": "channel tile 4",
+    "target_lu": -10.5,
+    "window_s": 0.4,
+    "under_lufs": -2.7,
+    "gain_db": -1.4,
+    "fx_limiter_db": -1.9,
+    "master_limiter_db": -0.3
+   },
+   {
+    "frame": 603.0,
+    "cue": "WhatsApp is chosen",
+    "target_lu": -6,
+    "window_s": 0.1,
+    "under_lufs": -2.1,
+    "gain_db": 6.5,
+    "fx_limiter_db": -1.9,
+    "master_limiter_db": -0.1
+   },
+   {
+    "frame": 612.0,
+    "cue": "the camera dives into the tile",
+    "target_lu": -4,
+    "window_s": 0.4,
+    "under_lufs": -2.1,
+    "gain_db": 6.0,
+    "fx_limiter_db": -0.0,
+    "master_limiter_db": -0.1
+   },
+   {
+    "frame": 630.0,
+    "cue": "the chat field: boom (hit 1)",
+    "target_lu": 0,
+    "window_s": 0.4,
+    "under_lufs": -5.6,
+    "gain_db": 0.6,
+    "fx_limiter_db": -0.5,
+    "master_limiter_db": -0.0
+   },
+   {
+    "frame": 633.0,
+    "cue": "the patient's question",
+    "target_lu": -4,
+    "window_s": 0.4,
+    "under_lufs": -5.4,
+    "gain_db": 2.9,
+    "fx_limiter_db": -0.5,
+    "master_limiter_db": -0.0
+   },
+   {
+    "frame": 645.0,
+    "cue": "the phone card grows",
+    "target_lu": -10,
+    "window_s": 0.4,
+    "under_lufs": -6.6,
+    "gain_db": -1.6,
+    "fx_limiter_db": -0.0,
+    "master_limiter_db": -0.0
+   },
+   {
+    "frame": 670.0,
+    "cue": "reply",
+    "target_lu": -5.0,
+    "window_s": 0.4,
+    "under_lufs": -6.6,
+    "gain_db": 0.4,
+    "fx_limiter_db": -0.0,
+    "master_limiter_db": -0.0
+   },
+   {
+    "frame": 680.0,
+    "cue": "message",
+    "target_lu": -5.5,
+    "window_s": 0.4,
+    "under_lufs": -6.9,
+    "gain_db": -0.7,
+    "fx_limiter_db": -0.0,
+    "master_limiter_db": -0.0
+   },
+   {
+    "frame": 690.0,
+    "cue": "reply",
+    "target_lu": -6.0,
+    "window_s": 0.4,
+    "under_lufs": -8.1,
+    "gain_db": -2.4,
+    "fx_limiter_db": -0.0,
+    "master_limiter_db": -0.0
+   },
+   {
+    "frame": 718.0,
+    "cue": "the card gathers into a circle",
+    "target_lu": -9,
+    "window_s": 0.4,
+    "under_lufs": -3.3,
+    "gain_db": 2.1,
+    "fx_limiter_db": -0.0,
+    "master_limiter_db": -0.0
+   },
+   {
+    "frame": 728.0,
+    "cue": "the circle settles",
+    "target_lu": -12,
+    "window_s": 0.4,
+    "under_lufs": -2.4,
+    "gain_db": 3.1,
+    "fx_limiter_db": -0.0,
+    "master_limiter_db": -1.1
+   },
+   {
+    "frame": 736.0,
+    "cue": "topic 1",
+    "target_lu": -7.0,
+    "window_s": 0.4,
+    "under_lufs": -3.2,
+    "gain_db": 3.1,
+    "fx_limiter_db": -0.0,
+    "master_limiter_db": -1.1
+   },
+   {
+    "frame": 742.0,
+    "cue": "topic 2",
+    "target_lu": -7.5,
+    "window_s": 0.4,
+    "under_lufs": -3.1,
+    "gain_db": 1.7,
+    "fx_limiter_db": -0.0,
+    "master_limiter_db": -0.3
+   },
+   {
+    "frame": 746.0,
+    "cue": "topic 3",
+    "target_lu": -8.0,
+    "window_s": 0.4,
+    "under_lufs": -3.9,
+    "gain_db": 0.7,
+    "fx_limiter_db": -0.0,
+    "master_limiter_db": -0.1
+   },
+   {
+    "frame": 750.0,
+    "cue": "topic 4",
+    "target_lu": -8.5,
+    "window_s": 0.4,
+    "under_lufs": -3.4,
+    "gain_db": 0.7,
+    "fx_limiter_db": -0.0,
+    "master_limiter_db": -0.0
+   },
+   {
+    "frame": 754.0,
+    "cue": "topic 5",
+    "target_lu": -9.0,
+    "window_s": 0.4,
+    "under_lufs": -4.9,
+    "gain_db": -2.1,
+    "fx_limiter_db": -0.0,
+    "master_limiter_db": -0.0
+   },
+   {
+    "frame": 765.0,
+    "cue": "Saturday visits is marked",
+    "target_lu": -14,
+    "window_s": 0.4,
+    "under_lufs": -2.2,
+    "gain_db": -3.6,
+    "fx_limiter_db": -0.0,
+    "master_limiter_db": -0.0
+   },
+   {
+    "frame": 781.0,
+    "cue": "the circles shrink away",
+    "target_lu": -13,
+    "window_s": 0.4,
+    "under_lufs": -3.0,
+    "gain_db": -0.3,
+    "fx_limiter_db": -0.0,
+    "master_limiter_db": -0.0
+   },
+   {
+    "frame": 810.0,
+    "cue": "the line draws",
+    "target_lu": -15,
+    "window_s": 0.4,
+    "under_lufs": -2.0,
+    "gain_db": -6.0,
+    "fx_limiter_db": -0.0,
+    "master_limiter_db": -0.0
+   },
+   {
+    "frame": 810.0,
+    "cue": "chart point 1",
+    "target_lu": -8.0,
+    "window_s": 0.4,
+    "under_lufs": -2.7,
+    "gain_db": 2.2,
+    "fx_limiter_db": -0.0,
+    "master_limiter_db": -0.0
+   },
+   {
+    "frame": 816.7,
+    "cue": "chart point 2",
+    "target_lu": -7.7,
+    "window_s": 0.4,
+    "under_lufs": -2.7,
+    "gain_db": 2.3,
+    "fx_limiter_db": -0.0,
+    "master_limiter_db": -0.0
+   },
+   {
+    "frame": 823.3,
+    "cue": "chart point 3",
+    "target_lu": -7.4,
+    "window_s": 0.4,
+    "under_lufs": -2.7,
+    "gain_db": 2.1,
+    "fx_limiter_db": -0.0,
+    "master_limiter_db": -0.0
+   },
+   {
+    "frame": 830.0,
+    "cue": "chart point 4",
+    "target_lu": -7.1,
+    "window_s": 0.4,
+    "under_lufs": -4.0,
+    "gain_db": 0.6,
+    "fx_limiter_db": -0.0,
+    "master_limiter_db": -0.0
+   },
+   {
+    "frame": 840.0,
+    "cue": "bell: the last week is marked (C6)",
+    "target_lu": -3,
+    "window_s": 0.4,
+    "under_lufs": -3.0,
+    "gain_db": -4.5,
+    "fx_limiter_db": -0.0,
+    "master_limiter_db": -0.0
+   },
+   {
+    "frame": 870.0,
+    "cue": "the point becomes the card",
+    "target_lu": -10,
+    "window_s": 0.1,
+    "under_lufs": -0.5,
+    "gain_db": 3.0,
+    "fx_limiter_db": -0.0,
+    "master_limiter_db": -0.0
+   },
+   {
+    "frame": 900.0,
+    "cue": "Change it: press",
+    "target_lu": -6,
+    "window_s": 0.1,
+    "under_lufs": -1.3,
+    "gain_db": 7.7,
+    "fx_limiter_db": -3.1,
+    "master_limiter_db": -0.0
+   },
+   {
+    "frame": 904.0,
+    "cue": "the card becomes the bar",
+    "target_lu": -11,
+    "window_s": 0.4,
+    "under_lufs": -3.0,
+    "gain_db": 1.7,
+    "fx_limiter_db": -2.1,
+    "master_limiter_db": -0.7
+   },
+   {
+    "frame": 914.0,
+    "cue": "typing: the change",
+    "target_lu": -3.5,
+    "window_s": 0.4,
+    "under_lufs": -4.6,
+    "gain_db": 5.3,
+    "fx_limiter_db": -2.1,
+    "master_limiter_db": -0.7
+   },
+   {
+    "frame": 941.0,
+    "cue": "the send button turns on",
+    "target_lu": -15,
+    "window_s": 0.1,
+    "under_lufs": -5.3,
+    "gain_db": -8.7,
+    "fx_limiter_db": -0.0,
+    "master_limiter_db": -0.0
+   },
+   {
+    "frame": 943.0,
+    "cue": "send 2: press and smaller whoomp",
+    "target_lu": -2,
+    "window_s": 0.4,
+    "under_lufs": -9.1,
+    "gain_db": -1.0,
+    "fx_limiter_db": -0.0,
+    "master_limiter_db": -0.0
+   },
+   {
+    "frame": 948.0,
+    "cue": "the bar gathers into its button",
+    "target_lu": -13,
+    "window_s": 0.4,
+    "under_lufs": -9.9,
+    "gain_db": -6.4,
+    "fx_limiter_db": -0.0,
+    "master_limiter_db": -0.0
+   },
+   {
+    "frame": 962.0,
+    "cue": "the line splits",
+    "target_lu": -15,
+    "window_s": 0.4,
+    "under_lufs": -2.2,
+    "gain_db": -3.5,
+    "fx_limiter_db": -0.0,
+    "master_limiter_db": -0.0
+   },
+   {
+    "frame": 990.8,
+    "cue": "both versions pass the tests (8)",
+    "target_lu": -8,
+    "window_s": 0.4,
+    "under_lufs": -1.5,
+    "gain_db": -0.8,
+    "fx_limiter_db": -0.0,
+    "master_limiter_db": -0.0
+   },
+   {
+    "frame": 1035.0,
+    "cue": "bells: v2 live (F5, C6)",
+    "target_lu": -3,
+    "window_s": 0.4,
+    "under_lufs": -2.6,
+    "gain_db": -5.1,
+    "fx_limiter_db": -0.0,
+    "master_limiter_db": -0.8
+   },
+   {
+    "frame": 1050.0,
+    "cue": "v2 live, v1 saved",
+    "target_lu": -9,
+    "window_s": 0.4,
+    "under_lufs": -1.2,
+    "gain_db": 6.3,
+    "fx_limiter_db": -0.0,
+    "master_limiter_db": -1.3
+   },
+   {
+    "frame": 1065.0,
+    "cue": "the line turns down",
+    "target_lu": -12,
+    "window_s": 0.4,
+    "under_lufs": -2.1,
+    "gain_db": 0.9,
+    "fx_limiter_db": -0.0,
+    "master_limiter_db": -0.0
+   },
+   {
+    "frame": 1083.0,
+    "cue": "infrastructure card 1",
+    "target_lu": -9.0,
+    "window_s": 0.4,
+    "under_lufs": -2.6,
+    "gain_db": 7.8,
+    "fx_limiter_db": -0.0,
+    "master_limiter_db": -0.0
+   },
+   {
+    "frame": 1090.0,
+    "cue": "infrastructure card 2",
+    "target_lu": -9.5,
+    "window_s": 0.4,
+    "under_lufs": -2.5,
+    "gain_db": 8.0,
+    "fx_limiter_db": -0.0,
+    "master_limiter_db": -0.0
+   },
+   {
+    "frame": 1097.0,
+    "cue": "infrastructure card 3",
+    "target_lu": -10.0,
+    "window_s": 0.4,
+    "under_lufs": -3.4,
+    "gain_db": 4.8,
+    "fx_limiter_db": -0.0,
+    "master_limiter_db": -0.0
+   },
+   {
+    "frame": 1104.0,
+    "cue": "infrastructure card 4",
+    "target_lu": -10.5,
+    "window_s": 0.4,
+    "under_lufs": -3.2,
+    "gain_db": 6.7,
+    "fx_limiter_db": -0.0,
+    "master_limiter_db": -0.0
+   },
+   {
+    "frame": 1111.0,
+    "cue": "infrastructure card 5",
+    "target_lu": -11.0,
+    "window_s": 0.4,
+    "under_lufs": -2.9,
+    "gain_db": 4.6,
+    "fx_limiter_db": -0.0,
+    "master_limiter_db": -0.5
+   },
+   {
+    "frame": 1125.0,
+    "cue": "switch 1 on",
+    "target_lu": -7.0,
+    "window_s": 0.1,
+    "under_lufs": 0.2,
+    "gain_db": 8.3,
+    "fx_limiter_db": -3.3,
+    "master_limiter_db": -0.5
+   },
+   {
+    "frame": 1133.0,
+    "cue": "switch 2 on",
+    "target_lu": -7.4,
+    "window_s": 0.1,
+    "under_lufs": -3.0,
+    "gain_db": 4.2,
+    "fx_limiter_db": -0.7,
+    "master_limiter_db": -0.1
+   },
+   {
+    "frame": 1140.0,
+    "cue": "switch 3 on",
+    "target_lu": -7.8,
+    "window_s": 0.1,
+    "under_lufs": -1.3,
+    "gain_db": 5.3,
+    "fx_limiter_db": -0.7,
+    "master_limiter_db": -0.8
+   },
+   {
+    "frame": 1148.0,
+    "cue": "switch 4 on",
+    "target_lu": -8.2,
+    "window_s": 0.1,
+    "under_lufs": -1.2,
+    "gain_db": 4.8,
+    "fx_limiter_db": -0.0,
+    "master_limiter_db": -0.8
+   },
+   {
+    "frame": 1155.0,
+    "cue": "switch 5 on",
+    "target_lu": -8.6,
+    "window_s": 0.1,
+    "under_lufs": -0.5,
+    "gain_db": 3.7,
+    "fx_limiter_db": -0.0,
+    "master_limiter_db": -0.2
+   },
+   {
+    "frame": 1195.0,
+    "cue": "the cards gather into one",
+    "target_lu": -10,
+    "window_s": 0.4,
+    "under_lufs": -2.9,
+    "gain_db": 2.5,
+    "fx_limiter_db": -0.0,
+    "master_limiter_db": -0.0
+   },
+   {
+    "frame": 1204.0,
+    "cue": "the card settles",
+    "target_lu": -11,
+    "window_s": 0.4,
+    "under_lufs": -1.8,
+    "gain_db": 4.0,
+    "fx_limiter_db": -0.0,
+    "master_limiter_db": -0.0
+   },
+   {
+    "frame": 1210.0,
+    "cue": "the files appear (8)",
+    "target_lu": -10,
+    "window_s": 0.4,
+    "under_lufs": -2.7,
+    "gain_db": -4.3,
+    "fx_limiter_db": -0.0,
+    "master_limiter_db": -0.0
+   },
+   {
+    "frame": 1255.0,
+    "cue": "the files gather into a circle",
+    "target_lu": -11,
+    "window_s": 0.4,
+    "under_lufs": -3.6,
+    "gain_db": 0.9,
+    "fx_limiter_db": -0.0,
+    "master_limiter_db": -0.0
+   },
+   {
+    "frame": 1275.0,
+    "cue": "the circle turns maroon",
+    "target_lu": -8,
+    "window_s": 0.4,
+    "under_lufs": -3.6,
+    "gain_db": 8.6,
+    "fx_limiter_db": -0.0,
+    "master_limiter_db": -0.0
+   },
+   {
+    "frame": 1282.0,
+    "cue": "the key",
+    "target_lu": -6,
+    "window_s": 0.4,
+    "under_lufs": -3.6,
+    "gain_db": 2.1,
+    "fx_limiter_db": -0.0,
+    "master_limiter_db": -0.0
+   },
+   {
+    "frame": 1320.0,
+    "cue": "the circle pushes in",
+    "target_lu": -5,
+    "window_s": 0.4,
+    "under_lufs": -3.1,
+    "gain_db": 2.9,
+    "fx_limiter_db": -0.0,
+    "master_limiter_db": -0.0
+   },
+   {
+    "frame": 1338.0,
+    "cue": "the field: whoomp",
+    "target_lu": -2,
+    "window_s": 0.4,
+    "under_lufs": -5.1,
+    "gain_db": 2.2,
+    "fx_limiter_db": -0.5,
+    "master_limiter_db": -0.0
+   },
+   {
+    "frame": 1365.0,
+    "cue": "version 1",
+    "target_lu": -8.0,
+    "window_s": 0.4,
+    "under_lufs": -3.3,
+    "gain_db": 5.3,
+    "fx_limiter_db": -0.0,
+    "master_limiter_db": -0.4
+   },
+   {
+    "frame": 1380.0,
+    "cue": "version 2",
+    "target_lu": -8.5,
+    "window_s": 0.4,
+    "under_lufs": -2.3,
+    "gain_db": 6.2,
+    "fx_limiter_db": -0.0,
+    "master_limiter_db": -0.0
+   },
+   {
+    "frame": 1395.0,
+    "cue": "version 3",
+    "target_lu": -9.0,
+    "window_s": 0.4,
+    "under_lufs": -2.3,
+    "gain_db": 4.9,
+    "fx_limiter_db": -0.0,
+    "master_limiter_db": -0.4
+   },
+   {
+    "frame": 1410.0,
+    "cue": "bell: v3 live (A5)",
+    "target_lu": -4,
+    "window_s": 0.4,
+    "under_lufs": -3.8,
+    "gain_db": -6.0,
+    "fx_limiter_db": -0.0,
+    "master_limiter_db": -0.0
+   },
+   {
+    "frame": 1410.0,
+    "cue": "Live moves to v3",
+    "target_lu": -11,
+    "window_s": 0.4,
+    "under_lufs": -2.8,
+    "gain_db": -0.5,
+    "fx_limiter_db": -0.0,
+    "master_limiter_db": -0.0
+   },
+   {
+    "frame": 1440.0,
+    "cue": "the field closes into a circle",
+    "target_lu": -6,
+    "window_s": 0.4,
+    "under_lufs": -6.0,
+    "gain_db": 1.2,
+    "fx_limiter_db": -0.0,
+    "master_limiter_db": -0.0
+   },
+   {
+    "frame": 1452.0,
+    "cue": "the circle settles",
+    "target_lu": -9,
+    "window_s": 0.4,
+    "under_lufs": -6.9,
+    "gain_db": 2.2,
+    "fx_limiter_db": -0.0,
+    "master_limiter_db": -0.0
+   },
+   {
+    "frame": 1455.0,
+    "cue": "the system circle draws",
+    "target_lu": -14,
+    "window_s": 0.4,
+    "under_lufs": -8.0,
+    "gain_db": -6.0,
+    "fx_limiter_db": -0.0,
+    "master_limiter_db": -0.0
+   },
+   {
+    "frame": 1489.0,
+    "cue": "the promise",
+    "target_lu": -6,
+    "window_s": 0.4,
+    "under_lufs": -9.7,
+    "gain_db": 1.0,
+    "fx_limiter_db": -0.0,
+    "master_limiter_db": -0.0
+   },
+   {
+    "frame": 1545.0,
+    "cue": "the pill becomes the bar",
+    "target_lu": -11,
+    "window_s": 0.4,
+    "under_lufs": -8.8,
+    "gain_db": -2.3,
+    "fx_limiter_db": -0.0,
+    "master_limiter_db": -0.0
+   },
+   {
+    "frame": 1648.0,
+    "cue": "the press",
+    "target_lu": -3,
+    "window_s": 0.4,
+    "under_lufs": -5.0,
+    "gain_db": 5.0,
+    "fx_limiter_db": -0.0,
+    "master_limiter_db": -0.0
+   },
+   {
+    "frame": 1660.0,
+    "cue": "the button grows to the centre",
+    "target_lu": -5,
+    "window_s": 0.4,
+    "under_lufs": -1.7,
+    "gain_db": 6.1,
+    "fx_limiter_db": -0.0,
+    "master_limiter_db": -0.1
+   },
+   {
+    "frame": 1680.0,
+    "cue": "bell: the bull (C5)",
+    "target_lu": 1,
+    "window_s": 0.4,
+    "under_lufs": -7.2,
+    "gain_db": -4.4,
+    "fx_limiter_db": -0.0,
+    "master_limiter_db": -0.0
+   },
+   {
+    "frame": 1680.0,
+    "cue": "the bull: boom (hit 2)",
+    "target_lu": 0,
+    "window_s": 0.4,
+    "under_lufs": -3.9,
+    "gain_db": 2.6,
+    "fx_limiter_db": -0.0,
+    "master_limiter_db": -0.0
+   },
+   {
+    "frame": 1695.0,
+    "cue": "the bull moves into the lockup",
+    "target_lu": -14,
+    "window_s": 0.4,
+    "under_lufs": -2.7,
+    "gain_db": -1.7,
+    "fx_limiter_db": -0.0,
+    "master_limiter_db": -0.0
+   },
+   {
+    "frame": 1708.0,
+    "cue": "bell: the wordmark (F5)",
+    "target_lu": 0,
+    "window_s": 0.4,
+    "under_lufs": -6.3,
+    "gain_db": -4.7,
+    "fx_limiter_db": -0.0,
+    "master_limiter_db": -0.0
+   },
+   {
+    "frame": 1725.0,
+    "cue": "bell: the tagline (A5)",
+    "target_lu": -1,
+    "window_s": 0.4,
+    "under_lufs": -7.3,
+    "gain_db": -7.0,
+    "fx_limiter_db": -0.0,
+    "master_limiter_db": -0.0
+   },
+   {
+    "frame": 1759.0,
+    "cue": "Build yours",
+    "target_lu": -9,
+    "window_s": 0.4,
+    "under_lufs": -3.8,
+    "gain_db": 2.2,
+    "fx_limiter_db": -0.0,
+    "master_limiter_db": -0.0
+   }
+  ],
+  "samples": 2880000,
+  "seconds": 60.0
+ },
+ "hit_check": {
+  "dive into the chat field (hit 1)": {
+   "cue_frame": 630,
+   "onset_frame": 630.3,
+   "offset_ms": 10.0,
+   "gap_frames": [
+    627,
+    630
+   ],
+   "gap_master_rms_dbfs": -29.8,
+   "gap_master_peak_dbfs": -19.0,
+   "gap_mix_wav_peak_dbfs": -16.9
+  },
+  "the bull (hit 2)": {
+   "cue_frame": 1680,
+   "onset_frame": 1680.31,
+   "offset_ms": 10.4,
+   "gap_frames": [
+    1677,
+    1680
+   ],
+   "gap_master_rms_dbfs": -40.9,
+   "gap_master_peak_dbfs": -25.7,
+   "gap_mix_wav_peak_dbfs": -23.4
+  }
+ },
+ "flashes": {
+  "frames": 1800,
+  "windows": 225,
+  "max_flashes_in_1s": 7,
+  "largest_transitions": [
+   {
+    "swing": 0.95,
+    "from_frame": 87,
+    "to_frame": 142
+   },
+   {
+    "swing": 0.95,
+    "from_frame": 77,
+    "to_frame": 87
+   },
+   {
+    "swing": 0.949,
+    "from_frame": 88,
+    "to_frame": 169
+   }
+  ],
+  "max_saturated_red_fraction": 0.03043
+ },
+ "copy": {
+  "strings_checked": 197,
+  "banned_word_hits": [],
+  "exclamation_marks": [],
+  "source_hits": [
+   "motion.ts:46: seamless"
+  ]
+ },
+ "captions": [
+  {
+   "text": "Your own AI agents and infrastructure,",
+   "words": 6,
+   "on_s": 2.23,
+   "settled_s": 1.43,
+   "guideline_s": 2.3
+  },
+  {
+   "text": "built as real code you own.",
+   "words": 6,
+   "on_s": 2.17,
+   "settled_s": 1.37,
+   "guideline_s": 2.3
+  },
+  {
+   "text": "Say what you want, in one sentence.",
+   "words": 7,
+   "on_s": 2.23,
+   "settled_s": 1.33,
+   "guideline_s": 2.6
+  },
+  {
+   "text": "Diablo plans the whole system,",
+   "words": 5,
+   "on_s": 1.8,
+   "settled_s": 1.1,
+   "guideline_s": 2.0
+  },
+  {
+   "text": "builds every agent,",
+   "words": 3,
+   "on_s": 1.8,
+   "settled_s": 1.3,
+   "guideline_s": 1.4
+  },
+  {
+   "text": "and every tool they use.",
+   "words": 5,
+   "on_s": 1.8,
+   "settled_s": 1.1,
+   "guideline_s": 2.0
+  },
+  {
+   "text": "Then it tests it before it goes live.",
+   "words": 8,
+   "on_s": 2.77,
+   "settled_s": 1.77,
+   "guideline_s": 2.9
+  },
+  {
+   "text": "It goes live where people already write to you.",
+   "words": 9,
+   "on_s": 3.17,
+   "settled_s": 2.07,
+   "guideline_s": 3.2
+  },
+  {
+   "text": "The logs show what people ask for.",
+   "words": 7,
+   "on_s": 1.83,
+   "settled_s": 0.93,
+   "guideline_s": 2.6
+  },
+  {
+   "text": "More of them want Saturday visits.",
+   "words": 6,
+   "on_s": 2.27,
+   "settled_s": 1.47,
+   "guideline_s": 2.3
+  },
+  {
+   "text": "To change it, say so in one sentence.",
+   "words": 8,
+   "on_s": 2.8,
+   "settled_s": 1.8,
+   "guideline_s": 2.9
+  },
+  {
+   "text": "Diablo changes the code and tests it again.",
+   "words": 8,
+   "on_s": 3.63,
+   "settled_s": 2.63,
+   "guideline_s": 2.9
+  },
+  {
+   "text": "Under it all runs your own infrastructure.",
+   "words": 7,
+   "on_s": 3.77,
+   "settled_s": 2.87,
+   "guideline_s": 2.6
+  },
+  {
+   "text": "Real code, yours to keep.",
+   "words": 5,
+   "on_s": 3.77,
+   "settled_s": 3.07,
+   "guideline_s": 2.0
+  },
+  {
+   "text": "Each change, one sentence. Each version, saved.",
+   "words": 7,
+   "on_s": 2.67,
+   "settled_s": 1.77,
+   "guideline_s": 2.6
+  }
+ ],
+ "grain": {
+  "page": {
+   "frames": [
+    775,
+    776
+   ],
+   "box": [
+    40,
+    300,
+    200,
+    700
+   ],
+   "std_levels": 1.03
+  },
+  "maroon field": {
+   "frames": [
+    1425,
+    1426
+   ],
+   "box": [
+    40,
+    120,
+    240,
+    320
+   ],
+   "std_levels": 0.81
+  },
+  "end card": {
+   "frames": [
+    1785,
+    1786
+   ],
+   "box": [
+    40,
+    120,
+    240,
+    420
+   ],
+   "std_levels": 1.05
+  }
+ },
+ "contrast": [
+  {
+   "pair": "Caption on the opening field (cream)",
+   "frame": 120,
+   "size": "40 px",
+   "text": "#FCF8EE",
+   "background_rgb": [
+    40,
+    0,
+    10
+   ],
+   "ratio": 18.09
+  },
+  {
+   "pair": "Caption on the page (maroon)",
+   "frame": 400,
+   "size": "40 px",
+   "text": "#550119",
+   "background_rgb": [
+    244,
+    237,
+    226
+   ],
+   "ratio": 12.86
+  },
+  {
+   "pair": "Caption on the chat field (cream)",
+   "frame": 700,
+   "size": "40 px",
+   "text": "#FCF8EE",
+   "background_rgb": [
+    80,
+    0,
+    23
+   ],
+   "ratio": 14.63
+  },
+  {
+   "pair": "Caption on the page, scene O (maroon)",
+   "frame": 1000,
+   "size": "40 px",
+   "text": "#550119",
+   "background_rgb": [
+    244,
+    237,
+    226
+   ],
+   "ratio": 12.86
+  },
+  {
+   "pair": "Caption on the versions field (cream)",
+   "frame": 1400,
+   "size": "40 px",
+   "text": "#FCF8EE",
+   "background_rgb": [
+    80,
+    0,
+    23
+   ],
+   "ratio": 14.63
+  },
+  {
+   "pair": "Truth tag on the page (muted)",
+   "frame": 400,
+   "size": "17 px mono caps",
+   "text": "#664650",
+   "background_rgb": [
+    244,
+    235,
+    226
+   ],
+   "ratio": 6.97
+  },
+  {
+   "pair": "Truth tag on the chat field",
+   "frame": 700,
+   "size": "17 px mono caps",
+   "text": "#E9D3D6",
+   "background_rgb": [
+    83,
+    2,
+    24
+   ],
+   "ratio": 10.62
+  },
+  {
+   "pair": "Truth tag on the versions field",
+   "frame": 1400,
+   "size": "17 px mono caps",
+   "text": "#E9D3D6",
+   "background_rgb": [
+    83,
+    2,
+    24
+   ],
+   "ratio": 10.62
+  },
+  {
+   "pair": "Type on the page",
+   "frame": null,
+   "size": "all sizes",
+   "text": "maroon #550119",
+   "background_rgb": [
+    245,
+    239,
+    228
+   ],
+   "ratio": 13.06
+  },
+  {
+   "pair": "Type on a card",
+   "frame": null,
+   "size": "all sizes",
+   "text": "maroon #550119",
+   "background_rgb": [
+    255,
+    252,
+    247
+   ],
+   "ratio": 14.61
+  },
+  {
+   "pair": "Labels and numbers on the page",
+   "frame": null,
+   "size": "17-24 px",
+   "text": "muted #664650",
+   "background_rgb": [
+    245,
+    239,
+    228
+   ],
+   "ratio": 7.18
+  },
+  {
+   "pair": "Labels and numbers on a card",
+   "frame": null,
+   "size": "17-24 px",
+   "text": "muted #664650",
+   "background_rgb": [
+    255,
+    252,
+    247
+   ],
+   "ratio": 8.03
+  },
+  {
+   "pair": "Labels on a tile",
+   "frame": null,
+   "size": "17-22 px",
+   "text": "muted #664650",
+   "background_rgb": [
+    249,
+    244,
+    235
+   ],
+   "ratio": 7.5
+  },
+  {
+   "pair": "Code strings on the card",
+   "frame": null,
+   "size": "24 px mono",
+   "text": "rose #7A394C",
+   "background_rgb": [
+    255,
+    252,
+    247
+   ],
+   "ratio": 8.15
+  },
+  {
+   "pair": "The counter while it counts",
+   "frame": null,
+   "size": "72 px",
+   "text": "ochreText #7D5A10",
+   "background_rgb": [
+    245,
+    239,
+    228
+   ],
+   "ratio": 5.49
+  },
+  {
+   "pair": "Cream type on maroon",
+   "frame": null,
+   "size": "all sizes",
+   "text": "cream #FCF8EE",
+   "background_rgb": [
+    85,
+    1,
+    25
+   ],
+   "ratio": 14.1
+  },
+  {
+   "pair": "Cream type on the opening field",
+   "frame": null,
+   "size": "all sizes",
+   "text": "cream #FCF8EE",
+   "background_rgb": [
+    40,
+    0,
+    10
+   ],
+   "ratio": 18.09
+  },
+  {
+   "pair": "Cream type on the field's edge",
+   "frame": null,
+   "size": "all sizes",
+   "text": "cream #FCF8EE",
+   "background_rgb": [
+    62,
+    0,
+    18
+   ],
+   "ratio": 16.32
+  }
+ ],
+ "decode_check_first_frame_rgb": [
+  79,
+  0,
+  23
+ ],
+ "pause_frames": [
+  99,
+  404,
+  540,
+  1038,
+  1120,
+  1226,
+  1393,
+  1498,
+  1609,
+  1692
+ ]
+}

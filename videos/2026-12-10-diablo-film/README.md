@@ -1,0 +1,140 @@
+# Diablo — the square film
+
+A 60 s film for Diablo, 1080 × 1080 at 30 fps with motion blur. It is text-led, with music and interface sound.
+
+One sentence ("Build our clinic's support: answer on WhatsApp, book visits, pass hard cases to a person.") becomes a
+whole system on screen:
+
+- a plan
+- three agents
+- their tools
+- 40 replayed tests
+- the channels
+- a live WhatsApp conversation
+
+Then the logs show what patients ask for, and one more sentence changes the system. The change is tested again and
+goes live with the old version saved. Under it all are the infrastructure and the files you own. It ends on the bull
+and "Your own AI agents and infrastructure, built from one sentence."
+
+The film follows the reference film the person supplied: its structure, pacing, sizes and motion. That is one
+continuous camera, small interface cards on a light page, and short moments on a colour field.
+
+Everything else is Diablo's own: the colours, the type, the mark, the words, the demo system and the sound. None of
+the reference's footage, frames, names, logo, words, interface, music or typeface is used. Nor are its gradient orbs,
+wireframe globe or badges. The reference itself is not in this repository. `reference/style.md` says what was
+measured and how it was used.
+
+| Path | What is in it |
+|---|---|
+| `script/beats.md` | The beat sheet: each scene against the reference's beat, the words on screen and the captions (the same lines are the voice-over script) |
+| `remotion/` | The film in Remotion and TypeScript. Every frame is drawn in code (`src/film`). See the second table. |
+| `scripts/audio/make_audio.py` | The score and the interface sound, synthesized in code from the picture's cues and mixed to −14 LUFS |
+| `scripts/motion_blur.py` | Measures the motion of a quick render and writes the motion-blur schedule (`src/film/shutter.ts`) |
+| `scripts/assemble.sh` | Joins the scenes, adds the sound and writes the deliverables in `out/` (not in git) |
+| `scripts/qa.py` | Measures the finished files and writes `qa/measurements.md` and the QA images |
+| `qa/report.md` | The QA report: what was measured, what the independent review found and what was fixed |
+| `reference/` | The design system (`style.md`) and the values measured from the reference (`tokens.json`) |
+| `licenses/` | The fonts' licences (SIL OFL). Everything else is made in code. |
+
+The code in `remotion/src/film`:
+
+| File | What it holds |
+|---|---|
+| `config.ts` | The words, the demo system and the timeline |
+| `theme.ts` | Colour and type |
+| `motion.ts` | Easing |
+| `geom.ts` | Shared positions |
+| `open.tsx` | Scenes A–C |
+| `prompt.tsx` | Scenes D–F |
+| `build.tsx` | Scenes G–J |
+| `chat.tsx` | Scene K |
+| `logs.tsx` | Scenes L–N |
+| `ship.tsx` | Scenes O–Q |
+| `end.tsx` | Scenes R–W |
+| `later.tsx` | Puts scenes K–W in order |
+| `ui.tsx` | Shared pieces: the captions, the truth tag, cards, chips, pills, the caret, typed text and the camera |
+| `Glyph.tsx` | The glyphs drawn for the film; integrations are text labels with these, never third-party logos |
+| `Mark.tsx` | The bull, traced from Diablo's icon |
+| `Grain.tsx` | The grain, a new pattern every frame |
+| `fonts.ts` | Loads Newsreader and Geist Mono from `public/fonts`, so rendering needs no network |
+| `metrics.ts` | Newsreader's letter widths, so text is laid out from the frame number alone (written by `scripts/metrics.py`) |
+| `shutter.ts` | The motion-blur schedule (written by `scripts/motion_blur.py`) |
+| `Film.tsx` | Puts the scenes together with the captions, the truth tag and the grain |
+
+## Rebuild
+
+You need:
+
+- Node 18 or later
+- Python 3 with NumPy, SciPy, Pillow and OpenCV (`opencv-python`)
+- FFmpeg with libx264 and the `zscale` filter (the scenes are encoded by the system ffmpeg)
+
+Run these from this folder:
+
+```bash
+(cd remotion && npm install)
+(cd remotion && node scripts/cues.mjs)        # the cue frames for the sound (build/cues.json)
+python3 scripts/audio/make_audio.py           # mix.wav and nomusic.wav (about a minute; not while a render runs)
+(cd remotion && node scripts/render.mjs)      # the 23 scenes A–W with motion blur, and the poster
+bash scripts/assemble.sh                      # out/*.mp4
+python3 scripts/qa.py                         # qa/measurements.md and the QA images
+```
+
+To change one scene, render only that scene and then assemble again:
+
+```bash
+(cd remotion && node scripts/render.mjs K)
+bash scripts/assemble.sh
+```
+
+- Re-run the sound only if the timeline in `config.ts` changed.
+- `--nomb` renders without motion blur, for quick checks.
+- `node scripts/stills.mjs 630 700` renders single frames to `qa/stills/`.
+
+### Motion blur
+
+Each frame averages as many instants as its speed needs, so that they sit at most 2 px apart along the fastest motion
+on screen: 1 when nothing moves, 37 at most in the dive, and the limit of 64 where the code card grows out of its pill
+(about 255 px a frame); 8,892 in all. Fast moves therefore smear instead of stepping. On the two hard cuts (frames 75
+and 1680) the shutter opens at the cut, so no frame mixes the two shots. `render.mjs` renders the instants and
+`remotion/scripts/mix-frames.py` averages them.
+
+If you change any motion, measure it again before the final render:
+
+```bash
+(cd remotion && node scripts/render.mjs scenes --nomb)   # a quick render to measure (a few minutes)
+python3 scripts/motion_blur.py                         # optical flow → src/film/shutter.ts
+```
+
+### Memory
+
+`render.mjs` renders in chunks, each in a fresh browser, because Chrome's memory grows with every frame it renders.
+Rendering and the sound script each need several GB, so run them one after the other.
+
+## Deliverables (`out/`)
+
+| File | What it is |
+|---|---|
+| `diablo-film-1080.mp4` | The master: H.264 High, AAC 320 kbps 48 kHz, −14 LUFS |
+| `diablo-film-nomusic.mp4` | The same picture with the interface sound only, at its level in the full mix (to lay other music under) |
+| `diablo-film-preview.mp4` | A light copy (about 5 Mbps) for sharing in chat |
+| `poster.png` | A 1080 × 1080 still of the end card |
+
+## Truth
+
+The tag "Preview · Demo data" at top right covers two things:
+
+- The interface is drawn for the film. It is a preview.
+- Every count, chart and conversation is demo data about a fictional clinic.
+
+Its strings are `TEXT.preview` and `TEXT.demo` in `config.ts`. Change them once it is confirmed what is live and
+which numbers are real.
+
+The code on the card in scene B is written in the spirit of Diablo's agents, not copied from its product.
+
+Channels are text labels with glyphs drawn for this film. There are no third-party logos.
+
+## Voice
+
+The captions carry the script, so the film works without sound. A narrated version would use the same lines
+(`CAPTIONS` in `config.ts`). It needs a voice and the go-ahead for its cost.
