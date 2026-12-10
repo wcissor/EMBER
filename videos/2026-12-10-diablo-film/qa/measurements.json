@@ -2,7 +2,7 @@
  "files": [
   {
    "file": "diablo-film-1080.mp4",
-   "size_mb": 77.8,
+   "size_mb": 77.7,
    "duration_s": 60.0,
    "bitrate_mbps": 10.4,
    "video": "h264 High L4.1, 1080x1080, yuv420p, 30/1 (avg 30/1)",
@@ -18,17 +18,17 @@
    "cfr": true,
    "min_step_ms": 33.33,
    "max_step_ms": 33.33,
-   "peak_1s_mbps": 11.2
+   "peak_1s_mbps": 11.6
   },
   {
    "file": "diablo-film-nomusic.mp4",
-   "size_mb": 76.8,
+   "size_mb": 76.7,
    "duration_s": 60.0,
    "bitrate_mbps": 10.2,
    "video": "h264 High L4.1, 1080x1080, yuv420p, 30/1 (avg 30/1)",
    "colour": "bt709/bt709/bt709, tv range",
    "video_mbps": 10.0,
-   "audio": "aac LC, 48000 Hz, 2 ch, 187 kbps",
+   "audio": "aac LC, 48000 Hz, 2 ch, 185 kbps",
    "audio_start_s": 0.0,
    "video_start_s": 0.0,
    "faststart": true,
@@ -38,7 +38,7 @@
    "cfr": true,
    "min_step_ms": 33.33,
    "max_step_ms": 33.33,
-   "peak_1s_mbps": 11.2
+   "peak_1s_mbps": 11.6
   },
   {
    "file": "diablo-film-preview.mp4",
@@ -48,7 +48,7 @@
    "video": "h264 High L4.1, 1080x1080, yuv420p, 30/1 (avg 30/1)",
    "colour": "bt709/bt709/bt709, tv range",
    "video_mbps": 5.0,
-   "audio": "aac LC, 48000 Hz, 2 ch, 204 kbps",
+   "audio": "aac LC, 48000 Hz, 2 ch, 205 kbps",
    "audio_start_s": 0.0,
    "video_start_s": 0.0,
    "faststart": true,
@@ -70,17 +70,17 @@
   "diablo-film-1080.mp4": {
    "integrated_lufs": -14.0,
    "lra_lu": 6.6,
-   "true_peak_dbtp": -1.2
+   "true_peak_dbtp": -1.6
   },
   "diablo-film-nomusic.mp4": {
-   "integrated_lufs": -21.7,
-   "lra_lu": 11.1,
+   "integrated_lufs": -21.6,
+   "lra_lu": 11.4,
    "true_peak_dbtp": -4.0
   },
   "diablo-film-preview.mp4": {
    "integrated_lufs": -14.1,
-   "lra_lu": 6.6,
-   "true_peak_dbtp": -1.0
+   "lra_lu": 6.5,
+   "true_peak_dbtp": -1.5
   }
  },
  "sync": {
@@ -107,11 +107,11 @@
   }
  },
  "mix_report": {
-  "integrated_lufs": -14.0,
-  "true_peak_dbtp": -1.3,
-  "master_gain_db": -10.4,
-  "limiter_max_reduction_db": -1.66,
-  "fx_limiter_max_reduction_db": -3.28,
+  "integrated_lufs": -14.01,
+  "true_peak_dbtp": -1.8,
+  "master_gain_db": -10.33,
+  "limiter_max_reduction_db": -2.22,
+  "fx_limiter_max_reduction_db": -3.34,
   "limiter_frames_over_0_1_db": [
    368,
    369,
@@ -120,6 +120,35 @@
    372,
    373,
    374,
+   375,
+   376,
+   377,
+   378,
+   394,
+   496,
+   497,
+   498,
+   499,
+   500,
+   526,
+   527,
+   528,
+   529,
+   547,
+   548,
+   549,
+   550,
+   551,
+   552,
+   553,
+   555,
+   556,
+   557,
+   558,
+   559,
+   560,
+   561,
+   562,
    563,
    564,
    565,
@@ -128,6 +157,10 @@
    568,
    569,
    570,
+   571,
+   572,
+   573,
+   574,
    587,
    588,
    589,
@@ -142,9 +175,17 @@
    598,
    599,
    600,
+   601,
    624,
    625,
    626,
+   627,
+   628,
+   629,
+   630,
+   631,
+   632,
+   633,
    735,
    736,
    737,
@@ -157,16 +198,27 @@
    744,
    745,
    746,
-   915,
-   916,
-   917,
-   918,
-   919,
-   920,
-   921,
-   922,
-   923,
-   924,
+   747,
+   748,
+   749,
+   817,
+   818,
+   819,
+   820,
+   821,
+   822,
+   823,
+   824,
+   825,
+   826,
+   827,
+   828,
+   829,
+   830,
+   1045,
+   1046,
+   1047,
+   1048,
    1049,
    1050,
    1051,
@@ -180,6 +232,17 @@
    1059,
    1060,
    1061,
+   1062,
+   1063,
+   1110,
+   1111,
+   1112,
+   1113,
+   1114,
+   1115,
+   1116,
+   1117,
+   1118,
    1124,
    1125,
    1126,
@@ -189,6 +252,12 @@
    1130,
    1131,
    1132,
+   1133,
+   1134,
+   1135,
+   1141,
+   1142,
+   1143,
    1149,
    1150,
    1151,
@@ -199,6 +268,29 @@
    1156,
    1157,
    1158,
+   1159,
+   1160,
+   1216,
+   1217,
+   1218,
+   1219,
+   1220,
+   1221,
+   1222,
+   1223,
+   1224,
+   1246,
+   1338,
+   1339,
+   1340,
+   1341,
+   1342,
+   1343,
+   1344,
+   1345,
+   1346,
+   1347,
+   1348,
    1364,
    1365,
    1366,
@@ -207,6 +299,21 @@
    1369,
    1370,
    1371,
+   1372,
+   1373,
+   1374,
+   1375,
+   1379,
+   1380,
+   1381,
+   1382,
+   1383,
+   1384,
+   1385,
+   1386,
+   1387,
+   1388,
+   1394,
    1395,
    1396,
    1397,
@@ -214,12 +321,42 @@
    1399,
    1400,
    1401,
-   1674
+   1402,
+   1403,
+   1404,
+   1405,
+   1426,
+   1427,
+   1428,
+   1650,
+   1651,
+   1652,
+   1653,
+   1654,
+   1655,
+   1656,
+   1657,
+   1658,
+   1659,
+   1674,
+   1675,
+   1676,
+   1677,
+   1678,
+   1679,
+   1680,
+   1681,
+   1682,
+   1683,
+   1684,
+   1685,
+   1686,
+   1687
   ],
-  "nomusic_integrated_lufs": -21.64,
+  "nomusic_integrated_lufs": -21.54,
   "nomusic_true_peak_dbtp": -4.0,
   "nomusic_limiter_max_reduction_db": 0.0,
-  "music_integrated_lufs": -14.5,
+  "music_integrated_lufs": -14.45,
   "stem_gains_db": {
    "kick": 0.0,
    "bass": -0.8,
@@ -228,70 +365,70 @@
    "pad": -1.1,
    "arp": -10.2,
    "kicklp": -8.9,
-   "heart": -12.9,
+   "heart": -14.4,
    "perc": -5.7,
    "roll": 4.5,
    "crash": -2.4,
    "riser": 3.3,
    "swell": 0.8,
-   "end": 1.9
+   "end": 1.7
   },
   "stems_bar7_lufs": {
-   "pad": -24.0,
-   "arp": -26.5,
-   "bass": -19.5,
-   "kick": -18.0,
-   "clap": -25.5,
-   "hats": -28.5
+   "pad": -23.9,
+   "arp": -26.4,
+   "bass": -19.4,
+   "kick": -17.9,
+   "clap": -25.4,
+   "hats": -28.4
   },
   "scenes_loudest_3s_lufs": [
    {
     "scene": "A Open",
-    "mix": -19.2,
-    "music": -19.7,
-    "sfx": -29.3,
+    "mix": -19.1,
+    "music": -19.6,
+    "sfx": -29.2,
     "window": "loudest 3 s"
    },
    {
     "scene": "B Code",
-    "mix": -18.2,
-    "music": -18.8,
-    "sfx": -28.0,
+    "mix": -18.1,
+    "music": -18.7,
+    "sfx": -27.9,
     "window": "loudest 3 s"
    },
    {
     "scene": "C Parts",
-    "mix": -18.4,
-    "music": -19.0,
-    "sfx": -26.5,
+    "mix": -18.3,
+    "music": -18.9,
+    "sfx": -26.4,
     "window": "loudest 3 s"
    },
    {
     "scene": "D Headline",
-    "mix": -17.0,
-    "music": -18.3,
-    "sfx": -22.9,
+    "mix": -16.9,
+    "music": -18.2,
+    "sfx": -22.8,
     "window": "loudest 3 s"
    },
    {
     "scene": "E Bar",
-    "mix": -14.7,
-    "music": -15.7,
-    "sfx": -21.2,
+    "mix": -14.6,
+    "music": -15.6,
+    "sfx": -21.1,
     "window": "loudest 3 s"
    },
    {
     "scene": "F Plan",
     "mix": -13.0,
-    "music": -13.9,
-    "sfx": -20.1,
+    "music": -13.8,
+    "sfx": -20.0,
     "window": "loudest 3 s"
    },
    {
     "scene": "G Agents",
     "mix": -13.2,
     "music": -13.9,
-    "sfx": -20.5,
+    "sfx": -20.4,
     "window": "loudest 3 s"
    },
    {
@@ -303,51 +440,51 @@
    },
    {
     "scene": "I Tests",
-    "mix": -11.6,
-    "music": -11.9,
-    "sfx": -22.2,
+    "mix": -11.7,
+    "music": -11.8,
+    "sfx": -22.1,
     "window": "loudest 3 s"
    },
    {
     "scene": "J Channels",
     "mix": -11.4,
-    "music": -11.8,
-    "sfx": -19.1,
+    "music": -11.7,
+    "sfx": -18.8,
     "window": "loudest 3 s"
    },
    {
     "scene": "K Chat",
-    "mix": -13.0,
-    "music": -14.2,
-    "sfx": -19.5,
+    "mix": -12.9,
+    "music": -14.1,
+    "sfx": -18.9,
     "window": "loudest 3 s"
    },
    {
     "scene": "L Topics",
     "mix": -12.9,
     "music": -13.5,
-    "sfx": -21.1,
+    "sfx": -20.6,
     "window": "loudest 3 s"
    },
    {
     "scene": "M Chart",
-    "mix": -12.3,
-    "music": -12.6,
-    "sfx": -22.6,
+    "mix": -12.4,
+    "music": -12.5,
+    "sfx": -22.5,
     "window": "loudest 3 s"
    },
    {
     "scene": "N Change",
     "mix": -12.4,
-    "music": -12.6,
-    "sfx": -22.6,
+    "music": -12.5,
+    "sfx": -23.3,
     "window": "loudest 3 s"
    },
    {
     "scene": "O Tracks",
     "mix": -12.1,
     "music": -12.4,
-    "sfx": -22.2,
+    "sfx": -23.1,
     "window": "loudest 3 s"
    },
    {
@@ -360,20 +497,20 @@
    {
     "scene": "Q Files",
     "mix": -13.0,
-    "music": -13.3,
-    "sfx": -23.6,
+    "music": -13.2,
+    "sfx": -24.8,
     "window": "loudest 3 s"
    },
    {
-    "scene": "R Key",
-    "mix": -13.3,
+    "scene": "R Folder",
+    "mix": -13.4,
     "music": -13.9,
-    "sfx": -21.7,
+    "sfx": -22.2,
     "window": "loudest 3 s"
    },
    {
     "scene": "S Versions",
-    "mix": -12.9,
+    "mix": -13.0,
     "music": -13.5,
     "sfx": -21.3,
     "window": "loudest 3 s"
@@ -381,29 +518,29 @@
    {
     "scene": "T Belt",
     "mix": -14.7,
-    "music": -15.1,
-    "sfx": -25.8,
+    "music": -15.0,
+    "sfx": -25.7,
     "window": "loudest 3 s"
    },
    {
     "scene": "U Your turn",
-    "mix": -13.1,
+    "mix": -13.2,
     "music": -14.0,
-    "sfx": -19.5,
+    "sfx": -19.2,
     "window": "loudest 3 s"
    },
    {
     "scene": "V Mark",
     "mix": -12.5,
-    "music": -13.3,
-    "sfx": -19.4,
+    "music": -13.1,
+    "sfx": -19.1,
     "window": "loudest 3 s"
    },
    {
     "scene": "W End card",
-    "mix": -12.8,
+    "mix": -12.9,
     "music": -13.5,
-    "sfx": -21.3,
+    "sfx": -21.0,
     "window": "loudest 3 s"
    }
   ],
@@ -576,7 +713,7 @@
     "under_lufs": -9.0,
     "gain_db": -1.4,
     "fx_limiter_db": -0.2,
-    "master_limiter_db": 0.0
+    "master_limiter_db": -0.0
    },
    {
     "frame": 269.0,
@@ -586,7 +723,7 @@
     "under_lufs": -8.5,
     "gain_db": 2.3,
     "fx_limiter_db": -0.0,
-    "master_limiter_db": 0.0
+    "master_limiter_db": -0.0
    },
    {
     "frame": 281.0,
@@ -596,7 +733,7 @@
     "under_lufs": -9.6,
     "gain_db": -13.9,
     "fx_limiter_db": -0.0,
-    "master_limiter_db": 0.0
+    "master_limiter_db": -0.0
    },
    {
     "frame": 283.0,
@@ -606,7 +743,7 @@
     "under_lufs": -9.7,
     "gain_db": -1.7,
     "fx_limiter_db": -0.0,
-    "master_limiter_db": 0.0
+    "master_limiter_db": -0.0
    },
    {
     "frame": 288.0,
@@ -616,7 +753,7 @@
     "under_lufs": -9.8,
     "gain_db": -6.4,
     "fx_limiter_db": -0.0,
-    "master_limiter_db": 0.0
+    "master_limiter_db": -0.0
    },
    {
     "frame": 294.0,
@@ -626,7 +763,7 @@
     "under_lufs": -9.3,
     "gain_db": -6.2,
     "fx_limiter_db": -0.0,
-    "master_limiter_db": 0.0
+    "master_limiter_db": -0.0
    },
    {
     "frame": 304.0,
@@ -636,7 +773,7 @@
     "under_lufs": -3.4,
     "gain_db": 2.3,
     "fx_limiter_db": -0.0,
-    "master_limiter_db": 0.0
+    "master_limiter_db": -0.0
    },
    {
     "frame": 310.0,
@@ -646,7 +783,7 @@
     "under_lufs": -2.8,
     "gain_db": 2.5,
     "fx_limiter_db": -0.0,
-    "master_limiter_db": 0.0
+    "master_limiter_db": -0.0
    },
    {
     "frame": 316.0,
@@ -656,7 +793,7 @@
     "under_lufs": -3.2,
     "gain_db": 2.0,
     "fx_limiter_db": -0.0,
-    "master_limiter_db": 0.0
+    "master_limiter_db": -0.0
    },
    {
     "frame": 322.0,
@@ -666,7 +803,7 @@
     "under_lufs": -3.6,
     "gain_db": 0.9,
     "fx_limiter_db": -0.0,
-    "master_limiter_db": 0.0
+    "master_limiter_db": -0.0
    },
    {
     "frame": 327.0,
@@ -676,7 +813,7 @@
     "under_lufs": -4.5,
     "gain_db": -0.8,
     "fx_limiter_db": 0.0,
-    "master_limiter_db": 0.0
+    "master_limiter_db": -0.0
    },
    {
     "frame": 332.0,
@@ -686,7 +823,7 @@
     "under_lufs": -3.6,
     "gain_db": -0.5,
     "fx_limiter_db": 0.0,
-    "master_limiter_db": 0.0
+    "master_limiter_db": -0.0
    },
    {
     "frame": 337.0,
@@ -696,7 +833,7 @@
     "under_lufs": -2.5,
     "gain_db": -0.0,
     "fx_limiter_db": 0.0,
-    "master_limiter_db": 0.0
+    "master_limiter_db": -0.0
    },
    {
     "frame": 346.0,
@@ -706,7 +843,7 @@
     "under_lufs": -3.3,
     "gain_db": 3.1,
     "fx_limiter_db": 0.0,
-    "master_limiter_db": 0.0
+    "master_limiter_db": -0.0
    },
    {
     "frame": 368.0,
@@ -716,7 +853,7 @@
     "under_lufs": -2.4,
     "gain_db": 4.2,
     "fx_limiter_db": 0.0,
-    "master_limiter_db": -0.4
+    "master_limiter_db": -1.0
    },
    {
     "frame": 378.0,
@@ -726,7 +863,7 @@
     "under_lufs": -4.3,
     "gain_db": -7.1,
     "fx_limiter_db": 0.0,
-    "master_limiter_db": -0.0
+    "master_limiter_db": -0.1
    },
    {
     "frame": 384.0,
@@ -736,7 +873,7 @@
     "under_lufs": -4.4,
     "gain_db": 6.7,
     "fx_limiter_db": 0.0,
-    "master_limiter_db": -0.0
+    "master_limiter_db": -0.1
    },
    {
     "frame": 389.0,
@@ -746,7 +883,7 @@
     "under_lufs": -4.0,
     "gain_db": 6.3,
     "fx_limiter_db": 0.0,
-    "master_limiter_db": -0.0
+    "master_limiter_db": -0.1
    },
    {
     "frame": 394.0,
@@ -756,7 +893,7 @@
     "under_lufs": -4.3,
     "gain_db": 6.3,
     "fx_limiter_db": 0.0,
-    "master_limiter_db": -0.0
+    "master_limiter_db": -0.1
    },
    {
     "frame": 430.0,
@@ -806,7 +943,7 @@
     "under_lufs": -1.4,
     "gain_db": -6.1,
     "fx_limiter_db": 0.0,
-    "master_limiter_db": -0.0
+    "master_limiter_db": -0.3
    },
    {
     "frame": 496.0,
@@ -816,7 +953,7 @@
     "under_lufs": -2.6,
     "gain_db": 1.8,
     "fx_limiter_db": 0.0,
-    "master_limiter_db": -0.0
+    "master_limiter_db": -0.3
    },
    {
     "frame": 513.0,
@@ -826,7 +963,7 @@
     "under_lufs": -3.3,
     "gain_db": 1.2,
     "fx_limiter_db": 0.0,
-    "master_limiter_db": -0.0
+    "master_limiter_db": -0.2
    },
    {
     "frame": 530.0,
@@ -836,7 +973,7 @@
     "under_lufs": -3.6,
     "gain_db": 0.0,
     "fx_limiter_db": 0.0,
-    "master_limiter_db": -0.0
+    "master_limiter_db": -0.1
    },
    {
     "frame": 547.0,
@@ -846,7 +983,7 @@
     "under_lufs": -0.7,
     "gain_db": 4.5,
     "fx_limiter_db": 0.0,
-    "master_limiter_db": -0.1
+    "master_limiter_db": -0.6
    },
    {
     "frame": 548.0,
@@ -856,7 +993,7 @@
     "under_lufs": -0.1,
     "gain_db": 1.9,
     "fx_limiter_db": 0.0,
-    "master_limiter_db": -0.1
+    "master_limiter_db": -0.6
    },
    {
     "frame": 551.0,
@@ -866,7 +1003,7 @@
     "under_lufs": -2.9,
     "gain_db": -4.0,
     "fx_limiter_db": 0.0,
-    "master_limiter_db": -0.5
+    "master_limiter_db": -1.0
    },
    {
     "frame": 572.0,
@@ -876,7 +1013,7 @@
     "under_lufs": -1.0,
     "gain_db": -4.0,
     "fx_limiter_db": 0.0,
-    "master_limiter_db": -0.1
+    "master_limiter_db": -0.2
    },
    {
     "frame": 584.0,
@@ -886,7 +1023,7 @@
     "under_lufs": -1.3,
     "gain_db": 2.3,
     "fx_limiter_db": 0.0,
-    "master_limiter_db": -1.7
+    "master_limiter_db": -2.2
    },
    {
     "frame": 588.0,
@@ -895,8 +1032,8 @@
     "window_s": 0.4,
     "under_lufs": -2.3,
     "gain_db": 0.2,
-    "fx_limiter_db": -1.9,
-    "master_limiter_db": -1.7
+    "fx_limiter_db": -2.0,
+    "master_limiter_db": -2.2
    },
    {
     "frame": 592.0,
@@ -905,8 +1042,8 @@
     "window_s": 0.4,
     "under_lufs": -2.7,
     "gain_db": -0.0,
-    "fx_limiter_db": -1.9,
-    "master_limiter_db": -0.7
+    "fx_limiter_db": -2.0,
+    "master_limiter_db": -0.9
    },
    {
     "frame": 596.0,
@@ -915,8 +1052,8 @@
     "window_s": 0.4,
     "under_lufs": -2.7,
     "gain_db": -1.4,
-    "fx_limiter_db": -1.9,
-    "master_limiter_db": -0.3
+    "fx_limiter_db": -2.0,
+    "master_limiter_db": -0.4
    },
    {
     "frame": 603.0,
@@ -925,7 +1062,7 @@
     "window_s": 0.1,
     "under_lufs": -2.1,
     "gain_db": 6.5,
-    "fx_limiter_db": -1.9,
+    "fx_limiter_db": -2.0,
     "master_limiter_db": -0.1
    },
    {
@@ -936,7 +1073,7 @@
     "under_lufs": -2.1,
     "gain_db": 6.0,
     "fx_limiter_db": -0.0,
-    "master_limiter_db": -0.1
+    "master_limiter_db": -0.7
    },
    {
     "frame": 630.0,
@@ -946,7 +1083,7 @@
     "under_lufs": -5.6,
     "gain_db": 0.6,
     "fx_limiter_db": -0.5,
-    "master_limiter_db": -0.0
+    "master_limiter_db": -0.2
    },
    {
     "frame": 633.0,
@@ -956,7 +1093,7 @@
     "under_lufs": -5.4,
     "gain_db": 2.9,
     "fx_limiter_db": -0.5,
-    "master_limiter_db": -0.0
+    "master_limiter_db": -0.1
    },
    {
     "frame": 645.0,
@@ -969,32 +1106,32 @@
     "master_limiter_db": -0.0
    },
    {
-    "frame": 670.0,
+    "frame": 656.0,
     "cue": "reply",
     "target_lu": -5.0,
     "window_s": 0.4,
-    "under_lufs": -6.6,
-    "gain_db": 0.4,
+    "under_lufs": -6.0,
+    "gain_db": 1.0,
     "fx_limiter_db": -0.0,
     "master_limiter_db": -0.0
    },
    {
-    "frame": 680.0,
+    "frame": 664.0,
     "cue": "message",
     "target_lu": -5.5,
     "window_s": 0.4,
-    "under_lufs": -6.9,
-    "gain_db": -0.7,
+    "under_lufs": -5.2,
+    "gain_db": 1.1,
     "fx_limiter_db": -0.0,
     "master_limiter_db": -0.0
    },
    {
-    "frame": 690.0,
+    "frame": 672.0,
     "cue": "reply",
     "target_lu": -6.0,
     "window_s": 0.4,
-    "under_lufs": -8.1,
-    "gain_db": -2.4,
+    "under_lufs": -7.2,
+    "gain_db": -1.5,
     "fx_limiter_db": -0.0,
     "master_limiter_db": -0.0
    },
@@ -1005,7 +1142,7 @@
     "window_s": 0.4,
     "under_lufs": -3.3,
     "gain_db": 2.1,
-    "fx_limiter_db": -0.0,
+    "fx_limiter_db": 0.0,
     "master_limiter_db": -0.0
    },
    {
@@ -1015,8 +1152,8 @@
     "window_s": 0.4,
     "under_lufs": -2.4,
     "gain_db": 3.1,
-    "fx_limiter_db": -0.0,
-    "master_limiter_db": -1.1
+    "fx_limiter_db": 0.0,
+    "master_limiter_db": -1.7
    },
    {
     "frame": 736.0,
@@ -1025,8 +1162,8 @@
     "window_s": 0.4,
     "under_lufs": -3.2,
     "gain_db": 3.1,
-    "fx_limiter_db": -0.0,
-    "master_limiter_db": -1.1
+    "fx_limiter_db": 0.0,
+    "master_limiter_db": -1.7
    },
    {
     "frame": 742.0,
@@ -1035,8 +1172,8 @@
     "window_s": 0.4,
     "under_lufs": -3.1,
     "gain_db": 1.7,
-    "fx_limiter_db": -0.0,
-    "master_limiter_db": -0.3
+    "fx_limiter_db": 0.0,
+    "master_limiter_db": -0.4
    },
    {
     "frame": 746.0,
@@ -1045,8 +1182,8 @@
     "window_s": 0.4,
     "under_lufs": -3.9,
     "gain_db": 0.7,
-    "fx_limiter_db": -0.0,
-    "master_limiter_db": -0.1
+    "fx_limiter_db": 0.0,
+    "master_limiter_db": -0.2
    },
    {
     "frame": 750.0,
@@ -1055,8 +1192,8 @@
     "window_s": 0.4,
     "under_lufs": -3.4,
     "gain_db": 0.7,
-    "fx_limiter_db": -0.0,
-    "master_limiter_db": -0.0
+    "fx_limiter_db": 0.0,
+    "master_limiter_db": -0.1
    },
    {
     "frame": 754.0,
@@ -1065,7 +1202,7 @@
     "window_s": 0.4,
     "under_lufs": -4.9,
     "gain_db": -2.1,
-    "fx_limiter_db": -0.0,
+    "fx_limiter_db": 0.0,
     "master_limiter_db": -0.0
    },
    {
@@ -1075,7 +1212,7 @@
     "window_s": 0.4,
     "under_lufs": -2.2,
     "gain_db": -3.6,
-    "fx_limiter_db": -0.0,
+    "fx_limiter_db": 0.0,
     "master_limiter_db": -0.0
    },
    {
@@ -1085,58 +1222,58 @@
     "window_s": 0.4,
     "under_lufs": -3.0,
     "gain_db": -0.3,
-    "fx_limiter_db": -0.0,
+    "fx_limiter_db": 0.0,
     "master_limiter_db": -0.0
    },
    {
-    "frame": 810.0,
+    "frame": 798.0,
     "cue": "the line draws",
     "target_lu": -15,
     "window_s": 0.4,
-    "under_lufs": -2.0,
-    "gain_db": -6.0,
-    "fx_limiter_db": -0.0,
+    "under_lufs": -3.6,
+    "gain_db": -7.6,
+    "fx_limiter_db": 0.0,
     "master_limiter_db": -0.0
    },
    {
-    "frame": 810.0,
+    "frame": 798.0,
     "cue": "chart point 1",
     "target_lu": -8.0,
     "window_s": 0.4,
-    "under_lufs": -2.7,
-    "gain_db": 2.2,
-    "fx_limiter_db": -0.0,
+    "under_lufs": -3.9,
+    "gain_db": 1.0,
+    "fx_limiter_db": 0.0,
     "master_limiter_db": -0.0
    },
    {
-    "frame": 816.7,
+    "frame": 804.7,
     "cue": "chart point 2",
     "target_lu": -7.7,
     "window_s": 0.4,
-    "under_lufs": -2.7,
-    "gain_db": 2.3,
-    "fx_limiter_db": -0.0,
-    "master_limiter_db": -0.0
+    "under_lufs": -3.5,
+    "gain_db": 1.5,
+    "fx_limiter_db": 0.0,
+    "master_limiter_db": -1.4
    },
    {
-    "frame": 823.3,
+    "frame": 811.3,
     "cue": "chart point 3",
     "target_lu": -7.4,
     "window_s": 0.4,
-    "under_lufs": -2.7,
-    "gain_db": 2.1,
-    "fx_limiter_db": -0.0,
-    "master_limiter_db": -0.0
+    "under_lufs": -2.9,
+    "gain_db": 1.9,
+    "fx_limiter_db": 0.0,
+    "master_limiter_db": -1.4
    },
    {
-    "frame": 830.0,
+    "frame": 818.0,
     "cue": "chart point 4",
     "target_lu": -7.1,
     "window_s": 0.4,
-    "under_lufs": -4.0,
-    "gain_db": 0.6,
-    "fx_limiter_db": -0.0,
-    "master_limiter_db": -0.0
+    "under_lufs": -1.9,
+    "gain_db": 2.7,
+    "fx_limiter_db": 0.0,
+    "master_limiter_db": -1.4
    },
    {
     "frame": 840.0,
@@ -1145,7 +1282,7 @@
     "window_s": 0.4,
     "under_lufs": -3.0,
     "gain_db": -4.5,
-    "fx_limiter_db": -0.0,
+    "fx_limiter_db": 0.0,
     "master_limiter_db": -0.0
    },
    {
@@ -1155,7 +1292,7 @@
     "window_s": 0.1,
     "under_lufs": -0.5,
     "gain_db": 3.0,
-    "fx_limiter_db": -0.0,
+    "fx_limiter_db": 0.0,
     "master_limiter_db": -0.0
    },
    {
@@ -1175,26 +1312,26 @@
     "window_s": 0.4,
     "under_lufs": -3.0,
     "gain_db": 1.7,
-    "fx_limiter_db": -2.1,
-    "master_limiter_db": -0.7
+    "fx_limiter_db": -0.7,
+    "master_limiter_db": -0.0
    },
    {
-    "frame": 914.0,
+    "frame": 911.0,
     "cue": "typing: the change",
     "target_lu": -3.5,
     "window_s": 0.4,
-    "under_lufs": -4.6,
-    "gain_db": 5.3,
-    "fx_limiter_db": -2.1,
-    "master_limiter_db": -0.7
+    "under_lufs": -5.1,
+    "gain_db": 4.2,
+    "fx_limiter_db": -0.7,
+    "master_limiter_db": -0.1
    },
    {
-    "frame": 941.0,
+    "frame": 931.0,
     "cue": "the send button turns on",
     "target_lu": -15,
     "window_s": 0.1,
-    "under_lufs": -5.3,
-    "gain_db": -8.7,
+    "under_lufs": -3.8,
+    "gain_db": -7.1,
     "fx_limiter_db": -0.0,
     "master_limiter_db": -0.0
    },
@@ -1235,7 +1372,7 @@
     "window_s": 0.4,
     "under_lufs": -1.5,
     "gain_db": -0.8,
-    "fx_limiter_db": -0.0,
+    "fx_limiter_db": 0.0,
     "master_limiter_db": -0.0
    },
    {
@@ -1245,8 +1382,8 @@
     "window_s": 0.4,
     "under_lufs": -2.6,
     "gain_db": -5.1,
-    "fx_limiter_db": -0.0,
-    "master_limiter_db": -0.8
+    "fx_limiter_db": 0.0,
+    "master_limiter_db": -1.3
    },
    {
     "frame": 1050.0,
@@ -1255,8 +1392,8 @@
     "window_s": 0.4,
     "under_lufs": -1.2,
     "gain_db": 6.3,
-    "fx_limiter_db": -0.0,
-    "master_limiter_db": -1.3
+    "fx_limiter_db": 0.0,
+    "master_limiter_db": -1.9
    },
    {
     "frame": 1065.0,
@@ -1265,8 +1402,8 @@
     "window_s": 0.4,
     "under_lufs": -2.1,
     "gain_db": 0.9,
-    "fx_limiter_db": -0.0,
-    "master_limiter_db": -0.0
+    "fx_limiter_db": 0.0,
+    "master_limiter_db": -0.1
    },
    {
     "frame": 1083.0,
@@ -1275,7 +1412,7 @@
     "window_s": 0.4,
     "under_lufs": -2.6,
     "gain_db": 7.8,
-    "fx_limiter_db": -0.0,
+    "fx_limiter_db": 0.0,
     "master_limiter_db": -0.0
    },
    {
@@ -1285,7 +1422,7 @@
     "window_s": 0.4,
     "under_lufs": -2.5,
     "gain_db": 8.0,
-    "fx_limiter_db": -0.0,
+    "fx_limiter_db": 0.0,
     "master_limiter_db": -0.0
    },
    {
@@ -1295,8 +1432,8 @@
     "window_s": 0.4,
     "under_lufs": -3.4,
     "gain_db": 4.8,
-    "fx_limiter_db": -0.0,
-    "master_limiter_db": -0.0
+    "fx_limiter_db": 0.0,
+    "master_limiter_db": -0.5
    },
    {
     "frame": 1104.0,
@@ -1305,8 +1442,8 @@
     "window_s": 0.4,
     "under_lufs": -3.2,
     "gain_db": 6.7,
-    "fx_limiter_db": -0.0,
-    "master_limiter_db": -0.0
+    "fx_limiter_db": 0.0,
+    "master_limiter_db": -0.5
    },
    {
     "frame": 1111.0,
@@ -1315,8 +1452,8 @@
     "window_s": 0.4,
     "under_lufs": -2.9,
     "gain_db": 4.6,
-    "fx_limiter_db": -0.0,
-    "master_limiter_db": -0.5
+    "fx_limiter_db": 0.0,
+    "master_limiter_db": -1.1
    },
    {
     "frame": 1125.0,
@@ -1326,7 +1463,7 @@
     "under_lufs": 0.2,
     "gain_db": 8.3,
     "fx_limiter_db": -3.3,
-    "master_limiter_db": -0.5
+    "master_limiter_db": -1.1
    },
    {
     "frame": 1133.0,
@@ -1336,7 +1473,7 @@
     "under_lufs": -3.0,
     "gain_db": 4.2,
     "fx_limiter_db": -0.7,
-    "master_limiter_db": -0.1
+    "master_limiter_db": -0.2
    },
    {
     "frame": 1140.0,
@@ -1346,7 +1483,7 @@
     "under_lufs": -1.3,
     "gain_db": 5.3,
     "fx_limiter_db": -0.7,
-    "master_limiter_db": -0.8
+    "master_limiter_db": -1.4
    },
    {
     "frame": 1148.0,
@@ -1356,7 +1493,7 @@
     "under_lufs": -1.2,
     "gain_db": 4.8,
     "fx_limiter_db": -0.0,
-    "master_limiter_db": -0.8
+    "master_limiter_db": -1.4
    },
    {
     "frame": 1155.0,
@@ -1366,7 +1503,7 @@
     "under_lufs": -0.5,
     "gain_db": 3.7,
     "fx_limiter_db": -0.0,
-    "master_limiter_db": -0.2
+    "master_limiter_db": -0.4
    },
    {
     "frame": 1195.0,
@@ -1386,7 +1523,7 @@
     "under_lufs": -1.8,
     "gain_db": 4.0,
     "fx_limiter_db": -0.0,
-    "master_limiter_db": -0.0
+    "master_limiter_db": -0.6
    },
    {
     "frame": 1210.0,
@@ -1395,8 +1532,8 @@
     "window_s": 0.4,
     "under_lufs": -2.7,
     "gain_db": -4.3,
-    "fx_limiter_db": -0.0,
-    "master_limiter_db": -0.0
+    "fx_limiter_db": 0.0,
+    "master_limiter_db": -0.6
    },
    {
     "frame": 1255.0,
@@ -1405,7 +1542,7 @@
     "window_s": 0.4,
     "under_lufs": -3.6,
     "gain_db": 0.9,
-    "fx_limiter_db": -0.0,
+    "fx_limiter_db": 0.0,
     "master_limiter_db": -0.0
    },
    {
@@ -1415,17 +1552,17 @@
     "window_s": 0.4,
     "under_lufs": -3.6,
     "gain_db": 8.6,
-    "fx_limiter_db": -0.0,
+    "fx_limiter_db": 0.0,
     "master_limiter_db": -0.0
    },
    {
     "frame": 1282.0,
-    "cue": "the key",
-    "target_lu": -6,
-    "window_s": 0.4,
-    "under_lufs": -3.6,
-    "gain_db": 2.1,
-    "fx_limiter_db": -0.0,
+    "cue": "the folder",
+    "target_lu": -9,
+    "window_s": 0.1,
+    "under_lufs": -3.4,
+    "gain_db": 1.0,
+    "fx_limiter_db": 0.0,
     "master_limiter_db": -0.0
    },
    {
@@ -1434,8 +1571,8 @@
     "target_lu": -5,
     "window_s": 0.4,
     "under_lufs": -3.1,
-    "gain_db": 2.9,
-    "fx_limiter_db": -0.0,
+    "gain_db": 4.0,
+    "fx_limiter_db": 0.0,
     "master_limiter_db": -0.0
    },
    {
@@ -1445,8 +1582,8 @@
     "window_s": 0.4,
     "under_lufs": -5.1,
     "gain_db": 2.2,
-    "fx_limiter_db": -0.5,
-    "master_limiter_db": -0.0
+    "fx_limiter_db": -1.0,
+    "master_limiter_db": -1.0
    },
    {
     "frame": 1365.0,
@@ -1454,9 +1591,9 @@
     "target_lu": -8.0,
     "window_s": 0.4,
     "under_lufs": -3.3,
-    "gain_db": 5.3,
+    "gain_db": 5.1,
     "fx_limiter_db": -0.0,
-    "master_limiter_db": -0.4
+    "master_limiter_db": -0.9
    },
    {
     "frame": 1380.0,
@@ -1464,9 +1601,9 @@
     "target_lu": -8.5,
     "window_s": 0.4,
     "under_lufs": -2.3,
-    "gain_db": 6.2,
+    "gain_db": 6.9,
     "fx_limiter_db": -0.0,
-    "master_limiter_db": -0.0
+    "master_limiter_db": -0.6
    },
    {
     "frame": 1395.0,
@@ -1474,9 +1611,9 @@
     "target_lu": -9.0,
     "window_s": 0.4,
     "under_lufs": -2.3,
-    "gain_db": 4.9,
+    "gain_db": 5.5,
     "fx_limiter_db": -0.0,
-    "master_limiter_db": -0.4
+    "master_limiter_db": -0.9
    },
    {
     "frame": 1410.0,
@@ -1485,7 +1622,7 @@
     "window_s": 0.4,
     "under_lufs": -3.8,
     "gain_db": -6.0,
-    "fx_limiter_db": -0.0,
+    "fx_limiter_db": 0.0,
     "master_limiter_db": -0.0
    },
    {
@@ -1495,7 +1632,7 @@
     "window_s": 0.4,
     "under_lufs": -2.8,
     "gain_db": -0.5,
-    "fx_limiter_db": -0.0,
+    "fx_limiter_db": 0.0,
     "master_limiter_db": -0.0
    },
    {
@@ -1504,8 +1641,8 @@
     "target_lu": -6,
     "window_s": 0.4,
     "under_lufs": -6.0,
-    "gain_db": 1.2,
-    "fx_limiter_db": -0.0,
+    "gain_db": 2.3,
+    "fx_limiter_db": 0.0,
     "master_limiter_db": -0.0
    },
    {
@@ -1514,8 +1651,8 @@
     "target_lu": -9,
     "window_s": 0.4,
     "under_lufs": -6.9,
-    "gain_db": 2.2,
-    "fx_limiter_db": -0.0,
+    "gain_db": 2.8,
+    "fx_limiter_db": 0.0,
     "master_limiter_db": -0.0
    },
    {
@@ -1524,8 +1661,8 @@
     "target_lu": -14,
     "window_s": 0.4,
     "under_lufs": -8.0,
-    "gain_db": -6.0,
-    "fx_limiter_db": -0.0,
+    "gain_db": -7.8,
+    "fx_limiter_db": 0.0,
     "master_limiter_db": -0.0
    },
    {
@@ -1534,18 +1671,18 @@
     "target_lu": -6,
     "window_s": 0.4,
     "under_lufs": -9.7,
-    "gain_db": 1.0,
-    "fx_limiter_db": -0.0,
+    "gain_db": 0.6,
+    "fx_limiter_db": 0.0,
     "master_limiter_db": -0.0
    },
    {
-    "frame": 1545.0,
+    "frame": 1575.0,
     "cue": "the pill becomes the bar",
     "target_lu": -11,
     "window_s": 0.4,
-    "under_lufs": -8.8,
-    "gain_db": -2.3,
-    "fx_limiter_db": -0.0,
+    "under_lufs": -9.0,
+    "gain_db": -3.4,
+    "fx_limiter_db": 0.0,
     "master_limiter_db": -0.0
    },
    {
@@ -1554,9 +1691,9 @@
     "target_lu": -3,
     "window_s": 0.4,
     "under_lufs": -5.0,
-    "gain_db": 5.0,
-    "fx_limiter_db": -0.0,
-    "master_limiter_db": -0.0
+    "gain_db": 5.2,
+    "fx_limiter_db": 0.0,
+    "master_limiter_db": -0.7
    },
    {
     "frame": 1660.0,
@@ -1564,9 +1701,9 @@
     "target_lu": -5,
     "window_s": 0.4,
     "under_lufs": -1.7,
-    "gain_db": 6.1,
-    "fx_limiter_db": -0.0,
-    "master_limiter_db": -0.1
+    "gain_db": 6.7,
+    "fx_limiter_db": 0.0,
+    "master_limiter_db": -1.9
    },
    {
     "frame": 1680.0,
@@ -1575,27 +1712,27 @@
     "window_s": 0.4,
     "under_lufs": -7.2,
     "gain_db": -4.4,
-    "fx_limiter_db": -0.0,
-    "master_limiter_db": -0.0
+    "fx_limiter_db": 0.0,
+    "master_limiter_db": -0.5
    },
    {
     "frame": 1680.0,
     "cue": "the bull: boom (hit 2)",
     "target_lu": 0,
     "window_s": 0.4,
-    "under_lufs": -3.9,
-    "gain_db": 2.6,
-    "fx_limiter_db": -0.0,
-    "master_limiter_db": -0.0
+    "under_lufs": -3.6,
+    "gain_db": 3.0,
+    "fx_limiter_db": 0.0,
+    "master_limiter_db": -0.5
    },
    {
     "frame": 1695.0,
     "cue": "the bull moves into the lockup",
     "target_lu": -14,
     "window_s": 0.4,
-    "under_lufs": -2.7,
-    "gain_db": -1.7,
-    "fx_limiter_db": -0.0,
+    "under_lufs": -3.4,
+    "gain_db": -2.3,
+    "fx_limiter_db": 0.0,
     "master_limiter_db": -0.0
    },
    {
@@ -1603,9 +1740,9 @@
     "cue": "bell: the wordmark (F5)",
     "target_lu": 0,
     "window_s": 0.4,
-    "under_lufs": -6.3,
-    "gain_db": -4.7,
-    "fx_limiter_db": -0.0,
+    "under_lufs": -6.1,
+    "gain_db": -4.5,
+    "fx_limiter_db": 0.0,
     "master_limiter_db": -0.0
    },
    {
@@ -1613,9 +1750,9 @@
     "cue": "bell: the tagline (A5)",
     "target_lu": -1,
     "window_s": 0.4,
-    "under_lufs": -7.3,
-    "gain_db": -7.0,
-    "fx_limiter_db": -0.0,
+    "under_lufs": -7.2,
+    "gain_db": -6.9,
+    "fx_limiter_db": 0.0,
     "master_limiter_db": -0.0
    },
    {
@@ -1623,9 +1760,9 @@
     "cue": "Build yours",
     "target_lu": -9,
     "window_s": 0.4,
-    "under_lufs": -3.8,
-    "gain_db": 2.2,
-    "fx_limiter_db": -0.0,
+    "under_lufs": -5.9,
+    "gain_db": 0.6,
+    "fx_limiter_db": 0.0,
     "master_limiter_db": -0.0
    }
   ],
@@ -1641,53 +1778,70 @@
     627,
     630
    ],
-   "gap_master_rms_dbfs": -29.8,
-   "gap_master_peak_dbfs": -19.0,
-   "gap_mix_wav_peak_dbfs": -16.9
+   "gap_master_rms_dbfs": -30.1,
+   "gap_master_peak_dbfs": -19.2,
+   "gap_mix_wav_peak_dbfs": -17.2
   },
   "the bull (hit 2)": {
    "cue_frame": 1680,
    "onset_frame": 1680.31,
-   "offset_ms": 10.4,
+   "offset_ms": 10.5,
    "gap_frames": [
     1677,
     1680
    ],
-   "gap_master_rms_dbfs": -40.9,
-   "gap_master_peak_dbfs": -25.7,
-   "gap_mix_wav_peak_dbfs": -23.4
+   "gap_master_rms_dbfs": -40.5,
+   "gap_master_peak_dbfs": -26.8,
+   "gap_mix_wav_peak_dbfs": -21.8
   }
  },
  "flashes": {
   "frames": 1800,
   "windows": 225,
-  "max_flashes_in_1s": 7,
+  "window_px": 135,
+  "max_changes_in_1s": 4,
+  "max_flashes_in_1s": 2,
+  "worst_at": {
+   "frames": [
+    483,
+    512
+   ],
+   "x": 337,
+   "y": 0
+  },
+  "max_overlapping_pairs_in_1s": 4,
+  "overlapping_worst_at": {
+   "frames": [
+    445,
+    474
+   ],
+   "x": 405,
+   "y": 472
+  },
   "largest_transitions": [
    {
     "swing": 0.95,
-    "from_frame": 87,
-    "to_frame": 142
+    "from_frame": 88,
+    "to_frame": 156
    },
    {
     "swing": 0.95,
-    "from_frame": 77,
-    "to_frame": 87
+    "from_frame": 87,
+    "to_frame": 140
    },
    {
-    "swing": 0.949,
-    "from_frame": 88,
-    "to_frame": 169
+    "swing": 0.95,
+    "from_frame": 87,
+    "to_frame": 139
    }
   ],
-  "max_saturated_red_fraction": 0.03043
+  "max_saturated_red_fraction": 0.00118
  },
  "copy": {
-  "strings_checked": 197,
+  "strings_checked": 196,
   "banned_word_hits": [],
   "exclamation_marks": [],
-  "source_hits": [
-   "motion.ts:46: seamless"
-  ]
+  "source_hits": []
  },
  "captions": [
   {
@@ -1705,11 +1859,11 @@
    "guideline_s": 2.3
   },
   {
-   "text": "Say what you want, in one sentence.",
-   "words": 7,
+   "text": "Say it in one sentence.",
+   "words": 5,
    "on_s": 2.23,
-   "settled_s": 1.33,
-   "guideline_s": 2.6
+   "settled_s": 1.53,
+   "guideline_s": 2.0
   },
   {
    "text": "Diablo plans the whole system,",
@@ -1747,11 +1901,11 @@
    "guideline_s": 3.2
   },
   {
-   "text": "The logs show what people ask for.",
-   "words": 7,
-   "on_s": 1.83,
-   "settled_s": 0.93,
-   "guideline_s": 2.6
+   "text": "Logs show what people ask for.",
+   "words": 6,
+   "on_s": 2.43,
+   "settled_s": 1.63,
+   "guideline_s": 2.3
   },
   {
    "text": "More of them want Saturday visits.",
@@ -1808,7 +1962,7 @@
     200,
     700
    ],
-   "std_levels": 1.03
+   "std_levels": 1.02
   },
   "maroon field": {
    "frames": [
@@ -1834,7 +1988,7 @@
     240,
     420
    ],
-   "std_levels": 1.05
+   "std_levels": 1.03
   }
  },
  "contrast": [
@@ -1901,38 +2055,38 @@
   {
    "pair": "Truth tag on the page (muted)",
    "frame": 400,
-   "size": "17 px mono caps",
+   "size": "28 px mono",
    "text": "#664650",
    "background_rgb": [
-    244,
+    243,
     235,
-    226
+    225
    ],
-   "ratio": 6.97
+   "ratio": 6.95
   },
   {
    "pair": "Truth tag on the chat field",
    "frame": 700,
-   "size": "17 px mono caps",
+   "size": "28 px mono",
    "text": "#E9D3D6",
    "background_rgb": [
-    83,
+    84,
     2,
-    24
+    25
    ],
-   "ratio": 10.62
+   "ratio": 10.54
   },
   {
    "pair": "Truth tag on the versions field",
    "frame": 1400,
-   "size": "17 px mono caps",
+   "size": "28 px mono",
    "text": "#E9D3D6",
    "background_rgb": [
-    83,
+    84,
     2,
-    24
+    25
    ],
-   "ratio": 10.62
+   "ratio": 10.54
   },
   {
    "pair": "Type on the page",
@@ -1961,7 +2115,7 @@
   {
    "pair": "Labels and numbers on the page",
    "frame": null,
-   "size": "17-24 px",
+   "size": "22-30 px",
    "text": "muted #664650",
    "background_rgb": [
     245,
@@ -1973,7 +2127,7 @@
   {
    "pair": "Labels and numbers on a card",
    "frame": null,
-   "size": "17-24 px",
+   "size": "22-30 px",
    "text": "muted #664650",
    "background_rgb": [
     255,
@@ -1985,7 +2139,7 @@
   {
    "pair": "Labels on a tile",
    "frame": null,
-   "size": "17-22 px",
+   "size": "24 px",
    "text": "muted #664650",
    "background_rgb": [
     249,
@@ -1997,7 +2151,7 @@
   {
    "pair": "Code strings on the card",
    "frame": null,
-   "size": "24 px mono",
+   "size": "23 px mono",
    "text": "rose #7A394C",
    "background_rgb": [
     255,
@@ -2009,7 +2163,7 @@
   {
    "pair": "The counter while it counts",
    "frame": null,
-   "size": "72 px",
+   "size": "76 px",
    "text": "ochreText #7D5A10",
    "background_rgb": [
     245,

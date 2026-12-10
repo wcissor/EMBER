@@ -233,7 +233,12 @@ def flashes(path, w=240, h=240, win=30, stride=15):
         red.append(float(((a[..., 0] / np.maximum(tot, 1) >= 0.8) & (tot >= 60)).mean()))
     p.wait()
     L = np.array(series)  # frames x windows
-    worst, biggest = 0, []
+    nx = len(xs)
+    where = lambda k: {'x': int(xs[k % nx] * W // w), 'y': int(ys[k // nx] * H // h)}  # window's top left, full size
+    # Two counts. Standard (as WCAG's "pair of opposing changes" and the usual analysers read it): every change that
+    # counts, ending inside a one-second window, two changes to a flash. Strict: overlapping pairs, so each change is
+    # used twice (five changes give four "flashes"); kept as the cautious upper bound.
+    worst_t, worst_t_at, worst_p, worst_p_at, biggest = 0, None, 0, None, []
     for k in range(L.shape[1]):
         piv = zigzag(L[:, k], 0.01)
         segs = [(piv[j], piv[j + 1]) for j in range(len(piv) - 1)]
@@ -241,11 +246,20 @@ def flashes(path, w=240, h=240, win=30, stride=15):
         for (a, b), c in zip(segs, counted):
             if c:
                 biggest.append((round(abs(float(L[b, k] - L[a, k])), 3), int(a), int(b)))
+        ends = [b for (a, b), c in zip(segs, counted) if c]
+        for e in ends:
+            inside = [e2 for e2 in ends if e - FPS < e2 <= e]
+            if len(inside) > worst_t:
+                worst_t, worst_t_at = len(inside), {'frames': [int(inside[0]), int(e)], **where(k)}
         pairs = [segs[j + 1][1] for j in range(len(segs) - 1) if counted[j] and counted[j + 1] and segs[j + 1][1] - segs[j][0] <= FPS]
         for e in pairs:
-            worst = max(worst, sum(1 for e2 in pairs if e - FPS < e2 <= e))
+            inside = [e2 for e2 in pairs if e - FPS < e2 <= e]
+            if len(inside) > worst_p:
+                worst_p, worst_p_at = len(inside), {'frames': [int(inside[0]), int(e)], **where(k)}
     biggest = sorted(set(biggest), reverse=True)
-    return {'frames': L.shape[0], 'windows': L.shape[1], 'max_flashes_in_1s': worst,
+    return {'frames': L.shape[0], 'windows': L.shape[1], 'window_px': win * W // w,
+            'max_changes_in_1s': worst_t, 'max_flashes_in_1s': worst_t // 2, 'worst_at': worst_t_at,
+            'max_overlapping_pairs_in_1s': worst_p, 'overlapping_worst_at': worst_p_at,
             'largest_transitions': [{'swing': s, 'from_frame': a, 'to_frame': b} for s, a, b in biggest[:3]],
             'max_saturated_red_fraction': round(max(red), 5)}
 
@@ -451,8 +465,14 @@ def write_md(m):
           '', '## Comfort', '']
     fl = m['flashes']
     big = '; '.join(f"{b['swing']} from frame {b['from_frame']} to {b['to_frame']}" for b in fl['largest_transitions']) or 'none'
-    L += [f"Flashes (WCAG 2.3.1, {fl['windows']} windows over {fl['frames']} frames): at most {fl['max_flashes_in_1s']} in any one second "
-          f"(the limit is 3). Largest luminance swings that count as transitions: {big}. Saturated red (R share ≥ 0.8) covers at most "
+    at = lambda a: (f"frames {a['frames'][0]}-{a['frames'][1]}, in the {fl['window_px']} px square at x {a['x']}, y {a['y']}"
+                    if a else 'nowhere')
+    L += [f"Flashes (WCAG 2.3.1, {fl['windows']} sample squares of {fl['window_px']} px over {fl['frames']} frames): at most "
+          f"{fl['max_flashes_in_1s']} in any one second, the limit being 3. That counts each change of luminance once, two changes to a "
+          f"flash: at most {fl['max_changes_in_1s']} changes in a second ({at(fl['worst_at'])}). A stricter count that uses each change "
+          f"in two overlapping pairs gives at most {fl['max_overlapping_pairs_in_1s']} ({at(fl['overlapping_worst_at'])}); "
+          'the frames behind both counts are looked at in `report.md`.',
+          '', f"Largest luminance swings that count as changes: {big}. Saturated red (R share ≥ 0.8) covers at most "
           f"{fl['max_saturated_red_fraction']:.3%} of any frame.", '',
           f"Pause test frames: {', '.join(str(n) for n in m['pause_frames'])} (`pause-test.png`). Contact sheet at one frame a second: "
           '`contact.png`. First and last frames: `first.png`, `last.png`.', '']
