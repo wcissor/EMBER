@@ -9,7 +9,7 @@ import {Glass} from './Glass';
 import {Glyph} from './Glyph';
 import {Caret, Kinetic} from './ui';
 import {D, EASE, bump, clamp01, crit, ease, lerp} from './motion';
-import {DEPTH, Mode, dimAt, rowOffset} from './state';
+import {DEPTH, FLIPS, Mode, dimAt, flipPhase, rowOffset} from './state';
 
 const count = (frames: number[], f: number) => {
   let n = 0;
@@ -165,6 +165,8 @@ export const Plan: React.FC<{f: number; mode: Mode}> = ({f, mode}) => {
         const tb = isLabel ? lerp(base, LABEL_TOP[i] + MONO_BASE * LABEL_SIZE, fly) + off.y * fly : base;
         const size = lerp(30, LABEL_SIZE, fly);
         const mono = clamp01((fly - 0.35) / 0.3);
+        // "Infrastructure" steps back while the Database slab is lifted for its code flip (the slab rises over its end)
+        const under = i === 3 && film ? 1 - flipPhase(f, FLIPS[1].at, FLIPS[1].hold).lift : 1;
         return (
           <React.Fragment key={i}>
             {detailOut < 0.999 ? (
@@ -178,7 +180,7 @@ export const Plan: React.FC<{f: number; mode: Mode}> = ({f, mode}) => {
               </>
             ) : null}
             {titleOut < 0.999 ? (
-              <div style={{position: 'absolute', left: tx, top: tb, opacity: fly > 0.5 ? dim : 1}}>
+              <div style={{position: 'absolute', left: tx, top: tb, opacity: (fly > 0.5 ? dim : 1) * under}}>
                 {mono < 1 ? (
                   <Line a={rin} b={titleOut} style={{left: 0, top: -SERIF_BASE * size, fontFamily: FONT.serif, fontWeight: 500, fontSize: size, lineHeight: 1, color: C.maroon, opacity: 1 - mono}}>
                     {row.title}

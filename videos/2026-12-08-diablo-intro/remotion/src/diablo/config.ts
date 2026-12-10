@@ -213,7 +213,7 @@ export const TL = {
   hit: 1050, // beat 70, the downbeat of bar 18: whole-frame hit 3, the pill fills the frame and becomes the field
   markIn: 1050, // the icon flies in and brakes
   introIn: 1059,
-  slide: 1066, // the icon moves left, the name rises beside it letter by letter
+  slide: 1066, // the cream ring draws itself round the mark (which stays centred), as the name rises under it
   wordIn: 1068,
   taglineIn: 1088,
 };

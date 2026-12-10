@@ -1,6 +1,7 @@
 // Shots 5–7, beside the system (which the camera has moved left): the tests replay on a card and land on 40/40, the
 // Go live tap (the button becomes the Live pill and docks under the system), the first live conversation, and the
-// second sentence that changes the system. Plus the measuring sweep and, under the curve, the proof's chip.
+// second sentence that changes the system. Plus, under the curve beneath the tests, the proof's chip. (The tests'
+// pulses run down the system's own lines: Diagram.tsx.)
 // These sit in page space, under the shot camera (the tap punch and the dive move them too), outside the world camera.
 import React from 'react';
 import {BEAT, TEST_COUNT, TESTS, TEXT, TL, testFrame} from './config';
@@ -20,20 +21,6 @@ const count = (frames: number[], f: number) => {
 // Baselines with line height 1 (Newsreader 0.735 em under the top, Geist Mono 0.855 em).
 const serifTop = (base: number, size: number) => base - 0.735 * size;
 const monoTop = (base: number, size: number) => base - 0.855 * size;
-
-/** One measuring sweep across the system: a maroon line with a pink tail. */
-export const Sweep: React.FC<{f: number}> = ({f}) => {
-  const p = ease(f, TL.sweep, 34, EASE.camera);
-  if (f < TL.sweep || p >= 1) return null;
-  const x = lerp(468, 1058, p);
-  const o = Math.sin(p * Math.PI);
-  return (
-    <div style={{position: 'absolute', left: x - 90, top: 92, width: 92, height: 406, opacity: o}}>
-      <div style={{position: 'absolute', inset: 0, background: `linear-gradient(90deg, ${rgba(C.pink, 0)} 0%, ${rgba(C.pink, 0.55)} 100%)`}} />
-      <div style={{position: 'absolute', right: 0, top: 0, width: 2.5, height: '100%', background: C.maroon}} />
-    </div>
-  );
-};
 
 /** The explainer's card entering: up and in, its pink shadow growing under it; leaving: out to the right. */
 const cardIn = (a: number, out: number): React.CSSProperties => ({
@@ -107,14 +94,14 @@ export const TestsPanel: React.FC<{f: number}> = ({f}) => {
   );
 };
 
-/** Under the curve, as the explainer notes its method: what the tests are. */
+/** Under the curve, right under the tests card and on its left edge: what the tests are. */
 export const ProofChip: React.FC<{f: number}> = ({f}) => {
   const a = ease(f, TL.testsIn + 8, D.enter);
   const out = ease(f, TL.testsOut, D.exit, EASE.exit);
   const o = clamp01(a * 1.6) * (1 - out);
   if (o <= 0.001) return null;
   return (
-    <div style={{position: 'absolute', left: 500, top: 700, opacity: o, transform: `translateY(${(1 - a) * 16}px)`}}>
+    <div style={{position: 'absolute', left: TESTS_PANEL.x, top: 610, opacity: o, transform: `translateY(${(1 - a) * 16}px)`}}>
       <MonoChip text={TEXT.proof} h={52} size={26} />
     </div>
   );
@@ -206,6 +193,9 @@ export const Bar2: React.FC<{f: number}> = ({f}) => {
   const n = count(TL.prompt2, f);
   const typing = f >= TL.prompt2[0] && f <= TL.prompt2[TL.prompt2.length - 1] + 1;
   const press = Math.max(0, 1 - Math.abs(f - (TL.send2 - 2)) / 4);
+  // the send: the sentence lifts out of the bar and goes (as the first one lifted into its chip), the caret with it
+  const sent = ease(f, TL.send2, 8, EASE.exit);
+  const caret = Math.round(f) < TL.send2;
   const m = crit(f, TL.version, 16); // bar → version chip
   const x = lerp(BAR2.x, VERSION.x, m);
   const y = lerp(BAR2.y, VERSION.y, m);
@@ -214,9 +204,9 @@ export const Bar2: React.FC<{f: number}> = ({f}) => {
   const textTop = (BAR2.h - 38) / 2;
   return (
     <Glass x={x} y={y} w={w} h={h} r={h / 2} kind="card" opacity={clamp01(a * 1.6) * (1 - out)} transform={`translateX(${(1 - a) * 90 + out * 40}px) scale(${1 - 0.02 * press})`}>
-      <div style={{position: 'absolute', left: BAR2.padL, top: textTop, ...TYPE.prompt, fontSize: BAR2.size, lineHeight: '38px', whiteSpace: 'pre', opacity: 1 - clamp01(m * 2.2)}}>
+      <div style={{position: 'absolute', left: BAR2.padL, top: textTop, ...TYPE.prompt, fontSize: BAR2.size, lineHeight: '38px', whiteSpace: 'pre', opacity: (1 - clamp01(m * 2.2)) * (1 - sent), transform: `translateY(${-22 * sent}px)`}}>
         {TEXT.prompt2.slice(0, n)}
-        {m < 0.05 && f >= TL.bar2In + 6 ? <Caret f={f} solid={typing} height={32} /> : null}
+        {caret && f >= TL.bar2In + 6 ? <Caret f={f} solid={typing} height={32} /> : null}
       </div>
       <div
         style={{
@@ -226,7 +216,7 @@ export const Bar2: React.FC<{f: number}> = ({f}) => {
           width: BAR.send,
           height: BAR.send,
           borderRadius: BAR.send / 2,
-          background: n > 0 ? C.maroon : rgba(C.maroon, 0.1),
+          background: n > 0 && sent < 0.5 ? C.maroon : rgba(C.maroon, 0.1),
           opacity: 1 - clamp01(m * 2.2),
           transform: `scale(${1 - 0.1 * press})`,
           display: 'flex',
@@ -234,7 +224,7 @@ export const Bar2: React.FC<{f: number}> = ({f}) => {
           justifyContent: 'center',
         }}
       >
-        <Glyph name="send" size={28} color={n > 0 ? C.cream : rgba(C.maroon, 0.35)} stroke={2.2} />
+        <Glyph name="send" size={28} color={n > 0 && sent < 0.5 ? C.cream : rgba(C.maroon, 0.35)} stroke={2.2} />
       </div>
       <div style={{position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 10, opacity: clamp01(m * 2 - 1)}}>
         <Glyph name="check" size={22} stroke={2.4} />

@@ -9,12 +9,14 @@ export type {Mode};
 // Depth of each row for parallax (the infrastructure layer sits lowest).
 export const DEPTH = {chip: 1.15, labels: 1, agents: 1, tools: 0.9, chamber: 0.8, infra: 0.6};
 
-/** Row offset: the slabs lock in with a small tilt, then a slow drift (8 s period, so the loop is seamless). */
+/** Row offset: the slabs lock in with a small tilt, then a slow drift, a figure of eight (8 s across, 4 s up and down,
+ *  so the 8 s loop is seamless). Both waves cross frame 0 mid-move: Chrome sets text on whole pixels, and a drift that
+ *  turns at the loop's seam would flip that rounding there and back in a single frame. */
 export const rowOffset = (f: number, mode: Mode, depth: number) => {
   const tilt = mode === 'film' ? ease(f, TL.slabs[0] - 4, 24, EASE.camera) : 1;
   const on = mode === 'film' ? ease(f, TL.rest, 40, EASE.camera) : 1;
   const dx = 5 * wave(f, 240) * on;
-  const dy = 3 * wave(f, 240, 0.25) * on;
+  const dy = 3 * wave(f, 120) * on;
   return {x: dx * depth, y: dy * depth - 10 * tilt * (depth - 0.6)};
 };
 
@@ -37,7 +39,8 @@ export const dimAt = (f: number, mode: Mode) => {
   return (1 - 0.65 * focus) * (1 - ease(f, TL.clearSystem, 14, EASE.camera));
 };
 
-/** Shot 7: a ripple runs from the second sentence (right) across the system; a piece brightens as it passes. */
+/** Shot 7: a ripple runs from the second sentence (right) across the agents, which move to the new model; an agent
+ *  brightens and takes a maroon edge as it passes. */
 export const rippleGlow = (f: number, cam: Cam, x: number, y: number) => {
   const startX = SLOT.x;
   const speed = 40; // px a frame

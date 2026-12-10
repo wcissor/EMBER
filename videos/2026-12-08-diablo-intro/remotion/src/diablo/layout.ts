@@ -1,6 +1,7 @@
 // Positions (px, 1920 × 1080), on the explainer's grid (reference/style.md): the page's tiles hold the left column
 // (x 140–380), the content column starts at x 500, the section label ends at x 1798, the curve crosses at y 554–649,
-// the truth tag sits at (500, 797) and the captions on the line whose baseline is y 965, centred on x 1120.
+// the truth tag ends on x 1798 at y 797 (bottom right) and the captions sit on the line whose baseline is y 965, centred
+// on x 1120.
 // Text widths were measured once in Chrome with the real fonts and are written here, so nothing is measured at render
 // time. Geist Mono advances 0.6 em a character (theme.ts, monoW).
 import {FILES, SLABS, TOOLS} from './config';

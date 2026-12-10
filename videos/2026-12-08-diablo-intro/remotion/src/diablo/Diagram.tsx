@@ -2,10 +2,11 @@
 // hang from them, knowledge files (maroon chips) fall into their clear chamber, and under the curve the infrastructure
 // slabs (frosted glass) lock in. Every piece lands at the end of a drawn line: straight maroon lines, vertical between
 // rows and horizontal within a row, that stop where they meet a piece. Two pieces flip to show their code, on the
-// explainer's cards. Shots 5–7 reuse it: the pieces go live, a message runs along the lines, the change ripples through.
+// explainer's cards. Shots 5–7 reuse it: the tests send a pulse down every line, the pieces go live, a message runs
+// along the lines, and the change ripples through the agents.
 import React from 'react';
 import {AGENTS, CODE_AGENT, CODE_DB, FILES, SLABS, TL, TOOLS, lightAt} from './config';
-import {AGENT_BOX, AGENT_CODE_BOX, Box, CHAMBER, CHIP, DB_CODE_BOX, DB_X, FILE_BOX, KNOW_X, PHRASE_X, ROW, SLAB_BOX, TOOL_BOX, TOOL_LINE_X, UNDERLINE_Y} from './layout';
+import {AGENT_BOX, AGENT_CODE_BOX, Box, CAM_LEFT, CHAMBER, CHIP, DB_CODE_BOX, DB_X, FILE_BOX, KNOW_X, PHRASE_X, ROW, SLAB_BOX, TOOL_BOX, TOOL_LINE_X, UNDERLINE_Y} from './layout';
 import {C, CARD, FONT, rgba} from './theme';
 import {Glass} from './Glass';
 import {Glyph} from './Glyph';
@@ -128,6 +129,13 @@ export const CONNS: Conn[] = [
   ...[0, 1, 2, 3].map((k) => ({id: `infra${k}`, x0: SLAB_BOX[k].x + SLAB_BOX[k].w, y0: INFRA_MID, x1: SLAB_BOX[k + 1].x, y1: INFRA_MID, r0: 'infra' as Row, r1: 'infra' as Row, t: TL.infraLines + k * 2, dur: 4})),
 ];
 
+/** When the tests' pulse starts down line c: the sweep crosses screen x 468 → 1058 (the system at CAM_LEFT) in 34
+ *  frames from TL.sweep. */
+const sweepAt = (c: Conn) => {
+  const sx = (((c.x0 + c.x1) / 2 - CAM_LEFT.x) * CAM_LEFT.z) + 960;
+  return TL.sweep + Math.round(34 * clamp01((sx - 468) / (1058 - 468)));
+};
+
 /** The line's two ends after parallax: a vertical line sits at the mean of its two rows' x offsets. */
 const ends = (c: Conn, off: Record<Row, Pt>) => {
   const o0 = off[c.r0];
@@ -158,6 +166,7 @@ export const Diagram: React.FC<{f: number; mode: Mode; cam: Cam}> = ({f, mode, c
     chamber: rowOffset(f, mode, DEPTH.chamber),
     infra: rowOffset(f, mode, DEPTH.infra),
   };
+  // the change moves the agents to the new model: the ripple passes through them only
   const glowAt = (b: Box) => (film ? rippleGlow(f, cam, b.x + b.w / 2, b.y + b.h / 2) : 0);
 
   // ---- live: the agents' cells fill first, then the slabs'
@@ -172,6 +181,8 @@ export const Diagram: React.FC<{f: number; mode: Mode; cam: Cam}> = ({f, mode, c
   const pulses: [string, number, number, boolean][] = film
     ? [
         ...TOOLS.map((_, j) => [`tool${j}`, TL.tools[j] + 6, 10, false] as [string, number, number, boolean]),
+        // shot 5: the tests send a pulse down every line, left to right across the system in 34 frames (TL.sweep)
+        ...CONNS.map((c) => [c.id, sweepAt(c), 10, false] as [string, number, number, boolean]),
         // shot 6: the patient's message runs up from WhatsApp to Front desk, across to Booking, down to the calendar and back
         ['tool0', TL.msgUser + 1, 8, true],
         ['chain0', TL.msgUser + 9, 6, false],
@@ -252,6 +263,7 @@ export const Diagram: React.FC<{f: number; mode: Mode; cam: Cam}> = ({f, mode, c
         transform={`translate(${o.x}px, ${o.y - (1 - s.p) * 22}px) scale(${(1.05 - 0.05 * s.p) * (1 + 0.03 * glow)})`}
       >
         <AgentFace i={i} live={liveP(i)} pulse={extraPulse > 0 && extraPulse < 1 ? extraPulse : pulseP(i)} />
+        {glow > 0.001 ? <div style={{position: 'absolute', inset: 0, borderRadius: 20, boxShadow: `inset 0 0 0 ${(1.5 + 1.5 * glow).toFixed(2)}px ${rgba(C.maroon, glow)}`}} /> : null}
       </Glass>
     );
   });
@@ -262,10 +274,9 @@ export const Diagram: React.FC<{f: number; mode: Mode; cam: Cam}> = ({f, mode, c
     if (s.o <= 0.001) return null;
     const b = TOOL_BOX[j];
     const o = off.tools;
-    const glow = glowAt(b);
     return (
       <div key={`t${j}`} style={{position: 'absolute', left: b.x, top: b.y, opacity: s.o * dim, transform: `translate(${o.x}px, ${o.y - (1 - s.p) * 18}px) scale(${1.05 - 0.05 * s.p})`}}>
-        <MonoChip text={t.name} h={b.h} size={22} style={{width: b.w, background: glow > 0.01 ? `linear-gradient(${rgba(C.pink, 0.9 * glow)}, ${rgba(C.pink, 0.9 * glow)}), ${C.field}` : C.field}} />
+        <MonoChip text={t.name} h={b.h} size={22} style={{width: b.w, background: C.field}} />
       </div>
     );
   });
@@ -282,7 +293,6 @@ export const Diagram: React.FC<{f: number; mode: Mode; cam: Cam}> = ({f, mode, c
         r={18}
         kind="clear"
         opacity={ch.o * dim}
-        glow={glowAt(CHAMBER)}
         lift={1 - ch.p}
         transform={`translate(${off.chamber.x}px, ${off.chamber.y - (1 - ch.p) * 14}px) scale(${1.03 - 0.03 * ch.p})`}
       >
@@ -306,7 +316,6 @@ export const Diagram: React.FC<{f: number; mode: Mode; cam: Cam}> = ({f, mode, c
     const s = seat(f, TL.slabs[k], film);
     if (s.o <= 0.001) return null;
     const b = SLAB_BOX[k];
-    const glow = glowAt(b);
     return (
       <Glass
         key={`s${k}`}
@@ -317,9 +326,8 @@ export const Diagram: React.FC<{f: number; mode: Mode; cam: Cam}> = ({f, mode, c
         r={16}
         kind="slab"
         opacity={s.o * dim}
-        glow={glow}
         lift={1 - s.p}
-        transform={`translate(${off.infra.x}px, ${off.infra.y + (1 - s.p) * 24}px) scale(${(1.03 - 0.03 * s.p) * (1 + 0.03 * glow)})`}
+        transform={`translate(${off.infra.x}px, ${off.infra.y + (1 - s.p) * 24}px) scale(${1.03 - 0.03 * s.p})`}
       >
         <SlabFace k={k} live={liveP(3 + k)} pulse={pulseP(3 + k)} />
       </Glass>

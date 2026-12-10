@@ -4,7 +4,8 @@
 // over it (camera.ts); only the shot camera (the Go live punch, the dive) moves it. Glass copies it into its edge to
 // bend it (Glass.tsx), so it is drawn by one component, PageArt, in both places. While the dive is still slow, the
 // page clears for the Live pill (TL.clear…): the label deletes itself, the bull sinks into the curve, the tiles fold
-// away cell by cell and the curve fades; the truth tag stays where it is on the screen until the pill covers it.
+// away cell by cell (each tile's label closes first, whole) and the curve fades; the truth tag (bottom right) stays
+// where it is on the screen until the pill covers it.
 //
 // The tiles tell our story, not the explainer's: SYSTEM (a tangle that orders itself once the system is built, and
 // takes a ✓ when it goes live), TESTS (a halftone that fills as the tests pass, then 40), VERSION (waves that flow,
@@ -121,22 +122,25 @@ const wavePath = (w: (typeof WAVES)[number], flow: number) => {
   return d;
 };
 
-const Label: React.FC<{text: string; x: number; y: number}> = ({text, x, y}) => (
-  <div
-    style={{
-      position: 'absolute',
-      left: x,
-      top: y,
-      height: LABEL_H,
-      padding: '0 11.5px',
-      background: C.paper,
-      ...TYPE.label,
-      lineHeight: `${LABEL_H}px`,
-    }}
-  >
-    {text}
-  </div>
-);
+/** A tile's label. `wipe` closes it as one piece, from the right (1 = whole, 0 = gone). */
+const Label: React.FC<{text: string; x: number; y: number; wipe?: number}> = ({text, x, y, wipe = 1}) =>
+  wipe <= 0.001 ? null : (
+    <div
+      style={{
+        position: 'absolute',
+        left: x,
+        top: y,
+        height: LABEL_H,
+        padding: '0 11.5px',
+        background: C.paper,
+        ...TYPE.label,
+        lineHeight: `${LABEL_H}px`,
+        clipPath: wipe < 0.999 ? `inset(0 ${((1 - wipe) * 100).toFixed(2)}% 0 0)` : undefined,
+      }}
+    >
+      {text}
+    </div>
+  );
 
 /** A cell that completes a tile: maroon, scaled in from its centre, holding a ✓ or a number. */
 const Cell: React.FC<{x: number; y: number; p: number; children: React.ReactNode}> = ({x, y, p, children}) =>
@@ -193,7 +197,8 @@ const Digits: React.FC<{values: {at: number; text: string}[]; f: number}> = ({va
 
 /** The state of the tiles at frame f. */
 export const tileState = (f: number, mode: Mode) => {
-  if (mode !== 'film') return {order: 1, check: 1, fill: 1, forty: 1, one: 1, version: [{at: -1, text: '1'}]};
+  // the poster and the idle loop say "Build": the tiles as they stand once the system is built, not yet tested or live
+  if (mode !== 'film') return {order: 1, check: 0, fill: 0, forty: 0, one: 0, version: [{at: -1, text: '1'}]};
   // tests: continuous progress through the 40 passes
   let passed = 0;
   for (let i = 0; i < TEST_COUNT; i++) passed += ease(f, testFrame(i), 6, EASE.enter);
@@ -236,6 +241,8 @@ const Tiles: React.FC<{f: number; mode: Mode; uid: string}> = ({f, mode, uid}) =
   const [t1, t2, t3] = TILES;
   const flow = ((f % 240) / 240) * Math.PI * 2;
   const clip = [0, 1, 2].map((k) => foldClip(f, mode, k));
+  // each label closes whole in the 6 frames before its tile starts to fold, so no label tears along the cells' seams
+  const wipe = (k: number) => (mode === 'film' ? 1 - ease(f, TL.clearTiles[k] - 6, 6, EASE.exit) : 1);
   // the page is drawn again inside each glass (its refraction), so every copy names its clip paths apart
   const id = (k: string) => `tile-${k}-${uid}`;
   return (
@@ -283,9 +290,9 @@ const Tiles: React.FC<{f: number; mode: Mode; uid: string}> = ({f, mode, uid}) =
               />
             </svg>
           </Cell>
-          <Label text={t1.label} x={16} y={16} />
         </div>
       )}
+      <Label text={t1.label} x={t1.x + 16} y={t1.y + 16} wipe={wipe(0)} />
 
       {/* TESTS: halftone that fills as the tests pass → 40 */}
       {clip[1] === null ? null : (
@@ -300,9 +307,9 @@ const Tiles: React.FC<{f: number; mode: Mode; uid: string}> = ({f, mode, uid}) =
           <Cell x={CELL} y={0} p={s.forty}>
             <Digits f={f} values={[{at: -1, text: String(TEST_COUNT)}]} />
           </Cell>
-          <Label text={t2.label} x={16} y={16} />
         </div>
       )}
+      <Label text={t2.label} x={t2.x + 16} y={t2.y + 16} wipe={wipe(1)} />
 
       {/* VERSION: flowing waves → 1 when live → 2 after the change */}
       {clip[2] === null ? null : (
@@ -323,9 +330,9 @@ const Tiles: React.FC<{f: number; mode: Mode; uid: string}> = ({f, mode, uid}) =
           <Cell x={CELL} y={0} p={s.one}>
             <Digits f={f} values={s.version} />
           </Cell>
-          <Label text={t3.label} x={16} y={TILE - 16 - LABEL_H} />
         </div>
       )}
+      <Label text={t3.label} x={t3.x + 16} y={t3.y + TILE - 16 - LABEL_H} wipe={wipe(2)} />
     </>
   );
 };
@@ -407,7 +414,7 @@ export const PageArt: React.FC<{f: number; mode: Mode; uid?: string; parts?: Pag
 );
 
 // ---- the header: the section label types itself on top right (the old one is deleted a character a frame first);
-// the truth tag sits where the explainer keeps its own ("SIMULATED EXAMPLE"), under the content, left.
+// the truth tag sits bottom right, under the curve, its right edge on the label's.
 export const SECTIONS = [
   {at: -100, text: TEXT.sections.describe},
   {at: TL.send, text: TEXT.sections.build},
@@ -439,39 +446,38 @@ export const typewriter = (steps: {at: number; text: string}[], f: number) => {
   return {shown, busy};
 };
 export const SECTION_RIGHT = 1798;
-export const TAG_POS = {x: 500, y: 797}; // cap top 800, like the explainer's tag
-/** The frames the tag is away: from when the build camera's push brings the infrastructure label down to it, to when
- *  the next move has lifted that label clear (it is at screen y 670 by the second frame). */
-export const TAG_AWAY = [238, 326] as const;
+/** The truth tag: bottom right, under the curve (cap top 800), right-aligned on the section label's edge. Nothing the
+ *  cameras move passes there, so it never steps aside while the product is on screen. "Preview" stands at that edge
+ *  from the start; when the plan's demo values appear, "· Demo data" types on and moves it left, as the section label
+ *  types. */
+export const TAG_POS = {right: SECTION_RIGHT, y: 797};
 const MonoLine: React.FC<{text: string; cursor: boolean; style: React.CSSProperties}> = ({text, cursor, style}) => (
   <div style={{position: 'absolute', ...TYPE.label, color: C.muted, ...style}}>
     {text}
-    {cursor ? <span style={{display: 'inline-block', width: 13, height: 20, marginLeft: 3, verticalAlign: -1, background: C.muted, opacity: 0.75}} /> : null}
+    {/* outside the text's flow: a right-aligned line never shifts when its cursor blinks */}
+    {cursor ? <span style={{position: 'absolute', left: '100%', top: 3.2, width: 13, height: 20, marginLeft: 3, background: C.muted, opacity: 0.75}} /> : null}
   </div>
 );
 export const Header: React.FC<{f: number; mode: Mode}> = ({f, mode}) => {
-  const sec = mode === 'film' ? typewriter(SECTIONS, f) : {shown: TEXT.sections.build, busy: false};
+  // whole frames only: every instant of a motion-blurred frame shows the same letters and the same cursor
+  const n = Math.round(f);
+  const sec = mode === 'film' ? typewriter(SECTIONS, n) : {shown: TEXT.sections.build, busy: false};
   // the tag: "Preview" from the start; "· Demo data" types on when the plan's demo values appear
   const more = ` · ${TEXT.demo}`;
-  const typed = mode === 'film' ? Math.max(0, Math.min(more.length, Math.floor(f) - TL.planIn + 1)) : more.length;
+  const typed = mode === 'film' ? Math.max(0, Math.min(more.length, n - TL.planIn + 1)) : more.length;
   const tagText = TEXT.preview + more.slice(0, typed);
-  // while the camera is pushed in on the build (TAG_AWAY), the rows below the chamber pass where the tag sits: it
-  // steps aside and comes back once the infrastructure row is in frame above it
-  const away = mode === 'film' ? ease(f, TAG_AWAY[0], 6, EASE.exit) * (1 - ease(f, TAG_AWAY[1], 8, EASE.enter)) : 0;
-  // in the dive the tag keeps its place on the screen (the shot camera's move is undone for it), under the Live pill,
-  // until the pill's maroon grows over it
+  // in the dive the tag keeps its place on the screen (the shot camera's move is undone for it) until the Live pill's
+  // maroon grows over it
   const s = mode === 'film' && f > TL.push ? shotAt(f, mode) : null;
   const pin = s ? `translate(${s.px}px, ${s.py}px) scale(${1 / s.z}) translate(${-s.ax}px, ${-s.ay}px)` : undefined;
   return (
     <>
       {sec.shown || sec.busy ? (
-        <MonoLine text={sec.shown} cursor={sec.busy && Math.floor(f / 4) % 2 === 0} style={{right: 1920 - SECTION_RIGHT, top: 69.2, textAlign: 'right'}} />
+        <MonoLine text={sec.shown} cursor={sec.busy && Math.floor(n / 4) % 2 === 0} style={{right: 1920 - SECTION_RIGHT, top: 69.2, textAlign: 'right'}} />
       ) : null}
-      {away < 0.999 ? (
-        <div style={{position: 'absolute', left: 0, top: 0, width: 1920, height: 1080, transform: pin, transformOrigin: '0 0'}}>
-          <MonoLine text={tagText} cursor={false} style={{left: TAG_POS.x, top: TAG_POS.y, opacity: 1 - away}} />
-        </div>
-      ) : null}
+      <div style={{position: 'absolute', left: 0, top: 0, width: 1920, height: 1080, transform: pin, transformOrigin: '0 0'}}>
+        <MonoLine text={tagText} cursor={false} style={{right: 1920 - TAG_POS.right, top: TAG_POS.y, textAlign: 'right'}} />
+      </div>
     </>
   );
 };

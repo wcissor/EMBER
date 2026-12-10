@@ -17,17 +17,18 @@ type Key = {f: number; z: number; x: number; y: number; e?: Ease};
 const K = (f: number, z: number, x: number, y: number, e?: Ease): Key => ({f, z, x, y, e});
 
 /** Zoom z centred on world point (x, y): screen = (world − (x, y)) · z + (960, 540). The ease is the move into the key.
- *  Every key keeps the system right of the tiles (x ≥ 400 on screen) and above the truth tag (y ≤ 790). */
+ *  Every key keeps the system right of the tiles (x ≥ 400 on screen) and clear of the truth tag (bottom right). */
 export const WORLD_KEYS: Key[] = [
   K(0, 1, 960, 540),
   K(146, 1.14, 851, 518, EASE.linear), // push in on the bar while the sentence is typed (the bar stays right of the tiles)
   K(TL.send, 1.14, 851, 518, EASE.linear),
   K(TL.send + 14, 1, 960, 540, EASE.snap), // the send: the camera snaps back as the bar lifts into the chip
   K(TL.unfold + 1, 1, 960, 540, EASE.linear),
-  // push in on the build: the sentence, the agents and the tools. The page's curve passes behind the opaque tool chips
-  // and clears the knowledge label by 22 px (any framing that lifts the curve off the chips strikes through that label)
-  K(254, 1.15, 935, 380, EASE.camera),
-  K(312, 1.165, 935, 390, EASE.linear),
+  // push in on the build: the sentence down to the knowledge chamber. The page's curve runs through the chamber's
+  // clear glass, its band (screen y 553–584) centred in it, so the glass bends and frosts it as the files fall in;
+  // it stays clear of the tool chips and of the knowledge label above the chamber
+  K(254, 1.15, 935, 481, EASE.camera),
+  K(312, 1.165, 935, 482, EASE.linear),
   // tilt down to the infrastructure as the slabs come: now the curve runs between the knowledge (bottom 531) and the
   // infrastructure label (top 611), and the sentence chip stays whole in frame (top 34)
   K(336, 1.12, 945, 548, EASE.camera),

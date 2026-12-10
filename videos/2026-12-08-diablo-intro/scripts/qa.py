@@ -190,7 +190,7 @@ def frames_at(path, numbers):
     return dict(zip(sorted(numbers), arr))
 
 
-GRAIN_PATCHES = {'cream page': (400, 1500, 660, 1850, 880), 'end card': (1180, 100, 800, 400, 1000)}  # frame, x0, y0, x1, y1
+GRAIN_PATCHES = {'cream page': (400, 1560, 660, 1850, 780), 'end card': (1180, 100, 800, 400, 1000)}  # frame, x0, y0, x1, y1
 
 
 def grain(fr):
@@ -354,7 +354,7 @@ def main():
         'Tests panel question': (690, 1150, 185, 1420, 392, tok['maroon'], 1.0, '24 px'),
         'Test answer': (690, 1480, 185, 1544, 392, tok['muted'], 1.0, '16 px mono'),
         'Count on the card': (690, 1106, 430, 1300, 500, tok['maroon'], 1.0, '72 px'),
-        'Truth tag on the page': (690, 500, 797, 800, 823, tok['muted'], 1.0, '26 px mono'),
+        'Truth tag on the page': (690, 1502, 797, 1798, 823, tok['muted'], 1.0, '26 px mono'),
         'Go live (cream on maroon glass)': (740, 1190, 290, 1460, 360, tok['cream'], 1.0, '30 px mono'),
         'Chat, patient (maroon on the card)': (840, 1126, 250, 1420, 290, tok['maroon'], 1.0, '28 px'),
         'Chat, agent (cream on maroon)': (840, 1260, 384, 1526, 424, tok['cream'], 1.0, '28 px'),

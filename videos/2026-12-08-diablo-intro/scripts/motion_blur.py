@@ -26,6 +26,9 @@ import cv2
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+# Frames that need more instants than the speeds give: the hook's exit (148–149) is masked kinetic text, which flow
+# cannot follow and the text speed under-reads; at 11 and 21 instants its smear stepped into copies (review 3).
+FLOOR = {148: 48, 149: 48}
 PROJECT = os.path.dirname(HERE)
 BUILD = os.path.join(PROJECT, 'build')
 OUT = os.path.join(PROJECT, 'remotion', 'src', 'diablo', 'shutter.ts')
@@ -91,6 +94,7 @@ def main():
         sys.exit(f'{n} frames rendered, {len(cam)} in screen-speed.json: render the film and the speeds again')
     speed = [max(f, c + t, k) for f, c, t, k in zip(flow, cam, text, flips)]
     samples = [max(1, min(MAX, math.ceil(v * SHUTTER / GAP))) for v in speed]
+    samples = [max(s, FLOOR.get(i, 1)) for i, s in enumerate(samples)]
     total = sum(samples)
     with open(OUT, 'w') as fh:
         fh.write('// Written by scripts/motion_blur.py; do not edit. The motion-blur schedule: for each frame of the film,\n'

@@ -14,7 +14,7 @@ import {CamCtx, PageCtx} from './Glass';
 import {Grain} from './Grain';
 import {Hook, Plan, Sentence} from './Prompt';
 import {Diagram} from './Diagram';
-import {Bar2, Chat, GoLive, ProofChip, Sweep, TestsPanel} from './Right';
+import {Bar2, Chat, GoLive, ProofChip, TestsPanel} from './Right';
 import {End} from './End';
 import {Caption, SafeArea} from './ui';
 import {MB_SAMPLES, MB_SHUTTER} from './shutter';
@@ -72,7 +72,6 @@ export const Film: React.FC<FilmProps> = ({mode = 'film', safe = false, frameOff
             </AbsoluteFill>
             {film ? (
               <>
-                <Sweep f={f} />
                 <ProofChip f={f} />
                 <TestsPanel f={f} />
                 <Chat f={f} />
