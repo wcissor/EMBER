@@ -1,0 +1,42 @@
+{
+  "comment": "The v5 voice-over, line by line: what the voices read (scripts/vo/place.py places each line on the film's timeline). gap: the least time in seconds between the end of the line before and this line's start; plan: the earliest start the picture wants, in seconds.",
+  "lines": [
+    {"id": "meet",    "voice": "narrator", "gap": 0.0, "plan": 1.0},
+    {"id": "tell",    "voice": "narrator", "gap": 0.9, "plan": 3.0},
+    {"id": "build",   "voice": "narrator", "gap": 2.4, "plan": 8.6},
+    {"id": "tests",   "voice": "narrator", "gap": 0.9, "plan": 14.6},
+    {"id": "live",    "voice": "narrator", "gap": 1.0, "plan": 19.6},
+    {"id": "agent",   "voice": "agent",    "gap": 2.2, "plan": 24.8},
+    {"id": "change",  "voice": "narrator", "gap": 1.2, "plan": 28.8},
+    {"id": "update",  "voice": "narrator", "gap": 1.0, "plan": 32.0},
+    {"id": "tagline", "voice": "narrator", "gap": 1.4, "plan": 36.8},
+    {"id": "cta",     "voice": "narrator", "gap": 0.6, "plan": 41.6}
+  ],
+  "tail": 4.5,
+  "text": {
+    "en": {
+      "meet": "Meet Diablo.",
+      "tell": "Tell it what you need, in one sentence.",
+      "build": "It designs your agents, connects your tools, and sets up everything they run on.",
+      "tests": "Before anything goes live, it tests itself, case by case.",
+      "live": "Then it answers your customers on WhatsApp.",
+      "agent": "Done. You’re booked for Friday at ten.",
+      "change": "Want something changed? Just say so.",
+      "update": "Diablo updates the system, and tests it again.",
+      "tagline": "Your own AI agents and infrastructure, built from one sentence.",
+      "cta": "Diablo. Build yours."
+    },
+    "az": {
+      "meet": "Diablo ilə tanış olun.",
+      "tell": "Sizə nə lazımdırsa, bir cümlə ilə deyin.",
+      "build": "Diablo agentlərinizi qurur, alətlərinizi qoşur və onların işləməsi üçün hər şeyi hazırlayır.",
+      "tests": "İşə düşməzdən əvvəl özünü addım-addım yoxlayır.",
+      "live": "Sonra müştərilərinizə WhatsApp-da cavab verir.",
+      "agent": "Hazırdır. Sizi cümə günü saat onda qəbula yazdım.",
+      "change": "Nəyisə dəyişmək istəyirsiniz? Sadəcə deyin.",
+      "update": "Diablo sistemi yeniləyir və yenidən yoxlayır.",
+      "tagline": "Öz süni intellekt agentləriniz və infrastrukturunuz, bir cümlədən qurulur.",
+      "cta": "Diablo. Sizinkini qurun."
+    }
+  }
+}

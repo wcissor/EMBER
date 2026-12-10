@@ -1,0 +1,472 @@
+{
+ "lang": "en",
+ "mode": "estimate",
+ "duration": 58.264,
+ "lines": [
+  {
+   "id": "meet",
+   "voice": "narrator",
+   "text": "Meet Diablo.",
+   "at": 1.0,
+   "out": 2.282,
+   "words": [
+    {
+     "w": "Meet",
+     "at": 1.0,
+     "out": 1.294
+    },
+    {
+     "w": "Diablo.",
+     "at": 1.294,
+     "out": 1.882
+    }
+   ]
+  },
+  {
+   "id": "tell",
+   "voice": "narrator",
+   "text": "Tell it what you need, in one sentence.",
+   "at": 3.182,
+   "out": 6.997,
+   "words": [
+    {
+     "w": "Tell",
+     "at": 3.182,
+     "out": 3.476
+    },
+    {
+     "w": "it",
+     "at": 3.476,
+     "out": 3.77
+    },
+    {
+     "w": "what",
+     "at": 3.77,
+     "out": 4.064
+    },
+    {
+     "w": "you",
+     "at": 4.064,
+     "out": 4.358
+    },
+    {
+     "w": "need,",
+     "at": 4.358,
+     "out": 4.653
+    },
+    {
+     "w": "in",
+     "at": 4.833,
+     "out": 5.127
+    },
+    {
+     "w": "one",
+     "at": 5.127,
+     "out": 5.715
+    },
+    {
+     "w": "sentence.",
+     "at": 5.715,
+     "out": 6.597
+    }
+   ]
+  },
+  {
+   "id": "build",
+   "voice": "narrator",
+   "text": "It designs your agents, connects your tools, and sets up everything they run on.",
+   "at": 9.397,
+   "out": 16.039,
+   "words": [
+    {
+     "w": "It",
+     "at": 9.397,
+     "out": 9.691
+    },
+    {
+     "w": "designs",
+     "at": 9.691,
+     "out": 10.279
+    },
+    {
+     "w": "your",
+     "at": 10.279,
+     "out": 10.573
+    },
+    {
+     "w": "agents,",
+     "at": 10.573,
+     "out": 11.162
+    },
+    {
+     "w": "connects",
+     "at": 11.342,
+     "out": 11.93
+    },
+    {
+     "w": "your",
+     "at": 11.93,
+     "out": 12.224
+    },
+    {
+     "w": "tools,",
+     "at": 12.224,
+     "out": 12.518
+    },
+    {
+     "w": "and",
+     "at": 12.698,
+     "out": 12.992
+    },
+    {
+     "w": "sets",
+     "at": 12.992,
+     "out": 13.286
+    },
+    {
+     "w": "up",
+     "at": 13.286,
+     "out": 13.581
+    },
+    {
+     "w": "everything",
+     "at": 13.581,
+     "out": 14.757
+    },
+    {
+     "w": "they",
+     "at": 14.757,
+     "out": 15.051
+    },
+    {
+     "w": "run",
+     "at": 15.051,
+     "out": 15.345
+    },
+    {
+     "w": "on.",
+     "at": 15.345,
+     "out": 15.639
+    }
+   ]
+  },
+  {
+   "id": "tests",
+   "voice": "narrator",
+   "text": "Before anything goes live, it tests itself, case by case.",
+   "at": 16.939,
+   "out": 22.993,
+   "words": [
+    {
+     "w": "Before",
+     "at": 16.939,
+     "out": 17.821
+    },
+    {
+     "w": "anything",
+     "at": 17.821,
+     "out": 18.704
+    },
+    {
+     "w": "goes",
+     "at": 18.704,
+     "out": 18.998
+    },
+    {
+     "w": "live,",
+     "at": 18.998,
+     "out": 19.586
+    },
+    {
+     "w": "it",
+     "at": 19.766,
+     "out": 20.06
+    },
+    {
+     "w": "tests",
+     "at": 20.06,
+     "out": 20.354
+    },
+    {
+     "w": "itself,",
+     "at": 20.354,
+     "out": 20.943
+    },
+    {
+     "w": "case",
+     "at": 21.123,
+     "out": 21.711
+    },
+    {
+     "w": "by",
+     "at": 21.711,
+     "out": 22.005
+    },
+    {
+     "w": "case.",
+     "at": 22.005,
+     "out": 22.593
+    }
+   ]
+  },
+  {
+   "id": "live",
+   "voice": "narrator",
+   "text": "Then it answers your customers on WhatsApp.",
+   "at": 23.993,
+   "out": 27.628,
+   "words": [
+    {
+     "w": "Then",
+     "at": 23.993,
+     "out": 24.287
+    },
+    {
+     "w": "it",
+     "at": 24.287,
+     "out": 24.581
+    },
+    {
+     "w": "answers",
+     "at": 24.581,
+     "out": 25.169
+    },
+    {
+     "w": "your",
+     "at": 25.169,
+     "out": 25.464
+    },
+    {
+     "w": "customers",
+     "at": 25.464,
+     "out": 26.346
+    },
+    {
+     "w": "on",
+     "at": 26.346,
+     "out": 26.64
+    },
+    {
+     "w": "WhatsApp.",
+     "at": 26.64,
+     "out": 27.228
+    }
+   ]
+  },
+  {
+   "id": "agent",
+   "voice": "agent",
+   "text": "Done. You’re booked for Friday at ten.",
+   "at": 29.828,
+   "out": 33.863,
+   "words": [
+    {
+     "w": "Done.",
+     "at": 29.828,
+     "out": 30.416
+    },
+    {
+     "w": "You’re",
+     "at": 30.816,
+     "out": 31.404
+    },
+    {
+     "w": "booked",
+     "at": 31.404,
+     "out": 31.993
+    },
+    {
+     "w": "for",
+     "at": 31.993,
+     "out": 32.287
+    },
+    {
+     "w": "Friday",
+     "at": 32.287,
+     "out": 32.875
+    },
+    {
+     "w": "at",
+     "at": 32.875,
+     "out": 33.169
+    },
+    {
+     "w": "ten.",
+     "at": 33.169,
+     "out": 33.463
+    }
+   ]
+  },
+  {
+   "id": "change",
+   "voice": "narrator",
+   "text": "Want something changed? Just say so.",
+   "at": 35.063,
+   "out": 38.51,
+   "words": [
+    {
+     "w": "Want",
+     "at": 35.063,
+     "out": 35.357
+    },
+    {
+     "w": "something",
+     "at": 35.357,
+     "out": 36.239
+    },
+    {
+     "w": "changed?",
+     "at": 36.239,
+     "out": 36.828
+    },
+    {
+     "w": "Just",
+     "at": 37.228,
+     "out": 37.522
+    },
+    {
+     "w": "say",
+     "at": 37.522,
+     "out": 37.816
+    },
+    {
+     "w": "so.",
+     "at": 37.816,
+     "out": 38.11
+    }
+   ]
+  },
+  {
+   "id": "update",
+   "voice": "narrator",
+   "text": "Diablo updates the system, and tests it again.",
+   "at": 39.51,
+   "out": 43.914,
+   "words": [
+    {
+     "w": "Diablo",
+     "at": 39.51,
+     "out": 40.098
+    },
+    {
+     "w": "updates",
+     "at": 40.098,
+     "out": 40.981
+    },
+    {
+     "w": "the",
+     "at": 40.981,
+     "out": 41.275
+    },
+    {
+     "w": "system,",
+     "at": 41.275,
+     "out": 41.863
+    },
+    {
+     "w": "and",
+     "at": 42.043,
+     "out": 42.337
+    },
+    {
+     "w": "tests",
+     "at": 42.337,
+     "out": 42.631
+    },
+    {
+     "w": "it",
+     "at": 42.631,
+     "out": 42.925
+    },
+    {
+     "w": "again.",
+     "at": 42.925,
+     "out": 43.514
+    }
+   ]
+  },
+  {
+   "id": "tagline",
+   "voice": "narrator",
+   "text": "Your own AI agents and infrastructure, built from one sentence.",
+   "at": 45.314,
+   "out": 51.188,
+   "words": [
+    {
+     "w": "Your",
+     "at": 45.314,
+     "out": 45.608
+    },
+    {
+     "w": "own",
+     "at": 45.608,
+     "out": 45.902
+    },
+    {
+     "w": "AI",
+     "at": 45.902,
+     "out": 46.196
+    },
+    {
+     "w": "agents",
+     "at": 46.196,
+     "out": 46.785
+    },
+    {
+     "w": "and",
+     "at": 46.785,
+     "out": 47.079
+    },
+    {
+     "w": "infrastructure,",
+     "at": 47.079,
+     "out": 48.549
+    },
+    {
+     "w": "built",
+     "at": 48.729,
+     "out": 49.023
+    },
+    {
+     "w": "from",
+     "at": 49.023,
+     "out": 49.318
+    },
+    {
+     "w": "one",
+     "at": 49.318,
+     "out": 49.906
+    },
+    {
+     "w": "sentence.",
+     "at": 49.906,
+     "out": 50.788
+    }
+   ]
+  },
+  {
+   "id": "cta",
+   "voice": "narrator",
+   "text": "Diablo. Build yours.",
+   "at": 51.788,
+   "out": 53.764,
+   "words": [
+    {
+     "w": "Diablo.",
+     "at": 51.788,
+     "out": 52.376
+    },
+    {
+     "w": "Build",
+     "at": 52.776,
+     "out": 53.07
+    },
+    {
+     "w": "yours.",
+     "at": 53.07,
+     "out": 53.364
+    }
+   ]
+  }
+ ]
+}

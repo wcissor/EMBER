@@ -1,0 +1,422 @@
+{
+ "lang": "az",
+ "mode": "estimate",
+ "duration": 60.513,
+ "lines": [
+  {
+   "id": "meet",
+   "voice": "narrator",
+   "text": "Diablo ilə tanış olun.",
+   "at": 1.0,
+   "out": 3.26,
+   "words": [
+    {
+     "w": "Diablo",
+     "at": 1.0,
+     "out": 1.465
+    },
+    {
+     "w": "ilə",
+     "at": 1.465,
+     "out": 1.93
+    },
+    {
+     "w": "tanış",
+     "at": 1.93,
+     "out": 2.395
+    },
+    {
+     "w": "olun.",
+     "at": 2.395,
+     "out": 2.86
+    }
+   ]
+  },
+  {
+   "id": "tell",
+   "voice": "narrator",
+   "text": "Sizə nə lazımdırsa, bir cümlə ilə deyin.",
+   "at": 4.16,
+   "out": 7.763,
+   "words": [
+    {
+     "w": "Sizə",
+     "at": 4.16,
+     "out": 4.625
+    },
+    {
+     "w": "nə",
+     "at": 4.625,
+     "out": 4.858
+    },
+    {
+     "w": "lazımdırsa,",
+     "at": 4.858,
+     "out": 5.788
+    },
+    {
+     "w": "bir",
+     "at": 5.968,
+     "out": 6.2
+    },
+    {
+     "w": "cümlə",
+     "at": 6.2,
+     "out": 6.666
+    },
+    {
+     "w": "ilə",
+     "at": 6.666,
+     "out": 7.131
+    },
+    {
+     "w": "deyin.",
+     "at": 7.131,
+     "out": 7.363
+    }
+   ]
+  },
+  {
+   "id": "build",
+   "voice": "narrator",
+   "text": "Diablo agentlərinizi qurur, alətlərinizi qoşur və onların işləməsi üçün hər şeyi hazırlayır.",
+   "at": 10.163,
+   "out": 18.417,
+   "words": [
+    {
+     "w": "Diablo",
+     "at": 10.163,
+     "out": 10.628
+    },
+    {
+     "w": "agentlərinizi",
+     "at": 10.628,
+     "out": 12.023
+    },
+    {
+     "w": "qurur,",
+     "at": 12.023,
+     "out": 12.489
+    },
+    {
+     "w": "alətlərinizi",
+     "at": 12.669,
+     "out": 14.064
+    },
+    {
+     "w": "qoşur",
+     "at": 14.064,
+     "out": 14.529
+    },
+    {
+     "w": "və",
+     "at": 14.529,
+     "out": 14.762
+    },
+    {
+     "w": "onların",
+     "at": 14.762,
+     "out": 15.459
+    },
+    {
+     "w": "işləməsi",
+     "at": 15.459,
+     "out": 16.39
+    },
+    {
+     "w": "üçün",
+     "at": 16.39,
+     "out": 16.855
+    },
+    {
+     "w": "hər",
+     "at": 16.855,
+     "out": 17.087
+    },
+    {
+     "w": "şeyi",
+     "at": 17.087,
+     "out": 17.32
+    },
+    {
+     "w": "hazırlayır.",
+     "at": 17.32,
+     "out": 18.017
+    }
+   ]
+  },
+  {
+   "id": "tests",
+   "voice": "narrator",
+   "text": "İşə düşməzdən əvvəl özünü addım-addım yoxlayır.",
+   "at": 19.317,
+   "out": 23.438,
+   "words": [
+    {
+     "w": "İşə",
+     "at": 19.317,
+     "out": 19.782
+    },
+    {
+     "w": "düşməzdən",
+     "at": 19.782,
+     "out": 20.48
+    },
+    {
+     "w": "əvvəl",
+     "at": 20.48,
+     "out": 20.945
+    },
+    {
+     "w": "özünü",
+     "at": 20.945,
+     "out": 21.643
+    },
+    {
+     "w": "addım-addım",
+     "at": 21.643,
+     "out": 22.573
+    },
+    {
+     "w": "yoxlayır.",
+     "at": 22.573,
+     "out": 23.038
+    }
+   ]
+  },
+  {
+   "id": "live",
+   "voice": "narrator",
+   "text": "Sonra müştərilərinizə WhatsApp-da cavab verir.",
+   "at": 24.438,
+   "out": 28.559,
+   "words": [
+    {
+     "w": "Sonra",
+     "at": 24.438,
+     "out": 24.903
+    },
+    {
+     "w": "müştərilərinizə",
+     "at": 24.903,
+     "out": 26.531
+    },
+    {
+     "w": "WhatsApp-da",
+     "at": 26.531,
+     "out": 27.229
+    },
+    {
+     "w": "cavab",
+     "at": 27.229,
+     "out": 27.694
+    },
+    {
+     "w": "verir.",
+     "at": 27.694,
+     "out": 28.159
+    }
+   ]
+  },
+  {
+   "id": "agent",
+   "voice": "agent",
+   "text": "Hazırdır. Sizi cümə günü saat onda qəbula yazdım.",
+   "at": 30.759,
+   "out": 35.512,
+   "words": [
+    {
+     "w": "Hazırdır.",
+     "at": 30.759,
+     "out": 31.457
+    },
+    {
+     "w": "Sizi",
+     "at": 31.857,
+     "out": 32.322
+    },
+    {
+     "w": "cümə",
+     "at": 32.322,
+     "out": 32.787
+    },
+    {
+     "w": "günü",
+     "at": 32.787,
+     "out": 33.252
+    },
+    {
+     "w": "saat",
+     "at": 33.252,
+     "out": 33.485
+    },
+    {
+     "w": "onda",
+     "at": 33.485,
+     "out": 33.95
+    },
+    {
+     "w": "qəbula",
+     "at": 33.95,
+     "out": 34.647
+    },
+    {
+     "w": "yazdım.",
+     "at": 34.647,
+     "out": 35.112
+    }
+   ]
+  },
+  {
+   "id": "change",
+   "voice": "narrator",
+   "text": "Nəyisə dəyişmək istəyirsiniz? Sadəcə deyin.",
+   "at": 36.712,
+   "out": 40.303,
+   "words": [
+    {
+     "w": "Nəyisə",
+     "at": 36.712,
+     "out": 37.177
+    },
+    {
+     "w": "dəyişmək",
+     "at": 37.177,
+     "out": 37.642
+    },
+    {
+     "w": "istəyirsiniz?",
+     "at": 37.642,
+     "out": 38.572
+    },
+    {
+     "w": "Sadəcə",
+     "at": 38.972,
+     "out": 39.67
+    },
+    {
+     "w": "deyin.",
+     "at": 39.67,
+     "out": 39.903
+    }
+   ]
+  },
+  {
+   "id": "update",
+   "voice": "narrator",
+   "text": "Diablo sistemi yeniləyir və yenidən yoxlayır.",
+   "at": 41.303,
+   "out": 44.959,
+   "words": [
+    {
+     "w": "Diablo",
+     "at": 41.303,
+     "out": 41.768
+    },
+    {
+     "w": "sistemi",
+     "at": 41.768,
+     "out": 42.466
+    },
+    {
+     "w": "yeniləyir",
+     "at": 42.466,
+     "out": 43.163
+    },
+    {
+     "w": "və",
+     "at": 43.163,
+     "out": 43.396
+    },
+    {
+     "w": "yenidən",
+     "at": 43.396,
+     "out": 44.094
+    },
+    {
+     "w": "yoxlayır.",
+     "at": 44.094,
+     "out": 44.559
+    }
+   ]
+  },
+  {
+   "id": "tagline",
+   "voice": "narrator",
+   "text": "Öz süni intellekt agentləriniz və infrastrukturunuz, bir cümlədən qurulur.",
+   "at": 46.359,
+   "out": 52.753,
+   "words": [
+    {
+     "w": "Öz",
+     "at": 46.359,
+     "out": 46.592
+    },
+    {
+     "w": "süni",
+     "at": 46.592,
+     "out": 47.057
+    },
+    {
+     "w": "intellekt",
+     "at": 47.057,
+     "out": 47.754
+    },
+    {
+     "w": "agentləriniz",
+     "at": 47.754,
+     "out": 48.917
+    },
+    {
+     "w": "və",
+     "at": 48.917,
+     "out": 49.15
+    },
+    {
+     "w": "infrastrukturunuz,",
+     "at": 49.15,
+     "out": 50.545
+    },
+    {
+     "w": "bir",
+     "at": 50.725,
+     "out": 50.958
+    },
+    {
+     "w": "cümlədən",
+     "at": 50.958,
+     "out": 51.655
+    },
+    {
+     "w": "qurulur.",
+     "at": 51.655,
+     "out": 52.353
+    }
+   ]
+  },
+  {
+   "id": "cta",
+   "voice": "narrator",
+   "text": "Diablo. Sizinkini qurun.",
+   "at": 53.353,
+   "out": 56.013,
+   "words": [
+    {
+     "w": "Diablo.",
+     "at": 53.353,
+     "out": 53.818
+    },
+    {
+     "w": "Sizinkini",
+     "at": 54.218,
+     "out": 55.148
+    },
+    {
+     "w": "qurun.",
+     "at": 55.148,
+     "out": 55.613
+    }
+   ]
+  }
+ ]
+}

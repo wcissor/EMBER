@@ -11,15 +11,20 @@ from fontTools.ttLib import TTFont
 HERE = os.path.dirname(os.path.abspath(__file__))
 FONTS = os.path.join(HERE, '..', 'remotion', 'public', 'fonts')
 OUT = os.path.join(HERE, '..', 'remotion', 'src', 'film', 'metrics.ts')
-CHARS = ''.join(chr(c) for c in range(32, 127)) + '’‘“”…·–—'
+CHARS = ''.join(chr(c) for c in range(32, 127)) + '’‘“”…·–—' + 'əƏğĞıİşŞçÇöÖüÜ'  # Azerbaijani letters too (v5)
 
 tables = {}
 for weight in ('400', '500'):
-    font = TTFont(os.path.join(FONTS, f'newsreader-latin-{weight}-normal.woff2'))
-    upm = font['head'].unitsPerEm
-    cmap = font.getBestCmap()
-    hmtx = font['hmtx']
-    tables[weight] = {ch: round(hmtx[cmap[ord(ch)]][0] / upm, 4) for ch in CHARS if ord(ch) in cmap}
+    tables[weight] = {}
+    # the latin subset first, then latin-ext for what it lacks (the browser picks the same way, by unicode-range)
+    for subset in ('latin', 'latin-ext'):
+        font = TTFont(os.path.join(FONTS, f'newsreader-{subset}-{weight}-normal.woff2'))
+        upm = font['head'].unitsPerEm
+        cmap = font.getBestCmap()
+        hmtx = font['hmtx']
+        for ch in CHARS:
+            if ch not in tables[weight] and ord(ch) in cmap:
+                tables[weight][ch] = round(hmtx[cmap[ord(ch)]][0] / upm, 4)
 
 with open(OUT, 'w') as fh:
     fh.write('// Written by scripts/metrics.py; do not edit. Newsreader advance widths in em (kerning left out).\n')
