@@ -1,73 +1,80 @@
-// An inbox drawn for the film in the general layout of a direct-messages screen: the conversations on the left, the
-// open one on the right with the reply field at its foot. It is drawn in the film's own colours and type; no app's
-// logo, icons, colours or artwork are copied, and the customers are made up and wear initials, not photos. Diablo
-// works it: a row opens, the answer types fast, Send, the answer lands as a bubble and the row reads "You: …".
-// Everything else is ordinary page layout, so the field grows with a long answer and the thread moves up as it would.
+// The shop's inbox, drawn for the film after the layout of Instagram's direct messages in a desktop browser as public
+// tutorial videos showed it in 2026: the icon rail on the left; the conversations under the shop's name, with search,
+// the Primary / General / Requests tabs and unread dots; the open conversation, with the customer's profile at the top
+// of a new chat, grey bubbles for them and blue-violet ones for the shop; and the message field at the foot, whose
+// send button shows while there is text. It is drawn in code: the icons are the film's own (icons.tsx), the customers
+// are made up and use drawn pictures (avatars.tsx), and no logo or artwork is copied. Diablo works it: a row opens,
+// the answer types fast, send, the answer lands as a bubble and the row reads "You: …". Everything else is ordinary
+// page layout, so the field grows with a long answer and the thread moves up as it would.
 import React from 'react';
-import {C, rgba} from '../../film/theme';
 import {EASE, ease, lerp} from '../../film/motion';
 import {SANS} from '../fonts8';
 import {Copy8} from '../copy8';
+import {Icon, IconName, SendGlyph} from './icons';
+import {ProfilePic} from './avatars';
 
-/** The inbox's layout in screen pixels (the screen is 920 × 594), and the places the cursor goes. */
+/** The inbox's layout in screen pixels (the screen is 980 × 650), and the places the cursor goes. */
 export const INBOX = {
-  w: 920,
-  h: 594,
-  listW: 336,
-  rowTop: 78,
-  rowH: 78,
+  w: 980,
+  h: 650,
+  railW: 76,
+  listW: 380,
+  rowTop: 190,
+  rowH: 84,
   /** A row's centre. */
-  rowY: (i: number) => 78 + i * 78 + 39,
-  headH: 76,
-  /** The Send button, while one line is typed or several (the field grows upwards; Send stays on its last line). It
-   *  sits inside both "Send" and "Göndər". */
-  send: {x: 844, y: 546},
+  rowY: (i: number) => 190 + i * 84 + 42,
+  headH: 80,
+  /** The send button, on the field's last line however many lines the answer takes. */
+  send: {x: 920, y: 602},
 };
 
 /** What the inbox shows: the open conversation (-1: none) and the frame it opened, how much of its answer is typed
  *  (0–1), and whether, and on which frame, the answer was sent. Rows above the open one have been answered. */
 export type InboxState = {sel: number; selAt: number; typed: number; sent: boolean; sentAt: number};
 
-const TINTS = [rgba(C.pink, 0.42), rgba(C.ochre, 0.3), rgba(C.rose, 0.18), rgba(C.muted, 0.14), rgba(C.pink, 0.26), rgba(C.ochre, 0.18)];
-const INCOMING = '#F3EEE8'; // the customer's bubble: a warm grey, maroon text on it is 14:1
-const HAIR = rgba(C.maroon, 0.08);
+/** The app's light theme: neutral greys and one blue-violet accent. */
+const UI = {
+  ink: '#0C1014',
+  sub: '#666666', // secondary text: 5.0:1 on the grey fills, 5.7:1 on white
+  line: '#DBDBDB',
+  fill: '#EFF2F5', // the search field and the open conversation's row
+  incoming: '#EFEFEF', // the customer's bubbles and the grey buttons
+  accent: '#5154EF', // the shop's bubbles, the unread dots, the send button: white on it is 5.4:1
+  badge: '#E4163A', // the unread count: white on it is 4.7:1
+};
 const UNREAD = 3; // the first three conversations are new
+const L = INBOX.railW; // the list's left edge
+const P = INBOX.railW + INBOX.listW; // the conversation's left edge
+const PAD = 20;
 
-const text = (size: number, weight: 400 | 600, color: string): React.CSSProperties => ({
+const text = (size: number, weight: 400 | 600, color: string, lh = 30): React.CSSProperties => ({
   fontFamily: SANS,
   fontSize: size,
   fontWeight: weight,
-  lineHeight: '30px',
+  lineHeight: `${lh}px`,
   color,
 });
 
-const Avatar: React.FC<{size: number; i: number; initials: string}> = ({size, i, initials}) => (
-  <div
-    style={{
-      width: size,
-      height: size,
-      flex: 'none',
-      borderRadius: size / 2,
-      background: TINTS[i % TINTS.length],
-      display: 'flex',
-      alignItems: 'center',
-      justifyContent: 'center',
-      ...text(24, 600, C.maroon),
-    }}
-  >
-    {initials}
-  </div>
-);
+// the rail, top to bottom, as in the app (its own logo, at the top, is left out)
+const RAIL: {name: IconName; y: number}[] = [
+  {name: 'home', y: 46},
+  {name: 'reels', y: 106},
+  {name: 'plane', y: 166},
+  {name: 'search', y: 226},
+  {name: 'heart', y: 286},
+  {name: 'create', y: 346},
+];
+const ICON = 32;
 
 const Bubble: React.FC<{out?: boolean; style?: React.CSSProperties; children: React.ReactNode}> = ({out, style, children}) => (
   <div
     style={{
-      maxWidth: 480,
-      padding: '13px 20px',
+      maxWidth: 380,
+      padding: '12px 18px',
       textWrap: 'pretty', // no single word left on a last line
-      borderRadius: 26,
-      background: out ? C.maroon : INCOMING,
-      ...text(24, 400, out ? C.cream : C.maroon),
+      borderRadius: 24,
+      background: out ? UI.accent : UI.incoming,
+      ...text(24, 400, out ? '#FFFFFF' : UI.ink),
       ...style,
     }}
   >
@@ -86,74 +93,142 @@ export const Inbox: React.FC<{f: number; st: InboxState; T: Copy8['inbox']}> = (
   // the caret holds while the answer types and blinks while it waits
   const typing = st.typed > 0 && st.typed < 1;
   const caretOn = thread && !st.sent && (typing || (f - st.selAt) % 16 < 9);
-  const caret = <span style={{display: 'inline-block', width: 2.5, height: 28, marginLeft: 1, verticalAlign: -6, background: caretOn ? C.maroon : 'transparent'}} />;
+  const caret = <span style={{display: 'inline-block', width: 2.5, height: 28, marginLeft: 1, verticalAlign: -6, background: caretOn ? UI.ink : 'transparent'}} />;
+  // opening a conversation reads it: the count on the rail goes down
+  const unread = Math.min(UNREAD, T.threads.length) - (st.sel + 1);
 
   return (
     <div style={{position: 'absolute', inset: 0, background: '#FFFFFF'}}>
-      {/* the conversations */}
-      <div style={{position: 'absolute', left: 26, top: 18, ...text(28, 600, C.maroon), lineHeight: '40px'}}>{T.title}</div>
+      {/* the rail */}
+      {RAIL.map((r) => (
+        <Icon key={r.name} name={r.name} size={ICON} color={UI.ink} fill={r.name === 'plane'} style={{position: 'absolute', left: (L - ICON) / 2, top: r.y - ICON / 2}} />
+      ))}
+      {unread > 0 ? (
+        <div
+          style={{
+            position: 'absolute',
+            left: 38,
+            top: 166,
+            width: 30,
+            height: 30,
+            borderRadius: 15,
+            background: UI.badge,
+            textAlign: 'center',
+            ...text(24, 600, '#FFFFFF', 30),
+          }}
+        >
+          {unread}
+        </div>
+      ) : null}
+      <ProfilePic pic="fig" size={ICON} style={{position: 'absolute', left: (L - ICON) / 2, top: 406 - ICON / 2}} />
+      <Icon name="more" size={ICON} color={UI.ink} style={{position: 'absolute', left: (L - ICON) / 2, top: 604 - ICON / 2}} />
+
+      {/* the conversations: the shop's name, search, the tabs, the rows */}
+      <div style={{position: 'absolute', left: L + PAD, top: 22, display: 'flex', alignItems: 'center', gap: 6, whiteSpace: 'nowrap'}}>
+        <span style={text(28, 600, UI.ink, 36)}>{T.handle}</span>
+        <Icon name="chevron" size={22} color={UI.ink} stroke={2.4} />
+      </div>
+      <Icon name="compose" size={30} color={UI.ink} style={{position: 'absolute', left: P - PAD - 30, top: 25}} />
+      <div
+        style={{
+          position: 'absolute',
+          left: L + PAD,
+          top: 80,
+          width: INBOX.listW - 2 * PAD,
+          height: 46,
+          boxSizing: 'border-box',
+          paddingLeft: 16,
+          borderRadius: 23,
+          background: UI.fill,
+          display: 'flex',
+          alignItems: 'center',
+          gap: 10,
+        }}
+      >
+        <Icon name="search" size={22} color={UI.sub} stroke={2.2} />
+        <span style={text(24, 400, UI.sub)}>{T.search}</span>
+      </div>
+      {T.tabs.map((tab, k) => (
+        <div
+          key={k}
+          style={{
+            position: 'absolute',
+            left: L + (k * INBOX.listW) / 3,
+            top: 136,
+            width: INBOX.listW / 3,
+            height: 48,
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            whiteSpace: 'nowrap',
+            ...text(24, 600, k === 0 ? UI.ink : UI.sub),
+          }}
+        >
+          {tab}
+        </div>
+      ))}
+      <div style={{position: 'absolute', left: L, top: 184, width: INBOX.listW, height: 1, background: UI.line}} />
+      <div style={{position: 'absolute', left: L, top: 183, width: INBOX.listW / 3, height: 2, background: UI.ink}} />
       {T.threads.map((t, i) => {
         const on = i === st.sel;
-        const unread = i < UNREAD && i > st.sel;
+        const isNew = i < UNREAD && i > st.sel;
         const answered = !!t.reply && (i < st.sel || (on && st.sent));
         return (
           <div
             key={i}
             style={{
               position: 'absolute',
-              left: 8,
-              top: INBOX.rowTop + i * INBOX.rowH + 3,
-              width: INBOX.listW - 16,
-              height: INBOX.rowH - 6,
-              borderRadius: 16,
-              background: on ? rgba(C.maroon, 0.06) : 'transparent',
+              left: L,
+              top: INBOX.rowTop + i * INBOX.rowH,
+              width: INBOX.listW,
+              height: INBOX.rowH,
+              background: on ? UI.fill : 'transparent',
             }}
           >
-            <div style={{position: 'absolute', left: 12, top: (INBOX.rowH - 6 - 54) / 2}}>
-              <Avatar size={54} i={i} initials={t.initials} />
+            <ProfilePic pic={t.pic} size={60} style={{position: 'absolute', left: PAD, top: (INBOX.rowH - 60) / 2}} />
+            <div style={{position: 'absolute', left: PAD + 60 + 16, right: isNew ? 44 : PAD, top: 12, whiteSpace: 'nowrap'}}>
+              <div style={{...text(24, isNew ? 600 : 400, UI.ink), overflow: 'hidden', textOverflow: 'ellipsis'}}>{t.name}</div>
+              <div style={{display: 'flex', ...text(24, 400, UI.sub)}}>
+                <span style={{flex: '0 1 auto', minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', ...(isNew ? {fontWeight: 600, color: UI.ink} : null)}}>
+                  {answered ? `${T.you}${t.reply}` : t.text}
+                </span>
+                {/* no-break spaces: a flex item drops a leading space */}
+                <span style={{flex: 'none'}}>{`\u00A0·\u00A0${answered ? T.now : t.ago}`}</span>
+              </div>
             </div>
-            <div style={{position: 'absolute', left: 80, right: 14, top: 6, display: 'flex', justifyContent: 'space-between', whiteSpace: 'nowrap'}}>
-              <span style={text(24, 600, C.maroon)}>{t.name}</span>
-              <span style={text(24, 400, C.muted)}>{t.time}</span>
-            </div>
-            <div
-              style={{
-                position: 'absolute',
-                left: 80,
-                right: unread ? 40 : 14,
-                top: 36,
-                ...text(24, unread ? 600 : 400, unread ? C.maroon : C.muted),
-                whiteSpace: 'nowrap',
-                overflow: 'hidden',
-                textOverflow: 'ellipsis',
-              }}
-            >
-              {answered ? `${T.you}${t.reply}` : t.text}
-            </div>
-            {unread ? <div style={{position: 'absolute', right: 16, top: 45, width: 12, height: 12, borderRadius: 6, background: C.maroon}} /> : null}
+            {isNew ? <div style={{position: 'absolute', right: PAD + 2, top: INBOX.rowH / 2 - 6, width: 12, height: 12, borderRadius: 6, background: UI.accent}} /> : null}
           </div>
         );
       })}
-      <div style={{position: 'absolute', left: INBOX.listW, top: 0, width: 1, height: INBOX.h, background: HAIR}} />
+      <div style={{position: 'absolute', left: P, top: 0, width: 1, height: INBOX.h, background: UI.line}} />
 
       {/* the open conversation */}
-      <div style={{position: 'absolute', left: INBOX.listW + 1, top: 0, right: 0, bottom: 0, display: 'flex', flexDirection: 'column'}}>
+      <div style={{position: 'absolute', left: P + 1, top: 0, right: 0, bottom: 0, display: 'flex', flexDirection: 'column'}}>
         {thread ? (
           <>
             <div
               style={{
                 height: INBOX.headH,
                 flex: 'none',
+                boxSizing: 'border-box',
                 display: 'flex',
                 alignItems: 'center',
                 gap: 14,
-                padding: '0 24px',
-                borderBottom: `1px solid ${HAIR}`,
+                padding: `0 ${PAD}px`,
+                borderBottom: `1px solid ${UI.line}`,
                 opacity: paneIn,
               }}
             >
-              <Avatar size={44} i={st.sel} initials={thread.initials} />
-              <span style={text(26, 600, C.maroon)}>{thread.name}</span>
+              <ProfilePic pic={thread.pic} size={48} />
+              <div style={{flex: 1, minWidth: 0, whiteSpace: 'nowrap'}}>
+                <div style={text(24, 600, UI.ink)}>{thread.name}</div>
+                <div style={text(24, 400, UI.sub)}>{T.active}</div>
+              </div>
+              <div style={{flex: 'none', display: 'flex', gap: 18}}>
+                <Icon name="phone" size={30} color={UI.ink} />
+                <Icon name="video" size={30} color={UI.ink} />
+                <Icon name="info" size={30} color={UI.ink} />
+              </div>
             </div>
             <div
               style={{
@@ -163,17 +238,25 @@ export const Inbox: React.FC<{f: number; st: InboxState; T: Copy8['inbox']}> = (
                 display: 'flex',
                 flexDirection: 'column',
                 justifyContent: 'flex-end',
-                gap: 10,
-                padding: '16px 24px 14px',
+                padding: `16px ${PAD}px 12px`,
                 opacity: paneIn,
               }}
             >
-              <div style={{alignSelf: 'center', marginBottom: 4, ...text(24, 400, C.muted)}}>{thread.time}</div>
-              <Bubble style={{alignSelf: 'flex-start'}}>{thread.text}</Bubble>
+              {/* a new conversation starts with the customer's profile */}
+              <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 8}}>
+                <ProfilePic pic={thread.pic} size={96} />
+                <div style={text(26, 600, UI.ink, 32)}>{thread.name}</div>
+                <div style={{padding: '6px 16px', borderRadius: 10, background: UI.incoming, ...text(24, 600, UI.ink)}}>{T.viewProfile}</div>
+              </div>
+              <div style={{alignSelf: 'center', margin: '22px 0 10px', ...text(24, 400, UI.sub)}}>{thread.time}</div>
+              <div style={{display: 'flex', alignItems: 'flex-end', gap: 10}}>
+                <ProfilePic pic={thread.pic} size={32} />
+                <Bubble>{thread.text}</Bubble>
+              </div>
               {st.sent && thread.reply ? (
                 // the answer's row opens to the bubble's height and lifts the thread; the bubble pops out of the
-                // corner by Send, sitting on the row's foot (the row's gap opens with it, so nothing jumps)
-                <div style={{display: 'grid', gridTemplateRows: `${grow.toFixed(4)}fr`, marginTop: -10 * (1 - grow)}}>
+                // corner by the send button, sitting on the row's foot
+                <div style={{display: 'grid', gridTemplateRows: `${grow.toFixed(4)}fr`, marginTop: 12 * grow}}>
                   <div style={{minHeight: 0, alignSelf: 'end', display: 'flex', justifyContent: 'flex-end'}}>
                     <Bubble out style={{opacity: Math.min(1, 1.5 * pop), transform: `scale(${lerp(0.7, 1, pop).toFixed(4)})`, transformOrigin: '100% 100%'}}>
                       {thread.reply}
@@ -182,21 +265,23 @@ export const Inbox: React.FC<{f: number; st: InboxState; T: Copy8['inbox']}> = (
                 </div>
               ) : null}
             </div>
-            {/* the reply field: the answer types here, and Send shows while there is something to send */}
-            <div style={{flex: 'none', padding: '0 20px 20px', opacity: paneIn}}>
+            {/* the message field: emoji at the left; voice, picture and sticker at the right, or the send button
+                while there is text */}
+            <div style={{flex: 'none', padding: `0 ${PAD}px ${PAD}px`, opacity: paneIn}}>
               <div
                 style={{
                   boxSizing: 'border-box',
                   minHeight: 56,
-                  padding: '11px 22px',
+                  padding: '5.5px 8px 5.5px 16px',
                   borderRadius: 28,
-                  border: `1.5px solid ${rgba(C.maroon, 0.14)}`,
+                  border: `1.5px solid ${UI.line}`,
                   display: 'flex',
                   alignItems: 'flex-end',
-                  gap: 16,
+                  gap: 12,
                 }}
               >
-                <div style={{flex: 1, minWidth: 0, overflowWrap: 'break-word', ...text(24, 400, C.maroon)}}>
+                <Icon name="emoji" size={28} color={UI.ink} style={{marginBottom: 7}} />
+                <div style={{flex: 1, minWidth: 0, padding: '6px 0', overflowWrap: 'break-word', ...text(24, 400, UI.ink)}}>
                   {draft ? (
                     <>
                       {draft}
@@ -205,16 +290,33 @@ export const Inbox: React.FC<{f: number; st: InboxState; T: Copy8['inbox']}> = (
                   ) : (
                     <>
                       {caret}
-                      <span style={{color: C.muted}}>{T.placeholder}</span>
+                      <span style={{color: UI.sub}}>{T.placeholder}</span>
                     </>
                   )}
                 </div>
-                {draft ? <span style={{flex: 'none', ...text(24, 600, C.maroon)}}>{T.send}</span> : null}
+                {draft ? (
+                  <div style={{flex: 'none', width: 60, height: 42, borderRadius: 21, background: UI.accent, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
+                    <SendGlyph size={24} color="#FFFFFF" />
+                  </div>
+                ) : (
+                  <div style={{flex: 'none', display: 'flex', gap: 14, margin: '0 8px 7px 0'}}>
+                    <Icon name="mic" size={28} color={UI.ink} />
+                    <Icon name="image" size={28} color={UI.ink} />
+                    <Icon name="sticker" size={28} color={UI.ink} />
+                  </div>
+                )}
               </div>
             </div>
           </>
         ) : (
-          <div style={{flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', ...text(26, 400, C.muted)}}>{T.empty}</div>
+          <div style={{flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 10, padding: `0 ${PAD}px`}}>
+            <div style={{width: 96, height: 96, borderRadius: 48, border: `2.5px solid ${UI.ink}`, boxSizing: 'border-box', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: 6}}>
+              <Icon name="plane" size={46} color={UI.ink} stroke={1.6} />
+            </div>
+            <div style={text(26, 600, UI.ink, 32)}>{T.empty.title}</div>
+            <div style={{maxWidth: 480, textAlign: 'center', textWrap: 'balance', ...text(24, 400, UI.sub)}}>{T.empty.text}</div>
+            <div style={{marginTop: 10, padding: '7px 18px', borderRadius: 10, background: UI.accent, ...text(24, 600, '#FFFFFF')}}>{T.empty.button}</div>
+          </div>
         )}
       </div>
     </div>

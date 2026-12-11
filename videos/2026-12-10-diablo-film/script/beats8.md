@@ -39,7 +39,7 @@ It keeps Newsreader and Geist Mono, the grain, the bull and the end card. No cap
 | Frames | Scene | What happens | App drawn |
 |---|---|---|---|
 | 0–90 | A Ask | As v7: "While I sleep, run my Instagram shop." types and is sent | none |
-| 90–240 | B Instagram (wow 1) | The bubble lifts and a glass window opens out of it on the shop's inbox. Diablo's cursor comes out of the bubble with its tag and works through the night's new messages: it opens one, the answer types, Send, the answer lands as a bubble and the row reads "You: …"; then the next, faster each time, until the unread dots are gone. Built as the styleframe | The inbox: conversations on the left, the open one on the right, the reply field |
+| 90–240 | B Instagram (wow 1) | The bubble lifts and a glass window opens out of it on the shop's inbox. Diablo's cursor comes out of the bubble with its tag and works through the night's new messages: it opens one, the answer types, it clicks send, the answer lands as a bubble and the row reads "You: …"; then the next, faster each time, until the unread dots and the count on the rail are gone. Built as the styleframe | The inbox in the app's desktop layout: the icon rail, the conversations with search and tabs, the open chat with the customer's profile, the message field and its send button |
 | 240–330 | C Night | The Instagram window steps back and two more glass windows join it (the orders and the courier). The cursor jumps between them while the clock runs 23:30 → 07:30 and the counts roll up | A courier app booking a pickup; the shop's order list |
 | 330–420 | D Morning | Diablo messages first, as a glass card: "9 new orders. Maya wants a refund." [Later] [Refund $25]. The person taps Refund | none |
 | 420–520 | E Refund (wow 2) | Diablo's cursor opens the payment app's window, finds Maya's payment and refunds $25; back in Instagram it messages Maya; the courier pickup is booked | A payment app: the payment, the refund, the confirmation. The inbox: the conversation with Maya |
@@ -52,24 +52,36 @@ Whole-frame hits stay within the brief's three: the window opening out of the bu
 
 ## How the apps are drawn
 
-- Each app is drawn in code in its general, real layout, as public references show it (for Instagram: the inbox's
-  conversation list, the open conversation and the reply field), in the film's own colours and type. Its logo,
-  icons, colours and artwork are not copied.
+- Each app is drawn in code to match its real desktop layout, as recent public tutorial videos of it show it. For
+  Instagram's inbox (frames of 2026 tutorials, studied on YouTube):
+  - the icon rail on the left (home, reels, messages with the unread count, search, notifications, create, the
+    profile, and the menu at the foot);
+  - the conversations: the shop's name with the compose icon, search, the Primary / General / Requests tabs, and rows
+    with a picture, the name, the last message and its age, bold with a dot while unread;
+  - the open chat: the customer's name and "Active now" with the call, video and details icons; the customer's
+    profile at the top of a new chat; the time; grey bubbles for the customer and blue-violet ones for the shop;
+  - the message field: emoji at the left, voice, picture and sticker at the right, and a blue-violet send button in
+    their place while there is text.
+- The app's neutral greys and its accent are matched by eye. Its logo and artwork are not copied: the icons are drawn
+  for the film (`remotion/src/v8/apps/icons.tsx`), and the rail leaves out the logo at its top.
 - The app is named only by its address in the window's address pill (`instagram.com/direct/inbox`).
-- Everyone in the apps is made up and wears initials, not photos. The Instagram customers' messages come in at night
-  (23:58 to 02:14), because the owner is asleep.
+- Everyone in the apps is made up and has a drawn picture (`remotion/src/v8/apps/avatars.tsx`: a sunset, a candle, the
+  sea, leaves, a flower, or the plain silhouette of an account with no picture); no photos and no faces. The shop's
+  own picture is a fig. The Instagram customers' messages come in at night (23:58 to 02:14), because the owner is
+  asleep.
 - App text is set in Geist (`licenses/geist-sans-OFL.txt`); its one file per weight already covers the Azerbaijani
   letters.
 - Screenshots of the real apps are not used: they are third-party interfaces and often show real people's accounts,
-  and the repo is public.
+  and the repo is public. The tutorial frames were only looked at to learn the layout; none is in the repo.
 
 ## Open choices
 
 - Which other apps to show (suggested: a messaging app for Mom, a courier app, the shop's payment app).
-- The owner's reference for the cursor ("Ted bot in Foundable"): a link is needed to match how its cursor moves.
 - Public ads or pitches first. Meta's brand pages, as quoted in search results, say commercial use of Instagram's
   interface needs Meta's written approval (two to three weeks or more), and that Instagram must not be the most
   prominent element or look like a partner or endorser. Those pages could not be opened from this session to check
-  the exact wording, or whether a drawn layout counts as the interface.
+  the exact wording, or whether a close drawing of the layout counts as the interface.
+- The shop's bubbles use the app's default blue-violet. The app's chat themes could make them maroon, to match
+  Diablo.
 - The Azerbaijani strings in the apps (`remotion/src/v8/copy8.ts`) want a native speaker's check.
 - Still open from v7: the end card's plans line, the made-up counts and the Azerbaijani wording (see `beats7.md`).

@@ -1,7 +1,7 @@
 // A styleframe for v8 (script/beats8.md, scene B): the ask has just been sent, a glass window opens out of its bubble
 // on the shop's inbox, and Diablo's cursor comes out of the bubble and works through it fast, faster each time: it
-// opens a conversation, the answer types, Send, and on to the next, until the night's new messages are answered. The
-// inbox is drawn for the film (apps/inbox.tsx). 150 frames (5 s).
+// opens a conversation, the answer types, send, and on to the next, until the night's new messages are answered. The
+// inbox is drawn for the film in the app's desktop layout (apps/inbox.tsx). 150 frames (5 s).
 import React from 'react';
 import {AbsoluteFill, useCurrentFrame} from 'remotion';
 import {C, FONT, rgba} from '../film/theme';
@@ -23,13 +23,13 @@ export const FRAME8_DURATION = 150;
 const BUB = {font: 30, padX: 26, h: 64, right: 1000, top: 92};
 const BAR = {x: 110, y: 924, w: 860, h: 80};
 // the window Diablo works in
-const W = {x: 70, y: 196, w: 940, h: 660};
+const W = {x: 40, y: 182, w: 1000, h: 716};
 const OPEN = 8; // the window opens out of the bubble, over 18 frames
 
 // where the screen's points land in the frame
 const SX = W.x + WIN.inset;
 const SY = W.y + WIN.title;
-const row = (i: number) => ({x: SX + 150, y: SY + INBOX.rowY(i)});
+const row = (i: number) => ({x: SX + 236, y: SY + INBOX.rowY(i)});
 const send = {x: SX + INBOX.send.x, y: SY + INBOX.send.y};
 
 // the night's three new messages, answered one after another, each faster than the last: the frame the conversation
@@ -70,7 +70,7 @@ export const Frame8: React.FC<Frame8Props> = ({lang}) => {
   const dy = lerp(by + BUB.h / 2 - wcy, 0, open);
   const winA = ease(f, OPEN, 8, EASE.linear);
 
-  // out of the bubble; then for each message: open it, wait on Send while the answer types, click
+  // out of the bubble; then for each message: open it, wait on the send button while the answer types, click
   const ways: Way[] = [
     {at: 22, x: bx - 6, y: by + BUB.h / 2},
     ...TURNS.flatMap((t, i): Way[] => [

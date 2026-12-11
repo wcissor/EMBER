@@ -248,14 +248,16 @@ fetched elsewhere; the other files in `out/` stay out of git.
 
 v8 keeps the v7 story but shows Diablo working inside the apps: a liquid-glass window opens out of the conversation,
 and Diablo's own cursor works through the app fast. The look is softer than v7: soft light on the cream page, glass for
-the bar, the bubbles and the windows, and maroon only as an accent. The apps are drawn in code in their real layout,
-with made-up people; no screenshots of real apps are used. The plan is in `script/beats8.md`.
+the bar, the bubbles and the windows, and maroon only as an accent. The apps are drawn in code to match their real desktop layout,
+as public tutorial videos show it, with made-up people; no screenshots of real apps are used. The plan is in `script/beats8.md`.
 
 | Where | What |
 |---|---|
 | `remotion/src/v8/glass.tsx` | The glass pane and the glass window (adapted from the first version's glass) |
 | `remotion/src/v8/cursor.tsx` | Diablo's cursor: its arrow, its name tag, its fast arced moves and its clicks |
-| `remotion/src/v8/apps/inbox.tsx` | The shop's inbox, drawn for the film: the conversations, the open one, the reply field |
+| `remotion/src/v8/apps/inbox.tsx` | The shop's inbox, drawn in Instagram's desktop layout: the icon rail, the conversations, the open chat, the message field |
+| `remotion/src/v8/apps/icons.tsx` | The line icons the drawn apps use, drawn for the film |
+| `remotion/src/v8/apps/avatars.tsx` | Drawn profile pictures for the made-up people (no photos or faces) |
 | `remotion/src/v8/copy8.ts` | The words in the apps, in English and Azerbaijani (made-up customers, night-time messages) |
 | `remotion/src/v8/fonts8.ts` | Geist for the apps' text, on top of the film's Newsreader and Geist Mono |
 | `remotion/src/v8/Frame8.tsx` | The `Diablo8Frame-<lang>` styleframe: the "run my Instagram shop" moment, 5 s |
