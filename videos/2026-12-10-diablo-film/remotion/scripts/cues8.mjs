@@ -22,7 +22,7 @@ const res = await build({
       "export {BIG, BIG_Y, DROP_N, bigLeft, bubbleRect, chipRect} from './convo';",
       "export {CARD8, NEVER, stepRect} from './card8';",
       "export {PHONE, PHONE_WIN} from './phone';",
-      "export {WIN} from './glass';",
+      "export {WIN} from './browser';",
       "export {cursorAt} from './cursor';",
       "export {CHIP, chipCheck} from './chip';",
       "export {INBOX} from './apps/inbox';",
