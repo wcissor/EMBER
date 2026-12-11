@@ -244,20 +244,36 @@ Deliverables, for each language: `out/diablo-v7-<lang>-1080.mp4` (the master), `
 only) and `-preview.mp4` (a light copy for chat). The two masters are committed on this branch so they can be
 fetched elsewhere; the other files in `out/` stay out of git.
 
-## v8 (in progress)
+## v8: Diablo at work in the apps (39 s, English and Azerbaijani)
 
 v8 keeps the v7 story but shows Diablo working inside the apps: a liquid-glass window opens out of the conversation,
-and Diablo's own cursor works through the app fast. The look is softer than v7: soft light on the cream page, glass for
-the bar, the bubbles and the windows, and maroon only as an accent. The apps are drawn in code to match their real desktop layout,
-as public tutorial videos show it, with made-up people; no screenshots of real apps are used. The plan is in `script/beats8.md`.
+and Diablo's own cursor works through the app fast. Before bed the person asks Diablo to run their Instagram shop; the
+shop's inbox opens out of the ask and the cursor answers the evening's messages, faster each time, then two more
+through the night while a clock runs to 07:30. Diablo messages first, as a glass card: nine new orders, and Maya wants
+a refund. One tap, and each of its three steps is done in its app: the bank sends the $25, Instagram tells Maya, Wolt
+books the pickup. A second ask sets up a reminder for Mom; at 20:00 it goes out in WhatsApp and Mom answers. The camera
+pulls back on every window the day used, around the one bar, and the bar becomes the bull: "Your AI chief of staff.",
+Get Diablo, Personal and business plans.
 
-| Where | What |
-|---|---|
+The look is softer than v7: soft light on the cream page, glass for the bar, the bubbles and the windows, and maroon
+only as an accent. The apps are drawn in code to match their real layout, as public tutorial videos show it, with
+made-up people and amounts; no screenshots of real apps are used and no app logos are drawn. `script/beats8.md` has the
+beat sheet, how each app is drawn and the open choices (among them Meta's rules on showing Instagram's interface,
+Wolt's button colour, dollars or manat in English, and a native speaker's check of the Azerbaijani).
+
+| `remotion/src/v8/Film8.tsx` | The film, A–I: where the windows are, the camera, the pull back, and the motion-blur timing (`Diablo8-<lang>`, `Diablo8MB-<lang>`) |
+| `remotion/src/v8/config.ts` | The timeline (`TL`) and the layout; the sound reads the same frames |
+| `remotion/src/v8/convo.tsx` | The conversation: the ask typing large and dropping into the glass bar, the bubbles, the night's clock, the tap, the agent card folding into its chip, the bar becoming the bull |
+| `remotion/src/v8/chip.tsx` | The agent's chip, out of which WhatsApp opens at 20:00 |
+| `remotion/src/v8/backdrop.tsx` | The page's soft light, drifting slowly (`Film8.tsx` lays the night's dusk and the evening's warmth over it) |
+| `remotion/src/v8/end8.tsx` | Scene I, the lockup, on v8's light |
+| `remotion/src/v8/shutter.ts` | The motion-blur schedule, written by `scripts/motion_blur.py` |
 | `remotion/src/v8/glass.tsx` | The glass pane and the glass window (adapted from the first version's glass) |
 | `remotion/src/v8/cursor.tsx` | Diablo's cursor: its arrow, its name tag, its fast arced moves and its clicks |
 | `remotion/src/v8/phone.tsx` | The phone-shaped glass window for the phone apps, with its status bar and home indicator |
 | `remotion/src/v8/card8.tsx` | Diablo's morning message as a glass card, and its steps (spinner, then check) once the refund is tapped |
 | `remotion/src/v8/apps/inbox.tsx` | The shop's inbox, drawn in Instagram's desktop layout: the icon rail, the conversations, the open chat, the message field |
+| `remotion/src/v8/apps/igphone.tsx` | Instagram's chat with the customer on the phone, for the refund's second step |
 | `remotion/src/v8/apps/birbank.tsx` | The bank app on the phone: home, transfer by number, the receipt |
 | `remotion/src/v8/apps/wolt.tsx` | The courier app on the phone: sending a package, its tracking |
 | `remotion/src/v8/apps/map.tsx` | The city map the courier app shows, drawn for the film |
@@ -271,6 +287,32 @@ as public tutorial videos show it, with made-up people; no screenshots of real a
 | `remotion/src/v8/Phone8.tsx` | The `Diablo8Bank-<lang>` and `Diablo8Wolt-<lang>` styleframes: the refund and the pickup, 4 s each |
 | `remotion/src/v8/Mom8.tsx` | The `Diablo8Mom-<lang>` styleframe: the reminder to Mom at 20:00 and her answer, 5 s |
 | `qa/styleframes8/` | Stills of each moment and silent clips of each in both languages |
+| `remotion/scripts/cues8.mjs` | Writes the cue frames, the typing, the clicks and the analytic speeds for the sound and the blur (`build/cues8.<lang>.json`) |
+| `scripts/audio/make_audio8.py` | The v8 score and interface sound: v7's instruments and mastering, a new chord plan, the cursor's clicks, the cues of the v8 timeline |
+| `scripts/assemble8.sh` | Joins the scenes and adds the sound, per language |
+| `scripts/qa8.py` | Measures the finished files, per language (`qa/measurements8-<lang>.md`) |
+| `qa/report8.md` | The v8 QA report |
+
+Compositions: `Diablo8-en` and `Diablo8-az` (30 fps), `Diablo8MB-en` and `Diablo8MB-az` (the instants of the motion
+blur), and the styleframes above. Rebuild, from this folder, for each language (`en` shown):
+
+```bash
+(cd remotion && node scripts/cues8.mjs)                                   # build/cues8.en.json and cues8.az.json
+python3 scripts/audio/make_audio8.py en                                   # build/audio8/en (not while a render runs)
+(cd remotion && node scripts/render.mjs --film=v8 --lang=en)              # the 9 scenes A–I with motion blur
+bash scripts/assemble8.sh en                                              # out/diablo-v8-en-*.mp4
+python3 scripts/qa8.py en                                                 # qa/measurements8-en.md
+```
+
+If the motion changes, measure it again before the final renders (the English render is measured and both languages
+use the schedule; each frame also gets at least the instants its fastest move needs, from `build/cues8.en.json`):
+
+```bash
+(cd remotion && node scripts/render.mjs --film=v8 --lang=en --nomb)
+python3 scripts/motion_blur.py --film=v8                                  # → remotion/src/v8/shutter.ts
+```
+
+The styleframes' stills, from `remotion/`:
 
 ```bash
 node scripts/stills.mjs --comp=Diablo8Frame-en --clean 18 46 58 74 140
@@ -278,3 +320,6 @@ node scripts/stills.mjs --comp=Diablo8Bank-en --clean 28 66 119
 node scripts/stills.mjs --comp=Diablo8Wolt-en --clean 44 119
 node scripts/stills.mjs --comp=Diablo8Mom-en --clean 50 149
 ```
+
+Deliverables, for each language: `out/diablo-v8-<lang>-1080.mp4` (the master), `-nomusic.mp4` (the interface sound
+only) and `-preview.mp4` (a light copy for chat).

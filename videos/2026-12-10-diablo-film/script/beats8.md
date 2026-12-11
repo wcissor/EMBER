@@ -1,10 +1,11 @@
-# v8 — beat sheet draft (about 36 s, 1080 × 1080, 30 fps)
+# v8 — beat sheet (39.3 s, 1080 × 1080, 30 fps)
 
-Status: draft. The owner is not recording screens, so the apps are drawn for the film in code, in each app's real
-layout (see "How the apps are drawn"). The owner chose the apps: Instagram for the shop, Wolt for the courier, WhatsApp
-for Mom and Birbank for the refund. Each app moment is built as a styleframe first: `Diablo8Frame-<lang>` (Instagram),
-`Diablo8Bank-<lang>` (Birbank), `Diablo8Wolt-<lang>` (Wolt) and `Diablo8Mom-<lang>` (WhatsApp). Timings settle as the
-scenes are built.
+Status: built. The film is `Diablo8-<lang>` (`remotion/src/v8/Film8.tsx`); its timeline is `TL` in
+`remotion/src/v8/config.ts`, and the frames below are that timeline's. The owner is not recording screens, so the apps
+are drawn for the film in code, in each app's real layout (see "How the apps are drawn"). The owner chose the apps:
+Instagram for the shop, Wolt for the courier, WhatsApp for Mom and Birbank for the refund. Each app moment was built
+first as a styleframe, and the film keeps their timings: `Diablo8Frame-<lang>` (Instagram), `Diablo8Bank-<lang>`
+(Birbank), `Diablo8Wolt-<lang>` (Wolt) and `Diablo8Mom-<lang>` (WhatsApp).
 
 v8 keeps the v7 story (`beats7.md`) but shows the work being done inside the apps. When the person says "run my
 Instagram shop", a liquid-glass window opens out of the conversation on the shop's Instagram inbox, and Diablo's own
@@ -33,24 +34,46 @@ It keeps Newsreader and Geist Mono, the grain, the bull and the end card. No cap
   tag with the bull and "Diablo", the way a collaborator's cursor is tagged.
 - Fast: each move is an arc of 6 to 12 frames that lands on its target, with motion blur. A click is a small press and
   a ripple, on the beat (120 BPM).
-- It gets faster as it goes: in the Instagram moment the first answer takes about a second, the third about a third
-  of that.
+- It gets faster as it goes: in the Instagram moment the first answer takes under a second from opening the chat to
+  Send, the third half of that.
 
 ## Beats
 
 | Frames | Scene | What happens | App drawn |
 |---|---|---|---|
-| 0–90 | A Ask | As v7: "While I sleep, run my Instagram shop." types and is sent | none |
-| 90–240 | B Instagram (wow 1) | The bubble lifts and a glass window opens out of it on the shop's inbox. Diablo's cursor comes out of the bubble with its tag and works through the night's new messages: it opens one, the answer types, it clicks send, the answer lands as a bubble and the row reads "You: …"; then the next, faster each time, until the unread dots and the count on the rail are gone. Built as the styleframe | The inbox in the app's desktop layout: the icon rail, the conversations with search and tabs, the open chat with the customer's profile, the message field and its send button |
-| 240–330 | C Night | The Instagram window steps back and two more glass windows join it (the orders and the courier). The cursor jumps between them while the clock runs 23:30 → 07:30 and the counts roll up | A courier app booking a pickup; the shop's order list |
-| 330–420 | D Morning | Diablo messages first, as a glass card: "9 new orders. Maya wants a refund." [Later] [Refund $25]. The person taps Refund | none |
-| 420–520 | E Refund (wow 2) | The card's buttons give way to three steps. Out of the first, the bank app's phone window opens and the cursor sends Maya $25 by her phone number; the step turns to "Refunded $25". Back in Instagram it messages Maya. Out of the third step, the courier app's window opens and the cursor books a courier to pick up Maya's parcel and bring it to the shop; the tracking comes up and the step turns to "Pickup booked". Built as the styleframes `Diablo8Bank` and `Diablo8Wolt` | Birbank on the phone: home, transfer by number, the receipt. The inbox: the conversation with Maya. Wolt on the phone: sending a package, its tracking |
-| 520–640 | F Mom (wow 3) | "Remind Mom about her pills." The messaging app's window opens and the cursor writes the reminder to Mom and sets it for 20:00 every evening | A messaging app: a chat with Mom, the reminder written and scheduled |
-| 640–760 | G Evening | 20:00: the agent's chip, and WhatsApp's window opens out of it on the chat with Mom. The cursor types the reminder and sends it, its ticks turn blue, Mom is typing, and she answers: "Took them. Love you." Built as the styleframe `Diablo8Mom` | WhatsApp in a desktop browser: the rail, the chats, the chat with Mom, the message bar |
-| 760–880 | H The whole day (wow 4) | The camera pulls back: every window the day used floats around the one conversation, the cursor resting by the bar. "What's next?" | none (the same windows) |
-| 880–1080 | I Mark | As v7: the bull, "Your AI chief of staff." Get Diablo · Personal and business plans | none |
+| 0–92 | A Ask | "While I sleep," types large in the middle (2–22), drops into the bar (42), the rest types there (56–74) and is sent (90); the bubble rises to the top right | none |
+| 92–228 | B Instagram | A glass window opens out of the bubble on the shop's inbox (98). Diablo's cursor comes in with its tag and answers the evening's three new messages, faster each time: it opens the chat, the answer types, Send, and the row reads "You: …" (Leyla 138–164, Sam 176–196, Nora 206–219) | The inbox in the app's desktop layout: the icon rail, the conversations with search and tabs, the open chat with the customer's profile, the message field and its send button |
+| 228–326 | C Night | The bubble goes and the light dims (228–230); a clock comes in (236) and runs from 00:00 to 07:30, an hour on each eighth note (256–309), while the cursor answers two older messages (Ivy 252–265, Omar 276–288). The sun rises (309) and the inbox steps back (312) | The same inbox |
+| 326–420 | D Morning | Diablo messages first, as a glass card: "9 new orders. Maya wants a refund." [Later] [Refund $25]. The person taps Refund (384); the buttons give way to three steps and the card moves left to make room (398) | none |
+| 420–698 | E Refund | Each step is done in its app, the app's phone window opening out of the step and the step turning to its check as the window goes. The bank (416–512): the transfer tile, 25 typed, "Refund" as the comment, Continue, the receipt; "Refunded $25". Instagram on the phone (520–584): the chat with Maya, the answer types and is sent; "Messaged Maya". Wolt (588–690): pick up from Maya, the size, Send package, the tracking with the minutes; "Pickup booked" | Birbank on the phone: home, transfer by number, the receipt. Instagram on the phone: the chat with Maya. Wolt on the phone: sending a package, its tracking |
+| 698–790 | F Mom | The second ask, "Remind Mom about her pills.", types in the bar (698–714) and is sent (720); the morning card goes. Diablo's card for the job comes in (738): "Mom's pills", every evening at 20:00, texts Mom a reminder, Ready; it folds into a chip at the top (772–788) | none |
+| 790–930 | G Evening | The evening light (776); at 20:00 WhatsApp's window opens out of the chip on the chat with Mom (792). The cursor types the reminder (828–852) and sends it (856); its ticks turn blue (872), Mom is typing (880–900) and she answers: "Took them. Love you." (902) | WhatsApp in a desktop browser: the rail, the chats, the chat with Mom, the message bar |
+| 930–1030 | H The day | The camera pulls back (930–964) on every window the day used, around the one bar: the inbox, the receipt, the chat with Maya, the tracking, the morning card with its three checks, WhatsApp. "What's next?" comes back in the bar (944) and the cursor waits by it (952). Then the windows go (1004), the cursor presses the bar's button (1014) and it grows (1018) | none (the same windows, small) |
+| 1030–1180 | I Mark | Cut to the bull (1030), the film's one whole-frame hit; the wordmark, "Your AI chief of staff.", Get Diablo, "Personal and business plans" | none |
 
-Whole-frame hits stay within the brief's three: the window opening out of the bubble (a zoom through it) and the bull.
+The film has one whole-frame hit, the cut to the bull, within the brief's three. In H the windows are drawn at 0.31 to
+0.62 of their size: a tableau of the day to recognise, not to read, so their text is under the brief's 24 px there.
+
+## Sound
+
+The score and the interface sound are made in code (`scripts/audio/make_audio8.py`), at 120 BPM in F major on the
+film's frames (a beat is 15 frames, a bar 60), and mixed to −14 LUFS with a true peak at or under −1 dBTP; a second mix
+leaves the music out. The music follows the day:
+
+- the ask: a pad and closed hats; a muffled kick and an arpeggio come in as Diablo answers the shop's messages (120);
+- the night (240): the arpeggio quickens to sixteenths and the clock ticks each hour; a soft roll and a riser into
+  the morning (300);
+- the morning card (330): a chime as it lands, a soft shaker while it waits for the tap, a reversed cymbal and a beat
+  of snare after the tap (390);
+- the work in the apps: the groove drops in on the downbeat as the bank opens (420), with claps and open hats;
+- the second ask: the claps rest while it is typed (690), one empty beat after the send, then the groove comes back
+  under Diablo's card (735);
+- the evening (780): the drums stop; the reminder goes over soft chords and Mom's answer lands on the home chord (900);
+- the day pulled back (930): ticks, then a heartbeat while the bar waits (945); a riser and a swell from 1005, a tenth
+  of a second of silence, and the bull (1030).
+
+The interface has its own sounds, quiet and dry: typing, sends, the cursor's clicks (two samples, alternated), the
+windows opening and closing, the checks, the clock's hours, Mom's answer.
 
 ## How the apps are drawn
 
@@ -69,8 +92,8 @@ Whole-frame hits stay within the brief's three: the window opening out of the bu
 - The app is named only by its address in the window's address pill (`instagram.com/direct/inbox`).
 - Everyone in the apps is made up and has a drawn picture (`remotion/src/v8/apps/avatars.tsx`: a sunset, a candle, the
   sea, leaves, a flower, or the plain silhouette of an account with no picture); no photos and no faces. The shop's
-  own picture is a fig. The Instagram customers' messages come in at night (23:58 to 02:14), because the owner is
-  asleep.
+  own picture is a fig. The Instagram customers' messages came in through the evening (21:58 to 23:58) and are
+  answered before the clock starts at midnight.
 - App text is set in Geist (`licenses/geist-sans-OFL.txt`); its one file per weight already covers the Azerbaijani
   letters. Geist has no manat sign, so the apps draw it (`remotion/src/v8/apps/money.tsx`).
 - The phone apps sit in a phone-shaped glass window (`remotion/src/v8/phone.tsx`): a 430 × 932 screen with its status

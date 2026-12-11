@@ -31,6 +31,7 @@ const res = await build({
       "export {WOLT} from './apps/wolt';",
       "export {WA} from './apps/whatsapp';",
       "export {CARD_C, DESK_C, PHONE_C, PULL, SHOWN, SLOT, cardAt, inboxPlace, overview, phonePlace, waPlace, waysFor} from './Film8';",
+      "export {AT as END_AT} from './end8';",
     ].join('\n'),
     resolveDir: path.join(root, 'src/v8'),
     loader: 'ts',
@@ -275,6 +276,8 @@ for (const lang of ['en', 'az']) {
     duration: m.DURATION,
     scenes: m.SCENES,
     tl: TL,
+    // the end card's moments, in frames after the cut to the bull (end8.tsx)
+    endAt: m.END_AT,
     text: {
       big: {text: big, frames: typedEven(big, TL.bigType)},
       rest: {text: rest, frames: typedEven(rest, TL.rest)},

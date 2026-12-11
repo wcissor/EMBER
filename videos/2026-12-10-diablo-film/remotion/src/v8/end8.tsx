@@ -22,7 +22,7 @@ const lockup = perLang((T) => {
 });
 
 // after the cut (TL.bull): the lockup settles, then the wordmark, the line, the button and the plans; a blink
-const AT = {lockup: 15, wordmark: 28, tagline: 45, cta: 75, plans: 85, blink: 108};
+export const AT = {lockup: 15, wordmark: 28, tagline: 45, cta: 75, plans: 85, blink: 108};
 
 export const End8: React.FC<{f: number}> = ({f}) => {
   if (f < TL.bull) return null;
