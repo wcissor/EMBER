@@ -11,7 +11,7 @@ from fontTools.ttLib import TTFont
 HERE = os.path.dirname(os.path.abspath(__file__))
 FONTS = os.path.join(HERE, '..', 'remotion', 'public', 'fonts')
 OUT = os.path.join(HERE, '..', 'remotion', 'src', 'film', 'metrics.ts')
-CHARS = ''.join(chr(c) for c in range(32, 127)) + '’‘“”…·–—' + 'əƏğĞıİşŞçÇöÖüÜ'  # Azerbaijani letters too (v5)
+CHARS = ''.join(chr(c) for c in range(32, 127)) + '’‘“”…·–—' + 'əƏğĞıİşŞçÇöÖüÜ' + '€₼'  # Azerbaijani letters too (v5); the euro and manat signs (v7)
 
 tables = {}
 for weight in ('400', '500'):

@@ -6,12 +6,15 @@ import {Film5, Film5Props} from './v5/Film5';
 import {timeline} from './v5/timing';
 import {Film6, Film6Props, MB_FRAMES6} from './v6/Film6';
 import {DURATION as D6} from './v6/config';
+import {Film7, Film7Props, MB_FRAMES7} from './v7/Film7';
+import {DURATION as D7} from './v7/config';
 
 // DiabloFilm: the film at 30 fps (stills, previews). DiabloFilmMB: the same film as the instants of its motion blur
 // (film/shutter.ts), which scripts/render.mjs averages back to 30 fps. Its frame rate is nominal.
 // Diablo5-en / Diablo5-az: the v5 film (src/v5), its length set by where the voice's lines sit (vo-placed.<lang>.json).
 // Diablo6-en / Diablo6-az: the v6 film (src/v6): v4's look cut down to the core story, no captions and no voice.
 // Diablo6MB-en / Diablo6MB-az: the same, as the instants of its motion blur (src/v6/shutter.ts).
+// Diablo7-en / Diablo7-az: the v7 film (src/v7): one person, one interface. Diablo7MB-<lang>: its motion-blur instants.
 export const RemotionRoot: React.FC = () => (
   <>
     <Composition id="DiabloFilm" component={Film} durationInFrames={DURATION} fps={FPS} width={W} height={H} defaultProps={{safe: false} as FilmProps} />
@@ -23,5 +26,9 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="Diablo6-az" component={Film6} durationInFrames={D6} fps={30} width={1080} height={1080} defaultProps={{lang: 'az', safe: false} as Film6Props} />
     <Composition id="Diablo6MB-en" component={Film6} durationInFrames={MB_FRAMES6} fps={30} width={1080} height={1080} defaultProps={{lang: 'en', safe: false, mb: true} as Film6Props} />
     <Composition id="Diablo6MB-az" component={Film6} durationInFrames={MB_FRAMES6} fps={30} width={1080} height={1080} defaultProps={{lang: 'az', safe: false, mb: true} as Film6Props} />
+    <Composition id="Diablo7-en" component={Film7} durationInFrames={D7} fps={30} width={1080} height={1080} defaultProps={{lang: 'en', safe: false} as Film7Props} />
+    <Composition id="Diablo7-az" component={Film7} durationInFrames={D7} fps={30} width={1080} height={1080} defaultProps={{lang: 'az', safe: false} as Film7Props} />
+    <Composition id="Diablo7MB-en" component={Film7} durationInFrames={MB_FRAMES7} fps={30} width={1080} height={1080} defaultProps={{lang: 'en', safe: false, mb: true} as Film7Props} />
+    <Composition id="Diablo7MB-az" component={Film7} durationInFrames={MB_FRAMES7} fps={30} width={1080} height={1080} defaultProps={{lang: 'az', safe: false, mb: true} as Film7Props} />
   </>
 );
