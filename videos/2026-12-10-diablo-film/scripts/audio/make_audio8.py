@@ -934,6 +934,9 @@ def clock_tick(rng, variant=0):
 
 def sound_effects(music):
     rng = np.random.default_rng(2)
+    # The keys draw from their own stream: the two languages type different numbers of letters, and from one shared
+    # stream every sound after the first word would come out differently in each (the press limited 1.5 dB harder in one).
+    trng = np.random.default_rng(5)
     fx = Placer(music, integrated(music))
 
     def typing(cue, x0, step_px=15.0, every=1):
@@ -948,8 +951,8 @@ def sound_effects(music):
                 continue
             last = fr
             accent = 1.0 if i % 2 == 0 else 0.42
-            db = 20 * np.log10(accent * rng.uniform(0.75, 1.0)) + (2.0 if ch == ' ' else 0.0)
-            items.append((key_sound(ch, rng), max(0.0, fr - f0 + rng.uniform(-0.12, 0.12)), db, pan_x(x0 + step_px * (i % 52), 0.35)))
+            db = 20 * np.log10(accent * trng.uniform(0.75, 1.0)) + (2.0 if ch == ' ' else 0.0)
+            items.append((key_sound(ch, trng), max(0.0, fr - f0 + trng.uniform(-0.12, 0.12)), db, pan_x(x0 + step_px * (i % 52), 0.35)))
         return f0, clip(items)
 
     # Typing is levelled by the keystroke, not by the burst: `over` puts one letter's key (its whole 70 ms) that many LU
