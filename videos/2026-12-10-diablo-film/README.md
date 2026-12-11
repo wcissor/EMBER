@@ -241,4 +241,5 @@ F, H, I) and keeps C, G and J at the 2 px they were rendered with:
 `python3 scripts/motion_blur.py --film=v7 --reuse-flow --gap=1 --keep=C,G,J`.
 
 Deliverables, for each language: `out/diablo-v7-<lang>-1080.mp4` (the master), `-nomusic.mp4` (the interface sound
-only) and `-preview.mp4` (a light copy for chat).
+only) and `-preview.mp4` (a light copy for chat). The two masters are committed on this branch so they can be
+fetched elsewhere; the other files in `out/` stay out of git.
