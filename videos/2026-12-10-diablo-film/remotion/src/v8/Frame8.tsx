@@ -1,19 +1,20 @@
 // A styleframe for v8 (script/beats8.md, scene B): the ask has just been sent, a glass window opens out of its bubble
-// on the app Diablo works in, and Diablo's cursor comes out of the bubble and works through it fast: it opens a
-// message, the reply types, it sends, and it moves on to the next. The app's screen is a plain placeholder until the
-// owner's real recordings arrive. 150 frames (5 s).
+// on the shop's inbox, and Diablo's cursor comes out of the bubble and works through it fast, faster each time: it
+// opens a conversation, the answer types, Send, and on to the next, until the night's new messages are answered. The
+// inbox is drawn for the film (apps/inbox.tsx). 150 frames (5 s).
 import React from 'react';
 import {AbsoluteFill, useCurrentFrame} from 'remotion';
 import {C, FONT, rgba} from '../film/theme';
 import {Grain} from '../film/Grain';
 import {EASE, clamp01, ease, lerp} from '../film/motion';
 import {serifW} from '../film/metrics';
-import {ensureFonts5} from '../v5/fonts';
 import {Lang, copy, setLang} from '../v7/copy';
 import {Backdrop} from './backdrop';
 import {GlassPane, GlassWindow, WIN} from './glass';
 import {DiabloCursor, Way, cursorAt} from './cursor';
-import {SCR, ScreenSlot, ScreenState} from './screen';
+import {ensureFonts8} from './fonts8';
+import {COPY8} from './copy8';
+import {INBOX, Inbox, InboxState} from './apps/inbox';
 
 export type Frame8Props = {lang: Lang};
 export const FRAME8_DURATION = 150;
@@ -28,24 +29,30 @@ const OPEN = 8; // the window opens out of the bubble, over 18 frames
 // where the screen's points land in the frame
 const SX = W.x + WIN.inset;
 const SY = W.y + WIN.title;
-const row = (i: number) => ({x: SX + 150, y: SY + SCR.rowY(i)});
-const field = {x: SX + SCR.field.x + 210, y: SY + SCR.field.y + SCR.field.h / 2};
-const send = {x: SX + SCR.send.x, y: SY + SCR.send.y};
+const row = (i: number) => ({x: SX + 150, y: SY + INBOX.rowY(i)});
+const send = {x: SX + INBOX.send.x, y: SY + INBOX.send.y};
 
-const screenAt = (f: number): ScreenState => {
-  const label = 'Placeholder: real Instagram inbox';
-  const sel = f < 40 ? -1 : f < 88 ? 0 : f < 130 ? 1 : 2;
-  let typed = 0;
-  if (f >= 54 && f < 76) typed = clamp01((f - 54) / 16);
-  if (f >= 101 && f < 118) typed = clamp01((f - 101) / 12);
-  if (f >= 76 && f < 88) return {sel, typed: 0, sent: 1, sentAt: 76, label};
-  if (f >= 118 && f < 130) return {sel, typed: 0, sent: 1, sentAt: 118, label};
-  return {sel, typed, sent: 0, sentAt: 0, label};
+// the night's three new messages, answered one after another, each faster than the last: the frame the conversation
+// opens (the field is ready at once), the frames the answer types, the frame Send is clicked
+const TURNS = [
+  {open: 40, type: [44, 62], sent: 66},
+  {open: 78, type: [81, 93], sent: 98},
+  {open: 108, type: [110, 118], sent: 121},
+];
+
+const inboxAt = (f: number): InboxState => {
+  let i = -1;
+  TURNS.forEach((t, k) => {
+    if (f >= t.open) i = k;
+  });
+  if (i < 0) return {sel: -1, selAt: 0, typed: 0, sent: false, sentAt: 0};
+  const t = TURNS[i];
+  return {sel: i, selAt: t.open, typed: clamp01((f - t.type[0]) / (t.type[1] - t.type[0])), sent: f >= t.sent, sentAt: t.sent};
 };
 
 export const Frame8: React.FC<Frame8Props> = ({lang}) => {
   setLang(lang);
-  ensureFonts5();
+  ensureFonts8();
   const f = useCurrentFrame();
   const T = copy();
 
@@ -63,15 +70,14 @@ export const Frame8: React.FC<Frame8Props> = ({lang}) => {
   const dy = lerp(by + BUB.h / 2 - wcy, 0, open);
   const winA = ease(f, OPEN, 8, EASE.linear);
 
+  // out of the bubble; then for each message: open it, wait on Send while the answer types, click
   const ways: Way[] = [
     {at: 22, x: bx - 6, y: by + BUB.h / 2},
-    {at: 40, ...row(0), dur: 10, click: true},
-    {at: 52, ...field, dur: 8, click: true},
-    {at: 76, ...send, dur: 7, click: true},
-    {at: 88, ...row(1), dur: 9, click: true},
-    {at: 99, ...field, dur: 8, click: true},
-    {at: 118, ...send, dur: 6, click: true},
-    {at: 130, ...row(2), dur: 9, click: true},
+    ...TURNS.flatMap((t, i): Way[] => [
+      {at: t.open, ...row(i), dur: i === 0 ? 12 : 9, click: true},
+      {at: t.type[1] - 2, ...send, dur: 8},
+      {at: t.sent, ...send, dur: 1, click: true},
+    ]),
   ];
   const cur = cursorAt(f, ways);
   const curA = ease(f, 20, 6, EASE.enter);
@@ -104,7 +110,7 @@ export const Frame8: React.FC<Frame8Props> = ({lang}) => {
         opacity={winA}
         transform={`translate(${dx.toFixed(2)}px, ${dy.toFixed(2)}px) scale(${s.toFixed(4)})`}
       >
-        <ScreenSlot f={f} st={screenAt(f)} />
+        <Inbox f={f} st={inboxAt(f)} T={COPY8[lang].inbox} />
       </GlassWindow>
       <DiabloCursor s={cur} a={curA} tag={tagA} />
       <Grain f={f} amount={0.03} />

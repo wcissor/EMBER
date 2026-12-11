@@ -246,21 +246,21 @@ fetched elsewhere; the other files in `out/` stay out of git.
 
 ## v8 (in progress)
 
-v8 keeps the v7 story but shows Diablo working inside the real apps: a liquid-glass window opens out of the
-conversation, and Diablo's own cursor works through the app fast. The look is softer than v7: soft light on the cream
-page, glass for the bar, the bubbles and the windows, and maroon only as an accent. The plan, and the screens the owner
-needs to record, are in `script/beats8.md`.
+v8 keeps the v7 story but shows Diablo working inside the apps: a liquid-glass window opens out of the conversation,
+and Diablo's own cursor works through the app fast. The look is softer than v7: soft light on the cream page, glass for
+the bar, the bubbles and the windows, and maroon only as an accent. The apps are drawn in code in their real layout,
+with made-up people; no screenshots of real apps are used. The plan is in `script/beats8.md`.
 
 | Where | What |
 |---|---|
 | `remotion/src/v8/glass.tsx` | The glass pane and the glass window (adapted from the first version's glass) |
 | `remotion/src/v8/cursor.tsx` | Diablo's cursor: its arrow, its name tag, its fast arced moves and its clicks |
-| `remotion/src/v8/screen.tsx` | A plain, labelled placeholder for a real app screen, until the owner's recordings arrive |
+| `remotion/src/v8/apps/inbox.tsx` | The shop's inbox, drawn for the film: the conversations, the open one, the reply field |
+| `remotion/src/v8/copy8.ts` | The words in the apps, in English and Azerbaijani (made-up customers, night-time messages) |
+| `remotion/src/v8/fonts8.ts` | Geist for the apps' text, on top of the film's Newsreader and Geist Mono |
 | `remotion/src/v8/Frame8.tsx` | The `Diablo8Frame-<lang>` styleframe: the "run my Instagram shop" moment, 5 s |
-| `qa/styleframes8/` | Four stills of that moment and a silent 5 s clip of it |
+| `qa/styleframes8/` | Five English stills and one Azerbaijani still of that moment, and silent 5 s clips in both languages |
 
 ```bash
-node scripts/stills.mjs --comp=Diablo8Frame-en --clean 18 41 64 80
+node scripts/stills.mjs --comp=Diablo8Frame-en --clean 18 46 58 74 140
 ```
-
-The real app screens stay out of git when they arrive (the repo is public).
