@@ -3,13 +3,13 @@
  "files": [
   {
    "file": "diablo-v7-az-1080.mp4",
-   "size_mb": 42.8,
+   "size_mb": 42.1,
    "duration_s": 33.0,
-   "bitrate_mbps": 10.4,
+   "bitrate_mbps": 10.2,
    "video": "h264 High L4.1, 1080x1080, yuv420p, 30/1 (avg 30/1)",
    "colour": "bt709/bt709/bt709, tv range",
-   "video_mbps": 10.0,
-   "audio": "aac LC, 48000 Hz, 2 ch, 316 kbps",
+   "video_mbps": 9.9,
+   "audio": "aac LC, 48000 Hz, 2 ch, 314 kbps",
    "audio_start_s": 0.0,
    "video_start_s": 0.0,
    "faststart": true,
@@ -19,17 +19,17 @@
    "cfr": true,
    "min_step_ms": 33.33,
    "max_step_ms": 33.33,
-   "peak_1s_mbps": 11.7
+   "peak_1s_mbps": 11.4
   },
   {
    "file": "diablo-v7-az-nomusic.mp4",
-   "size_mb": 42.3,
+   "size_mb": 41.6,
    "duration_s": 33.0,
-   "bitrate_mbps": 10.3,
+   "bitrate_mbps": 10.1,
    "video": "h264 High L4.1, 1080x1080, yuv420p, 30/1 (avg 30/1)",
    "colour": "bt709/bt709/bt709, tv range",
-   "video_mbps": 10.0,
-   "audio": "aac LC, 48000 Hz, 2 ch, 206 kbps",
+   "video_mbps": 9.9,
+   "audio": "aac LC, 48000 Hz, 2 ch, 194 kbps",
    "audio_start_s": 0.0,
    "video_start_s": 0.0,
    "faststart": true,
@@ -39,7 +39,7 @@
    "cfr": true,
    "min_step_ms": 33.33,
    "max_step_ms": 33.33,
-   "peak_1s_mbps": 11.7
+   "peak_1s_mbps": 11.4
   },
   {
    "file": "diablo-v7-az-preview.mp4",
@@ -49,7 +49,7 @@
    "video": "h264 High L4.1, 1080x1080, yuv420p, 30/1 (avg 30/1)",
    "colour": "bt709/bt709/bt709, tv range",
    "video_mbps": 5.0,
-   "audio": "aac LC, 48000 Hz, 2 ch, 201 kbps",
+   "audio": "aac LC, 48000 Hz, 2 ch, 198 kbps",
    "audio_start_s": 0.0,
    "video_start_s": 0.0,
    "faststart": true,
@@ -65,17 +65,17 @@
  "loudness": {
   "diablo-v7-az-1080.mp4": {
    "integrated_lufs": -14.0,
-   "lra_lu": 5.7,
-   "true_peak_dbtp": -1.8
+   "lra_lu": 5.3,
+   "true_peak_dbtp": -1.7
   },
   "diablo-v7-az-nomusic.mp4": {
-   "integrated_lufs": -21.7,
-   "lra_lu": 7.5,
+   "integrated_lufs": -20.6,
+   "lra_lu": 9.3,
    "true_peak_dbtp": -4.0
   },
   "diablo-v7-az-preview.mp4": {
    "integrated_lufs": -14.1,
-   "lra_lu": 5.7,
+   "lra_lu": 5.2,
    "true_peak_dbtp": -1.6
   }
  },
@@ -103,108 +103,108 @@
   }
  },
  "mix_report": {
-  "integrated_lufs": -14.01,
+  "integrated_lufs": -14.02,
   "true_peak_dbtp": -1.8,
-  "master_gain_db": -9.83,
-  "limiter_max_reduction_db": -2.71,
-  "fx_limiter_max_reduction_db": -2.37,
-  "nomusic_integrated_lufs": -21.7,
+  "master_gain_db": -7.4,
+  "limiter_max_reduction_db": -1.89,
+  "fx_limiter_max_reduction_db": -2.26,
+  "nomusic_integrated_lufs": -20.58,
   "nomusic_true_peak_dbtp": -4.0,
   "nomusic_limiter_max_reduction_db": 0.0,
-  "music_integrated_lufs": -14.27,
+  "music_integrated_lufs": -14.48,
   "stem_gains_db": {
    "kick": 0.0,
    "bass": -0.8,
    "clap": 4.0,
    "hats": -0.9,
    "pad": -1.0,
-   "arp": -12.1,
+   "arp": -12.5,
    "kicklp": -7.9,
    "heart": -14.5,
-   "perc": -5.7,
-   "roll": 5.7,
-   "crash": -2.7,
-   "riser": 3.5,
-   "swell": -0.9,
-   "end": 1.9
+   "perc": -5.5,
+   "roll": 5.9,
+   "crash": -2.5,
+   "riser": 3.6,
+   "swell": -0.8,
+   "end": 1.7
   },
   "stems_bar7_lufs": {
-   "pad": -23.4,
-   "arp": -25.9,
-   "bass": -18.9,
-   "kick": -17.4,
-   "clap": -24.9,
-   "hats": -27.9
+   "pad": -23.0,
+   "arp": -25.5,
+   "bass": -18.5,
+   "kick": -17.0,
+   "clap": -24.5,
+   "hats": -27.5
   },
   "scenes_loudest_3s_lufs": [
    {
     "scene": "A Ask",
-    "mix": -18.6,
+    "mix": -18.2,
     "music": -19.3,
-    "sfx": -25.7,
+    "sfx": -24.3,
     "window": "loudest 3 s"
    },
    {
-    "scene": "B Watch",
-    "mix": -16.2,
-    "music": -16.6,
-    "sfx": -26.0,
+    "scene": "B Team",
+    "mix": -16.4,
+    "music": -16.8,
+    "sfx": -23.9,
     "window": "loudest 3 s"
    },
    {
-    "scene": "C Found",
-    "mix": -14.0,
-    "music": -14.9,
-    "sfx": -21.9,
+    "scene": "C Night",
+    "mix": -13.0,
+    "music": -14.2,
+    "sfx": -19.5,
     "window": "loudest 3 s"
    },
    {
-    "scene": "D Ping",
-    "mix": -13.6,
-    "music": -13.9,
-    "sfx": -19.3,
+    "scene": "D Message",
+    "mix": -12.9,
+    "music": -14.0,
+    "sfx": -17.2,
     "window": "loudest 3 s"
    },
    {
-    "scene": "E Booked",
-    "mix": -12.7,
-    "music": -12.8,
-    "sfx": -21.0,
+    "scene": "E Refund",
+    "mix": -12.2,
+    "music": -12.3,
+    "sfx": -19.0,
     "window": "loudest 3 s"
    },
    {
-    "scene": "F Build",
-    "mix": -12.1,
-    "music": -12.0,
-    "sfx": -22.0,
+    "scene": "F New agent",
+    "mix": -12.3,
+    "music": -12.5,
+    "sfx": -22.3,
     "window": "loudest 3 s"
    },
    {
-    "scene": "G App",
-    "mix": -12.0,
-    "music": -11.9,
-    "sfx": -21.8,
-    "window": "loudest 3 s"
-   },
-   {
-    "scene": "H Errands",
+    "scene": "G Evening",
     "mix": -12.6,
     "music": -12.7,
-    "sfx": -20.0,
+    "sfx": -22.6,
     "window": "loudest 3 s"
    },
    {
-    "scene": "I One place",
+    "scene": "H The team grows",
     "mix": -13.5,
-    "music": -13.7,
-    "sfx": -20.4,
+    "music": -13.6,
+    "sfx": -26.6,
+    "window": "loudest 3 s"
+   },
+   {
+    "scene": "I Your turn",
+    "mix": -13.1,
+    "music": -14.2,
+    "sfx": -18.5,
     "window": "loudest 3 s"
    },
    {
     "scene": "J Mark",
-    "mix": -12.5,
-    "music": -13.0,
-    "sfx": -20.4,
+    "mix": -12.0,
+    "music": -12.8,
+    "sfx": -18.5,
     "window": "loudest 3 s"
    }
   ],
@@ -215,14 +215,14 @@
   "Diablo's message (hit 1)": {
    "cue_frame": 240,
    "onset_frame": 240.32,
-   "offset_ms": 10.7,
+   "offset_ms": 10.5,
    "gap_frames": [
     237,
     240
    ],
-   "gap_master_rms_dbfs": -72.7,
-   "gap_master_peak_dbfs": -52.9,
-   "gap_mix_wav_peak_dbfs": -95.5
+   "gap_master_rms_dbfs": -72.6,
+   "gap_master_peak_dbfs": -51.2,
+   "gap_mix_wav_peak_dbfs": -110.9
   },
   "the bull (hit 2)": {
    "cue_frame": 840,
@@ -232,9 +232,9 @@
     837,
     840
    ],
-   "gap_master_rms_dbfs": -87.6,
-   "gap_master_peak_dbfs": -63.4,
-   "gap_mix_wav_peak_dbfs": -80.7
+   "gap_master_rms_dbfs": -89.4,
+   "gap_master_peak_dbfs": -65.9,
+   "gap_mix_wav_peak_dbfs": -78.3
   }
  },
  "flashes": {
@@ -245,11 +245,11 @@
   "max_flashes_in_1s": 2,
   "worst_at": {
    "frames": [
-    450,
-    471
+    839,
+    868
    ],
-   "x": 877,
-   "y": 135
+   "x": 472,
+   "y": 337
   },
   "max_overlapping_pairs_in_1s": 3,
   "overlapping_worst_at": {
@@ -263,25 +263,25 @@
   "largest_transitions": [
    {
     "swing": 0.931,
-    "from_frame": 159,
-    "to_frame": 240
+    "from_frame": 241,
+    "to_frame": 333
    },
    {
-    "swing": 0.93,
-    "from_frame": 240,
-    "to_frame": 461
+    "swing": 0.931,
+    "from_frame": 241,
+    "to_frame": 305
    },
    {
-    "swing": 0.93,
+    "swing": 0.931,
     "from_frame": 240,
-    "to_frame": 367
+    "to_frame": 431
    }
   ],
-  "max_saturated_red_fraction": 0.0003
+  "max_saturated_red_fraction": 0.00021
  },
  "copy": {
   "language": "az",
-  "strings_checked": 57,
+  "strings_checked": 36,
   "banned_word_hits": [],
   "exclamation_marks": [],
   "source_hits": []
@@ -298,7 +298,7 @@
     240,
     400
    ],
-   "std_levels": 1.05
+   "std_levels": 1.04
   },
   "maroon field": {
    "frames": [
@@ -324,21 +324,21 @@
     240,
     420
    ],
-   "std_levels": 1.05
+   "std_levels": 1.04
   }
  },
  "contrast": [
   {
    "pair": "The message on its card over the maroon field (cream)",
    "frame": 270,
-   "size": "40 px serif",
+   "size": "48 px serif",
    "text": "#FCF8EE",
    "background_rgb": [
     110,
-    28,
+    30,
     49
    ],
-   "ratio": 10.57
+   "ratio": 10.46
   },
   {
    "pair": "The message's time on its card (pink)",
@@ -346,23 +346,35 @@
    "size": "24 px mono",
    "text": "#E2A4A6",
    "background_rgb": [
-    104,
-    24,
-    46
+    107,
+    30,
+    50
    ],
-   "ratio": 5.74
+   "ratio": 5.44
+  },
+  {
+   "pair": "\"Later\" on its outlined button over the field (cream)",
+   "frame": 270,
+   "size": "30 px serif",
+   "text": "#FCF8EE",
+   "background_rgb": [
+    109,
+    28,
+    49
+   ],
+   "ratio": 10.64
   },
   {
    "pair": "What's next? in the bar (muted at 85 %)",
    "frame": 818,
-   "size": "30 px serif",
+   "size": "33 px serif",
    "text": "#7D6169",
    "background_rgb": [
     253,
     249,
-    246
+    245
    ],
-   "ratio": 5.3
+   "ratio": 5.29
   },
   {
    "pair": "A sent message on its bubble (maroon)",
@@ -370,11 +382,11 @@
    "size": "30 px serif",
    "text": "#550119",
    "background_rgb": [
-    239,
-    229,
-    218
+    237,
+    220,
+    214
    ],
-   "ratio": 12.02
+   "ratio": 11.25
   },
   {
    "pair": "Type on the page",
@@ -433,6 +445,18 @@
     85,
     1,
     25
+   ],
+   "ratio": 14.1
+  },
+  {
+   "pair": "Maroon type on a cream button (the refund)",
+   "frame": null,
+   "size": "30 px serif",
+   "text": "maroon #550119",
+   "background_rgb": [
+    252,
+    248,
+    238
    ],
    "ratio": 14.1
   }

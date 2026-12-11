@@ -3,22 +3,26 @@
 nothing from the reference film. The instruments, the effects, the loudness measures and the limiter are v6's
 (make_audio6.py), copied here so that the two films' sound can change apart.
 
-Reads the film's cues (build/cues7.<lang>.json, written by remotion/scripts/cues7.mjs from the same config the picture
-reads) and writes, at 48 kHz, into build/audio7/<lang>/:
+Reads the film's cues (build/cues7.<lang>.json, written by remotion/scripts/cues7.mjs from the same code the picture
+runs) and writes, at 48 kHz, into build/audio7/<lang>/:
   music.wav    the score: 120 BPM in F major, a chord a bar or half a bar. A dark pad under the first ask, a muffled
-               kick while the agent watches the price fall, a roll into Diablo's message, a breakdown while the message
-               waits for an answer, the groove on "Book it", a rest while the second ask is typed, sixteenths under the
-               code, the groove again with the app and the errands, a heartbeat under the empty bar and an Fmaj9 on the
+               kick and the arpeggio as the team gets to work, sixteenths through the night (the clock ticks the
+               eighths), a roll into Diablo's morning message, a breakdown while the message waits for an answer, the
+               groove on the refund, a rest while the second ask is typed, sixteenths under the new agent's lines, no
+               drums in the evening while Mom types (vi, V) and her answer on I, a muffled pulse under the whole day,
+               the groove again as the new agent joins the team, a heartbeat under the empty bar and an Fmaj9 on the
                bull that rings out under the end card
   sfx.wav      the interface sound: dry, quiet, one designed sound per reveal
-  mix.wav      the master: -14 LUFS integrated, true peak at most -1 dBTP
+  mix.wav      the master: -14 LUFS integrated, true peak at most -1 dBTP; the music sits 2 dB under the interface
+               sound and dips 3 dB more under each interface cue
   nomusic.wav  the sound effects alone at the master's gain, so music laid under them sits the same
   report.json  loudness, true peak, limiter work and each cue's level against the music
 Music and nomusic stems are written at the master's gain, so music.wav + nomusic.wav is the mix before limiting.
 
 Two whole-frame hits land on a tenth of a second of silence, after a roll and a riser: Diablo's message in the maroon
-field, and the bull. The tap on "Book it" drops the groove in after a reversed cymbal; the app arrives on a crash after
-half a beat of snare. A bell marks each thing done. The languages differ only in the typing and the positions.
+field, and the bull. The tap on the refund drops the groove in after a reversed cymbal; the new agent lands in the team
+on a crash after half a beat of snare. A bell marks each thing done. The languages differ only in the typing and the
+positions.
 
 Usage (from the project folder): python3 scripts/audio/make_audio7.py [en|az]
 Every random choice is seeded, so a run always gives the same sound.
@@ -53,6 +57,8 @@ N = END * SR // FPS  # 1,584,000 samples
 TAIL = 4 * SR  # room for tails past the end; the final fade trims them
 
 TARGET_LUFS = -14.0
+MUSIC_DB = -2.0  # the music against the interface sound, after the cues are placed (so the cues read clearly)
+UI_DUCK_DB = -3.0  # the music dips this much under each interface cue and is back within about half a second
 CEILING_DBTP = -1.8  # the limiter's true-peak ceiling: 0.8 dB of room under -1 dBTP for the AAC encode
 FX_CEILING_DBTP = -4.0  # the effects bus on its own
 
@@ -90,11 +96,6 @@ def pan_x(x, width=0.5):
 def stereo(y, pan=0.0):
     """Mono to stereo, constant power; centre keeps the mono level in both channels."""
     th = (np.clip(pan, -1, 1) + 1) * np.pi / 4
-    return np.stack([y * np.cos(th), y * np.sin(th)], axis=1) * np.sqrt(2)
-
-
-def moving_pan(y, p0, p1):
-    th = (np.clip(np.linspace(p0, p1, len(y)), -1, 1) + 1) * np.pi / 4
     return np.stack([y * np.cos(th), y * np.sin(th)], axis=1) * np.sqrt(2)
 
 
@@ -444,13 +445,6 @@ def paper(rng, variant=0):
     return fade(peak1(y), a=0.0008, r=0.01)
 
 
-def slab(rng, variant=0):
-    """An infrastructure slab locking in: low, short, solid (two variants to alternate)."""
-    f = 104 if variant == 0 else 92
-    return mix_down((1.0, thump(f * 1.6, f, 0.05, rng, length=0.3, air=0.2)),
-                    (0.35, tock(f * 6.5, 0.025, rng, glass=0.1, breath=0.5)))
-
-
 def whoosh(dur, f0, f1, rng, peak=0.4, width=0.8, up=2.0, down=1.6):
     n = int(dur * SR)
     return moving_band(n, f0, f1, rng, width) * arch(n, peak, up, down)
@@ -460,13 +454,6 @@ def press_click(rng):
     """A glass button pressed: a tiny click with a short low body."""
     return mix_down((1.0, tock(2400, 0.006, rng, glide=0.0, glass=0.1, breath=0.8)),
                     (0.6, thump(320, 180, 0.012, rng, length=0.08)))
-
-
-def send_hit(rng):
-    """Whole-frame hit 1: the sentence leaves. A low whoomp with a breath of air, settling on F1 (the fifth of Bb)."""
-    n = int(0.5 * SR)
-    return mix_down((1.0, thump(140, hz(29), 0.2, rng, length=0.8, air=0.25)),
-                    (0.3, moving_band(n, 1600, 500, rng, 0.9) * arch(n, 0.06, 1.0, 2.2)))
 
 
 def tap_hit(rng):
@@ -550,10 +537,11 @@ class Placer:
         self.ref = global_ref
         self.x = np.zeros((N + TAIL, 2))
         self.log = []
+        self.duck = []  # frames of the cues the music ducks under (where each one is loudest)
 
-    def put(self, sig, frame, over, pan=0.0, label=None, ref='local', own=None):
+    def put(self, sig, frame, over, pan=0.0, label=None, ref='local', own=None, duck=False):
         """`own`, if given, is the clip's level to set against the bed instead of its measured loudest window (typing
-        is levelled by the keystroke, not by the burst)."""
+        is levelled by the keystroke, not by the burst). `duck`: the music dips under this cue (see UI_DUCK_DB)."""
         st = sig if sig.ndim == 2 else stereo(sig, pan)
         win = 0.1 if len(st) < 0.15 * SR else 0.4
         measured, k, w = loudest(kpow(st), len(st), win)
@@ -564,6 +552,8 @@ class Placer:
         s0, k0 = max(0, at), max(0, -at)
         k1 = min(len(st), len(self.x) - at)
         self.x[s0:at + k1] += gain(g) * st[k0:k1]
+        if duck:
+            self.duck.append(frame + k * FPS / SR)
         if label:
             self.log.append({'frame': round(float(frame), 1), 'cue': label, 'target_lu': over, 'window_s': win,
                              'under_lufs': round(base, 1), 'gain_db': round(float(g), 1)})
@@ -596,32 +586,11 @@ def blip(f, rng, rise=0.3, tau=0.05):
     return fade(peak1(y), a=0.0015, r=0.01)
 
 
-def toggle_click(rng):
-    """A switch flipped: the knob leaves (a low tick), slides, and lands (a brighter click) 40 ms later."""
-    a = tock(1400, 0.006, rng, glide=0.0, glass=0.15, breath=0.7)
-    b = tock(2600, 0.008, rng, glide=0.0, glass=0.2, breath=0.9)
-    body = thump(260, 160, 0.014, rng, length=0.08)
-    return mix_down((0.55, a), (0.35, body), (1.0, np.concatenate([np.zeros(int(0.04 * SR)), b])))
-
-
 def whoomp(f1, rng, f0=140.0, tau=0.2, length=0.8, air=0.25, band=(1600, 500), band_db=0.3):
     """A send or a landing: a low whoomp settling on f1, with a breath of air sweeping down."""
     n = int(0.5 * SR)
     return mix_down((1.0, thump(f0, f1, tau, rng, length=length, air=air)),
                     (band_db, moving_band(n, band[0], band[1], rng, 0.9) * arch(n, 0.06, 1.0, 2.2)))
-
-
-def dive_hit(rng):
-    """Whole-frame hit 1: the camera lands in the chat's maroon field. A round low boom on D (the chord turns to Dm
-    here), its octave for small speakers, a breath of low air; shorter than the end's."""
-    n = int(1.4 * SR)
-    t = taxis(n)
-    f = hz(38) + 44 * np.exp(-t / 0.07)
-    y = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t / 0.5)
-    y += 0.3 * np.sin(2 * np.pi * np.cumsum(2 * f) / SR) * np.exp(-t / 0.22)
-    y += 0.16 * peak1(filt(rng.standard_normal(n), 'lowpass', 800)) * arch(n, 0.03, 1.0, 3.0)
-    return fade(peak1(y), a=0.002, r=0.3)
-
 
 
 def ping_hit(rng):
@@ -638,15 +607,19 @@ def ping_hit(rng):
 
 # ---------------------------------------------------------------------------------------------------------------
 # The score: 120 BPM in F major, a chord a bar (or half a bar) from frame 0 (bar k starts on frame 60(k - 1)). The tap
-# on "Book it" (300) and the app (540) fall on downbeats; Diablo's message (240) and the bull (840) land on chord
-# changes after a roll and a tenth of a second of silence. The message is IV then V, a question left open; the tap
-# answers it on I.
+# on the refund (300) and the new agent's row landing in the team (720) fall on downbeats and drop the groove in;
+# Diablo's message (240) and the bull (840) land on chord changes after a roll and a tenth of a second of silence. The
+# message is IV then V, a question left open; the tap answers it on I. The evening drops the drums: Mom types over vi
+# and V, and her answer lands on I.
 
-SEGMENTS = [(0, 'F'), (60, 'Dm'), (120, 'Bb'), (180, 'Gm'), (210, 'C'),  # the ask; the agent watches the price fall
+SEGMENTS = [(0, 'F'), (60, 'Dm'),  # the ask
+            (120, 'Bb'), (180, 'Gm'), (210, 'C'),  # the team; the night; the roll into the message
             (240, 'Bb'), (270, 'C'),  # Diablo's message (hit 1): IV, then V, waiting for the answer
-            (300, 'F'), (360, 'Dm'), (420, 'Bb'), (480, 'C'),  # Book it (the groove); the second ask; the code
-            (540, 'F'), (600, 'Dm'), (660, 'Bb'), (720, 'F'),  # the app (drop 2); the errands
-            (750, 'Bb'), (780, 'Gm'), (810, 'C'),  # one place: the whole conversation, then the empty bar
+            (300, 'F'), (360, 'Dm'),  # the refund (drop 1)
+            (420, 'Bb'), (480, 'C'),  # the second ask; the new agent's lines
+            (540, 'Dm'), (570, 'C'), (600, 'F'), (630, 'Bb'),  # the evening: Mom types (vi, V); her answer (I)
+            (660, 'Gm'), (690, 'C'),  # the whole day; the new agent is carried into the team
+            (720, 'F'), (750, 'Bb'), (780, 'Gm'), (810, 'C'),  # the team grows (drop 2); the dive; the waiting bar
             (840, 'F')]  # the bull and the end card
 PAD = {'F': [53, 60, 64, 67, 69], 'Dm': [50, 53, 60, 64, 69], 'Bb': [46, 53, 60, 62, 69], 'C': [48, 55, 58, 62, 65],
        'Gm': [55, 58, 62, 65, 69]}
@@ -660,20 +633,23 @@ ACC16 = [1.0, 0.42, 0.62, 0.45, 0.8, 0.42, 0.62, 0.45, 0.92, 0.42, 0.62, 0.45, 0
 BASS16 = [(2, 0, 1.7, 1.0), (6, 0, 1.7, 0.88), (10, 12, 1.5, 0.84), (14, 0, 1.4, 0.9), (15, 7, 0.7, 0.55)]  # offbeats
 
 SEND, SEND2 = TL['send'], TL['send2']  # 90 and 450
-WATCH = 2 * BAR  # 120: the agent watches the price; a muffled kick and the arpeggio come in
-FOUND = TL['found']  # 180: the price is under the target
+WATCH = TL['rows'][0]  # 120: the team is at work; a muffled kick and the arpeggio come in
+NIGHT = TL['hours'][0]  # 165: the night; sixteenths, and the clock ticks the eighths
 PING = TL['ping']  # 240: Diablo's message in the maroon field (whole-frame hit 1)
 PING_CUT = PING - 3  # a tenth of a second of silence before it
 BUILD1 = PING - 2 * BEAT  # 210: two beats of roll and riser
-TAP = TL['tap']  # 300: Book it; the groove drops in on the downbeat
+TAP = TL['tap']  # 300: the refund; the groove drops in on the downbeat
 TYPE2 = TL['type2'][0]  # 420: the second ask is typed; the clap and the open hats rest
-CODE = SEND2 + BEAT  # 465: the groove back under the code, one empty beat after the send
-HATS_CODE = TL['lines'][0] + 4  # 480: sixteenths under the code
-APP = TL['app']  # 540: the app (drop 2)
-FILL = APP - BEAT / 2  # 532.5: half a beat of snare into the app
-PULL = TL['pull']  # 750: the camera pulls back to the whole conversation; breakdown
-DIVE = TL['dive']  # 792: back into the bar
-WAIT = DOWN + math.ceil((DIVE - DOWN) / BEAT - 1e-9) * BEAT  # 795: the bar waits for you; a heartbeat
+BUILD = SEND2 + BEAT  # 465: the groove back under the new agent, one empty beat after the send
+LINES = TL['lines'][0]  # 480: sixteenths under its three lines
+EVENING = TL['evening']  # 540: the thread moves on to the evening; the drums stop
+REPLY = TL['reply']  # 600: Mom's answer
+PULL = TL['pull']  # 672: the camera pulls back to the whole day
+PULSE = DOWN + math.ceil((PULL - DOWN) / BEAT - 1e-9) * BEAT  # 675: a muffled pulse under the whole day
+DROP2 = DOWN + round((TL['dock'] + 16 - DOWN) / BAR) * BAR  # 720: the new agent's row lands in the team (drop 2)
+FILL = DROP2 - BEAT / 2  # 712.5: half a beat of snare into it
+DIVE = TL['dive']  # 770: back into the bar
+WAIT = DOWN + math.ceil((TL['placeholder'] - DOWN) / BEAT - 1e-9) * BEAT  # 795: the bar waits for you; a heartbeat
 PRESS = TL['press']  # 825
 RISE = PRESS - BEAT  # 810: the riser and the swell into the bull start a beat before the press
 HIT = TL['bull']  # 840: the bull (whole-frame hit 2)
@@ -707,16 +683,18 @@ def backbeats(a, b):
     return [fr for fr in beat_frames(a, b) if int(round((fr - DOWN) / BEAT)) % 2 == 1]
 
 
-GROOVE = [(TAP, SEND2), (CODE, PULL)]  # kick on every beat, bass offbeats
-CLAPS = [(TAP, TYPE2), (CODE, FILL), (APP, PULL)]  # clap on 2 and 4, open hat on the offbeats
-HATS16 = [(HATS_CODE, FILL)]  # sixteenths under the code
+GROOVE = [(TAP, SEND2), (BUILD, EVENING), (DROP2, DIVE)]  # kick on every beat, bass offbeats
+CLAPS = [(TAP, TYPE2), (BUILD, EVENING), (DROP2, DIVE)]  # clap on 2 and 4, open hat on the offbeats
+HATS16 = [(LINES, EVENING)]  # sixteenths under the new agent's lines
+TICKS8 = [(BAR, NIGHT), (PULSE, FILL)]  # closed hats on the offbeats (none in the night: the clock ticks there)
 SHAKE = [(PING + BEAT, TAP)]  # soft sixteenths while the message waits for an answer
-ARP_SPANS = [(WATCH, FOUND, 8, 0.55), (FOUND, BUILD1, 16, 0.7), (PING, TAP, 8, 0.45), (TAP, TYPE2, 8, 0.75),
-             (TYPE2, SEND2, 8, 0.55), (CODE, FILL, 16, 0.75), (APP, PULL, 8, 0.75), (PULL, DIVE, 8, 0.45)]  # (from, to, grid, velocity)
+ARP_SPANS = [(WATCH, NIGHT, 8, 0.55), (NIGHT, BUILD1, 16, 0.7), (PING, TAP, 8, 0.45), (TAP, TYPE2, 8, 0.75),
+             (TYPE2, SEND2, 8, 0.55), (BUILD, EVENING, 16, 0.75), (EVENING, REPLY, 8, 0.42), (REPLY, PULL, 8, 0.55),
+             (PULL, FILL, 8, 0.55), (DROP2, DIVE, 8, 0.75)]  # (from, to, grid, velocity)
 
 # Balance where everything plays (bar 7), against the kick; the moments around it are set against that groove.
 STEM_LU = {'kick': 0.0, 'bass': -1.5, 'clap': -7.5, 'hats': -10.5, 'pad': -6.0, 'arp': -8.5}
-KICK_LP_LU = -8.0  # the muffled kick while the agent watches (bars 3-4), against the kick in bar 7
+KICK_LP_LU = -8.0  # the muffled kick while the team works, against the kick in bar 7
 HEART_LU = -11.0  # the heartbeat under the waiting bar, against the kick in bar 7 (it rises 6 dB to the press)
 PERC_LU = -17.0  # the shaker while the message waits, against the bar-7 groove
 EVENT_LU = {'roll': -2.5, 'crash': -5.0, 'riser': -4.0, 'swell': -6.0}  # loudest 0.4 s, against the bar-7 groove
@@ -728,7 +706,7 @@ def bar_at(bar):
     return DOWN + (bar - 1) * BAR
 
 
-REF_A, REF_B = bar_at(7), bar_at(8)  # bar 7 (360-420, the booking): the reference groove
+REF_A, REF_B = bar_at(7), bar_at(8)  # bar 7 (360-420, the refund carried out): the reference groove
 
 
 def score():
@@ -736,10 +714,11 @@ def score():
     names = ('pad', 'arp', 'bass', 'kick', 'kicklp', 'heart', 'clap', 'hats', 'perc', 'roll', 'crash', 'riser', 'swell', 'end')
     B = {n: Bus(n) for n in names}
 
-    # ---- Drums. No kick under the first ask; a muffled four-on-the-floor while the agent watches the price, gone for
-    # the roll into the message; the full kick from the tap to the second send and from the code to the pull-back.
+    # ---- Drums. No kick under the first ask; a muffled four-on-the-floor while the team works through the night, gone
+    # for the roll into the message; the full kick from the tap to the second send, under the new agent and when it
+    # joins the team; none in the evening; a muffled pulse under the whole day.
     kick_s = kick_drum(rng)
-    kicks_lp = beat_frames(WATCH, BUILD1)
+    kicks_lp = beat_frames(WATCH, BUILD1) + beat_frames(PULSE, FILL)
     for fr in kicks_lp:
         B['kicklp'].add(kick_s, fr)
     B['kicklp'].x = filt(B['kicklp'].x, 'lowpass', 260, order=4)
@@ -759,12 +738,12 @@ def score():
     B['clap'].x = np.tanh(B['clap'].x / pk) * pk
     closed = [hat(rng) for _ in range(4)]
     opened = [hat(rng, open_=True) for _ in range(3)]
-    for k, fr in enumerate(beat_frames(BAR, BUILD1, offset=BEAT / 2)):  # from bar 2 to the roll: offbeat ticks
+    for k, fr in enumerate(f for a, b in TICKS8 for f in beat_frames(a, b, offset=BEAT / 2)):
         B['hats'].add(closed[k % 4], fr, db=-9 - 1.5 * (k % 2), pan=0.2)
-    for k, fr in enumerate(beat_frames(TAP, PULL, offset=BEAT / 2)):  # the open hat on every offbeat with the claps
+    for k, fr in enumerate(beat_frames(TAP, DIVE, offset=BEAT / 2)):  # the open hat on every offbeat with the claps
         if in_any(fr, CLAPS):
             B['hats'].add(opened[k % 3], fr, db=-2.5 - 0.8 * (k % 2), pan=0.12)
-    for k, fr in enumerate(beat_frames(HATS16[0][0], PULL, step=S16)):
+    for k, fr in enumerate(beat_frames(HATS16[0][0], HATS16[-1][1], step=S16)):
         step = int(round((fr - DOWN) / S16)) % 4
         if not in_any(fr, HATS16) or (step == 2 and in_any(fr, CLAPS)):
             continue
@@ -773,8 +752,8 @@ def score():
     for k, fr in enumerate(f for a, b in SHAKE for f in beat_frames(a, b, step=S16)):
         B['perc'].add(shk[k % 2], fr + 0.15 * (k % 2), db=-3.0 if k % 2 else 0.0, pan=0.3)
 
-    # Rolls: two beats into the message (eighths, sixteenths, thirty-seconds), rising; half a beat into the app; from
-    # the press into the bull.
+    # Rolls: two beats into the message (eighths, sixteenths, thirty-seconds), rising; half a beat into the second
+    # drop; from the press into the bull.
     def roll(frames, tune0, tune1, label, db=0.0):
         for k, fr in enumerate(frames):
             u = k / max(1, len(frames) - 1)
@@ -783,19 +762,24 @@ def score():
             B['roll'].add(s, fr, db=db - 16 * (1 - u) ** 1.4, label=label if k == 0 else None)
     roll(beat_frames(BUILD1, BUILD1 + BEAT, step=BEAT / 2) + beat_frames(BUILD1 + BEAT, BUILD1 + 1.5 * BEAT, step=S16)
          + beat_frames(BUILD1 + 1.5 * BEAT, PING_CUT, step=S16 / 2), 1.0, 1.45, 'roll into the message')
-    roll(beat_frames(FILL, APP, step=S16 / 2), 1.15, 1.5, 'fill into the app', db=-5.0)
+    roll(beat_frames(FILL, DROP2, step=S16 / 2), 1.15, 1.5, 'fill into the team (drop 2)', db=-5.0)
     roll(beat_frames(PRESS, PRESS + BEAT / 2, step=S16) + beat_frames(PRESS + BEAT / 2, END_CUT, step=S16 / 2), 1.05, 1.6,
          'roll into the bull', db=-1.5)
 
-    # Cymbals: the two drops and the two hits; a reversed one draws the tap in.
+    # Cymbals: the two drops and the two hits, a soft one as the drums stop for the evening; reversed ones draw in the
+    # tap and Mom's answer.
     cym = [cymbal(rng), cymbal(rng)]
     B['crash'].add(cym[1], PING, db=0.0, label="crash: Diablo's message (hit 1)")
-    B['crash'].add(cym[0], TAP, db=-2.0, label='crash: Book it (drop 1)')
-    B['crash'].add(cym[1], APP, db=-3.0, label='crash: the app (drop 2)')
+    B['crash'].add(cym[0], TAP, db=-2.0, label='crash: the refund (drop 1)')
+    B['crash'].add(cym[0], EVENING, db=-9.0, label='crash: the drums stop for the evening')
+    B['crash'].add(cym[1], DROP2, db=-3.0, label='crash: the team grows (drop 2)')
     B['crash'].add(cym[0], HIT, db=-1.5, label='crash: the bull (hit 2)')
     rv = cym[1][:int(0.48 * SR)][::-1].copy()  # one beat long, into the tap
     rv = fade(rv * np.linspace(0.2, 1.0, len(rv)) ** 2, a=0.04, r=0.004)
-    B['crash'].add(rv, TAP - len(rv) * FPS / SR, db=-3.0, label='reversed cymbal into Book it')
+    B['crash'].add(rv, TAP - len(rv) * FPS / SR, db=-3.0, label='reversed cymbal into the refund')
+    rv2 = cym[0][:int(0.96 * SR)][::-1].copy()  # two beats long, into Mom's answer
+    rv2 = fade(rv2 * np.linspace(0.1, 1.0, len(rv2)) ** 2.5, a=0.08, r=0.004)
+    B['crash'].add(rv2, REPLY - len(rv2) * FPS / SR, db=-10.0, label="reversed cymbal into Mom's answer")
 
     # Risers and swells, cut a tenth of a second before each hit. The swell is the hit's own chord, reverberated and
     # reversed, so each hit is drawn in by its tail.
@@ -807,9 +791,9 @@ def score():
         rev = fade(wet[:smp(cut - at)][::-1], a=0.25, r=0.006)
         B['swell'].add(rev / (np.abs(rev).max() + 1e-12), at, label=label)
 
-    # ---- Bass: long soft notes while the agent watches, while the message waits and over the whole conversation;
-    # offbeat eighths in the grooves; a long C under each roll into a hit.
-    for a, b in ((WATCH, BUILD1), (PING, TAP), (PULL, PRESS)):
+    # ---- Bass: long soft notes while the team works, while the message waits, through the evening and the whole day,
+    # and under the waiting bar; offbeat eighths in the grooves; a long C under each roll into a hit.
+    for a, b in ((WATCH, BUILD1), (PING, TAP), (EVENING, FILL), (DIVE, PRESS)):
         for i, (s0, ch) in enumerate(SEGMENTS):
             s1 = SEGMENTS[i + 1][0] if i + 1 < len(SEGMENTS) else END
             x0, x1 = max(s0, a), min(s1, b)
@@ -818,8 +802,7 @@ def score():
     for bar in range(1, END // BAR + 2):
         for step, iv, length, v in BASS16:
             fr = bar_at(bar) + step * S16
-            # The bass rests in the half beat of the fill, so the app brings the low end back in.
-            if in_any(fr, GROOVE) and not FILL <= fr < APP:
+            if in_any(fr, GROOVE):
                 B['bass'].add(bass_note(ROOT[chord_at(fr)] + iv, length * S16 / FPS, v, decay=0.35), fr)
     B['bass'].add(bass_note(ROOT['C'], (PING_CUT - BUILD1) / FPS, 0.9, decay=1.2), BUILD1)
     B['bass'].add(bass_note(ROOT['C'], (END_CUT - PRESS) / FPS, 0.9, decay=1.2), PRESS)
@@ -831,7 +814,8 @@ def score():
         dur = ((cut or b) - a) / FPS
         B['pad'].add(pad_chord(PAD[ch], dur, rng, attack=0.6 if a == 0 else 0.12, release=0.02 if cut else 1.2, cutoff=9000), a)
 
-    # ---- Arpeggio: eighths or sixteenths by section (ARP_SPANS); quiet while the message waits, gone in the empty bar.
+    # ---- Arpeggio: eighths or sixteenths by section (ARP_SPANS); quiet while the message waits and while Mom types,
+    # gone in the empty bar.
     for a, b, grid, vel0 in ARP_SPANS:
         for fr in beat_frames(a, b, step=S16 if grid == 16 else BEAT / 2):
             ch = chord_at(fr)
@@ -848,14 +832,16 @@ def score():
     B['pad'].x *= duck(kick_list, 0.5, 0.11)[:, None]
     B['bass'].x *= duck([(fr, 1.0) for fr in kicks], 0.55, 0.07)[:, None]
     B['arp'].x *= duck(kick_list, 0.25, 0.08)[:, None]
-    # The pad: dark under the first ask, opening as the agent watches, right up through the roll, darker while the
-    # message waits, open in the grooves, dark again over the whole conversation and the empty bar.
-    B['pad'].x = tv_lowpass(B['pad'].x, [(0, 1100), (WATCH, 1500), (FOUND, 2200), (BUILD1, 2800), (PING_CUT, 7000),
+    # The pad: dark under the first ask, opening as the team works, right up through the roll, darker while the message
+    # waits, open in the grooves, dark and close in the evening until Mom answers, dark again under the waiting bar.
+    B['pad'].x = tv_lowpass(B['pad'].x, [(0, 1100), (WATCH, 1500), (NIGHT, 2200), (BUILD1, 2800), (PING_CUT, 7000),
                                          (PING, 1900), (TAP - 1, 1900), (TAP + 1, 2800), (TYPE2, 2800), (TYPE2 + 3, 2000),
-                                         (SEND2, 2000), (CODE, 2800), (FILL, 2800), (APP - 1, 5000), (APP + 20, 2800),
-                                         (PULL, 2800), (PULL + 3, 1900), (PRESS, 1500), (END_CUT, 8000), (END + 120, 8000)])
-    B['pad'].x *= automation([(0, 0), (BUILD1, 0), (PING_CUT - 1, 2.5), (PING, 0), (PULL, 0), (WAIT, -2),
-                              (PRESS, -2), (END_CUT - 1, 1.5), (END_CUT, 1.5)])[:, None]
+                                         (SEND2, 2000), (BUILD, 2800), (EVENING - 1, 2800), (EVENING + 4, 1500),
+                                         (REPLY - 1, 1500), (REPLY + 8, 3400), (PULL, 2600), (FILL, 2800), (DROP2 - 1, 5000),
+                                         (DROP2 + 20, 2800), (DIVE, 2800), (DIVE + 3, 1900), (PRESS, 1500), (END_CUT, 8000),
+                                         (END + 120, 8000)])
+    B['pad'].x *= automation([(0, 0), (BUILD1, 0), (PING_CUT - 1, 2.5), (PING, 0), (EVENING, 0), (EVENING + 10, 2.0),
+                              (PULL, 2.0), (PULL + 20, 0), (WAIT, -2), (PRESS, -2), (END_CUT - 1, 1.5), (END_CUT, 1.5)])[:, None]
 
     # ---- End card: Fmaj9 (with C5 and E5) blooms on the bull and rings to the end, over a low F that takes over from
     # the boom.
@@ -891,15 +877,14 @@ def score():
     pre_mix = gate * (bed_pre + reverb(sent_pre, HALL) + reverb(room_pre, ROOM))
     bed = pre_mix + gain(g['crash']) * B['crash'].x + gain(g['end']) * B['end'].x
 
-    # Bells when something is done, each a set number of LU over the bed at that moment: the price is under the
-    # target, the flight is booked, the tests pass, the rent is split, the errands are done; the end motif rises
-    # C - F - A: the bull, the wordmark, the tagline.
+    # Bells when something is done, each a set number of LU over the bed at that moment: the refund is carried out,
+    # the new agent is ready, Mom answers, the agent joins the team; the end motif rises C - F - A: the bull, the
+    # wordmark, the tagline.
     bells = Placer(bed, level)
-    bells.put(bell(81, rng, tau=1.4), FOUND, -6, pan_x(LAY['days'][4]), 'bell: the price is under the target (A5)')
-    bells.put(bell(84, rng, tau=1.4), TL['ticket'] + 10, -4, pan_x(LAY['badge']), 'bell: booked (C6)')
-    bells.put(clip([(bell(84, rng), 0, 0, -0.2), (bell(89, rng), 2, -5, -0.25)]), TL['tests'], -2, label='bells: the tests pass (C6, F6)')
-    bells.put(bell(81, rng, tau=1.4), TL['paid'], -4, pan_x(LAY['appRows']), 'bell: the rent is split (A5)')
-    bells.put(bell(89, rng, tau=1.6), TL['done'][2], -4, pan_x(LAY['errandRows']), 'bell: the errands are done (F6)')
+    bells.put(bell(84, rng, tau=1.4), TL['ticks'][2] + 1, -4, pan_x(LAY['steps']), 'bell: the refund is done (C6)')
+    bells.put(clip([(bell(84, rng), 0, 0, -0.2), (bell(89, rng), 2, -5, -0.25)]), TL['built'], -2, label='bells: the new agent is ready (C6, F6)')
+    bells.put(bell(81, rng, tau=2.2), REPLY + 1, -3, pan_x(LAY['mom']), "bell: Mom's answer (A5)")
+    bells.put(bell(89, rng, tau=1.6), DROP2 + 1, -5, pan_x(LAY['rows']), 'bell: the agent joins the team (F6)')
     bells.put(bell(72, rng, tau=2.4), HIT, 0, 0, 'bell: the bull (C5)')
     bells.put(bell(77, rng, tau=2.4), TL['wordmark'], 0, 0, 'bell: the wordmark (F5)')
     bells.put(bell(81, rng, tau=2.6), TL['tagline'], -1, 0, 'bell: the tagline (A5)')
@@ -914,7 +899,13 @@ def score():
 
 # ---------------------------------------------------------------------------------------------------------------
 # The interface sound, cue by cue: frames from the film's own timeline, levels against the music under each one.
-# Pieces that land on a kick keep out of its low end.
+# Pieces that land on a kick keep out of its low end. The cues the music ducks under (UI_DUCK_DB) are marked duck=True.
+
+
+def clock_tick(rng, variant=0):
+    """A clock's tick: a tiny bright click over a small knock (two variants, tick and tock, to alternate)."""
+    return mix_down((1.0, tock(3300 if variant == 0 else 2700, 0.004, rng, glide=0.0, glass=0.15, breath=0.8)),
+                    (0.45, thump(900 if variant == 0 else 760, 600, 0.008, rng, length=0.05)))
 
 
 def sound_effects(music):
@@ -949,21 +940,21 @@ def sound_effects(music):
     def pops(frames, notes, x, over, label, step=-0.5, rise=0.3, tau=0.05):
         for i, (fr, m) in enumerate(zip(frames, notes)):
             px = x[i] if isinstance(x, (list, tuple)) else x
-            fx.put(light(blip(hz(m), rng, rise=rise, tau=tau)), fr, over + step * i, pan_x(px), f'{label} {i + 1}')
+            fx.put(light(blip(hz(m), rng, rise=rise, tau=tau)), fr, over + step * i, pan_x(px), f'{label} {i + 1}', duck=True)
 
     def checks(frames, notes, x, over, label):
         """Something done: a short glassy tock as its dot fills and ticks, a step up the scale each time."""
         for i, (fr, m) in enumerate(zip(frames, notes)):
-            fx.put(tock(hz(m), 0.03, rng, glide=0.0, glass=0.18, breath=0.3), fr, over - 0.3 * i, pan_x(x), f'{label} {i + 1}')
+            fx.put(tock(hz(m), 0.03, rng, glide=0.0, glass=0.18, breath=0.3), fr, over - 0.3 * i, pan_x(x), f'{label} {i + 1}', duck=True)
 
     def send(at, big, label):
-        """The send button pressed: a click, then the message leaves with a whoomp (smaller for the later ones)."""
+        """The send button pressed: a click, then the message leaves with a whoomp (smaller for the second)."""
         w = (whoomp(hz(29), rng, f0=150, tau=0.14, length=0.6, air=0.3) if big else
              whoomp(hz(41), rng, f0=190, tau=0.07, length=0.35, air=0.2, band=(2000, 700), band_db=0.2))
         fx.put(clip([(press_click(rng), 0, -8, pan_x(LAY['send'])), (w, 2, 0, pan_x(LAY['send'], 0.25))]), at - 2,
-               -2 if big else -6, label=label)
+               -2 if big else -6, label=label, duck=True)
 
-    # A: the ask, typed large; it drops into the bar; the rest typed fast; sent.
+    # A: the first words are there; the rest of the ask types large; it drops into the bar; the rest typed fast; sent.
     f0, keys_ = typing(CUES['text']['big'], LAY['bigX'], step_px=LAY['bigStep'])
     fx.put(keys_, f0, -8.5, label='typing: the ask, large', ref='global', own=key)
     fx.put(light(thump(200, 110, 0.04, rng, length=0.25, air=0.2)), TL['drop'], -9, 0, 'the line drops into the bar')
@@ -973,73 +964,74 @@ def sound_effects(music):
     send(SEND, True, 'send: press and whoomp')
     fx.put(whoosh(0.22, 500, 1500, rng, peak=0.6, up=2.2, down=1.2), TL['lift'], -12, pan_x(700), 'the message rises out of the bar')
 
-    # B, C: the agent: a pill, the card unfolds, a price a day, each lower; the last is under the target.
-    fx.put(light(blip(hz(79), rng, rise=0.35)), TL['think'], -7, pan_x(140), 'the agent appears')
-    fx.put(whoosh(0.4, 600, 2000, rng, peak=0.45), TL['unfold'], -12, 0, 'the agent card unfolds')
+    # B: Diablo's pill, the team card opens; the three agents join on the beat, a step up the chord each.
+    fx.put(light(blip(hz(79), rng, rise=0.35)), TL['think'], -7, pan_x(LAY['rows']), 'the team appears', duck=True)
+    fx.put(whoosh(0.4, 600, 2000, rng, peak=0.45), TL['unfold'], -12, 0, 'the team card opens')
     fx.put(paper(rng, 0), TL['unfold'] + 10, -14, 0, 'the card settles')
-    pops(TL['days'][:4], [79, 77, 76, 74], LAY['days'][:4], -8, 'a day', step=-0.3)
-    fx.put(light(place(hz(84), 0.2, rng)), FOUND, -5, pan_x(LAY['days'][4]), 'the price is under the target')
+    pops(TL['rows'], [74, 77, 82], LAY['rows'], -8, 'an agent joins')
 
-    # D: Diablo's message: the boom and the chime; Book it.
+    # C: the night: the clock ticks each hour (on the eighth notes), and the sun comes up.
+    for i, fr in enumerate(TL['hours']):
+        fx.put(clock_tick(rng, i % 2), fr, -12 - 0.8 * (i % 2), pan_x(LAY['clock']), f'the clock: {i + 1}')
+    fx.put(light(blip(hz(88), rng, rise=0.5, tau=0.09)), TL['morning'], -11, pan_x(LAY['clock']), 'the sun comes up')
+
+    # D: Diablo's message: the boom and the chime; the refund, one tap; the page opens out of the button.
     fx.put(ping_hit(rng), PING, 0, 0, "Diablo's message: boom (hit 1)")
     fx.put(clip([(bell(77, rng, tau=0.9, index=0.7, length=2.0), 0, 0, 0.1), (bell(84, rng, tau=1.1, index=0.7, length=2.4), 3, -2, 0.15)]),
            PING + 4, -6, label="chime: Diablo's message (F5, C6)", ref='global')
-    fx.put(clip([(press_click(rng), 0, -9, pan_x(LAY['book'])), (tap_hit(rng), 1, 0, pan_x(LAY['book'], 0.25))]),
-           TAP - 1, -2, label='Book it: press and whoomp')
+    fx.put(clip([(press_click(rng), 0, -9, pan_x(LAY['act'])), (tap_hit(rng), 1, 0, pan_x(LAY['act'], 0.25))]),
+           TAP - 1, -2, label='the refund: press and whoomp', duck=True)
     fx.put(whoosh((TL['page'] - TL['iris']) / FPS + 0.1, 400, 3000, rng, peak=0.5, width=1.0, up=2.2, down=1.0), TL['iris'], -9,
-           pan_x(LAY['book'], 0.3), 'the page opens through the button')
+           pan_x(LAY['act'], 0.3), 'the page opens through the button')
 
-    # E: the booking, one line at a time, then the ticket.
-    checks(TL['ticks'], [77, 79, 81], LAY['trace'], -8, 'booking step')
-    fx.put(paper(rng, 1), TL['ticket'], -11, 0, 'the ticket')
+    # E: the team carries the refund out, a step each, on the beat.
+    checks(TL['ticks'], [77, 79, 81], LAY['steps'], -8, 'a step done')
 
-    # F: the second ask; the code is written; the tests pass.
+    # F: the second ask; the new agent is written in three lines and turns ready.
     f0, keys_ = typing(CUES['text']['ask2'], LAY['typeX'], every=2)
-    fx.put(keys_, f0, -10, label='typing: the second ask', own=key)
+    fx.put(keys_, f0, -12, label='typing: the second ask', own=key)  # the kick plays on under it
     fx.put(tock(hz(84), 0.02, rng, glide=0.0, glass=0.1, breath=0.4), TL['ready2'], -15, pan_x(LAY['send']), 'the send button turns on')
     send(SEND2, False, 'send 2: press and smaller whoomp')
     fx.put(whoosh(0.22, 500, 1500, rng, peak=0.6, up=2.2, down=1.2), TL['lift2'], -12, pan_x(700), 'the message rises out of the bar')
-    fx.put(light(blip(hz(77), rng, rise=0.35)), TL['code'], -7, pan_x(140), 'the code card appears')
-    fx.put(whoosh(0.4, 600, 2000, rng, peak=0.45), TL['code'] + 4, -13, 0, 'the code card opens')
-    items = []
-    for line in CUES['text']['code']:
-        fl, k = typing(line, 120, step_px=14.4, every=2)
-        items.append((k, fl, 0, 0))
-    c0 = CUES['text']['code'][0]['frames'][0]
-    fx.put(clip([(s, f - math.ceil(c0 - 1e-6), db, p) for s, f, db, p in items]), math.ceil(c0 - 1e-6), -16, label='the code is written', own=key)
-    fx.put(tock(hz(91), 0.012, rng, glide=0.0, glass=0.1, breath=0.5), TL['testRun'], -12, pan_x(LAY['test']), 'the tests run')
-    checks([TL['tests']], [84], LAY['test'], -9, 'the tests pass')
+    fx.put(light(blip(hz(77), rng, rise=0.35)), TL['build'], -7, pan_x(LAY['rows']), 'the new agent appears', duck=True)
+    fx.put(whoosh(0.4, 600, 2000, rng, peak=0.45), TL['build'] + 4, -13, 0, 'its card opens')
+    for i, line in enumerate(CUES['text']['lines']):
+        f0, keys_ = typing(line, LAY['lines'], step_px=15.6, every=2)
+        fx.put(keys_, f0, -15, label=f'its line {i + 1} is written', own=key)
+    fx.put(tock(hz(91), 0.012, rng, glide=0.0, glass=0.1, breath=0.5), TL['lines'][2] + 8, -12, pan_x(LAY['ready']), 'its check runs')
+    checks([TL['built']], [84], LAY['ready'], -10, 'the new agent is ready')  # under its bells
 
-    # G: the app: it arrives on the drop; its rows; the last share is paid.
-    fx.put(light(whoomp(hz(41), rng, f0=170, tau=0.12, length=0.5, air=0.2, band=(2400, 800), band_db=0.25)), APP, -9, 0, 'the app arrives')
-    pops(TL['rows'], [72, 74, 77], LAY['appRows'], -9, 'app row')
-    checks([TL['paid']], [81], LAY['appRows'], -8, 'the last share is paid')
+    # G: the evening: the thread moves on; 20:00; Mom types; her answer arrives.
+    fx.put(whoosh(0.5, 1800, 700, rng, peak=0.4, width=0.9), TL['evening'], -15, 0, 'the thread moves on to the evening')
+    fx.put(tock(hz(69), 0.05, rng, glide=0.02, glass=0.25, breath=0.2), TL['divider'], -12, 0, '20:00')
+    fx.put(light(blip(hz(84), rng, rise=0.2, tau=0.04)), TL['typing'], -13, pan_x(LAY['mom']), 'Mom is typing', duck=True)
+    fx.put(clip([(light(blip(hz(76), rng, rise=0.2, tau=0.07)), 0, 0, pan_x(LAY['mom'])),
+                 (light(blip(hz(81), rng, rise=0.2, tau=0.1)), 3, -1, pan_x(LAY['mom']))]), REPLY, -5,
+           label="Mom's answer arrives (E5, A5)", duck=True)
 
-    # H: three errands, each typed and sent; each done.
-    for i, e in enumerate(CUES['text']['errands']):
-        f0, keys_ = typing(e, LAY['typeX'], every=2)
-        fx.put(keys_, f0, -9 - 0.5 * i, label=f'typing: errand {i + 1}', own=key)
-        fx.put(clip([(press_click(rng), 0, -6, pan_x(LAY['send'])), (light(blip(hz(74 + 3 * i), rng, rise=0.35)), 2, 0, pan_x(700))]),
-               TL['sends'][i] - 2, -6, label=f'errand {i + 1} sent')
-    checks(TL['done'], [79, 81, 84], LAY['errandRows'], -7, 'errand done')
-
-    # I: the camera pulls back to the whole conversation, dives back into the bar; What's next?; the press; the button
-    # grows to the centre; the bull.
+    # H: the camera pulls back to the whole day; the new agent's row is lifted, carried and set down in the team.
     fx.put(whoosh(0.6, 2600, 600, rng, peak=0.35, width=0.9), PULL, -12, 0, 'the camera pulls back')
+    fx.put(whoosh(0.25, 450, 1500, rng, peak=0.55, up=1.6, down=1.4), TL['dock'] - 2, -14, 0, 'the row is lifted')
+    fx.put(whoosh(0.5, 1400, 500, rng, peak=0.55, width=0.8), TL['dock'] + 2, -12, pan_x(LAY['rows'], 0.3), 'the row is carried into the team')
+    fx.put(light(place(hz(84), 0.35, rng)), DROP2, -9, pan_x(LAY['rows']), 'the row lands in the team', duck=True)  # on the crash
+    fx.put(tock(hz(91), 0.015, rng, glide=0.0, glass=0.15, breath=0.4), TL['dock'] + 18, -14, pan_x(960), 'its count shows 1')
+
+    # I: the camera dives back into the bar; What's next?; the press; the button grows to the centre; the bull.
     fx.put(whoosh((TL['placeholder'] - DIVE) / FPS, 300, 2500, rng, peak=0.85, width=0.9, up=2.4, down=0.8), DIVE, -11, 0,
            'the camera dives back into the bar')
     fx.put(tock(hz(88), 0.015, rng, glide=0.0, glass=0.15, breath=0.4), TL['placeholder'], -14, pan_x(200), "What's next? appears")
     fx.put(clip([(press_click(rng), 0, -8, pan_x(LAY['send'])), (whoomp(hz(36), rng, f0=150, tau=0.1, length=0.45, air=0.25), 2, 0,
-                                                                  pan_x(LAY['send'], 0.25))]), PRESS - 2, -6, label='the bar gathers into its button')
+                                                                  pan_x(LAY['send'], 0.25))]), PRESS - 2, -6,
+           label='the bar gathers into its button', duck=True)
     fx.put(whoosh((END_CUT - TL['grow']) / FPS, 300, 3000, rng, peak=0.95, width=1.0, up=2.6, down=0.6), TL['grow'], -7, 0,
            'the button grows to the centre')
     fx.put(logo_hit(rng), HIT, 0, 0, 'the bull: boom (hit 2)')
 
     # J: the lockup and the call to action; the bull blinks.
     fx.put(whoosh(0.4, 1600, 500, rng, peak=0.4), TL['lockup'], -14, 0, 'the bull moves into the lockup')
-    fx.put(light(place(hz(84), 0.2, rng)), TL['cta'] + 4, -9, 0, 'the call to action')
+    fx.put(light(place(hz(84), 0.2, rng)), TL['cta'], -9, 0, 'the call to action', duck=True)
     fx.put(light(blip(hz(96), rng, rise=0.2, tau=0.025)), TL['blink'], -16, pan_x(440), 'the bull blinks')
-    return fx.x + gain(-16.0) * reverb(fx.x, ROOM), fx.log
+    return fx.x + gain(-16.0) * reverb(fx.x, ROOM), fx.log, fx.duck
 
 
 
@@ -1092,8 +1084,10 @@ def main():
     # Room for the two hits: the music dips 2-3 dB under each boom (4 under the bull's, the biggest) and is back within
     # half a second, as a sidechain would do, so the limiter does not pull the whole mix down around them.
     music *= duck([(PING, 1.0), (HIT, 1.6)], 1.0 - float(gain(-2.5)), 0.14)[:N, None]
-    sfx, fx_log = sound_effects(music)
+    sfx, fx_log, duck_frames = sound_effects(music)
     sfx = finish(sfx)
+    # The music steps back for the interface: 2 dB under it throughout, and 3 dB more under each cue, as a sidechain.
+    music *= gain(MUSIC_DB) * duck([(fr, 1.0) for fr in duck_frames], 1.0 - float(gain(UI_DUCK_DB)), 0.12)[:N, None]
     # The tenth of a second before each hit is silent in everything, the effects and the bells' tails included (the
     # gate in score() only quiets the bed), so both land on silence.
     dip = automation([(0, 0), (PING_CUT - 0.6, 0), (PING_CUT, -60), (PING - 0.05, -60), (PING, 0),
@@ -1134,7 +1128,7 @@ def main():
                        'music': round(float(np.max(st_music[sel])), 1), 'sfx': round(float(np.max(st_sfx[sel])), 1),
                        'window': 'nearest 3 s' if nearest else 'loudest 3 s'})
     a7, b7 = smp(REF_A), smp(REF_B)
-    stems_bar7 = {k: round(window_lufs(kpow(v[:N] * gain(g_db)), a7, b7), 1) for k, v in stems.items() if k in STEM_LU}
+    stems_bar7 = {k: round(window_lufs(kpow(v[:N] * gain(g_db + MUSIC_DB)), a7, b7), 1) for k, v in stems.items() if k in STEM_LU}
     gr_frames = np.flatnonzero(g_curve < gain(-0.1)) / (SR / FPS)
     report = {
         'integrated_lufs': round(integrated(mix), 2),

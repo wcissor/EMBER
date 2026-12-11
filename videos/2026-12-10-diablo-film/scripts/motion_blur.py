@@ -18,8 +18,8 @@ Usage (from the project folder, after a render):
                                                    `node scripts/render.mjs --film=v6 --lang=en --nomb`), written to
                                                    remotion/src/v6/shutter.ts; both languages share the schedule
   python3 scripts/motion_blur.py --film=v7         the same for the v7 film (build/video7/en → remotion/src/v7/shutter.ts).
-                                                   Its floors: the page opening out of "Book it" and the send button
-                                                   growing into the bull, both from the film's own geometry (v7_floor)
+                                                   Its floors come from the speeds the cue export measures on the
+                                                   film's own camera and layout code (v7_floor; run cues7.mjs first)
 """
 import json
 import math
@@ -53,50 +53,20 @@ SCALE = FULL / W
 FLOOR = {}
 
 
-def bezier(x1, y1, x2, y2):
-    """A CSS cubic-bezier easing, as Remotion's Easing.bezier: progress (0-1) to eased value."""
-    def f(u):
-        if u <= 0:
-            return 0.0
-        if u >= 1:
-            return 1.0
-        lo, hi = 0.0, 1.0
-        for _ in range(60):  # solve x(t) = u by bisection; x is monotonic for these curves
-            t = (lo + hi) / 2
-            x = 3 * (1 - t) ** 2 * t * x1 + 3 * (1 - t) * t ** 2 * x2 + t ** 3
-            lo, hi = (t, hi) if x < u else (lo, t)
-        t = (lo + hi) / 2
-        return 3 * (1 - t) ** 2 * t * y1 + 3 * (1 - t) * t ** 2 * y2 + t ** 3
-    return f
-
-
-def v7_floor(tl):
-    """The v7 film's two moves flow cannot follow, from its own geometry (src/v7/ping.tsx and thread.tsx), as least
-    instants a frame: the page opening out of "Book it" (EASE.enter over TL.page - TL.iris frames, from the pushed,
-    pressed button to past the frame's edges) and the send button growing into the bull (EASE.camera over 11 frames,
-    from the button at (950, 540), where the dive leaves the bar, 64 px wide, to the centre, 300 px). Speed is the
-    fastest edge's travel in a frame."""
-    enter, camera = bezier(0.16, 1, 0.3, 1), bezier(0.65, 0, 0.35, 1)
+def v7_floor(cues):
+    """The v7 film's moves flow cannot follow, as least instants a frame: the speeds remotion/scripts/cues7.mjs measures
+    on the film's own camera, scroll and layout code (cues `motion`: the furthest any point of a moving piece travels
+    from each frame to the next: the drop into the bar, the words flying into the thread, the cards opening out of
+    their pills, the page opening out of the refund button, the scrolls, the pull-back, the dock, the dive, the bar
+    gathering into its button and the button growing to the centre). A frame's speed is the faster of its two
+    neighbours, as with the flow."""
+    sp = cues['motion']['speed']
     out = {}
-
-    def add(edges, start, n, fn):
-        # edges(e): the moving edges' positions at progress e; a frame's speed is the faster of its two neighbours
-        pos = [edges(fn((f - start) / n)) for f in range(start - 1, start + n + 2)]
-        step = [max(abs(b - a) for a, b in zip(p, q)) for p, q in zip(pos, pos[1:])]
-        for i in range(1, len(step)):
-            v = max(step[i - 1], step[i])
-            out[start - 1 + i] = max(out.get(start - 1 + i, 1), max(1, min(MAX, math.ceil(v * SHUTTER / GAP))))
-
-    # The iris: "Book it" (EN; the Azerbaijani "Al" is shorter and sits about 30 px further right, which changes these
-    # speeds by a few per cent) pushed 2.5 % with the card and pressed in, centre (883, 566), half-size (76, 31), to the
-    # centre at half-size 600.
-    x0, y0, hw0, hh0 = 883.0, 566.0, 76.0, 31.0
-    lerp = lambda a, b, e: a + (b - a) * e
-    add(lambda e: (lerp(x0 - hw0, -60, e), lerp(x0 + hw0, 1140, e), lerp(y0 - hh0, -60, e), lerp(y0 + hh0, 1140, e)),
-        tl['iris'], tl['page'] - tl['iris'], enter)
-    # The grow: centre (950, 540) to (540, 540), diameter 64 to 300 (the bar sits at the centre after the dive).
-    add(lambda e: (lerp(950 - 32, 540 - 150, e), lerp(950 + 32, 540 + 150, e), lerp(540 - 32, 540 - 150, e), lerp(540 + 32, 540 + 150, e)),
-        tl['grow'], 11, camera)
+    for i in range(len(sp)):
+        v = max(sp[i - 1] if i > 0 else 0.0, sp[i])
+        n = max(1, min(MAX, math.ceil(v * SHUTTER / GAP)))
+        if n > 1:
+            out[i] = n
     return out
 
 
@@ -145,7 +115,7 @@ def main():
     cues = json.load(open(CUES))
     scenes, total_frames = cues['scenes'], cues['duration']
     if FILM == 'v7':
-        FLOOR.update(v7_floor(cues['tl']))
+        FLOOR.update(v7_floor(cues))
         # the frames after a hard cut start with no earlier frame to blur from: never across the cut
         for cut in (cues['tl']['ping'], cues['tl']['bull']):
             FLOOR.pop(cut, None)
@@ -173,7 +143,7 @@ def main():
         fh.write(f'export const MB_SHUTTER = {SHUTTER}; // of a frame (180°)\n')
         fh.write(f'export const MB_SAMPLES: number[] = {json.dumps(samples, separators=(",", ":"))};\n')
     with open(SPEED, 'w') as fh:
-        json.dump({'flow': [round(x, 1) for x in flow], 'floor': FLOOR, 'samples': samples}, fh)
+        json.dump({'flow': [round(x, 3) for x in flow], 'floor': FLOOR, 'samples': samples}, fh)
     print(f'{OUT}: {total} instants for {n} frames (was {4 * n} at 4 a frame)')
     top = sorted(range(n), key=lambda i: -flow[i])[:12]
     print('fastest by flow:', ', '.join(f'{i} ({flow[i]:.0f} px/frame: {samples[i]})' for i in top))

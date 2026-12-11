@@ -1,13 +1,14 @@
 // The app: one bar at the foot of the frame and one thread above it. Everything in the film except the field moment
 // and the lockup happens here.
-// A: the ask types large and drops into the bar, which finishes it. B: the words rise into the thread; the agent's
-//    pill opens into its card, which checks the price every morning. C: Friday lands under the line.
-// E: (after the field) the booking runs step by step and becomes the ticket. F: the second ask; the code card streams
-//    and its tests pass. G: the card becomes the app; Sam pays. H: three errands typed on the beat, done on the beat.
-// I: the camera pulls back to the whole day in one thread, then dives back into the empty bar: your turn.
+// A: the ask types large and drops into the bar, which finishes it. B: the words rise into the thread; Diablo's pill
+//    opens into the team card and three agents join it on the beat. C: the night: the clock turns an hour at a time
+//    while the team's counts tick; morning, and the app leans in.
+// E: (after the field) the team carries out the refund, a step each. F: the second ask; a new agent is built in three
+//    plain lines. G: that evening Mom types and answers. H: the camera pulls back to the whole day in one thread and
+//    the new agent joins the team. I: the camera dives back into the empty bar: your turn.
 import React from 'react';
 import {AbsoluteFill} from 'remotion';
-import {AGENT, APP, BAR, BTN, BUB, CHART, CODE, COL, TASK, TEXT_LEFT, TL, TRACE, VIEW_BOTTOM, Y, typedN} from './config';
+import {AGENT, BAR, BTN, BUB, COL, COUNTS, CLOCK, DIVE_N, DIVE_TO, OVERVIEW, PILL, STEPS, S_AGENT, S_EVE, S_STEPS, TEAM, TEXT_LEFT, TL, Y, lineSpan, teamH, teamRowY, typedN} from './config';
 import {Copy, copy, perLang} from './copy';
 import {C, FONT, SHADOW, TYPE, mix, rgba, shadowK} from '../film/theme';
 import {EASE, bump, ease, lerp} from '../film/motion';
@@ -27,30 +28,24 @@ const ui = (size: number, color: string = C.maroon): React.CSSProperties => ({
   color,
   whiteSpace: 'pre',
 });
-const uiW = (text: string, size: number) => serifW(text, size, 500, TRACK);
-const BAR_PX = 33;
+const mono = (size: number, color: string = C.maroon): React.CSSProperties => ({fontFamily: FONT.mono, fontWeight: 500, fontSize: size, lineHeight: 1, color, whiteSpace: 'pre'});
+export const uiW = (text: string, size: number) => serifW(text, size, 500, TRACK);
+export const BAR_PX = 33;
+const ROW_PX = 33;
 const PINK = '#F6DCDF';
 
-// ---- Scroll and camera
-const S_TRACE = 300; // the whole chart stays above the booking
-const S_CODE = 922; // the second ask clears the top edge's fade
-export const taskTop = (i: number) => Y.tasks + i * (TASK.h + TASK.gap);
-const S_TASK = [0, 1, 2].map((i) => taskTop(i) + TASK.h - VIEW_BOTTOM);
-
-/** The thread's scroll: the world y at the top of the screen (the camera at scale 1). The jump to the booking happens
+// ---- Scroll and camera (the stops are in config.ts)
+/** The thread's scroll: the world y at the top of the screen (the camera at scale 1). The jump to the refund happens
  *  under the field; the rest scrolls the way a chat does as answers arrive. */
 export const scrollAt = (f: number) => {
   if (f < TL.tap) return 0;
-  let s = lerp(S_TRACE, S_CODE, ease(f, TL.lift2 + 4, 20, EASE.camera));
-  // each errand's row comes up out from behind the bar at once (fast, then settling), as a chat does on send
-  for (let i = 0; i < 3; i++) s = lerp(s, S_TASK[i], ease(f, TL.sends[i], 14, EASE.enter));
-  return s;
+  const s = lerp(S_STEPS, S_AGENT, ease(f, TL.lift2 + 4, 20, EASE.camera));
+  return lerp(s, S_EVE, ease(f, TL.evening, 20, EASE.camera));
 };
-const END_SCROLL = S_TASK[2];
-/** Where the bar sits in the world once the camera leaves scale 1 (the foot of the last screen). */
-export const BAR_WORLD_Y = END_SCROLL + BAR.y;
-const OVERVIEW: Cam = {x: 540, y: (Y.bub1 + BAR_WORLD_Y + BAR.h / 2) / 2, s: 0.47};
-const DIVE_N = 20;
+/** The team card grows a row when the new agent joins it; everything below it moves down with it. */
+export const shiftAt = (f: number) => TEAM.row * ease(f, TL.dock + 6, 12, EASE.settle);
+/** Where the bar sits in the world once the camera leaves scale 1 (the foot of the evening's screen). */
+export const barWorldY = (f: number) => S_EVE + BAR.y + shiftAt(f);
 
 export const camThread = (f: number): Cam => {
   const base: Cam = {x: 540, y: scrollAt(f) + 540, s: 1};
@@ -59,35 +54,35 @@ export const camThread = (f: number): Cam => {
     [TL.pull, base],
     [TL.pull + 22, OVERVIEW],
     [TL.dive, OVERVIEW],
-    [TL.dive + DIVE_N, {x: 540, y: BAR_WORLD_Y, s: 1}],
+    [TL.dive + DIVE_N, DIVE_TO],
   ]);
 };
 
 /** How much of the thread is on view while the camera dives back into the bar (it clears as it goes). */
-const threadA = (f: number) => 1 - ease(f, TL.dive, 12, EASE.exit);
+export const threadA = (f: number) => 1 - ease(f, TL.dive, 12, EASE.exit);
 
-/** Before the message: the whole app leans in, slowly and then faster, on the price that came in under the line. */
-const PUSH = 0.05;
-const pushAt = (f: number) => (f >= TL.found && f < TL.ping ? 1 + PUSH * ease(f, TL.found + 8, TL.ping - TL.found - 8, EASE.accel) : 1);
-const pushOrigin = perLang((T) => ({x: COL.l + CHART.x1, y: Y.agent + CHART.yBot - ((T.agent.prices[4] - T.agent.range[0]) / (T.agent.range[1] - T.agent.range[0])) * (CHART.yBot - CHART.yTop)}));
+/** Through the night the whole app leans in, slowly, then faster from the morning into the message. */
+const pushAt = (f: number) =>
+  f >= TL.rows[2] && f < TL.ping ? 1 + 0.025 * ease(f, TL.rows[2], TL.morning - TL.rows[2], EASE.linear) + 0.05 * ease(f, TL.morning + 2, TL.ping - TL.morning - 2, EASE.accel) : 1;
+const PUSH_O = {x: COL.r - 80, y: TEAM.top + 150};
 
 /** The app's top edge: what scrolls past it fades out under it, the way a chat's header does. */
-const TOP_FADE = 110;
+const TOP_FADE = 120;
 const TopFade: React.FC<{a: number}> = ({a}) =>
   a > 0 ? (
-    <div style={{position: 'absolute', left: 0, right: 0, top: 0, height: TOP_FADE, background: `linear-gradient(${C.page} 0%, ${rgba(C.page, 0.9)} 40%, ${rgba(C.page, 0)} 100%)`, opacity: a}} />
+    <div style={{position: 'absolute', left: 0, right: 0, top: 0, height: TOP_FADE, background: `linear-gradient(${C.page} 0%, ${C.page} 45%, ${rgba(C.page, 0)} 100%)`, opacity: a}} />
   ) : null;
 
 /** Where a piece is drawn: in the thread, or (while its words fly up out of the bar) above the bar. */
 type Layer = 'base' | 'flight';
 
 // ---- Bubbles: the person's words in the thread, right-aligned, one line.
-const bubbleW = (text: string) => uiW(text, BUB.font) + 2 * BUB.padX;
+export const bubbleW = (text: string) => uiW(text, BUB.font) + 2 * BUB.padX;
 
 /** Words flying from the bar into the thread: from the bar's text (screen, 33 px) to `to` (world, `size` px, left edge
  *  of the text and its centre line), over 14 frames from `from`. Drawn in the world, at scale 1. */
-const flight = (f: number, from: number, to: {x: number; y: number}, size: number, n = 14, fn = EASE.camera) => {
-  const t = ease(f, from, n, fn);
+export const flight = (f: number, from: number, to: {x: number; y: number}, size: number) => {
+  const t = ease(f, from, 14, EASE.camera);
   const scroll = scrollAt(f);
   return {t, x: lerp(TEXT_LEFT, to.x, t), y: lerp(BAR.y + scroll, to.y, t), k: lerp(BAR_PX / size, 1, t)};
 };
@@ -95,7 +90,8 @@ const flight = (f: number, from: number, to: {x: number; y: number}, size: numbe
 /** The words leave the bar, become a bubble on the way and land in the thread. In flight they are drawn above the bar
  *  (they start inside it); once landed they belong to the thread. */
 const Bubble: React.FC<{f: number; text: string; top: number; from: number; layer: Layer}> = ({f, text, top, from, layer}) => {
-  if (f < from) return null;
+  // drawn from the instant the bar's text goes (by whole frames, as the bar decides), at the bar until the move starts
+  if (Math.round(f) < from) return null;
   const w = bubbleW(text);
   const x = COL.r - w;
   const p = flight(f, from, {x: x + BUB.padX, y: top + BUB.h / 2}, BUB.font);
@@ -112,16 +108,16 @@ const Bubble: React.FC<{f: number; text: string; top: number; from: number; laye
 };
 
 // ---- A: the ask types large
-const BIG = 112;
-const BIG_Y = 470;
-const DROP_N = 12;
-const bigLeft = perLang((T) => 540 - serifW(T.ask1.big, BIG, 500, -0.02) / 2);
+export const BIG = 112;
+export const BIG_Y = 470;
+export const DROP_N = 12;
+export const bigLeft = perLang((T) => 540 - serifW(T.ask1.big, BIG, 500, -0.02) / 2);
 
 const BigAsk: React.FC<{f: number}> = ({f}) => {
   const fr = Math.round(f);
   if (fr >= TL.drop + DROP_N) return null;
   const T = copy();
-  const n = typedN(T.ask1.big.length, TL.bigType, f);
+  const n = T.ask1.pre + typedN(T.ask1.big.length - T.ask1.pre, TL.bigType, f);
   const drop = ease(f, TL.drop, DROP_N, EASE.camera);
   const k = lerp(1, BAR_PX / BIG, drop);
   const left = lerp(bigLeft(), TEXT_LEFT, drop);
@@ -135,35 +131,27 @@ const BigAsk: React.FC<{f: number}> = ({f}) => {
 };
 
 // ---- The bar
-type BarText = {text: string; caret: 'typing' | 'blink' | null; ready: number; press: number; placeholder: number};
+type BarText = {text: string; caret: 'typing' | 'blink' | null; ready: number; placeholder: number};
 const barText = (f: number, T: Copy): BarText => {
   const fr = Math.round(f);
-  const none: BarText = {text: '', caret: null, ready: 0, press: 0, placeholder: 0};
+  const none: BarText = {text: '', caret: null, ready: 0, placeholder: 0};
   if (fr < TL.drop + DROP_N) return none;
   if (fr < TL.lift) {
     const rest = T.ask1.full.length - T.ask1.big.length;
     const text = T.ask1.full.slice(0, T.ask1.big.length + typedN(rest, TL.rest, f));
-    return {text, caret: fr < TL.ready ? 'typing' : null, ready: ease(f, TL.ready, 4, EASE.enter), press: 0, placeholder: 0};
+    return {text, caret: fr < TL.ready ? 'typing' : null, ready: ease(f, TL.ready, 4, EASE.enter), placeholder: 0};
   }
   if (fr >= TL.type2[0] && fr < TL.lift2) {
     const text = T.ask2.slice(0, typedN(T.ask2.length, TL.type2, f));
-    return {text, caret: fr < TL.ready2 ? 'typing' : null, ready: ease(f, TL.ready2, 4, EASE.enter), press: 0, placeholder: 0};
+    return {text, caret: fr < TL.ready2 ? 'typing' : null, ready: ease(f, TL.ready2, 4, EASE.enter), placeholder: 0};
   }
-  for (let i = 0; i < 3; i++) {
-    const span = TL.errands[i];
-    if (fr >= span[0] && fr < TL.sends[i]) {
-      const e = T.errands[i].text;
-      const n = typedN(e.length, span, f);
-      return {text: e.slice(0, n), caret: n < e.length ? 'typing' : null, ready: ease(f, span[1], 2, EASE.enter), press: 0, placeholder: 0};
-    }
-  }
-  if (fr >= TL.placeholder) return {text: '', caret: fr < TL.press ? 'blink' : null, ready: 0, press: 0, placeholder: ease(f, TL.placeholder, 8, EASE.enter)};
+  if (fr >= TL.placeholder) return {text: '', caret: fr < TL.press ? 'blink' : null, ready: 0, placeholder: ease(f, TL.placeholder, 8, EASE.enter)};
   return none;
 };
 /** The send button's press: on each send. */
-const pressAt = (f: number) => Math.max(bump(f, TL.send, 6), bump(f, TL.send2, 6), ...TL.sends.map((s) => bump(f, s, 6)), bump(f, TL.press, 6));
+const pressAt = (f: number) => Math.max(bump(f, TL.send, 6), bump(f, TL.send2, 6), bump(f, TL.press, 6));
 /** It stays maroon a moment after each send, then empties with the bar. */
-const sentGlow = (f: number) => Math.max(...[TL.send, TL.send2, ...TL.sends].map((s) => (f >= s && f < s + 10 ? 1 - ease(f, s + 2, 8, EASE.linear) : 0)));
+const sentGlow = (f: number) => Math.max(...[TL.send, TL.send2].map((s) => (f >= s && f < s + 10 ? 1 - ease(f, s + 2, 8, EASE.linear) : 0)));
 
 /** The bar, centred on (540, cy). From the press at the end it gathers into its button, which grows to the centre. */
 const Composer: React.FC<{f: number; cy: number; a?: number}> = ({f, cy, a = 1}) => {
@@ -202,16 +190,11 @@ const Composer: React.FC<{f: number; cy: number; a?: number}> = ({f, cy, a = 1})
   );
 };
 
-// ---- B, C: the agent card
-const PILL = {w: 96, h: 52};
-const xOf = (i: number) => CHART.x0 + (i * (CHART.x1 - CHART.x0)) / 4;
-const yOf = (v: number, T: Copy) => CHART.yBot - ((v - T.agent.range[0]) / (T.agent.range[1] - T.agent.range[0])) * (CHART.yBot - CHART.yTop);
-/** Days landed by frame f (whole frames), and how far the newest one has settled. */
-const landed = (f: number) => TL.days.filter((d) => Math.round(f) >= d).length;
+// ---- Pieces the cards share
 
-/** A small pulsing dot (the agent at work). `p` 0 → 1 moves it from the pill's centre to the card's corner. */
+/** A small pulsing dot: an agent at work. */
 const LiveDot: React.FC<{f: number; x: number; y: number}> = ({f, x, y}) => {
-  const ph = ((f - TL.think) % 30) / 30;
+  const ph = (((f % 30) + 30) % 30) / 30;
   return (
     <>
       <Box x={x} y={y} w={14} h={14} style={{borderRadius: 7, background: C.maroon}} />
@@ -220,32 +203,205 @@ const LiveDot: React.FC<{f: number; x: number; y: number}> = ({f, x, y}) => {
   );
 };
 
-const AgentCard: React.FC<{f: number}> = ({f}) => {
+/** An agent's tile: its glyph on pink. */
+const Tile: React.FC<{x: number; y: number; d: number; glyph: string; style?: React.CSSProperties}> = ({x, y, d, glyph, style}) => (
+  <Box x={x} y={y} w={d} h={d} style={{borderRadius: d * 0.27, background: PINK, display: 'flex', alignItems: 'center', justifyContent: 'center', ...style}}>
+    <G7 name={glyph} size={d * 0.5} />
+  </Box>
+);
+
+/** A value that rolls to each new one as it changes (the old one rises out, the new one rises in). It changes on whole
+ *  frames only, so the motion blur never averages two values into one image. */
+const Roll: React.FC<{f: number; first: string; events: [number, string][]; size: number; color: string; align: 'left' | 'right'; w: number}> = ({
+  f,
+  first,
+  events,
+  size,
+  color,
+  align,
+  w,
+}) => {
+  const fr = Math.round(f);
+  const k = events.filter((e) => fr >= e[0]).length;
+  const cur = k ? events[k - 1][1] : first;
+  const prev = k > 1 ? events[k - 2][1] : first;
+  const p = k ? ease(f, events[k - 1][0], 6, EASE.enter) : 1;
+  const d = size * 0.7;
+  const at = (dy: number, a: number, text: string) => (
+    <div style={{position: 'absolute', [align]: 0, top: 0, height: size, display: 'flex', alignItems: 'center', transform: `translateY(${dy}px)`, opacity: a, ...mono(size, color)}}>{text}</div>
+  );
+  return (
+    <div style={{position: 'relative', width: w, height: size}}>
+      {p < 1 ? at(-d * p, 1 - p, prev) : null}
+      {at(d * (1 - p), p, cur)}
+    </div>
+  );
+};
+
+// ---- B, C: the team card
+const CLOCK_PX = 30;
+const COUNT_PX = 30;
+const hh = (h: number) => String(h).padStart(2, '0');
+const HOUR_EVENTS: [number, string][] = TL.hours.map((t, i) => [t, hh(CLOCK.hours[i + 1])]);
+const countEvents = (i: number): [number, string][] => COUNTS[i].map(([t, v]) => [t, String(v)]);
+
+/** The clock in the team card's corner: the moon and the time through the night, the sun from the morning. */
+const Clock: React.FC<{f: number}> = ({f}) => {
+  const sun = ease(f, TL.morning, 10, EASE.enter);
+  const cw = CLOCK_PX * 0.6;
+  return (
+    <div style={{display: 'flex', alignItems: 'center', gap: 14}}>
+      <div style={{position: 'relative', width: 30, height: 30}}>
+        <G7 name="moon" size={30} color={C.muted} style={{position: 'absolute', left: 0, top: 0, opacity: 1 - sun, transform: `rotate(${-40 * sun}deg)`}} />
+        {sun > 0 ? <G7 name="sun" size={30} style={{position: 'absolute', left: 0, top: 0, opacity: sun, transform: `rotate(${60 * (1 - sun)}deg) scale(${0.7 + 0.3 * sun})`}} /> : null}
+      </div>
+      <div style={{display: 'flex', alignItems: 'center', height: CLOCK_PX}}>
+        <Roll f={f} first={hh(CLOCK.hours[0])} events={HOUR_EVENTS} size={CLOCK_PX} color={C.maroon} align="right" w={2 * cw} />
+        <span style={mono(CLOCK_PX)}>{`:${CLOCK.minutes}`}</span>
+      </div>
+    </div>
+  );
+};
+
+/** One of the team's rows: the agent's tile and name, and what it has done (rolling up through the night). */
+const TeamRow: React.FC<{f: number; y: number; name: string; glyph: string; events: [number, string][]; first: string; arrive?: number}> = ({f, y, name, glyph, events, first, arrive = 1}) => {
+  const fr = Math.round(f);
+  const last = events.filter((e) => fr >= e[0]).pop();
+  const blip = last ? 1 - ease(f, last[0], 12, EASE.linear) : 0;
+  const busy = last ? 1 : 0;
+  return (
+    <>
+      <Tile x={58} y={y} d={52} glyph={glyph} style={{transform: `scale(${(0.6 + 0.4 * arrive) * (1 + 0.06 * (last ? bump(f, last[0], 8) : 0))})`}} />
+      {blip > 0 ? <Box x={58 + 24} y={y - 24} w={12} h={12} style={{borderRadius: 6, background: C.maroon, border: `2px solid ${C.card}`, opacity: blip}} /> : null}
+      <div style={{position: 'absolute', left: 108, top: y - ROW_PX / 2, height: ROW_PX, display: 'flex', alignItems: 'center', ...ui(ROW_PX)}}>{name}</div>
+      <div style={{position: 'absolute', right: 40, top: y - COUNT_PX / 2}}>
+        <Roll f={f} first={first} events={events} size={COUNT_PX} color={busy ? C.maroon : C.muted} align="right" w={120} />
+      </div>
+    </>
+  );
+};
+
+const TeamCard: React.FC<{f: number}> = ({f}) => {
   if (f < TL.think) return null;
   const T = copy();
   const pillIn = ease(f, TL.think, 6, EASE.enter);
   const u = ease(f, TL.unfold, 16, EASE.settle);
+  // the card opens to its header, then grows a row as each agent joins (and one more at the end)
+  const joined = TL.rows.reduce((n, r) => n + ease(f, r - 2, 10, EASE.settle), 0) + shiftAt(f) / TEAM.row;
+  const w = lerp(PILL.w, COL.w, u);
+  const h = lerp(PILL.h, teamH(joined), u);
+  const head = ease(f, TL.unfold + 2, 8, EASE.enter);
+  return (
+    <div style={{position: 'absolute', left: COL.l, top: TEAM.top, width: COL.w, height: teamH(4)}}>
+      <div
+        style={{
+          position: 'absolute',
+          left: 0,
+          top: 0,
+          width: w,
+          height: h,
+          borderRadius: lerp(PILL.h / 2, TEAM.r, u),
+          background: C.card,
+          boxShadow: SHADOW,
+          opacity: pillIn,
+          transform: `scale(${0.85 + 0.15 * pillIn})`,
+          transformOrigin: '0 0',
+          overflow: 'hidden',
+        }}
+      >
+        {/* header: the team, and the time */}
+        <div style={{position: 'absolute', inset: 0, opacity: head, transform: `translateY(${(1 - head) * 10}px)`}}>
+          <Tile x={62} y={60} d={60} glyph="team" />
+          <div style={{position: 'absolute', left: 112, top: 60 - 19, height: 38, display: 'flex', alignItems: 'center', ...ui(34)}}>{T.team.title}</div>
+          <div style={{position: 'absolute', right: 40, top: 60 - 15, height: 30, display: 'flex', alignItems: 'center'}}>
+            <Clock f={f} />
+          </div>
+          <div style={{position: 'absolute', left: 32, right: 32, top: TEAM.head - 4, height: 1.5, background: rgba(C.line, 0.7)}} />
+        </div>
+        {T.team.agents.map((a, i) => {
+          const rowIn = ease(f, TL.rows[i], 10, EASE.enter);
+          if (rowIn <= 0) return null;
+          const tile = ease(f, TL.rows[i] + 2, 8, EASE.settle);
+          return (
+            <div key={i} style={{position: 'absolute', inset: 0, opacity: rowIn, transform: `translateY(${(1 - rowIn) * 14}px)`}}>
+              <TeamRow f={f} y={teamRowY(i)} name={a.name} glyph={a.glyph} events={countEvents(i)} first="0" arrive={tile} />
+            </div>
+          );
+        })}
+      </div>
+      {u < 1 ? (
+        <div style={{position: 'absolute', left: 0, top: 0, opacity: pillIn * (1 - u)}}>
+          <LiveDot f={f - TL.think} x={PILL.w / 2} y={PILL.h / 2} />
+        </div>
+      ) : null}
+    </div>
+  );
+};
+
+// ---- E: the refund, step by step, each by the agent whose tile it carries
+const stepStart = [TL.tap, TL.ticks[0], TL.ticks[1]];
+
+const StepsCard: React.FC<{f: number}> = ({f}) => {
+  if (f < TL.tap - 6) return null;
+  const T = copy();
+  const cardIn = ease(f, TL.tap - 6, 9, EASE.settle); // in place before the page opens through the button
+  return (
+    <div style={{position: 'absolute', left: COL.l, top: Y.steps + shiftAt(f), width: COL.w, height: STEPS.h, opacity: cardIn, transform: `translateY(${(1 - cardIn) * 14}px)`}}>
+      <div style={{position: 'absolute', inset: 0, borderRadius: STEPS.r, background: C.card, boxShadow: SHADOW}} />
+      {T.steps.map((s, i) => {
+        const on = ease(f, TL.ticks[i], 7, EASE.enter);
+        const run = ease(f, stepStart[i], 3, EASE.linear);
+        const lit = Math.max(run, on);
+        const y = STEPS.rows[i];
+        return (
+          <React.Fragment key={i}>
+            <Tile x={58} y={y} d={52} glyph={s.glyph} style={{opacity: 0.4 + 0.6 * lit}} />
+            <div style={{position: 'absolute', left: 108, top: y - 17, height: 34, display: 'flex', alignItems: 'center', ...ui(32, mix(C.muted, C.maroon, Math.max(on, 0.35 * run))), opacity: 0.4 + 0.6 * lit}}>
+              {s.text}
+            </div>
+            <TestDot x={COL.w - 52} y={y} d={30} run={run} on={on} spin={Math.max(0, f - stepStart[i]) * 30} pop={bump(f, TL.ticks[i], 9)} />
+          </React.Fragment>
+        );
+      })}
+    </div>
+  );
+};
+
+// ---- F: the new agent, built in three plain lines
+const LINE_Y = [160, 202, 244];
+const LINE_PX = 26;
+const FOOT_Y = 318;
+
+const AgentLine: React.FC<{f: number; i: number; text: string}> = ({f, i, text}) => {
+  const span = lineSpan(i);
+  const n = typedN(text.length, span, f);
+  if (n <= 0) return null;
+  const typing = n < text.length;
+  return (
+    <>
+      <Box x={48} y={LINE_Y[i]} w={8} h={8} style={{borderRadius: 4, background: C.rose}} />
+      <div style={{position: 'absolute', left: 68, top: LINE_Y[i] - 18, height: 36, display: 'flex', alignItems: 'center'}}>
+        <span style={mono(LINE_PX)}>{text.slice(0, n)}</span>
+        {typing ? <Caret f={f} h={30} typing style={{marginLeft: 2}} /> : null}
+      </div>
+    </>
+  );
+};
+
+const AgentCard: React.FC<{f: number}> = ({f}) => {
+  if (f < TL.build) return null;
+  const T = copy();
+  const pillIn = ease(f, TL.build, 6, EASE.enter);
+  const u = ease(f, TL.build + 4, 14, EASE.settle);
   const w = lerp(PILL.w, COL.w, u);
   const h = lerp(PILL.h, AGENT.h, u);
-  // what the card holds shows as it opens (the card clips it), so it never stands open and empty
-  const head = ease(f, TL.unfold + 2, 8, EASE.enter);
-  const chart = ease(f, TL.unfold + 4, 9, EASE.enter);
-  const k = landed(f);
-  const found = ease(f, TL.found, 8, EASE.enter);
-  const P = T.agent.prices.map((v, i) => ({x: xOf(i), y: yOf(v, T)}));
-  // the newest point drops from yesterday's price to today's as its segment draws
-  const seg = k >= 2 ? ease(f, TL.days[k - 1], 6, EASE.enter) : 1;
-  const pts = P.slice(0, k).map((p, i) => (i === k - 1 && k >= 2 ? {x: lerp(P[i - 1].x, p.x, seg), y: lerp(P[i - 1].y, p.y, seg)} : p));
-  const path = pts.map((p, i) => `${i ? 'L' : 'M'}${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(' ');
-  const yT = yOf(T.agent.target, T);
-  // the check before each landing: a ring turns at tomorrow's place, at today's price
-  const next = k < 5 ? k : -1;
-  const checking = next >= 1 && f >= TL.days[next] - 9 ? 1 : 0;
-  const cur = pts[k - 1];
+  const head = ease(f, TL.build + 6, 8, EASE.enter);
+  const run = ease(f, TL.lines[2] + 8, 3, EASE.linear);
+  const on = ease(f, TL.built, 7, EASE.enter);
   const dotX = lerp(PILL.w / 2, COL.w - 48, u);
-  const dotY = lerp(PILL.h / 2, 58, u);
+  const dotY = lerp(PILL.h / 2, 60, u);
   return (
-    <div style={{position: 'absolute', left: COL.l, top: Y.agent, width: COL.w, height: AGENT.h}}>
+    <div style={{position: 'absolute', left: COL.l, top: Y.agent + shiftAt(f), width: COL.w, height: AGENT.h}}>
       <div
         style={{
           position: 'absolute',
@@ -262,335 +418,147 @@ const AgentCard: React.FC<{f: number}> = ({f}) => {
           overflow: 'hidden',
         }}
       >
-        {/* header */}
-        <div style={{position: 'absolute', left: 32, top: 30, opacity: head, transform: `translateY(${(1 - head) * 10}px)`, display: 'flex', alignItems: 'center', gap: 20}}>
-          <div style={{width: 60, height: 60, borderRadius: 16, background: PINK, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
-            <G7 name="plane" size={30} />
-          </div>
-          <div>
-            <div style={{...ui(34), height: 38, display: 'flex', alignItems: 'center'}}>{T.agent.title}</div>
-            <div style={{...TYPE.label, marginTop: 8}}>{T.agent.sub}</div>
-          </div>
+        <div style={{position: 'absolute', inset: 0, opacity: head, transform: `translateY(${(1 - head) * 10}px)`}}>
+          <Tile x={62} y={60} d={60} glyph={T.agent.glyph} />
+          <div style={{position: 'absolute', left: 112, top: 60 - 19, height: 38, display: 'flex', alignItems: 'center', ...ui(34)}}>{T.agent.name}</div>
+          <div style={{position: 'absolute', left: 32, right: 32, top: 118, height: 1.5, background: rgba(C.line, 0.7)}} />
         </div>
-        {/* chart */}
-        <div style={{position: 'absolute', inset: 0, opacity: chart}}>
-          <svg width={COL.w} height={AGENT.h} style={{position: 'absolute', left: 0, top: 0, overflow: 'visible'}}>
-            <rect x={CHART.x0 - 24} y={yT} width={CHART.x1 - CHART.x0 + 48} height={CHART.yBot + 12 - yT} fill={rgba(C.maroon, 0.05 * found)} />
-            <line x1={CHART.x0 - 24} x2={CHART.x1 + 24} y1={yT} y2={yT} stroke={mix(C.line, C.maroon, 0.35 * found)} strokeWidth={2} strokeDasharray="7 8" />
-            {k >= 1 ? <path d={path} fill="none" stroke={C.maroon} strokeWidth={3} strokeLinecap="round" strokeLinejoin="round" /> : null}
-            {pts.slice(0, -1).map((p, i) => (
-              <circle key={i} cx={p.x} cy={p.y} r={6} fill={C.card} stroke={C.maroon} strokeWidth={2.5} />
-            ))}
-            {cur ? <circle cx={cur.x} cy={cur.y} r={k === 5 ? 9 + 2 * bump(f, TL.found, 10) : 8} fill={C.maroon} /> : null}
-            {k === 5 ? (
-              <circle cx={cur.x} cy={cur.y} r={10 + 34 * ease(f, TL.found, 18, EASE.enter)} fill="none" stroke={C.maroon} strokeWidth={2} opacity={1 - ease(f, TL.found, 18, EASE.linear)} />
-            ) : null}
-          </svg>
-          {checking ? <TestDot x={xOf(next)} y={P[next - 1].y} d={18} run={1} on={0} spin={(f - TL.days[next] + 9) * 40} /> : null}
-          {/* the target's label, at the line's left end */}
-          <div style={{position: 'absolute', left: CHART.x0 - 24, top: yT - 36, ...ui(26, C.muted)}}>{T.agent.money(T.agent.target)}</div>
-          {/* today's price, to the right of today's point (nothing is drawn there until tomorrow's check) */}
-          {cur ? (
-            <div style={{position: 'absolute', left: cur.x + 22, top: cur.y - 25, height: 50, display: 'flex', alignItems: 'center'}}>
-              <span style={ui(40 * (1 + 0.15 * found))}>{T.agent.money(T.agent.prices[k - 1])}</span>
-            </div>
-          ) : null}
-          {T.agent.days.map((d, i) => (
-            <div key={i} style={{position: 'absolute', left: xOf(i) - 60, width: 120, top: CHART.days - 12, textAlign: 'center', ...TYPE.label, color: i === k - 1 ? C.maroon : C.muted}}>
-              {d}
-            </div>
-          ))}
-        </div>
+        {T.agent.lines.map((l, i) => (
+          <AgentLine key={i} f={f} i={i} text={l} />
+        ))}
+        {run > 0 ? (
+          <div style={{position: 'absolute', inset: 0, opacity: run}}>
+            <div style={{position: 'absolute', left: 32, right: 32, top: FOOT_Y - 38, height: 1.5, background: rgba(C.line, 0.7)}} />
+            <TestDot x={56} y={FOOT_Y} d={30} run={run} on={on} spin={Math.max(0, f - TL.lines[2] - 8) * 30} pop={bump(f, TL.built, 9)} />
+            <div style={{position: 'absolute', left: 92, top: FOOT_Y - 16, height: 32, display: 'flex', alignItems: 'center', ...ui(30, mix(C.muted, C.maroon, on))}}>{T.agent.ready}</div>
+          </div>
+        ) : null}
       </div>
       <div style={{position: 'absolute', inset: 0, opacity: pillIn}}>
-        <LiveDot f={f} x={dotX} y={dotY} />
+        <LiveDot f={f - TL.build} x={dotX} y={dotY} />
       </div>
     </div>
   );
 };
 
-// ---- E: the booking: the steps, then the ticket
-const TRACE_ROWS = [64, 145, 226];
-const traceStart = [TL.tap, TL.ticks[0], TL.ticks[1]];
+// ---- G: that evening
+const DIV_PX = 28;
 
-const TraceCard: React.FC<{f: number}> = ({f}) => {
-  if (f < TL.tap - 6) return null;
+/** The thread's time divider: a hairline either side of the moon and the hour. */
+const Divider: React.FC<{f: number}> = ({f}) => {
+  if (f < TL.divider) return null;
   const T = copy();
-  const cardIn = ease(f, TL.tap - 6, 9, EASE.settle); // in place before the page opens through the button
-  const trace = 1 - ease(f, TL.ticket, 6, EASE.exit);
-  const ticket = ease(f, TL.ticket + 4, 10, EASE.enter);
-  const badgeW = 22 + 26 + 10 + uiW(T.ticket.badge, 28) + 24;
+  const a = ease(f, TL.divider, 10, EASE.enter);
+  const line = ease(f, TL.divider + 2, 14, EASE.camera);
+  const gw = 28 + 12 + T.evening.length * DIV_PX * 0.6;
+  const side = (COL.w - gw) / 2 - 28;
   return (
-    <div style={{position: 'absolute', left: COL.l, top: Y.trace, width: COL.w, height: TRACE.h, opacity: cardIn, transform: `translateY(${(1 - cardIn) * 14}px)`}}>
-      <div style={{position: 'absolute', inset: 0, borderRadius: TRACE.r, background: C.card, boxShadow: SHADOW}} />
-      {trace > 0 ? (
-        <div style={{position: 'absolute', inset: 0, opacity: trace}}>
-          <svg width={COL.w} height={TRACE.h} style={{position: 'absolute', left: 0, top: 0}}>
-            <path d={`M64 ${TRACE_ROWS[0] + 19} L64 ${TRACE_ROWS[2] - 19}`} stroke={C.line} strokeWidth={2.5} strokeLinecap="round" />
-          </svg>
-          {T.trace.map((t, i) => {
-            const on = ease(f, TL.ticks[i], 7, EASE.enter);
-            const run = ease(f, traceStart[i], 3, EASE.linear);
-            return (
-              <React.Fragment key={i}>
-                <TestDot x={64} y={TRACE_ROWS[i]} d={30} run={run} on={on} spin={Math.max(0, f - traceStart[i]) * 30} pop={bump(f, TL.ticks[i], 9)} />
-                <div
-                  style={{
-                    position: 'absolute',
-                    left: 104,
-                    top: TRACE_ROWS[i] - 17,
-                    height: 34,
-                    display: 'flex',
-                    alignItems: 'center',
-                    ...ui(32, mix(C.muted, C.maroon, Math.max(on, 0.35 * run))),
-                    opacity: 0.4 + 0.6 * Math.max(run, on),
-                  }}
-                >
-                  {t}
-                </div>
-              </React.Fragment>
-            );
-          })}
-        </div>
-      ) : null}
-      {ticket > 0 ? (
-        <div style={{position: 'absolute', inset: 0, opacity: ticket, transform: `translateY(${(1 - ticket) * 10}px)`}}>
-          <div style={{position: 'absolute', left: 48, top: 100 - 42, height: 84, display: 'flex', alignItems: 'center', gap: 34}}>
-            <span style={ui(84)}>{T.ticket.from}</span>
-            <G7 name="plane" size={46} stroke={2} style={{transform: 'rotate(45deg)'}} />
-            <span style={ui(84)}>{T.ticket.to}</span>
-          </div>
-          <div
-            style={{
-              position: 'absolute',
-              left: COL.w - 48 - badgeW,
-              top: 100 - 28,
-              width: badgeW,
-              height: 56,
-              borderRadius: 28,
-              background: C.maroon,
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              gap: 10,
-              transform: `scale(${0.8 + 0.2 * ease(f, TL.ticket + 10, 8, EASE.settle)})`,
-              opacity: ease(f, TL.ticket + 10, 4, EASE.linear),
-            }}
-          >
-            <G7 name="check" size={26} color={C.cream} stroke={2.4} />
-            <span style={ui(28, C.cream)}>{T.ticket.badge}</span>
-          </div>
-          <svg width={COL.w} height={TRACE.h} style={{position: 'absolute', left: 0, top: 0, overflow: 'visible'}}>
-            <line x1={34} x2={COL.w - 34} y1={186} y2={186} stroke={C.line} strokeWidth={2} strokeDasharray="2 9" strokeLinecap="round" />
-          </svg>
-          <div style={{position: 'absolute', left: 48, top: 240 - 18, height: 36, display: 'flex', alignItems: 'center', gap: 52}}>
-            <span style={ui(34)}>{T.ticket.when}</span>
-            <span style={ui(34, C.muted)}>{T.ticket.seat}</span>
-          </div>
-        </div>
-      ) : null}
-    </div>
-  );
-};
-
-// ---- F, G: the code card, then the app
-const CODE_LINE0 = 116;
-const CODE_PITCH = 40;
-const KEYWORDS = /\b(export|default|function|const|return)\b/g;
-/** A line of code as coloured runs: strings rose, keywords muted, the rest maroon. */
-const runs = (line: string) => {
-  const marks: {from: number; to: number; color: string}[] = [];
-  for (const m of line.matchAll(/"[^"]*"/g)) marks.push({from: m.index ?? 0, to: (m.index ?? 0) + m[0].length, color: C.rose});
-  for (const m of line.matchAll(KEYWORDS)) marks.push({from: m.index ?? 0, to: (m.index ?? 0) + m[0].length, color: C.muted});
-  const color = (i: number) => marks.find((m) => i >= m.from && i < m.to)?.color ?? C.maroon;
-  const out: {text: string; color: string}[] = [];
-  for (let i = 0; i < line.length; i++) {
-    const c = color(i);
-    if (out.length && out[out.length - 1].color === c) out[out.length - 1].text += line[i];
-    else out.push({text: line[i], color: c});
-  }
-  return out;
-};
-const lineSpan = (i: number, n: number): [number, number] => {
-  const a = TL.lines[0] + (i * (TL.lines[1] - TL.lines[0])) / n;
-  return [a, a + 5];
-};
-
-const CodeLine: React.FC<{f: number; line: string; i: number; n: number}> = ({f, line, i, n}) => {
-  const shown = typedN(line.length, lineSpan(i, n), f);
-  if (shown <= 0) return null;
-  let left = shown;
-  return (
-    <div
-      style={{
-        position: 'absolute',
-        left: 40,
-        top: CODE_LINE0 + i * CODE_PITCH - 20,
-        height: 40,
-        display: 'flex',
-        alignItems: 'center',
-        fontFamily: FONT.mono,
-        fontWeight: 400,
-        fontSize: 24,
-        whiteSpace: 'pre',
-      }}
-    >
-      {runs(line).map((r, k) => {
-        const t = r.text.slice(0, Math.max(0, left));
-        left -= r.text.length;
-        return t ? (
-          <span key={k} style={{color: r.color}}>
-            {t}
-          </span>
-        ) : null;
-      })}
-    </div>
-  );
-};
-
-const AVATAR = ['#F6DCDF', '#F4E4BF', '#E3E6D3'];
-
-const AppContent: React.FC<{f: number; T: Copy}> = ({f, T}) => (
-  <>
-    <div style={{position: 'absolute', left: 48, top: 44, ...ui(52), height: 56, display: 'flex', alignItems: 'center'}}>{T.app.title}</div>
-    <div style={{position: 'absolute', left: 48, top: 110, ...TYPE.label}}>{T.app.month}</div>
-    <div style={{position: 'absolute', right: 48, top: 44, ...ui(52), height: 56, display: 'flex', alignItems: 'center'}}>{T.app.total}</div>
-    <div style={{position: 'absolute', left: 48, right: 48, top: 164, height: 2, background: rgba(C.line, 0.7)}} />
-    {T.app.rows.map((r, i) => {
-      const a = ease(f, TL.rows[i], 10, EASE.enter);
-      const y = 222 + i * 92;
-      const paid = i < 2 ? 1 : ease(f, TL.paid, 7, EASE.enter);
-      return (
-        <div key={i} style={{position: 'absolute', inset: 0, opacity: a, transform: `translateY(${(1 - a) * 12}px)`}}>
-          <Box x={78} y={y} w={60} h={60} style={{borderRadius: 30, background: AVATAR[i], display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
-            <span style={ui(28)}>{r.name.slice(0, 1)}</span>
-          </Box>
-          <div style={{position: 'absolute', left: 128, top: y - 18, height: 36, display: 'flex', alignItems: 'center', ...ui(34)}}>{r.name}</div>
-          <div style={{position: 'absolute', right: 112, top: y - 18, height: 36, display: 'flex', alignItems: 'center', ...ui(34, mix(C.muted, C.maroon, paid))}}>{r.amount}</div>
-          <TestDot x={APP.w - 72} y={y} d={34} run={i === 2 ? ease(f, TL.paid - 10, 3, EASE.linear) : 0} on={paid} spin={Math.max(0, f - TL.paid + 10) * 30} pop={i === 2 ? bump(f, TL.paid, 9) : 0} />
-        </div>
-      );
-    })}
-  </>
-);
-
-const CodeApp: React.FC<{f: number; dim: number}> = ({f, dim}) => {
-  if (f < TL.code) return null;
-  const T = copy();
-  const pillIn = ease(f, TL.code, 6, EASE.enter);
-  const u = ease(f, TL.code + 4, 14, EASE.settle);
-  const m = ease(f, TL.app, 14, EASE.camera); // the code card → the app
-  const codeA = Math.min(ease(f, TL.code + 6, 7, EASE.enter), 1 - ease(f, TL.app - 2, 7, EASE.exit));
-  const appA = ease(f, TL.app + 2, 9, EASE.enter); // the app comes in as the code goes, so the card is never empty
-  const cx = COL.x;
-  const cy = Y.code + CODE.h / 2;
-  let w = lerp(PILL.w, COL.w, u);
-  let h = lerp(PILL.h, CODE.h, u);
-  w = lerp(w, APP.w, m);
-  h = lerp(h, APP.h, m);
-  // until it has opened the pill sits at the card's top-left corner; it opens from there
-  const left = u < 1 ? COL.l : lerp(COL.l, cx - APP.w / 2, m);
-  const top = u < 1 ? Y.code : lerp(Y.code, cy - APP.h / 2, m);
-  const pop = 1 + 0.025 * bump(f, TL.app + 6, 12);
-  const n = T.code.lines.length;
-  const testOn = ease(f, TL.tests, 7, EASE.enter);
-  return (
-    <div style={{position: 'absolute', left, top, width: w, height: h, opacity: pillIn * dim, transform: `scale(${pop})`}}>
-      <div style={{position: 'absolute', inset: 0, borderRadius: lerp(lerp(PILL.h / 2, CODE.r, u), APP.r, m), background: C.card, boxShadow: SHADOW, overflow: 'hidden'}}>
-        {codeA > 0 ? (
-          <div style={{position: 'absolute', left: 0, top: 0, width: COL.w, height: CODE.h, opacity: codeA}}>
-            <div style={{position: 'absolute', left: 40, top: 26, height: 32, display: 'flex', alignItems: 'center', gap: 12}}>
-              <G7 name="file" size={26} color={C.muted} />
-              <span style={{...TYPE.label}}>{T.code.file}</span>
-            </div>
-            <div style={{position: 'absolute', left: 0, right: 0, top: 76, height: 1.5, background: rgba(C.line, 0.7)}} />
-            {T.code.lines.map((l, i) => (
-              <CodeLine key={i} f={f} line={l} i={i} n={n} />
-            ))}
-            <div style={{position: 'absolute', inset: 0, opacity: ease(f, TL.testRun, 6, EASE.enter)}}>
-              <TestDot x={54} y={478} d={28} run={ease(f, TL.testRun, 3, EASE.linear)} on={testOn} spin={Math.max(0, f - TL.testRun) * 30} pop={bump(f, TL.tests, 9)} />
-              <div style={{position: 'absolute', left: 86, top: 478 - 12, ...TYPE.label, color: mix(C.muted, C.maroon, testOn)}}>{T.code.tests}</div>
-            </div>
-          </div>
-        ) : null}
-        {appA > 0 ? (
-          <div style={{position: 'absolute', left: (w - APP.w) / 2, top: (h - APP.h) / 2, width: APP.w, height: APP.h, opacity: appA}}>
-            <AppContent f={f} T={T} />
-          </div>
-        ) : null}
+    <div style={{position: 'absolute', left: COL.l, top: Y.divider + shiftAt(f) - 20, width: COL.w, height: 40, opacity: a}}>
+      <div style={{position: 'absolute', right: COL.w / 2 + gw / 2 + 24, top: 19, width: side * line, height: 1.5, background: rgba(C.line, 0.8)}} />
+      <div style={{position: 'absolute', left: COL.w / 2 + gw / 2 + 24, top: 19, width: side * line, height: 1.5, background: rgba(C.line, 0.8)}} />
+      <div style={{position: 'absolute', left: (COL.w - gw) / 2, top: 0, height: 40, display: 'flex', alignItems: 'center', gap: 12}}>
+        <G7 name="moon" size={28} color={C.muted} />
+        <span style={mono(DIV_PX, C.muted)}>{T.evening}</span>
       </div>
-      {u < 1 ? (
-        <div style={{position: 'absolute', left: 0, top: 0, opacity: 1 - u}}>
-          <LiveDot f={f} x={PILL.w / 2} y={PILL.h / 2} />
-        </div>
-      ) : null}
     </div>
   );
 };
 
-// ---- H: the errands
-const TASK_TEXT_X = 92;
-/** An errand: its words fly up out of the bar (drawn above it while they fly) into a row that opens under them. */
-const ErrandRow: React.FC<{f: number; i: number; layer: Layer}> = ({f, i, layer}) => {
-  const from = TL.sends[i];
-  if (f < from) return null;
+/** Mom's answer, as it comes in: her name, a bubble that types (three dots) and then opens into her words. */
+export const DOTS_W = 112;
+const MomReply: React.FC<{f: number}> = ({f}) => {
+  if (f < TL.typing) return null;
   const T = copy();
-  const e = T.errands[i];
-  const top = taskTop(i);
-  // a short hop, so it snaps: the words are out of the bar's line within three frames, before the next are typed
-  const p = flight(f, from, {x: COL.l + TASK_TEXT_X, y: top + TASK.h / 2}, 30, 12, EASE.snap);
-  const words = (
-    <div style={{position: 'absolute', left: p.x, top: p.y - 15, height: 30, display: 'flex', alignItems: 'center', transform: `scale(${p.k})`, transformOrigin: '0 50%'}}>
-      <span style={ui(30)}>{e.text}</span>
-    </div>
-  );
-  if (layer === 'flight') return p.t < 1 ? words : null;
-  const card = ease(f, from + 1, 8, EASE.enter); // the row opens under the words as they leave the bar
-  const icon = ease(f, from + 6, 8, EASE.settle);
-  const run = ease(f, from + 10, 3, EASE.linear);
-  const on = ease(f, TL.done[i], 7, EASE.enter);
-  const res = ease(f, TL.done[i] + 2, 8, EASE.enter);
+  const dy = shiftAt(f);
+  const inA = ease(f, TL.typing, 9, EASE.enter);
+  const open = ease(f, TL.reply, 12, EASE.settle);
+  const w = lerp(DOTS_W, uiW(T.mom.reply, BUB.font) + 2 * BUB.padX, open);
+  const dotsA = 1 - ease(f, TL.reply, 5, EASE.linear);
+  const textA = ease(f, TL.reply + 3, 9, EASE.enter);
   return (
-    <>
+    <div style={{position: 'absolute', inset: 0, opacity: inA, transform: `translateY(${(1 - inA) * 12}px)`}}>
+      <div style={{position: 'absolute', left: COL.l + 10, top: Y.mom + dy, ...TYPE.label}}>{T.mom.name}</div>
       <div
         style={{
           position: 'absolute',
           left: COL.l,
-          top,
-          width: COL.w,
-          height: TASK.h,
-          borderRadius: TASK.r,
+          top: Y.momBubble + dy,
+          width: w,
+          height: BUB.h,
+          borderRadius: `${BUB.r}px ${BUB.r}px ${BUB.r}px 8px`,
           background: C.card,
           boxShadow: SHADOW,
-          opacity: card,
-          transform: `scale(${0.97 + 0.03 * card})`,
+          overflow: 'hidden',
+          transform: `scale(${1 + 0.03 * bump(f, TL.reply, 10)})`,
+          transformOrigin: '0 100%',
         }}
       >
-        <div
-          style={{
-            position: 'absolute',
-            left: 20,
-            top: (TASK.h - 54) / 2,
-            width: 54,
-            height: 54,
-            borderRadius: 15,
-            background: PINK,
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            opacity: icon,
-            transform: `scale(${0.6 + 0.4 * icon})`,
-          }}
-        >
-          <G7 name={e.glyph} size={28} />
-        </div>
-        <TestDot x={COL.w - 46} y={TASK.h / 2} d={30} run={run} on={on} spin={Math.max(0, f - from - 10) * 30} pop={bump(f, TL.done[i], 9)} />
-        <div style={{position: 'absolute', right: 86, top: TASK.h / 2 - 16, height: 32, display: 'flex', alignItems: 'center', ...ui(30), opacity: res, transform: `translateX(${(1 - res) * 10}px)`}}>
-          {e.result}
-        </div>
+        {dotsA > 0
+          ? [0, 1, 2].map((k) => {
+              const ph = Math.max(0, Math.sin(((f - TL.typing) / 16 - k * 0.18) * Math.PI * 2));
+              return <Box key={k} x={34 + k * 22} y={BUB.h / 2 - 6 * ph} w={12} h={12} style={{borderRadius: 6, background: rgba(C.maroon, 0.35 + 0.4 * ph), opacity: dotsA}} />;
+            })
+          : null}
+        {textA > 0 ? (
+          <div style={{position: 'absolute', left: BUB.padX, top: BUB.h / 2 - BUB.font / 2, height: BUB.font, display: 'flex', alignItems: 'center', opacity: textA}}>
+            <span style={ui(BUB.font)}>{T.mom.reply}</span>
+          </div>
+        ) : null}
       </div>
-      {p.t < 1 ? null : words}
-    </>
+    </div>
+  );
+};
+
+// ---- H: the new agent joins the team (a copy of its header flies up into the team card's new row)
+/** It starts as an exact copy of the agent card's header (tile 60 at x 62, name 34 px at x 112, the live dot), drawn on
+ *  top of it, so it lifts off without a seam; on the way it becomes a team row (tile 52 at x 58, name 33 px at x 108,
+ *  no dot) and settles into the team card's new row. */
+const DockRow: React.FC<{f: number}> = ({f}) => {
+  if (f < TL.dock - 2) return null;
+  const T = copy();
+  const t = ease(f, TL.dock, 16, EASE.camera);
+  // picked up toward the reader (so its name reads in the pulled-back view), carried, set down in the new row
+  const lift = Math.min(ease(f, TL.dock - 2, 7, EASE.enter), 1 - ease(f, TL.dock + 9, 8, EASE.camera));
+  const y = lerp(Y.agent + 60, TEAM.top + teamRowY(3), t);
+  const k = ease(f, TL.dock - 2, 5, EASE.linear) * (1 - ease(f, TL.dock + 12, 8, EASE.linear)); // its shadow, while carried
+  const dot = 1 - ease(f, TL.dock - 1, 6, EASE.linear);
+  const count = ease(f, TL.dock + 18, 8, EASE.enter);
+  const fresh = f >= TL.dock + 16 ? 1 - ease(f, TL.dock + 16, 20, EASE.linear) : 0; // new in the team: a moment of pink
+  const named = t < 1; // the header's 34 px name, scaled down to the row's 33 px; the row's own size once it lands
+  return (
+    <div style={{position: 'absolute', left: COL.l, top: y - 38, width: COL.w, height: 76, transform: `scale(${1 + 0.22 * lift})`}}>
+      <div
+        style={{
+          position: 'absolute',
+          inset: 0,
+          borderRadius: 24,
+          background: mix(C.card, PINK, 0.45 * fresh),
+          boxShadow: `0 2px 4px rgba(85,1,25,${(0.06 * k).toFixed(3)}), 0 18px 44px rgba(85,1,25,${(0.12 * k).toFixed(3)})`,
+        }}
+      />
+      <Tile x={lerp(62, 58, t)} y={38} d={lerp(60, 52, t)} glyph={T.agent.glyph} />
+      <div
+        style={{
+          position: 'absolute',
+          left: lerp(112, 108, t),
+          top: 38 - 19,
+          height: 38,
+          display: 'flex',
+          alignItems: 'center',
+          ...ui(named ? 34 : ROW_PX),
+          transform: named ? `scale(${lerp(1, ROW_PX / 34, t)})` : undefined,
+          transformOrigin: '0 50%',
+        }}
+      >
+        {T.agent.name}
+      </div>
+      {dot > 0 ? (
+        <div style={{position: 'absolute', inset: 0, opacity: dot}}>
+          <LiveDot f={f - TL.build} x={COL.w - 48} y={38} />
+        </div>
+      ) : null}
+      <div style={{position: 'absolute', right: 40, top: 38 - COUNT_PX / 2, height: COUNT_PX, display: 'flex', alignItems: 'center', opacity: count, transform: `translateY(${(1 - count) * 10}px)`, ...mono(COUNT_PX)}}>1</div>
+    </div>
   );
 };
 
@@ -603,43 +571,37 @@ export const AppLayer: React.FC<{f: number; clip?: Clip}> = ({f, clip}) => {
   const T = copy();
   const cam = camThread(f);
   const a = threadA(f);
-  const back = ease(f, TL.pull, 16, EASE.camera); // what was dimmed comes back for the overview
-  const appDim = lerp(1 - 0.55 * ease(f, TL.sends[0], 12, EASE.camera), 1, back);
   const inWorld = f >= TL.pull && f < TL.dive + DIVE_N;
   const clipPath = clip ? `inset(${clip.y - clip.hh}px ${1080 - clip.x - clip.hw}px ${1080 - clip.y - clip.hh}px ${clip.x - clip.hw}px round ${clip.r}px)` : undefined;
   const k = pushAt(f);
-  const o = pushOrigin();
   // bottom to top: the thread, its top edge, the bar, the words in flight out of the bar, the first ask (large)
   return (
-    <AbsoluteFill style={{background: C.page, clipPath, WebkitClipPath: clipPath, transform: k !== 1 ? `scale(${k})` : undefined, transformOrigin: `${o.x}px ${o.y}px`}}>
+    <AbsoluteFill style={{background: C.page, clipPath, WebkitClipPath: clipPath, transform: k !== 1 ? `scale(${k})` : undefined, transformOrigin: `${PUSH_O.x}px ${PUSH_O.y}px`}}>
       <World cam={cam}>
         <div style={{position: 'absolute', inset: 0, opacity: a}}>
           <Bubble f={f} text={T.ask1.full} top={Y.bub1} from={TL.lift} layer="base" />
+          <TeamCard f={f} />
+          <StepsCard f={f} />
+          <Bubble f={f} text={T.ask2} top={Y.bub2 + shiftAt(f)} from={TL.lift2} layer="base" />
           <AgentCard f={f} />
-          <TraceCard f={f} />
-          <Bubble f={f} text={T.ask2} top={Y.bub2} from={TL.lift2} layer="base" />
-          <CodeApp f={f} dim={appDim} />
-          {[0, 1, 2].map((i) => (
-            <ErrandRow key={i} f={f} i={i} layer="base" />
-          ))}
+          <Divider f={f} />
+          <MomReply f={f} />
+          <DockRow f={f} />
         </div>
-        {inWorld ? <Composer f={f} cy={BAR_WORLD_Y} /> : null}
+        {inWorld ? <Composer f={f} cy={barWorldY(f)} /> : null}
       </World>
       <TopFade a={1 - ease(f, TL.pull, 10, EASE.linear)} />
       {!inWorld ? <Composer f={f} cy={f >= TL.dive + DIVE_N ? 540 : BAR.y} /> : null}
       <World cam={cam}>
         <Bubble f={f} text={T.ask1.full} top={Y.bub1} from={TL.lift} layer="flight" />
         <Bubble f={f} text={T.ask2} top={Y.bub2} from={TL.lift2} layer="flight" />
-        {[0, 1, 2].map((i) => (
-          <ErrandRow key={i} f={f} i={i} layer="flight" />
-        ))}
       </World>
       <BigAsk f={f} />
     </AbsoluteFill>
   );
 };
 
-/** The mark, for the notification's icon (kept here so the field scene shares the bar's look). */
+/** The mark, for the message's icon (kept here so the field scene shares the app's look). */
 export const AppIcon: React.FC<{size: number}> = ({size}) => (
   <div style={{width: size, height: size, borderRadius: size * 0.28, background: C.cream, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
     <MarkFull height={size * 0.78} color={C.maroon} eye={C.cream} />

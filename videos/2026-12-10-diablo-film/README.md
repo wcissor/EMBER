@@ -186,24 +186,29 @@ python3 scripts/motion_blur.py --film=v6                                  # → 
 Deliverables, for each language: `out/diablo-v6-<lang>-1080.mp4` (the master), `-nomusic.mp4` (the interface sound
 only) and `-preview.mp4` (a light copy for chat).
 
-## v7: one interface, one person (33 s, English and Azerbaijani)
+## v7: one interface, a chief of staff (33 s, English and Azerbaijani)
 
-The v7 film shows Diablo as one simple interface: a single conversation and one input bar, with no feature names and
-no labels. It follows one person's day. Diablo watches a flight price for them every morning, messages them first when
-it drops below their limit, and books only after they tap "Book it". They ask for a small app to split the rent and
-Diablo writes it in front of them; then it takes three everyday errands off their hands. The camera pulls back to the
-whole day in one conversation, and the bar waits: "What's next?". Then the bull, "Just ask. Consider it done.", Get
-Diablo and Personal plans. `script/beats7.md` has the beat sheet.
+The v7 film shows Diablo as a chief of staff in one simple interface: a single conversation and one input bar, with no
+feature names, no labels and no charts. It follows one person's day. Before bed they ask Diablo to run their Instagram
+shop; Diablo builds them a team of agents (Replies, Orders, Deliveries) right in the conversation, and the team works
+through the night on a running clock. At 07:30 Diablo messages them first: nine new orders, and a customer wants a
+refund. One tap on "Refund $25" settles it, and the team carries it out step by step. A second ask, "Remind Mom about
+her pills.", builds a new agent in three plain lines; that evening Mom answers, "Took them. Love you." The camera pulls
+back to the whole day in one conversation, the new agent joins the team, and the bar waits: "What's next?". Then the
+bull, "Your AI chief of staff.", Get Diablo and Personal and business plans. The person never manages an agent: they
+ask, and Diablo builds, runs and checks the team, and brings anything that spends money as a one-tap yes.
+`script/beats7.md` has the beat sheet.
 
-The Azerbaijani version has its own local scenes (Baku to Istanbul in manat, Murad instead of Sam, the electricity
-bill, Grandma's medicines) and its own tagline, "Sən de, Diablo etsin." Every word on screen is in
-`remotion/src/v7/copy.ts`. Before publishing, a native speaker should check the Azerbaijani, and the owner should
-confirm two claims on the end card: personal plans, and Azerbaijani support.
+The Azerbaijani version is set in Azerbaijan rather than translated (amounts in manat, Aysel as the customer, a
+courier for the pickup, Mom answering "İçdim, balam.") and has its own line, "Sənin AI sağ əlin." Every word on screen
+is in `remotion/src/v7/copy.ts`. Before publishing, a native speaker should check the Azerbaijani, and the owner should
+confirm the end card's claims (personal and business plans, Azerbaijani support), what the film shows Diablo doing, and
+naming Instagram.
 
 | Path | What is in it |
 |---|---|
 | `script/beats7.md` | The beat sheet, frame by frame, with the sound and the Azerbaijani scenes |
-| `remotion/src/v7/` | The film (`Film7.tsx`): `config.ts` (timeline and layout), `copy.ts` (the words, en and az), `thread.tsx` (the conversation, its cards and the camera: A–C, E–I), `ping.tsx` (D, the message on the maroon field), `end.tsx` (J), `glyphs.tsx` (its own icons), `shutter.ts` (its motion-blur schedule). The theme, easing, mark and grain are v4's (`src/film`); a few pieces are v6's (`src/v6/ui.tsx`) |
+| `remotion/src/v7/` | The film (`Film7.tsx`): `config.ts` (timeline and layout), `copy.ts` (the words, en and az), `thread.tsx` (the conversation, the team, its cards and the camera: A–C, E–I), `ping.tsx` (D, the message on the maroon field), `end.tsx` (J), `glyphs.tsx` (its own icons), `shutter.ts` (its motion-blur schedule). The theme, easing, mark and grain are v4's (`src/film`); a few pieces are v6's (`src/v6/ui.tsx`) |
 | `remotion/scripts/cues7.mjs` | Writes the cue frames for the sound (`build/cues7.<lang>.json`) |
 | `scripts/audio/make_audio7.py` | The v7 score and interface sound: v6's instruments and mastering, a new chord plan and the cues of the v7 timeline |
 | `scripts/assemble7.sh` | Joins the scenes and adds the sound, per language |
@@ -222,7 +227,8 @@ python3 scripts/qa7.py en                                                 # qa/m
 ```
 
 If the motion changes, measure it again before the final renders (the English render is measured and both languages
-use the schedule):
+use the schedule; each frame also gets at least the instants its fastest move needs, worked out from the film's own
+code by `cues7.mjs` into `build/cues7.en.json`):
 
 ```bash
 (cd remotion && node scripts/render.mjs --film=v7 --lang=en --nomb)

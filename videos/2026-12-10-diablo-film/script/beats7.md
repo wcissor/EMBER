@@ -1,44 +1,53 @@
 # v7 — beat sheet (33 s, 1080 × 1080, 30 fps)
 
-The v7 film is one person's day with Diablo, inside one simple interface: a single conversation and one input bar.
-Diablo watches a price for them every morning, messages them first when it drops and books only after they tap. It
-writes them a small app while they watch, then takes three everyday errands off their hands. The product's three sides
-(agents that keep working on their own, code written for you, an assistant that comes to you first) are never named
-or shown as separate tools: they are simply what this one conversation can do.
+The v7 film shows Diablo as a chief of staff: one person, one simple interface (a single conversation and one input
+bar). Before bed they ask it to run their Instagram shop. Diablo builds them a team of agents right in the
+conversation, and the team works through the night on a running clock. At 07:30 Diablo messages them first: nine new
+orders, and a customer wants a refund. One tap settles it, and the team carries it out step by step. A second ask, in
+plain words, builds a new agent that reminds Mom about her pills; that evening Mom answers. The camera pulls back to the
+whole day in one conversation, the new agent joins the team, and the bar waits: "What's next?".
+
+The person never manages an agent. They ask; Diablo builds the team, runs it, checks its work and brings anything that
+spends money as a one-tap yes. The product's sides (agents that keep working on their own, building a new agent from a
+sentence, an assistant that comes to you first) are never named or shown as separate tools: they are simply what this
+one conversation does.
 
 It keeps the v4 and v6 look: the light page, white cards, maroon type, Newsreader and Geist Mono, grain, the bull. The
-maroon field appears twice, briefly: when Diablo's message arrives and on the bull. There are no captions, no voice, no
-step words and no labels on the picture.
+maroon field appears once, briefly, when Diablo's message arrives. There are no captions, no voice, no step words, no
+labels on the picture and no charts or graphs.
 
 Frames are the film's own (`remotion/src/v7/config.ts`, `TL`). Music: 120 BPM, a beat every 15 frames, a bar every 60.
-The two whole-frame hits are 240 and 840; each lands on a tenth of a second of silence.
+The two whole-frame hits are 240 (the message) and 840 (the bull); each lands on a tenth of a second of silence.
 
 | Frames | Scene | What happens | Sound |
 |---|---|---|---|
-| 0–92 | A Ask | "Find me a flight to" types large from the first frame, drops into the bar and finishes: "Find me a flight to Lisbon under €100." Sent | Keys over a dark pad; a soft knock as the line drops; fast keys; press and whoomp |
-| 92–180 | B Watch | The message rises out of the bar as a bubble. A small pill appears and unfolds into the agent's card, "Lisbon flights · every morning": a chart with a price a day, each lower (€142, €136, €121, €104) | A blip; a whoosh; a pop a day, each a step lower; a muffled kick and the arpeggio come in |
-| 180–240 | C Found | Friday: €89, under the €100 line. The dot rings and the camera pushes slowly toward it | A glassy place and a bell (A5); sixteenths; a roll and a riser into silence |
-| 240–315 | D Ping | Hit 1, a hard cut to the maroon field: Diablo's message drops in. "Lisbon dropped to €89." [Not now] [Book it]. A tap on Book it, and the page opens out of the button | A boom on B♭ and a two-note chime; a breakdown while it waits; a reversed cymbal; the tap drops the groove in |
-| 315–420 | E Booked | Back in the conversation, the booking runs one line at a time (Seat 12A held · Paid €89 · Added to your calendar) and becomes the ticket: LHR → LIS, Sat 14:20, Seat 12A, Booked | A rising tock per line; paper; a bell (C6) |
-| 420–540 | F Build | "Make us an app to split the rent." typed and sent. A card opens and the code writes itself (`rent/app.tsx`); "3 tests passed" | Keys while the clap rests; press and a smaller whoomp; one empty beat; a soft key stream under sixteenths; a tick; two bells |
-| 540–630 | G App | The code card becomes the app: Rent, December, €1,200; You, Leyla and Sam at €400 each; the last share is paid | Half a beat of snare and a crash: the groove drops in again; three pops; a tock and a bell |
-| 630–750 | H Errands | Three errands, each typed and sent in a breath, each rising out of the bar into its row: "Send Mom flowers on Sunday" (€45), "Pay the electricity bill" (€38), "Book the dentist for Tuesday" (10:00). Each is checked off | Keys; a click and a blip per send; a rising tock per check; a bell on the last |
-| 750–840 | I One place | The camera pulls back: the whole day is one conversation. It dives back into the bar: "What's next?" and a blinking caret. The bar gathers into its button, which grows to the centre | A breakdown; a whoosh out and one in; a heartbeat; a press; a roll and a riser into silence |
-| 840–990 | J Mark | Hit 2: the bull, a hard cut. It settles into the lockup with the wordmark. "Just ask. Consider it done." Get Diablo · Personal plans | A boom; F major 9; bells C–F–A on the bull, the wordmark and the tagline; the bull blinks |
+| 0–92 | A Ask | "While I" is there on the first frame and "sleep," types large. The line drops into the bar and finishes there: "While I sleep, run my Instagram shop." Sent on the beat | Keys over a dark pad; a soft knock as the line drops; fast keys; a tick when it is ready; press and whoomp |
+| 92–165 | B Team | The ask rises out of the bar as a bubble. A small pill with a live dot appears under it and unfolds into a card, "Your team", with a moon and a clock at 23:30. The agents join one row at a time: Replies, Orders, Deliveries | A blip; a whoosh and paper as the card unfolds; a pop as each agent joins; a muffled kick and the arpeggio come in |
+| 165–240 | C Night | The clock runs through the night, an hour every eighth note, while each row's count rolls up: 31 replies, 9 orders, 9 deliveries. At 07:30 the moon turns into the sun, and the camera pushes in slowly | A clock tick on each hour over sixteenths; a soft blip for the sun; a roll and a riser into silence |
+| 240–315 | D Message | Hit 1, a hard cut to the maroon field: Diablo's message drops in. "Good morning. 9 new orders." "Maya wants a refund." [Later] [Refund $25]. A tap on "Refund $25", and the conversation opens out of the button | A boom on B♭ and a two-note chime; a breakdown while it waits; a reversed cymbal; the tap and a crash drop the groove in; a whoosh as the page opens |
+| 315–420 | E Refund | Back in the conversation, a card under the team carries the refund out a step at a time, each step by the agent whose icon it carries: Refunded $25 · Messaged Maya · Pickup booked. Each step's dot turns into a check | The groove; a rising tock per check; a bell (C6) when the last one is done |
+| 420–540 | F New agent | "Remind Mom about her pills." typed and sent. A card opens under it and writes the new agent in three plain lines: Every evening at 20:00 · Texts Mom a reminder · Tells you if she forgets. Then "Ready" | Keys while the clap rests; a press and a smaller whoomp; one empty beat; the groove back with sixteenths and soft keys under the lines; a check; two bells (C6 and F6) |
+| 540–672 | G Evening | The conversation moves on to the evening: a divider at 20:00. Mom is typing, and her answer arrives: "Took them. Love you." | The drums stop; a whoosh; a tock for the divider; a blip as Mom types; two bright notes and a bell (A5) on her answer, which lands on the home chord |
+| 672–770 | H The team grows | The camera pulls back: the whole day is one conversation. The new agent, "Mom's pills", is picked up and carried into the team as its fourth row | A muffled pulse under the whole day; a whoosh out; a lift and a carry; half a beat of snare and a crash as it lands, and the groove drops in again; a tick as its count appears; a bell (F6) |
+| 770–840 | I Your turn | The camera dives back into the bar: "What's next?" and a blinking caret. The bar gathers into its button, which grows to the centre | A whoosh in; a tock; a heartbeat rising to the press; a roll and a riser into silence |
+| 840–990 | J Mark | Hit 2: the bull, a hard cut. It settles into the lockup with the wordmark. "Your AI chief of staff." Get Diablo · Personal and business plans | A boom; F major 9; bells C–F–A on the bull, the wordmark and the line; a soft place for the button; the bull blinks |
 
 ## The Azerbaijani version
 
-The same film, with its own local scenes so that it reads as made for Azerbaijan, not translated:
+The same film, set in Azerbaijan rather than translated: amounts in manat, a customer called Aysel, a courier for the
+pickup, and Mom answering the way a mother there would. The end card says Diablo works in Azerbaijani.
 
 | Moment | English | Azerbaijani |
 |---|---|---|
-| The ask | Find me a flight to Lisbon under €100. | Bakıdan İstanbula 200 manatdan ucuz bilet tap. |
-| The agent | Lisbon flights, every morning; €142 → €89 | İstanbul biletləri, hər səhər; 268 ₼ → 184 ₼ |
-| The message | Lisbon dropped to €89. [Not now] [Book it] | İstanbul bileti 184 ₼ oldu. [Sonra] [Al] |
-| The ticket | LHR → LIS, Sat 14:20, Seat 12A, Booked | GYD → IST, Şənbə 14:20, Yer 12A, Alındı |
-| The app | Rent, December, €1,200: You, Leyla, Sam | Kirayə, Dekabr, 1 200 ₼: Sən, Leyla, Murad |
-| The errands | Send Mom flowers on Sunday (€45); Pay the electricity bill (€38); Book the dentist for Tuesday (10:00) | Bazar günü anama gül göndər (45 ₼); İşıq pulunu ödə (38 ₼); Nənəmin dərmanlarını sifariş et (Sabah): flowers for Mum, the electricity bill, Grandma's medicines for tomorrow |
-| The end card | Just ask. Consider it done. Get Diablo. Personal plans | Sən de, Diablo etsin. Diablo ilə başla. Fərdi planlar · Azərbaycan dilində |
+| The ask | While I sleep, run my Instagram shop. | Mən yatanda Instagram mağazamı idarə et. |
+| The team | Your team: Replies, Orders, Deliveries | Komanda: Cavablar, Sifarişlər, Çatdırılma |
+| The message | Good morning. 9 new orders. Maya wants a refund. [Later] [Refund $25] | Sabahın xeyir. 9 yeni sifariş. Aysel pulunu geri istəyir. [Sonra] [25 ₼ qaytar] |
+| The refund | Refunded $25 · Messaged Maya · Pickup booked | 25 ₼ qaytarıldı · Ayselə yazıldı · Kuryer çağırıldı |
+| The second ask | Remind Mom about her pills. | Anama dərmanlarını xatırlat. |
+| The new agent | Mom’s pills: Every evening at 20:00 · Texts Mom a reminder · Tells you if she forgets · Ready | Ananın dərmanları: Hər axşam saat 20:00 · Anana xatırlatma yazır · Unutsa, sənə deyir · Hazırdır |
+| Mom's answer | Mom: Took them. Love you. | Anam: İçdim, balam. |
+| The bar | What’s next? | Sırada nə var? |
+| The end card | Your AI chief of staff. Get Diablo. Personal and business plans | Sənin AI sağ əlin. Diablo ilə başla. Fərdi və biznes planları · Azərbaycan dilində |
 
 Manat amounts are set in Newsreader, which has the ₼ sign; Geist Mono does not, so no manat amount is set in mono.
 
@@ -46,11 +55,22 @@ Manat amounts are set in Newsreader, which has the ₼ sign; Geist Mono does not
 
 Every string is in `remotion/src/v7/copy.ts`, in English and in Azerbaijani.
 
-- Before publishing, a native speaker should check the Azerbaijani, and two claims need the owner's confirmation:
-  that Diablo has personal plans, and that it works in Azerbaijani ("Fərdi planlar · Azərbaycan dilində").
-- The prices, the flight, the people and the bills are made up for the film. The film carries no label saying so, at
+- Before publishing, a native speaker should check the Azerbaijani ("AI" or "Sİ", "Komanda", "Sənin AI sağ əlin.",
+  "İçdim, balam.").
+- The owner should confirm the end card's claims (personal and business plans; Azerbaijani support) and what the film
+  shows Diablo doing: answering a shop's customers, taking orders, arranging deliveries, refunding after a tap,
+  messaging a customer, booking a courier and texting a family member. The film names Instagram; the owner should
+  confirm they want it named.
+- The shop, the counts, the people and the amounts are made up for the film. The film carries no label saying so, at
   the brief's request; it shows how the product is used, not anyone's real data.
 - None of the brief's banned words appear, and there are no exclamation marks.
+
+## What changed from the first v7 cut
+
+- Diablo is a chief of staff: it builds and runs a team of agents for the person, messages them first and brings
+  anything that spends money as a one-tap yes. The flight price, the rent app and the errands are gone.
+- No charts or graphs: the team's night is a clock and three counts.
+- The end card says "Your AI chief of staff." and offers personal and business plans.
 
 ## What changed from v6
 
@@ -59,4 +79,3 @@ Every string is in `remotion/src/v7/copy.ts`, in English and in Azerbaijani.
 - A person and their day instead of a clinic.
 - Far fewer words: no step words and no tag on the picture.
 - 33 s instead of 42 s, and two whole-frame hits instead of three.
-- Diablo comes to the person first (the message on the maroon field) and asks before it pays.

@@ -154,11 +154,12 @@ def main():
     rng = np.random.default_rng(11)
     pause = sorted(int(n) for n in rng.choice(DUR, 10, replace=False))
     hexmix = lambda a, b, t: '#' + ''.join(f'{round(x * t + y * (1 - t)):02X}' for x, y in zip(qa.hexrgb(a), qa.hexrgb(b)))
-    probes = {  # name: (frame, box, text colour, size)
-        "The message on its card over the maroon field (cream)": (270, (120, 452, 600, 508), COL['cream'], '48 px serif'),
-        "The message's time on its card (pink)": (270, (950, 380, 1000, 410), '#E2A4A6', '24 px mono'),
-        "What's next? in the bar (muted at 85 %)": (818, (150, 520, 460, 560), hexmix(COL['muted'], COL['card'], 0.85), '33 px serif'),
-        'A sent message on its bubble (maroon)': (200, (640, 112, 1020, 146), COL['maroon'], '30 px serif'),
+    probes = {  # name: (frame, box, text colour, size); the boxes sit on the text in both languages
+        "The message on its card over the maroon field (cream)": (270, (130, 430, 540, 470), COL['cream'], '48 px serif'),
+        "The message's time on its card (pink)": (270, (884, 352, 953, 372), '#E2A4A6', '24 px mono'),
+        '"Later" on its outlined button over the field (cream)': (270, (650, 582, 735, 606), COL['cream'], '30 px serif'),
+        "What's next? in the bar (muted at 85 %)": (818, (120, 520, 460, 560), hexmix(COL['muted'], COL['card'], 0.85), '33 px serif'),
+        'A sent message on its bubble (maroon)': (200, (560, 146, 960, 174), COL['maroon'], '30 px serif'),
     }
     want = sorted({v[0] for v in probes.values()} | set(pause) | {0, LAST} | {n + k for n, *_ in GRAIN_PATCHES.values() for k in (0, 1)})
     fr = qa.frames_at(MASTER, want)
@@ -171,7 +172,8 @@ def main():
     for name, fg, bg, size in (
             ('Type on the page', 'maroon', 'page', 'all sizes'), ('Type on a card', 'maroon', 'card', 'all sizes'),
             ('The plans line on the page', 'muted', 'page', '24 px mono'), ('Labels on a card', 'muted', 'card', '24 px'),
-            ('Cream type on maroon (the call to action)', 'cream', 'maroon', 'all sizes')):
+            ('Cream type on maroon (the call to action)', 'cream', 'maroon', 'all sizes'),
+            ('Maroon type on a cream button (the refund)', 'maroon', 'cream', '30 px serif')):
         rows.append({'pair': name, 'frame': None, 'size': size, 'text': f'{fg} {COL[fg]}', 'background_rgb': [int(c) for c in qa.hexrgb(COL[bg])],
                      'ratio': round(qa.contrast(qa.hexrgb(COL[fg]), qa.hexrgb(COL[bg])), 2)})
     m['contrast'] = rows

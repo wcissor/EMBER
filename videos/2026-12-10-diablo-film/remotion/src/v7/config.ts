@@ -1,7 +1,9 @@
-// The v7 film: one person, one interface. Every request goes into the same bar and every answer lands in the same
-// thread above it: an agent that watches flights every morning, messages first and books on one tap; an app written
-// in front of you; three errands done at once. Then the camera pulls back to the whole day in one thread and dives
-// back into the bar. v6's look (cream page, white cards, maroon type, short maroon field moments, the bull).
+// The v7 film: Diablo as a chief of staff. One person, one interface. Before bed they ask it to run their Instagram
+// shop; it builds them a team of agents in the thread, and the team works through the night on a running clock. At
+// 07:30 it messages first (the maroon field), and one tap settles a refund, which the team carries out step by step.
+// A second ask builds a new agent in three plain lines; that evening Mom answers it. The camera pulls back to the whole
+// day in one thread, the new agent joins the team, and the camera dives back into the bar: your turn. No charts.
+// v6's look (cream page, white cards, maroon type, one short maroon field moment, the bull).
 // Frames at 30 fps. The score runs at 120 BPM (a beat is 15 frames, a bar 60); the big moments land on bars, and the
 // sound reads these same values (scripts/cues7.mjs).
 
@@ -14,66 +16,60 @@ export const DURATION = 990; // 33 s
 
 export const SCENES = [
   {id: 'A', name: 'Ask', from: 0, to: 92},
-  {id: 'B', name: 'Watch', from: 92, to: 180},
-  {id: 'C', name: 'Found', from: 180, to: 240},
-  {id: 'D', name: 'Ping', from: 240, to: 315},
-  {id: 'E', name: 'Booked', from: 315, to: 420},
-  {id: 'F', name: 'Build', from: 420, to: 540},
-  {id: 'G', name: 'App', from: 540, to: 630},
-  {id: 'H', name: 'Errands', from: 630, to: 750},
-  {id: 'I', name: 'One place', from: 750, to: 840},
+  {id: 'B', name: 'Team', from: 92, to: 165},
+  {id: 'C', name: 'Night', from: 165, to: 240},
+  {id: 'D', name: 'Message', from: 240, to: 315},
+  {id: 'E', name: 'Refund', from: 315, to: 420},
+  {id: 'F', name: 'New agent', from: 420, to: 540},
+  {id: 'G', name: 'Evening', from: 540, to: 672},
+  {id: 'H', name: 'The team grows', from: 672, to: 770},
+  {id: 'I', name: 'Your turn', from: 770, to: 840},
   {id: 'J', name: 'Mark', from: 840, to: 990},
 ] as const;
 
 // ---- Timeline (frames)
 export const TL = {
   // A: the ask types large, drops into the bar, finishes there; send on the beat
-  bigType: [0, 39] as [number, number], // the first letter is already there on frame 0
+  bigType: [2, 22] as [number, number], // the first words (ask1.pre) are already there on frame 0; the rest types here
   drop: 42, // into the bar, in 12 frames
   rest: [56, 74] as [number, number],
   ready: 75,
   send: 90,
-  // B: the words rise into the thread; the agent's pill opens into its card; it checks every morning
+  // B: the words rise into the thread; Diablo's pill opens into the team card; the three agents join on the beat
   lift: 92, // the words leave the bar (14 frames)
-  think: 100, // the agent's pill
+  think: 100, // the pill
   unfold: 106, // the pill opens into the card (16 frames)
-  days: [120, 135, 150, 165, 180], // each morning's price lands (the check runs for 9 frames before)
-  // C: Friday lands under the line
-  found: 180,
-  // D: it messages first (the field, a hard cut on the bar); Book; the page opens out of the button
+  rows: [120, 135, 150],
+  // C: the night: the clock turns an hour at a time while the team's counts tick; morning; the app leans in
+  hours: [165, 173, 180, 188, 195, 203, 210, 218], // 23:30 → 00:30 → … → 07:30, on the score's eighth notes (165 + 7.5 k)
+  morning: 222, // the moon gives way to the sun
+  // D: it messages first (the field, a hard cut on the bar); the refund on one tap; the page opens out of the button
   ping: 240,
   tap: 300,
   iris: 303, // 12 frames
-  // E: the booking runs, step by step, and becomes the ticket
+  // E: the team carries the refund out, a step each, on the beat
   page: 315,
   ticks: [330, 345, 360],
-  ticket: 368, // the trace becomes the ticket (16 frames)
-  // F: the second ask; the code card; the code streams; the tests pass
+  // F: the second ask; a new agent is built in three plain lines; ready
   type2: [420, 444] as [number, number],
   ready2: 445,
   send2: 450,
   lift2: 452,
-  code: 462, // the card unfolds (14 frames)
-  lines: [476, 518] as [number, number],
-  testRun: 515,
-  tests: 525,
-  // G: the code card becomes the app; Sam pays
-  app: 540,
-  rows: [552, 557, 562],
-  paid: 585,
-  // H: three errands, typed and sent on the beat, done on the beat
-  errands: [
-    [632, 644],
-    [648, 659], // each starts once the last one's words are out of the bar
-    [663, 674],
-  ] as [number, number][],
-  sends: [645, 660, 675],
-  done: [690, 705, 720],
-  // I: the whole day in one thread; back into the bar; your turn
-  pull: 750, // 22 frames out
-  dive: 792, // 20 frames in
-  placeholder: 806,
-  blinkFrom: 812,
+  build: 462, // the new agent's pill (it opens over 14 frames)
+  lines: [480, 495, 510], // each line types in 10 frames
+  built: 525,
+  // G: that evening: the thread moves on to 20:00; Mom types, and answers
+  evening: 540,
+  divider: 550,
+  typing: 566,
+  reply: 600,
+  // H: the whole day in one thread; the new agent joins the team
+  pull: 672, // 22 frames out
+  dock: 705, // the new agent's row flies into the team card (16 frames)
+  // I: back into the bar; your turn
+  dive: 770, // 20 frames in
+  placeholder: 786,
+  blinkFrom: 786,
   press: 825,
   grow: 829,
   // J: the lockup
@@ -86,6 +82,52 @@ export const TL = {
   blink: 948,
 };
 
+/** The clock in the team card through the night: the hour it shows after each of TL.hours turns (the minutes stay). */
+export const CLOCK = {hours: [23, 0, 1, 2, 3, 4, 5, 6, 7], minutes: 30};
+export const clockText = (i: number) => `${String(CLOCK.hours[i]).padStart(2, '0')}:${CLOCK.minutes}`;
+
+/** The team's counts through the night, one list a row (replies, orders, deliveries): [frame, count]. Nine orders and
+ *  nine deliveries, as the morning message says; the deliveries follow the orders. */
+export const COUNTS: [number, number][][] = [
+  [
+    [168, 2],
+    [172, 4],
+    [176, 7],
+    [181, 9],
+    [185, 12],
+    [189, 15],
+    [194, 17],
+    [198, 20],
+    [202, 23],
+    [207, 25],
+    [211, 28],
+    [215, 30],
+    [219, 31],
+  ],
+  [
+    [170, 1],
+    [177, 2],
+    [183, 3],
+    [190, 4],
+    [196, 5],
+    [201, 6],
+    [206, 7],
+    [212, 8],
+    [217, 9],
+  ],
+  [
+    [174, 1],
+    [180, 2],
+    [187, 3],
+    [192, 4],
+    [199, 5],
+    [204, 6],
+    [209, 7],
+    [214, 8],
+    [220, 9],
+  ],
+];
+
 /** How many of n characters typed evenly over [a, b) are on screen at frame f (the first lands on a). Typing changes
  *  on whole frames only, so no keystroke is averaged into a double image by the motion blur. */
 export const typedN = (n: number, span: [number, number], f0: number) => {
@@ -94,6 +136,8 @@ export const typedN = (n: number, span: [number, number], f0: number) => {
 };
 /** The frame the i-th of n characters typed over [a, b) lands on. */
 export const typedFrame = (i: number, n: number, span: [number, number]) => span[0] + (i * (span[1] - span[0])) / n;
+/** The span each of the new agent's lines types over. */
+export const lineSpan = (i: number): [number, number] => [TL.lines[i], TL.lines[i] + 10];
 
 // ---- Geometry. The bar is the app's composer at the foot of the frame; the thread is a column above it, in world
 // coordinates (y grows down the conversation); the camera scrolls the column the way a chat scrolls.
@@ -103,24 +147,47 @@ export const TEXT_LEFT = BAR.x - BAR.w / 2 + BAR.pad;
 /** The thread's column. */
 export const COL = {l: 80, r: 1000, w: 920, x: 540};
 /** The bottom of what the thread may show above the bar (screen y). */
-export const VIEW_BOTTOM = 820;
+export const VIEW_BOTTOM = 800;
 
-/** One-line bubbles (the person's asks). */
+/** One-line bubbles (the person's asks, Mom's answer). */
 export const BUB = {font: 30, line: 38, padX: 26, padY: 17, h: 72, r: 26};
-/** Where each item of the thread starts (world y of its top edge). */
-export const Y = {
-  bub1: 128,
-  agent: 236, // the flight agent's card
-  trace: 732, // the booking (trace, then ticket)
-  bub2: 1062,
-  code: 1170, // the code card, then the app
-  tasks: 1760, // the three errands
-};
-export const AGENT = {h: 456, r: 30};
-export const TRACE = {h: 290, r: 30};
-export const CODE = {h: 520, r: 30};
-export const APP = {w: 640, h: 500, r: 40};
-export const TASK = {h: 92, gap: 14, r: 28};
 
-/** The agent card's chart, in card space: the days across, the prices up (each language sets its own range). */
-export const CHART = {x0: 72, x1: 720, yTop: 160, yBot: 376, days: 418};
+/** The team card: a header, then a row an agent (the card grows as they join; a fourth joins at the end). */
+export const TEAM = {top: 236, head: 126, row: 88, foot: 12, r: 30};
+export const teamH = (rows: number) => TEAM.head + rows * TEAM.row + TEAM.foot;
+/** A row's centre in the card. */
+export const teamRowY = (i: number) => TEAM.head + TEAM.row / 2 + i * TEAM.row;
+/** The refund's steps. */
+export const STEPS = {h: 296, r: 30, rows: [60, 148, 236]};
+/** The new agent's card. */
+export const AGENT = {h: 352, r: 30};
+
+/** Where each item of the thread starts (world y of its top edge), with the team at three rows. Everything below the
+ *  team card moves down a row when the fourth agent joins. */
+export const Y = (() => {
+  const steps = TEAM.top + teamH(3) + 40;
+  const bub2 = steps + STEPS.h + 40;
+  const agent = bub2 + BUB.h + 34;
+  const divider = agent + AGENT.h + 56; // its centre line
+  const mom = divider + 40; // the name over Mom's answer
+  const momBubble = mom + 32;
+  return {bub1: 128, team: TEAM.top, steps, bub2, agent, divider, mom, momBubble, end: momBubble + BUB.h};
+})();
+
+/** A card closed to a pill (the team and the new agent open out of one). */
+export const PILL = {w: 96, h: 52};
+
+// ---- The camera. The thread scrolls (the world y at the top of the screen, at scale 1) to three stops, pulls back to
+// the whole day and dives back into the bar.
+/** The refund: the team card clear of the top edge's fade, the steps just above the bar. */
+export const S_STEPS = 140;
+/** The new agent's card above the bar, with the refund's first row scrolled away under the top edge. */
+export const S_AGENT = Y.agent + AGENT.h - VIEW_BOTTOM + 28;
+/** The evening: Mom's answer just above the bar. */
+export const S_EVE = Y.end - VIEW_BOTTOM;
+/** The whole day in one frame: the first ask to the bar, with room for the row the team gains. */
+const OV_BOTTOM = S_EVE + BAR.y + TEAM.row + BAR.h / 2;
+export const OVERVIEW = {x: 540, y: (Y.bub1 + OV_BOTTOM) / 2, s: 0.53};
+/** The dive back into the bar: its frames, and where it ends (the bar, a row lower, at the centre of the screen). */
+export const DIVE_N = 20;
+export const DIVE_TO = {x: 540, y: S_EVE + BAR.y + TEAM.row, s: 1};
