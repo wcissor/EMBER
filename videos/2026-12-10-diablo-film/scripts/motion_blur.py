@@ -14,6 +14,9 @@ Rule: the shutter is open for half a frame (180°), and a frame's instants sit a
   motion, so edges smear instead of stepping: samples = ceil(speed × 0.5 / GAP), from 1 (no motion) to MAX.
 Usage (from the project folder, after a render):
   python3 scripts/motion_blur.py [--reuse-flow]   (--reuse-flow: the flow measured last time, build/motion-speed.json)
+  python3 scripts/motion_blur.py --film=v6         the v6 film: measured on its English render (build/video6/en, from
+                                                   `node scripts/render.mjs --film=v6 --lang=en --nomb`), written to
+                                                   remotion/src/v6/shutter.ts; both languages share the schedule
 """
 import json
 import math
@@ -27,7 +30,12 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 PROJECT = os.path.dirname(HERE)
 BUILD = os.path.join(PROJECT, 'build')
-OUT = os.path.join(PROJECT, 'remotion', 'src', 'film', 'shutter.ts')
+V6 = '--film=v6' in sys.argv
+OUT = os.path.join(PROJECT, 'remotion', 'src', 'v6' if V6 else 'film', 'shutter.ts')
+VIDEO = os.path.join(BUILD, 'video6', 'en') if V6 else os.path.join(BUILD, 'video')
+CUES = os.path.join(BUILD, 'cues6.en.json' if V6 else 'cues.json')
+SPEED = os.path.join(BUILD, 'motion-speed6.json' if V6 else 'motion-speed.json')
+COMP = 'Diablo6MB' if V6 else 'DiabloFilmMB'
 GAP = 2.0  # px between instants
 MAX = 64   # instants a frame
 SHUTTER = 0.5  # of a frame (180°)
@@ -41,7 +49,7 @@ FLOOR = {}
 def frames(scenes):
     """Every frame of the film, in order, as 540×540 grey."""
     for s in scenes:
-        path = os.path.join(BUILD, 'video', f"{s['id']}.mp4")
+        path = os.path.join(VIDEO, f"{s['id']}.mp4")
         p = subprocess.Popen(['ffmpeg', '-v', 'error', '-i', path, '-vf', f'scale={W}:{H}:flags=area,format=gray',
                               '-f', 'rawvideo', '-'], stdout=subprocess.PIPE)
         n = 0
@@ -80,10 +88,10 @@ def flow_speed(a, b, dis):
 
 
 def main():
-    cues = json.load(open(os.path.join(BUILD, 'cues.json')))
+    cues = json.load(open(CUES))
     scenes, total_frames = cues['scenes'], cues['duration']
     if '--reuse-flow' in sys.argv:
-        flow = json.load(open(os.path.join(BUILD, 'motion-speed.json')))['flow']
+        flow = json.load(open(SPEED))['flow']
     else:
         dis = cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_MEDIUM)
         pair = []  # pair[i]: speed between frames i and i + 1
@@ -101,11 +109,11 @@ def main():
     total = sum(samples)
     with open(OUT, 'w') as fh:
         fh.write('// Written by scripts/motion_blur.py; do not edit. The motion-blur schedule: for each frame of the film,\n'
-                 '// the instants it averages over its shutter (DiabloFilmMB renders them; scripts/render.mjs mixes them).\n'
+                 f'// the instants it averages over its shutter ({COMP} renders them; scripts/render.mjs mixes them).\n'
                  f'// Instants sit at most {GAP:g} px apart along the fastest motion on screen; {total} in all.\n')
         fh.write(f'export const MB_SHUTTER = {SHUTTER}; // of a frame (180°)\n')
         fh.write(f'export const MB_SAMPLES: number[] = {json.dumps(samples, separators=(",", ":"))};\n')
-    with open(os.path.join(BUILD, 'motion-speed.json'), 'w') as fh:
+    with open(SPEED, 'w') as fh:
         json.dump({'flow': [round(x, 1) for x in flow], 'floor': FLOOR, 'samples': samples}, fh)
     print(f'{OUT}: {total} instants for {n} frames (was {4 * n} at 4 a frame)')
     top = sorted(range(n), key=lambda i: -flow[i])[:12]

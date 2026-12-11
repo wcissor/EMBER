@@ -11,6 +11,8 @@
 // Usage (from remotion/): node scripts/render.mjs [scenes|A|K ...|poster] [--nomb] [--range=from-to] [--resume]
 //   (no argument: everything; --range renders film frames from–to, inclusive, to ../build/video/range.mp4;
 //   --resume keeps the complete frames an interrupted run left in ../build/frames and renders only the rest)
+// --film=v6 --lang=en|az renders the v6 film instead (src/v6, Diablo6-<lang> / Diablo6MB-<lang>) into
+//   ../build/video6/<lang>/A.mp4 … R.mp4, with its frames in ../build/frames6/<lang>; it has no poster.
 import path from 'node:path';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -25,27 +27,34 @@ const executable = fs.existsSync(SHELL) ? SHELL : null;
 const FFMPEG = process.env.FFMPEG || 'ffmpeg'; // the system ffmpeg (needs zscale)
 const PYTHON = process.env.PYTHON || 'python3'; // with numpy and Pillow, for scripts/mix-frames.py
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
-const videoDir = path.resolve(root, '..', 'build', 'video');
-const framesRoot = path.resolve(root, '..', 'build', 'frames');
+const args = process.argv.slice(2);
+const opt = (name, fallback) => (args.find((a) => a.startsWith(`--${name}=`)) || `=${fallback}`).split('=')[1];
+const V6 = opt('film', 'v4') === 'v6';
+const LANG = opt('lang', 'en');
+if (V6 && !['en', 'az'].includes(LANG)) throw new Error(`--lang=${LANG}: en or az`);
+const SRC = V6 ? 'src/v6' : 'src/film';
+const COMP = V6 ? `Diablo6-${LANG}` : 'DiabloFilm';
+const COMP_MB = V6 ? `Diablo6MB-${LANG}` : 'DiabloFilmMB';
+const videoDir = V6 ? path.resolve(root, '..', 'build', 'video6', LANG) : path.resolve(root, '..', 'build', 'video');
+const framesRoot = V6 ? path.resolve(root, '..', 'build', 'frames6', LANG) : path.resolve(root, '..', 'build', 'frames');
 const outDir = path.resolve(root, '..', 'out');
 fs.mkdirSync(videoDir, {recursive: true});
 fs.mkdirSync(outDir, {recursive: true});
 
 // The shot list and the motion-blur schedule come from the same files the film reads.
 const cfg = await build({
-  stdin: {contents: "export * from './config'; export * from './shutter';", resolveDir: path.join(root, 'src/film'), loader: 'ts'},
+  stdin: {contents: "export * from './config'; export * from './shutter';", resolveDir: path.join(root, SRC), loader: 'ts'},
   bundle: true, write: false, format: 'esm', platform: 'node',
 });
 const {SCENES, FPS, W, H, MB_SAMPLES} = await import(`data:text/javascript;base64,${Buffer.from(cfg.outputFiles[0].text).toString('base64')}`);
 // DiabloFilmMB's first instant of each film frame (as Film.tsx counts them)
 const START = [0];
 for (const k of MB_SAMPLES) START.push(START[START.length - 1] + k);
-const args = process.argv.slice(2);
 const mb = !args.includes('--nomb');
 const resume = args.includes('--resume');
 const rangeArg = args.find((a) => a.startsWith('--range='));
 const names = args.filter((a) => !a.startsWith('--'));
-const want = new Set(names.length || rangeArg ? names : ['scenes', 'poster']);
+const want = new Set(names.length || rangeArg ? names : V6 ? ['scenes'] : ['scenes', 'poster']);
 
 // Chrome's JPEG frames are full-range BT.601 YCbCr (JFIF), the mixed frames RGB; the film is delivered as
 // limited-range BT.709, tagged.
@@ -234,7 +243,7 @@ const video = async (id, name, frameRange, counts = null) => {
 };
 
 const film = (name, from, to) =>
-  mb ? video('DiabloFilmMB', name, [START[from], START[to] - 1], MB_SAMPLES.slice(from, to)) : video('DiabloFilm', name, [from, to - 1]);
+  mb ? video(COMP_MB, name, [START[from], START[to] - 1], MB_SAMPLES.slice(from, to)) : video(COMP, name, [from, to - 1]);
 for (const s of SCENES) {
   if (want.has('scenes') || want.has(s.id)) await film(s.id, s.from, s.to);
 }
@@ -242,7 +251,7 @@ if (rangeArg) {
   const [from, to] = rangeArg.slice(8).split('-').map(Number);
   await film('range', from, to + 1);
 }
-if (want.has('poster')) {
+if (want.has('poster') && !V6) {
   const inputProps = {safe: false};
   const final = path.join(outDir, 'poster.png');
   const tmp = path.join(outDir, 'poster.part.png');

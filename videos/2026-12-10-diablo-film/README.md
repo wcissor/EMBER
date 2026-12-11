@@ -138,3 +138,48 @@ Channels are text labels with glyphs drawn for this film. There are no third-par
 
 The captions carry the script, so the film works without sound. A narrated version would use the same lines
 (`CAPTIONS` in `config.ts`). It needs a voice and the go-ahead for its cost.
+
+## v6: the short cut (42 s, English and Azerbaijani)
+
+The v6 film keeps this film's look and cuts it down to the core story, in the reference film's format: no captions
+and no voice. The picture tells the story in one continuous camera with morphs. One short word at the lower left
+(Describe, Plan, Build, Test, Go live, Learn, Improve) names each step. The tests are rows that each get a check, on a
+vertical line that ends in a ring: no counters, no numbers, no version labels. After the logs, one sentence changes
+the system. The tests run again with a new one ("Offers Saturday visits"), and the patient asks about Saturday in the
+same chat and gets a yes. Then the bar is yours: "What will you build?", the bull and the tagline.
+`script/beats6.md` has the beat sheet.
+
+The same picture is made in two languages. Every word on screen is in `remotion/src/v6/copy.ts`. A native speaker
+should check the Azerbaijani before it is published.
+
+| Path | What is in it |
+|---|---|
+| `script/beats6.md` | The beat sheet, frame by frame, with the step words and the sound |
+| `remotion/src/v6/` | The film (`Film6.tsx`): `config.ts` (timeline and layout), `copy.ts` (the words, en and az), `open.tsx` (A–C), `prompt.tsx` (D–F), `build.tsx` (G–J), `chat.tsx` (K, O), `logs.tsx` (L, M), `retest.tsx` (N), `end.tsx` (P–R), `ui.tsx` (shared pieces), `shutter.ts` (its motion-blur schedule). The theme, easing, glyphs, mark and grain are v4's (`src/film`); the fonts load with Latin Extended for Azerbaijani (`src/v5/fonts.ts`). |
+| `remotion/scripts/cues6.mjs` | Writes the cue frames for the sound (`build/cues6.<lang>.json`) |
+| `scripts/audio/make_audio6.py` | The v6 score and interface sound: v4's instruments and mastering, a new chord plan and the cues of the v6 timeline |
+| `scripts/assemble6.sh` | Joins the scenes and adds the sound, per language |
+| `scripts/qa6.py` | Measures the finished files, per language (`qa/measurements6-<lang>.md`) |
+| `qa/report6.md` | The v6 QA report |
+
+Compositions: `Diablo6-en` and `Diablo6-az` (30 fps), `Diablo6MB-en` and `Diablo6MB-az` (the instants of the motion
+blur). Rebuild, from this folder, for each language (`en` shown):
+
+```bash
+(cd remotion && node scripts/cues6.mjs)                                   # build/cues6.en.json and cues6.az.json
+python3 scripts/audio/make_audio6.py en                                   # build/audio6/en (not while a render runs)
+(cd remotion && node scripts/render.mjs --film=v6 --lang=en)              # the 18 scenes A–R with motion blur
+bash scripts/assemble6.sh en                                              # out/diablo-v6-en-*.mp4
+python3 scripts/qa6.py en                                                 # qa/measurements6-en.md
+```
+
+If the motion changes, measure it again before the final renders (the English render is measured and both languages
+use the schedule):
+
+```bash
+(cd remotion && node scripts/render.mjs --film=v6 --lang=en --nomb)
+python3 scripts/motion_blur.py --film=v6                                  # → remotion/src/v6/shutter.ts
+```
+
+Deliverables, for each language: `out/diablo-v6-<lang>-1080.mp4` (the master), `-nomusic.mp4` (the interface sound
+only) and `-preview.mp4` (a light copy for chat).
