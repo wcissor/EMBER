@@ -4,11 +4,12 @@
 //    opens into the team card and three agents join it on the beat. C: the night: the clock turns an hour at a time
 //    while the team's counts tick; morning, and the app leans in.
 // E: (after the field) the team carries out the refund, a step each. F: the second ask; a new agent is built in three
-//    plain lines. G: that evening Mom types and answers. H: the camera pulls back to the whole day in one thread and
-//    the new agent joins the team. I: the camera dives back into the empty bar: your turn.
+//    plain lines. G: that evening Mom types and answers. H: the camera pulls back to the whole day in one thread, the
+//    new agent joins the team, and the camera moves in on the team. I: the camera dives back into the empty bar: your
+//    turn.
 import React from 'react';
 import {AbsoluteFill} from 'remotion';
-import {AGENT, BAR, BTN, BUB, COL, COUNTS, CLOCK, DIVE_N, DIVE_TO, OVERVIEW, PILL, STEPS, S_AGENT, S_EVE, S_STEPS, TEAM, TEXT_LEFT, TL, Y, lineSpan, teamH, teamRowY, typedN} from './config';
+import {AGENT, BAR, BTN, BUB, COL, COUNTS, COUNTS_EVENING, CLOCK, DIVE_N, DIVE_TO, OVERVIEW, PILL, STEPS, S_AGENT, S_EVE, S_STEPS, TEAM, TEAM_VIEW, TEXT_LEFT, TL, Y, lineSpan, teamH, teamRowY, typedN} from './config';
 import {Copy, copy, perLang} from './copy';
 import {C, FONT, SHADOW, TYPE, mix, rgba, shadowK} from '../film/theme';
 import {EASE, bump, ease, lerp} from '../film/motion';
@@ -36,10 +37,11 @@ const PINK = '#F6DCDF';
 
 // ---- Scroll and camera (the stops are in config.ts)
 /** The thread's scroll: the world y at the top of the screen (the camera at scale 1). The jump to the refund happens
- *  under the field; the rest scrolls the way a chat does as answers arrive. */
+ *  under the field; the rest scrolls the way a chat does as answers arrive. The second ask scrolls the thread from its
+ *  send: its place starts behind the bar, and is above it by the time its words have lifted out. */
 export const scrollAt = (f: number) => {
   if (f < TL.tap) return 0;
-  const s = lerp(S_STEPS, S_AGENT, ease(f, TL.lift2 + 4, 20, EASE.camera));
+  const s = lerp(S_STEPS, S_AGENT, ease(f, TL.send2, 16, EASE.camera));
   return lerp(s, S_EVE, ease(f, TL.evening, 20, EASE.camera));
 };
 /** The team card grows a row when the new agent joins it; everything below it moves down with it. */
@@ -53,7 +55,9 @@ export const camThread = (f: number): Cam => {
   return camAt(f, [
     [TL.pull, base],
     [TL.pull + 22, OVERVIEW],
-    [TL.dive, OVERVIEW],
+    [TL.focus, OVERVIEW],
+    [TL.focus + 24, TEAM_VIEW],
+    [TL.dive, TEAM_VIEW],
     [TL.dive + DIVE_N, DIVE_TO],
   ]);
 };
@@ -80,11 +84,14 @@ type Layer = 'base' | 'flight';
 export const bubbleW = (text: string) => uiW(text, BUB.font) + 2 * BUB.padX;
 
 /** Words flying from the bar into the thread: from the bar's text (screen, 33 px) to `to` (world, `size` px, left edge
- *  of the text and its centre line), over 14 frames from `from`. Drawn in the world, at scale 1. */
+ *  of the text and its centre line), over 14 frames from `from`. Drawn in the world, at scale 1. The first ask sweeps up
+ *  to the top of the empty thread; the second lifts out of the bar first, then glides across to its place (which the
+ *  thread is scrolling up), so it never slides along inside the bar. */
 export const flight = (f: number, from: number, to: {x: number; y: number}, size: number) => {
   const t = ease(f, from, 14, EASE.camera);
+  const rise = from === TL.lift2 ? ease(f, from, 14, EASE.settle) : t;
   const scroll = scrollAt(f);
-  return {t, x: lerp(TEXT_LEFT, to.x, t), y: lerp(BAR.y + scroll, to.y, t), k: lerp(BAR_PX / size, 1, t)};
+  return {t, x: lerp(TEXT_LEFT, to.x, t), y: lerp(BAR.y + scroll, to.y, rise), k: lerp(BAR_PX / size, 1, t)};
 };
 
 /** The words leave the bar, become a bubble on the way and land in the thread. In flight they are drawn above the bar
@@ -160,6 +167,7 @@ const Composer: React.FC<{f: number; cy: number; a?: number}> = ({f, cy, a = 1})
   const barIn = ease(f, 0, 10, EASE.enter);
   const collapse = ease(f, TL.press, TL.grow - TL.press, EASE.accel); // into its button, before it grows
   const grow = ease(f, TL.grow, 11, EASE.camera);
+  const textOut = ease(f, TL.press - 2, 4, EASE.linear); // the placeholder goes before the bar gathers (none of it is cut)
   const dy = cy - BAR.y;
   const on = Math.max(s.ready, sentGlow(f), ease(f, TL.press + 2, 5, EASE.linear));
   if (f >= TL.grow) {
@@ -178,7 +186,7 @@ const Composer: React.FC<{f: number; cy: number; a?: number}> = ({f, cy, a = 1})
   return (
     <div style={{position: 'absolute', inset: 0, opacity: a * barIn, transform: `translateY(${(1 - barIn) * 16}px)`}}>
       <Box x={x} y={cy} w={w} h={h} style={{background: C.card, borderRadius: lerp(BAR.r, BTN.d / 2, collapse), boxShadow: shadowK(1 - collapse), overflow: 'hidden'}}>
-        <div style={{position: 'absolute', left: TEXT_LEFT - (x - w / 2), top: h / 2 - BAR_PX / 2, height: BAR_PX, display: 'flex', alignItems: 'center', opacity: 1 - collapse}}>
+        <div style={{position: 'absolute', left: TEXT_LEFT - (x - w / 2), top: h / 2 - BAR_PX / 2, height: BAR_PX, display: 'flex', alignItems: 'center', opacity: 1 - textOut}}>
           {s.caret === 'blink' ? <Caret f={f - TL.blinkFrom} h={36} style={{marginRight: 14}} /> : null}
           {s.placeholder > 0 ? <span style={{...ui(BAR_PX, rgba(C.muted, 0.85)), opacity: s.placeholder}}>{T.placeholder}</span> : null}
           <span style={ui(BAR_PX)}>{s.text}</span>
@@ -242,12 +250,14 @@ const Roll: React.FC<{f: number; first: string; events: [number, string][]; size
 const CLOCK_PX = 30;
 const COUNT_PX = 30;
 const hh = (h: number) => String(h).padStart(2, '0');
-const HOUR_EVENTS: [number, string][] = TL.hours.map((t, i) => [t, hh(CLOCK.hours[i + 1])]);
-const countEvents = (i: number): [number, string][] => COUNTS[i].map(([t, v]) => [t, String(v)]);
+const HOUR_EVENTS: [number, string][] = [...TL.hours.map((t, i): [number, string] => [t, hh(CLOCK.hours[i + 1])]), [TL.evening, hh(CLOCK.evening.hour)]];
+const MINUTE_EVENTS: [number, string][] = [[TL.evening, `:${hh(CLOCK.evening.minutes)}`]];
+const countEvents = (i: number): [number, string][] => [...COUNTS[i].map(([t, v]): [number, string] => [t, String(v)]), [TL.evening, String(COUNTS_EVENING[i])]];
 
-/** The clock in the team card's corner: the moon and the time through the night, the sun from the morning. */
+/** The clock in the team card's corner: the moon and the time through the night, the sun from the morning, the moon
+ *  again in the evening (the card is off screen when it moves on). */
 const Clock: React.FC<{f: number}> = ({f}) => {
-  const sun = ease(f, TL.morning, 10, EASE.enter);
+  const sun = ease(f, TL.morning, 10, EASE.enter) * (1 - ease(f, TL.evening, 10, EASE.enter));
   const cw = CLOCK_PX * 0.6;
   return (
     <div style={{display: 'flex', alignItems: 'center', gap: 14}}>
@@ -257,7 +267,7 @@ const Clock: React.FC<{f: number}> = ({f}) => {
       </div>
       <div style={{display: 'flex', alignItems: 'center', height: CLOCK_PX}}>
         <Roll f={f} first={hh(CLOCK.hours[0])} events={HOUR_EVENTS} size={CLOCK_PX} color={C.maroon} align="right" w={2 * cw} />
-        <span style={mono(CLOCK_PX)}>{`:${CLOCK.minutes}`}</span>
+        <Roll f={f} first={`:${hh(CLOCK.minutes)}`} events={MINUTE_EVENTS} size={CLOCK_PX} color={C.maroon} align="left" w={3 * cw} />
       </div>
     </div>
   );
@@ -329,8 +339,8 @@ const TeamCard: React.FC<{f: number}> = ({f}) => {
           );
         })}
       </div>
-      {u < 1 ? (
-        <div style={{position: 'absolute', left: 0, top: 0, opacity: pillIn * (1 - u)}}>
+      {f < TL.unfold + 3 ? (
+        <div style={{position: 'absolute', left: 0, top: 0, opacity: pillIn * (1 - ease(f, TL.unfold, 3, EASE.linear))}}>
           <LiveDot f={f - TL.think} x={PILL.w / 2} y={PILL.h / 2} />
         </div>
       ) : null}
@@ -353,12 +363,17 @@ const StepsCard: React.FC<{f: number}> = ({f}) => {
         const run = ease(f, stepStart[i], 3, EASE.linear);
         const lit = Math.max(run, on);
         const y = STEPS.rows[i];
+        // its words say what was done, so they show when it is: until then, a bar where they will be
+        const sw = uiW(s.text, 32) * 0.7;
         return (
           <React.Fragment key={i}>
             <Tile x={58} y={y} d={52} glyph={s.glyph} style={{opacity: 0.4 + 0.6 * lit}} />
-            <div style={{position: 'absolute', left: 108, top: y - 17, height: 34, display: 'flex', alignItems: 'center', ...ui(32, mix(C.muted, C.maroon, Math.max(on, 0.35 * run))), opacity: 0.4 + 0.6 * lit}}>
-              {s.text}
-            </div>
+            {on < 1 ? <div style={{position: 'absolute', left: 108, top: y - 8, width: sw, height: 16, borderRadius: 8, background: rgba(C.line, 0.35 + 0.25 * run), opacity: 1 - on}} /> : null}
+            {on > 0 ? (
+              <div style={{position: 'absolute', left: 108, top: y - 17, height: 34, display: 'flex', alignItems: 'center', ...ui(32), opacity: on, transform: `translateY(${(1 - on) * 6}px)`}}>
+                {s.text}
+              </div>
+            ) : null}
             <TestDot x={COL.w - 52} y={y} d={30} run={run} on={on} spin={Math.max(0, f - stepStart[i]) * 30} pop={bump(f, TL.ticks[i], 9)} />
           </React.Fragment>
         );
@@ -522,8 +537,8 @@ const DockRow: React.FC<{f: number}> = ({f}) => {
   const y = lerp(Y.agent + 60, TEAM.top + teamRowY(3), t);
   const k = ease(f, TL.dock - 2, 5, EASE.linear) * (1 - ease(f, TL.dock + 12, 8, EASE.linear)); // its shadow, while carried
   const dot = 1 - ease(f, TL.dock - 1, 6, EASE.linear);
-  const count = ease(f, TL.dock + 18, 8, EASE.enter);
-  const fresh = f >= TL.dock + 16 ? 1 - ease(f, TL.dock + 16, 20, EASE.linear) : 0; // new in the team: a moment of pink
+  const count = ease(f, TL.count, 8, EASE.enter);
+  const fresh = f >= TL.dock + 16 ? 1 - ease(f, TL.count + 10, 24, EASE.linear) : 0; // new in the team: pink while the camera moves in
   const named = t < 1; // the header's 34 px name, scaled down to the row's 33 px; the row's own size once it lands
   return (
     <div style={{position: 'absolute', left: COL.l, top: y - 38, width: COL.w, height: 76, transform: `scale(${1 + 0.22 * lift})`}}>

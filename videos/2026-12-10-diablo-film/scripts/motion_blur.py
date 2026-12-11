@@ -20,7 +20,12 @@ Usage (from the project folder, after a render):
   python3 scripts/motion_blur.py --film=v7         the same for the v7 film (build/video7/en → remotion/src/v7/shutter.ts).
                                                    Its floors come from the speeds the cue export measures on the
                                                    film's own camera and layout code (v7_floor; run cues7.mjs first)
+  --gap=1                                          instants at most 1 px apart instead of 2 (smoother when paused, about
+                                                   twice the instants in fast frames)
+  --keep=C,G,J                                     keep these scenes' instants as the current schedule has them (scenes
+                                                   that are not rendered again keep the schedule they were rendered with)
 """
+import re
 import json
 import math
 import os
@@ -43,7 +48,8 @@ VIDEO = os.path.join(BUILD, f'video{NUM}', 'en') if V6 else os.path.join(BUILD, 
 CUES = os.path.join(BUILD, f'cues{NUM}.en.json' if V6 else 'cues.json')
 SPEED = os.path.join(BUILD, f'motion-speed{NUM}.json' if V6 else 'motion-speed.json')
 COMP = f'Diablo{NUM}MB' if V6 else 'DiabloFilmMB'
-GAP = 2.0  # px between instants
+GAP = float(next((a.split('=')[1] for a in sys.argv if a.startswith('--gap=')), 2.0))  # px between instants
+KEEP = [k for k in next((a.split('=')[1] for a in sys.argv if a.startswith('--keep=')), '').split(',') if k]
 MAX = 64   # instants a frame
 SHUTTER = 0.5  # of a frame (180°)
 FULL = 1080
@@ -135,11 +141,22 @@ def main():
         sys.exit(f'{n} frames rendered, the film has {total_frames}: render it again')
     samples = [max(1, min(MAX, math.ceil(v * SHUTTER / GAP))) for v in flow]
     samples = [max(s, FLOOR.get(i, 1)) for i, s in enumerate(samples)]
+    spacing = f'at most {GAP:g} px apart'
+    if KEEP:
+        old_text = open(OUT).read()
+        old = json.loads(re.search(r'MB_SAMPLES: number\[\] = (\[.*?\]);', old_text).group(1))
+        old_gap = re.search(r'at most ([\d.]+) px apart', old_text).group(1)
+        if len(old) != len(samples):
+            sys.exit(f'{OUT} has {len(old)} frames, the film {len(samples)}: --keep needs the same timeline')
+        for sc in scenes:
+            if sc['id'] in KEEP:
+                samples[sc['from']:sc['to']] = old[sc['from']:sc['to']]
+        spacing += f' ({old_gap} px in {", ".join(KEEP)}, kept as they were rendered)'
     total = sum(samples)
     with open(OUT, 'w') as fh:
         fh.write('// Written by scripts/motion_blur.py; do not edit. The motion-blur schedule: for each frame of the film,\n'
                  f'// the instants it averages over its shutter ({COMP} renders them; scripts/render.mjs mixes them).\n'
-                 f'// Instants sit at most {GAP:g} px apart along the fastest motion on screen; {total} in all.\n')
+                 f'// Instants sit {spacing} along the fastest motion on screen; {total} in all.\n')
         fh.write(f'export const MB_SHUTTER = {SHUTTER}; // of a frame (180°)\n')
         fh.write(f'export const MB_SAMPLES: number[] = {json.dumps(samples, separators=(",", ":"))};\n')
     with open(SPEED, 'w') as fh:

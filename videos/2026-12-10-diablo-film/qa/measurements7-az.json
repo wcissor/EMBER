@@ -3,13 +3,33 @@
  "files": [
   {
    "file": "diablo-v7-az-1080.mp4",
+   "size_mb": 42.6,
+   "duration_s": 33.0,
+   "bitrate_mbps": 10.3,
+   "video": "h264 High L4.1, 1080x1080, yuv420p, 30/1 (avg 30/1)",
+   "colour": "bt709/bt709/bt709, tv range",
+   "video_mbps": 10.0,
+   "audio": "aac LC, 48000 Hz, 2 ch, 313 kbps",
+   "audio_start_s": 0.0,
+   "video_start_s": 0.0,
+   "faststart": true,
+   "atoms": "ftyp moov free mdat",
+   "frames": 990,
+   "first_pts": 0.0,
+   "cfr": true,
+   "min_step_ms": 33.33,
+   "max_step_ms": 33.33,
+   "peak_1s_mbps": 12.3
+  },
+  {
+   "file": "diablo-v7-az-nomusic.mp4",
    "size_mb": 42.1,
    "duration_s": 33.0,
    "bitrate_mbps": 10.2,
    "video": "h264 High L4.1, 1080x1080, yuv420p, 30/1 (avg 30/1)",
    "colour": "bt709/bt709/bt709, tv range",
-   "video_mbps": 9.9,
-   "audio": "aac LC, 48000 Hz, 2 ch, 314 kbps",
+   "video_mbps": 10.0,
+   "audio": "aac LC, 48000 Hz, 2 ch, 198 kbps",
    "audio_start_s": 0.0,
    "video_start_s": 0.0,
    "faststart": true,
@@ -19,27 +39,7 @@
    "cfr": true,
    "min_step_ms": 33.33,
    "max_step_ms": 33.33,
-   "peak_1s_mbps": 11.4
-  },
-  {
-   "file": "diablo-v7-az-nomusic.mp4",
-   "size_mb": 41.6,
-   "duration_s": 33.0,
-   "bitrate_mbps": 10.1,
-   "video": "h264 High L4.1, 1080x1080, yuv420p, 30/1 (avg 30/1)",
-   "colour": "bt709/bt709/bt709, tv range",
-   "video_mbps": 9.9,
-   "audio": "aac LC, 48000 Hz, 2 ch, 194 kbps",
-   "audio_start_s": 0.0,
-   "video_start_s": 0.0,
-   "faststart": true,
-   "atoms": "ftyp moov free mdat",
-   "frames": 990,
-   "first_pts": 0.0,
-   "cfr": true,
-   "min_step_ms": 33.33,
-   "max_step_ms": 33.33,
-   "peak_1s_mbps": 11.4
+   "peak_1s_mbps": 12.3
   },
   {
    "file": "diablo-v7-az-preview.mp4",
@@ -59,24 +59,24 @@
    "cfr": true,
    "min_step_ms": 33.33,
    "max_step_ms": 33.33,
-   "peak_1s_mbps": 6.8
+   "peak_1s_mbps": 7.4
   }
  ],
  "loudness": {
   "diablo-v7-az-1080.mp4": {
    "integrated_lufs": -14.0,
-   "lra_lu": 5.3,
+   "lra_lu": 5.2,
    "true_peak_dbtp": -1.7
   },
   "diablo-v7-az-nomusic.mp4": {
    "integrated_lufs": -20.6,
-   "lra_lu": 9.3,
+   "lra_lu": 8.9,
    "true_peak_dbtp": -4.0
   },
   "diablo-v7-az-preview.mp4": {
    "integrated_lufs": -14.1,
    "lra_lu": 5.2,
-   "true_peak_dbtp": -1.6
+   "true_peak_dbtp": -1.4
   }
  },
  "sync": {
@@ -105,13 +105,13 @@
  "mix_report": {
   "integrated_lufs": -14.02,
   "true_peak_dbtp": -1.8,
-  "master_gain_db": -7.4,
-  "limiter_max_reduction_db": -1.89,
+  "master_gain_db": -7.39,
+  "limiter_max_reduction_db": -2.22,
   "fx_limiter_max_reduction_db": -2.26,
-  "nomusic_integrated_lufs": -20.58,
+  "nomusic_integrated_lufs": -20.64,
   "nomusic_true_peak_dbtp": -4.0,
   "nomusic_limiter_max_reduction_db": 0.0,
-  "music_integrated_lufs": -14.48,
+  "music_integrated_lufs": -14.47,
   "stem_gains_db": {
    "kick": 0.0,
    "bass": -0.8,
@@ -139,7 +139,7 @@
   "scenes_loudest_3s_lufs": [
    {
     "scene": "A Ask",
-    "mix": -18.2,
+    "mix": -18.1,
     "music": -19.3,
     "sfx": -24.3,
     "window": "loudest 3 s"
@@ -190,21 +190,21 @@
     "scene": "H The team grows",
     "mix": -13.5,
     "music": -13.6,
-    "sfx": -26.6,
+    "sfx": -25.8,
     "window": "loudest 3 s"
    },
    {
     "scene": "I Your turn",
-    "mix": -13.1,
+    "mix": -13.2,
     "music": -14.2,
     "sfx": -18.5,
     "window": "loudest 3 s"
    },
    {
     "scene": "J Mark",
-    "mix": -12.0,
+    "mix": -12.1,
     "music": -12.8,
-    "sfx": -18.5,
+    "sfx": -18.4,
     "window": "loudest 3 s"
    }
   ],
@@ -226,15 +226,15 @@
   },
   "the bull (hit 2)": {
    "cue_frame": 840,
-   "onset_frame": 840.31,
-   "offset_ms": 10.4,
+   "onset_frame": 840.32,
+   "offset_ms": 10.6,
    "gap_frames": [
     837,
     840
    ],
-   "gap_master_rms_dbfs": -89.4,
-   "gap_master_peak_dbfs": -65.9,
-   "gap_mix_wav_peak_dbfs": -78.3
+   "gap_master_rms_dbfs": -85.5,
+   "gap_master_peak_dbfs": -60.7,
+   "gap_mix_wav_peak_dbfs": -82.3
   }
  },
  "flashes": {
@@ -263,13 +263,13 @@
   "largest_transitions": [
    {
     "swing": 0.931,
-    "from_frame": 241,
-    "to_frame": 333
+    "from_frame": 240,
+    "to_frame": 450
    },
    {
     "swing": 0.931,
-    "from_frame": 241,
-    "to_frame": 305
+    "from_frame": 240,
+    "to_frame": 432
    },
    {
     "swing": 0.931,
@@ -277,7 +277,7 @@
     "to_frame": 431
    }
   ],
-  "max_saturated_red_fraction": 0.00021
+  "max_saturated_red_fraction": 0.00028
  },
  "copy": {
   "language": "az",
@@ -334,11 +334,11 @@
    "size": "48 px serif",
    "text": "#FCF8EE",
    "background_rgb": [
-    110,
-    30,
+    111,
+    28,
     49
    ],
-   "ratio": 10.46
+   "ratio": 10.5
   },
   {
    "pair": "The message's time on its card (pink)",
@@ -347,10 +347,10 @@
    "text": "#E2A4A6",
    "background_rgb": [
     107,
-    30,
-    50
+    31,
+    49
    ],
-   "ratio": 5.44
+   "ratio": 5.41
   },
   {
    "pair": "\"Later\" on its outlined button over the field (cream)",
@@ -372,9 +372,9 @@
    "background_rgb": [
     253,
     249,
-    245
+    246
    ],
-   "ratio": 5.29
+   "ratio": 5.3
   },
   {
    "pair": "A sent message on its bubble (maroon)",

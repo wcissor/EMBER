@@ -1009,12 +1009,14 @@ def sound_effects(music):
                  (light(blip(hz(81), rng, rise=0.2, tau=0.1)), 3, -1, pan_x(LAY['mom']))]), REPLY, -5,
            label="Mom's answer arrives (E5, A5)", duck=True)
 
-    # H: the camera pulls back to the whole day; the new agent's row is lifted, carried and set down in the team.
+    # H: the camera pulls back to the whole day; the new agent's row is lifted, carried and set down in the team; the camera
+    # moves in on the team, and the new row's count shows 1.
     fx.put(whoosh(0.6, 2600, 600, rng, peak=0.35, width=0.9), PULL, -12, 0, 'the camera pulls back')
     fx.put(whoosh(0.25, 450, 1500, rng, peak=0.55, up=1.6, down=1.4), TL['dock'] - 2, -14, 0, 'the row is lifted')
     fx.put(whoosh(0.5, 1400, 500, rng, peak=0.55, width=0.8), TL['dock'] + 2, -12, pan_x(LAY['rows'], 0.3), 'the row is carried into the team')
     fx.put(light(place(hz(84), 0.35, rng)), DROP2, -9, pan_x(LAY['rows']), 'the row lands in the team', duck=True)  # on the crash
-    fx.put(tock(hz(91), 0.015, rng, glide=0.0, glass=0.15, breath=0.4), TL['dock'] + 18, -14, pan_x(960), 'its count shows 1')
+    fx.put(whoosh(0.8, 600, 1800, rng, peak=0.6, width=0.9, up=1.8, down=1.4), TL['focus'] + 2, -17, 0, 'the camera moves in on the team')
+    fx.put(tock(hz(91), 0.015, rng, glide=0.0, glass=0.15, breath=0.4), TL['count'], -14, pan_x(960), 'its count shows 1')
 
     # I: the camera dives back into the bar; What's next?; the press; the button grows to the centre; the bull.
     fx.put(whoosh((TL['placeholder'] - DIVE) / FPS, 300, 2500, rng, peak=0.85, width=0.9, up=2.4, down=0.8), DIVE, -11, 0,

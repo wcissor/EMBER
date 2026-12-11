@@ -40,7 +40,7 @@ export const COPY: Record<Lang, Copy> = {
         {name: 'Deliveries', glyph: 'box'},
       ],
     },
-    ping: {app: 'Diablo', when: '07:30', lines: ['Good morning. 9 new orders.', 'Maya wants a refund.'], later: 'Later', act: 'Refund $25'},
+    ping: {app: 'Diablo', when: '07:30', lines: ['9 new orders.', 'Maya wants a refund.'], later: 'Later', act: 'Refund $25'},
     steps: [
       {text: 'Refunded $25', glyph: 'bag'},
       {text: 'Messaged Maya', glyph: 'chat'},
@@ -66,7 +66,7 @@ export const COPY: Record<Lang, Copy> = {
         {name: 'Çatdırılma', glyph: 'box'},
       ],
     },
-    ping: {app: 'Diablo', when: '07:30', lines: ['Sabahın xeyir. 9 yeni sifariş.', 'Aysel pulunu geri istəyir.'], later: 'Sonra', act: '25 ₼ qaytar'},
+    ping: {app: 'Diablo', when: '07:30', lines: ['9 yeni sifariş.', 'Aysel pulunu geri istəyir.'], later: 'Sonra', act: '25 ₼ qaytar'},
     steps: [
       {text: '25 ₼ qaytarıldı', glyph: 'bag'},
       {text: 'Ayselə yazıldı', glyph: 'chat'},

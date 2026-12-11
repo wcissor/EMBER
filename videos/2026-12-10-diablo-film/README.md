@@ -194,7 +194,8 @@ shop; Diablo builds them a team of agents (Replies, Orders, Deliveries) right in
 through the night on a running clock. At 07:30 Diablo messages them first: nine new orders, and a customer wants a
 refund. One tap on "Refund $25" settles it, and the team carries it out step by step. A second ask, "Remind Mom about
 her pills.", builds a new agent in three plain lines; that evening Mom answers, "Took them. Love you." The camera pulls
-back to the whole day in one conversation, the new agent joins the team, and the bar waits: "What's next?". Then the
+back to the whole day in one conversation, the new agent joins the team, the camera moves in on the team, and the bar
+waits: "What's next?". Then the
 bull, "Your AI chief of staff.", Get Diablo and Personal and business plans. The person never manages an agent: they
 ask, and Diablo builds, runs and checks the team, and brings anything that spends money as a one-tap yes.
 `script/beats7.md` has the beat sheet.
@@ -234,6 +235,10 @@ code by `cues7.mjs` into `build/cues7.en.json`):
 (cd remotion && node scripts/render.mjs --film=v7 --lang=en --nomb)
 python3 scripts/motion_blur.py --film=v7                                  # → remotion/src/v7/shutter.ts
 ```
+
+The current schedule puts instants at most 1 px apart in the scenes rendered after the independent review (A, B, D, E,
+F, H, I) and keeps C, G and J at the 2 px they were rendered with:
+`python3 scripts/motion_blur.py --film=v7 --reuse-flow --gap=1 --keep=C,G,J`.
 
 Deliverables, for each language: `out/diablo-v7-<lang>-1080.mp4` (the master), `-nomusic.mp4` (the interface sound
 only) and `-preview.mp4` (a light copy for chat).
