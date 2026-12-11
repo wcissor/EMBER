@@ -155,7 +155,7 @@ export const Dots: React.FC<{f: number; color?: string; d?: number; gap?: number
 export const DOTS_W = 3 * 14 + 2 * 12 + 2 * 34;
 /** Diablo's avatar: its tile, small. */
 export const AVATAR = 64;
-const AV_GAP = 16;
+export const AV_GAP = 16;
 
 /** Diablo's bubble beside its tile: the dots, then (from `morph` 0 → 1) its words. Placed by the tile's left edge and
  *  the bubble's top. */

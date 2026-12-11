@@ -60,8 +60,8 @@ export const TL = {
   ] as Turn[],
   nightIn: 428,
   clockIn: 432,
-  hours: [454, 462, 469, 477, 484, 492, 499, 507],
-  sunrise: 507,
+  hours: [450, 458, 465, 473, 480, 488, 495, 503], // on the music's eighths (450 is a beat), so the clock ticks with it
+  sunrise: 503,
   curOut: 500,
   outN: 548, // the statement, the clock and the browser go (16 frames)
   // ---- M: the morning card; "It asks / before money moves"; the tap; the three steps on the phone

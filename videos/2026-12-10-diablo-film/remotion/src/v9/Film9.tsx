@@ -58,9 +58,9 @@ export const filmTime9 = (j: number, mb: boolean) => {
 };
 
 // ---- The bar and its button through O, P and E
-const COL_R = COL.x + COL.w;
-const BTN_X = COL_R - SEND.inset - SEND.d / 2;
-const TEXT_X = COL.x + BAR.pad;
+export const COL_R = COL.x + COL.w;
+export const BTN_X = COL_R - SEND.inset - SEND.d / 2;
+export const TEXT_X = COL.x + BAR.pad;
 const TILE0 = {d: 150, r: 40};
 
 type BarGeo = {x: number; cy: number; w: number; h: number; a: number; btn: {cx: number; cy: number; d: number; r: number; bull: number; arrow: number; a: number}};
@@ -153,8 +153,8 @@ const PersonFromBar: React.FC<{f: number; text: string; lift: number; barCy: num
 };
 
 // ---- T and E: the lockup
-const TITLE_CY = 450;
-const END_CY = 396;
+export const TITLE_CY = 450;
+export const END_CY = 396;
 
 // ---- N: the night's clock
 const Clock9: React.FC<{f: number; x: number; cy: number}> = ({f, x, cy}) => {
@@ -217,7 +217,7 @@ const inboxClock = (f: number): InboxClock => ({now: clockMin(f), answered: ANSW
 
 /** A window rising into its place from below (`at`, 20 frames) and sinking away (`out`, 16 frames): the move the
  *  reference film's devices make. */
-const rise = (f: number, at: number, out: number, by = 340) => {
+export const rise = (f: number, at: number, out: number, by = 340) => {
   const r = ease(f, at, 20, EASE.camera);
   const o = ease(f, out, 16, EASE.accel);
   // While it works, the camera drifts slowly on it (up 18 px across its time on screen), so it is never quite still.
@@ -226,12 +226,12 @@ const rise = (f: number, at: number, out: number, by = 340) => {
 };
 
 // ---- Diablo's cursor in the browser (N, P)
-const SX = DESK.x + WIN.inset;
-const SY = DESK.y + WIN.title;
+export const SX = DESK.x + WIN.inset;
+export const SY = DESK.y + WIN.title;
 const desk = (p: {x: number; y: number}) => ({x: SX + p.x, y: SY + p.y});
 const row = (i: number) => ({x: SX + 236, y: SY + INBOX.rowY(i)});
 
-const WAYS_DESK: Way[] = [
+export const WAYS_DESK: Way[] = [
   // N: it comes in over the conversation pane; for each message: open it, wait on Send while the answer types, click
   {at: TL.curIn, x: SX + 560, y: SY + 470},
   ...TL.turns.flatMap((t, i): Way[] => [
@@ -247,7 +247,7 @@ const WAYS_DESK: Way[] = [
   // aside onto the chat list, so it never sits on the conversation while Mom answers
   {at: TL.wa.sentAt + 22, x: SX + 330, y: SY + 330, dur: 16},
 ];
-const SHOWN_DESK: [number, number][] = [
+export const SHOWN_DESK: [number, number][] = [
   [TL.curIn, TL.curOut],
   [TL.browserP + 16, TL.outP],
 ];
@@ -255,19 +255,19 @@ const SHOWN_DESK: [number, number][] = [
 // ---- M: the morning card and the phone
 const STEPS: StepTimes = TL.stepStart.map((start, i) => ({start, done: TL.stepDone[i]}));
 const PH_W = HANDSET_SIZE.w * PHONE9.s;
-const PH_X = PHONE9.cx - PH_W / 2;
+export const PH_X = PHONE9.cx - PH_W / 2;
 /** The phone's top edge: rising in, then the camera follows the work down the screen (the bank's form ends in its
  *  button near the screen's foot), then it sinks away. */
-const phoneY = (f: number) => {
+export const phoneY = (f: number) => {
   const r = ease(f, TL.phoneIn, 22, EASE.camera);
   const down = ease(f, TL.bank.tileAt + 4, 40, EASE.camera);
   const o = ease(f, TL.outM, 14, EASE.accel);
   return lerp(12, -96, down) + 900 * (1 - r) + 900 * o + 5 * wave(f, 150);
 };
-const cardX = (f: number) => lerp(CARD.x0, CARD.x1, ease(f, TL.phoneIn, 22, EASE.camera));
+export const cardX = (f: number) => lerp(CARD.x0, CARD.x1, ease(f, TL.phoneIn, 22, EASE.camera));
 
 /** Diablo's touch on the phone, in screen pixels. */
-const WAYS_PHONE: Way[] = [
+export const WAYS_PHONE: Way[] = [
   {at: TL.bankAt + 4, x: 250, y: 610},
   {at: TL.bank.tileAt, ...BANK.tile, dur: 11, click: true},
   {at: TL.bank.amountAt, ...BANK.amount, dur: 9, click: true},
@@ -283,7 +283,7 @@ const WAYS_PHONE: Way[] = [
   {at: TL.wolt.sendAt, ...WOLT.send, dur: 7, click: true},
   {at: TL.wolt.sendAt + 9, x: WOLT.send.x + 100, y: WOLT.send.y + 14, dur: 7},
 ];
-const SHOWN_PHONE: [number, number][] = [
+export const SHOWN_PHONE: [number, number][] = [
   [TL.bankAt + 4, TL.toIgm - 2],
   [TL.toIgm + 12, TL.toWolt - 2],
   [TL.toWolt + 14, TL.stepDone[2]],
@@ -292,7 +292,7 @@ const shownA = (f: number, spans: [number, number][]) => Math.max(...spans.map((
 const tagA = (f: number, spans: [number, number][]) => Math.max(...spans.map(([a, b]) => ease(f, a + 4, 8, EASE.enter) * (1 - ease(f, b, 6, EASE.exit))));
 
 /** An app on the phone's screen as the phone switches: the one before shrinks back and fades, the next opens over it. */
-const appLook = (f: number, from: number, to: number) => {
+export const appLook = (f: number, from: number, to: number) => {
   const inK = from < 0 ? 1 : ease(f, from, 10, EASE.camera);
   const outK = to === Infinity ? 0 : ease(f, to, 8, EASE.exit);
   return {a: Math.min(from < 0 ? 1 : clamp01(inK * 1.6), 1 - outK), s: lerp(1.06, 1, inK) * lerp(1, 0.9, outK)};

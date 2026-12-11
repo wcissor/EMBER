@@ -62,11 +62,24 @@ Frames at 30 fps; 120 BPM (a beat is 15 frames, a bar 60).
 
 ## Sound
 
-- O: no music. Soft interface sound only: the tile, the bar opening, key ticks under the typing, the send, the dots,
-  the answer.
-- T: the groove comes in as the button becomes the tile (frame 180) and carries the film: 120 BPM, a 16th-note pulse, a round bass, a
-  soft chord on the bar; nothing harsh.
-- N to P: the groove continues under the apps; interface sound for the sends, the clock's hours, the tap, each
-  step's check and the heart. A breath (the pulse drops out for a bar) before M and before E.
-- E: the groove resolves on the lockup and rings out.
-- Master −14 LUFS, true peak −1 dBTP; a version without music too.
+Synthesised in code (`scripts/audio/make_audio9.py`: no samples, no voice), placed on the film's own cues
+(`remotion/scripts/cues9.mjs` reads them from the same code the picture runs). 120 BPM in F major, a chord a bar.
+
+- O: a soft, dark V chord under the opening, the ask waiting for its answer; over it the interface sound: the tile,
+  the bar growing, key ticks under the typing, the send, the dots, Diablo's answer. A reversed swell draws in the name.
+- T: the groove comes in on the first downbeat as the button becomes the tile (frame 180): a soft kick, a 16th-note
+  pulse, a round bass, a warm chord; a bell as the bull draws itself, another as the wordmark writes in, a third for
+  the line.
+- N: claps, offbeat bass and glass keys join for the inbox; Diablo's clicks and typing where they land, each answer
+  sent with a soft blip on a chord tone. At night the kick is muffled and the chord darkens; the clock ticks its hours
+  on the music's eighths (the picture's hours sit on them: frames 450–503), and the chord opens with the dawn.
+- M: a breath (no pulse) as the morning card lands with its chime; the question waits on V over a light shaker, a
+  beat of snare and a reversed cymbal; the tap answers on I (frame 660) and the work drops in. Taps on the phone,
+  typing, each app's own confirmation, and a bell for each step done, higher each time.
+- P: a rest while the phone goes and the second ask is typed; the groove back under the reminder's card; softer in
+  the evening while the reminder goes and Mom types; her answer and the heart on I.
+- E: a breath and a riser; the end chord (F with an added ninth) on the bull, the name's bells again, ringing out.
+- No whole-frame hits: the strongest moments are the music's entry under the name and the tap.
+- Master −14 LUFS integrated, true peak −1.8 dBTP before encoding (−1 dBTP after); the music sits 2 dB under the
+  interface sound and dips 3 dB more under each cue. A version without music too, the interface sound at its level
+  in the mix.
