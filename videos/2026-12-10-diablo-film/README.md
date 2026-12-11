@@ -243,3 +243,24 @@ F, H, I) and keeps C, G and J at the 2 px they were rendered with:
 Deliverables, for each language: `out/diablo-v7-<lang>-1080.mp4` (the master), `-nomusic.mp4` (the interface sound
 only) and `-preview.mp4` (a light copy for chat). The two masters are committed on this branch so they can be
 fetched elsewhere; the other files in `out/` stay out of git.
+
+## v8 (in progress)
+
+v8 keeps the v7 story but shows Diablo working inside the real apps: a liquid-glass window opens out of the
+conversation, and Diablo's own cursor works through the app fast. The look is softer than v7: soft light on the cream
+page, glass for the bar, the bubbles and the windows, and maroon only as an accent. The plan, and the screens the owner
+needs to record, are in `script/beats8.md`.
+
+| Where | What |
+|---|---|
+| `remotion/src/v8/glass.tsx` | The glass pane and the glass window (adapted from the first version's glass) |
+| `remotion/src/v8/cursor.tsx` | Diablo's cursor: its arrow, its name tag, its fast arced moves and its clicks |
+| `remotion/src/v8/screen.tsx` | A plain, labelled placeholder for a real app screen, until the owner's recordings arrive |
+| `remotion/src/v8/Frame8.tsx` | The `Diablo8Frame-<lang>` styleframe: the "run my Instagram shop" moment, 5 s |
+| `qa/styleframes8/` | Four stills of that moment and a silent 5 s clip of it |
+
+```bash
+node scripts/stills.mjs --comp=Diablo8Frame-en --clean 18 41 64 80
+```
+
+The real app screens stay out of git when they arrive (the repo is public).

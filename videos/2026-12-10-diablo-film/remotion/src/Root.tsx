@@ -8,6 +8,7 @@ import {Film6, Film6Props, MB_FRAMES6} from './v6/Film6';
 import {DURATION as D6} from './v6/config';
 import {Film7, Film7Props, MB_FRAMES7} from './v7/Film7';
 import {DURATION as D7} from './v7/config';
+import {Frame8, Frame8Props, FRAME8_DURATION} from './v8/Frame8';
 
 // DiabloFilm: the film at 30 fps (stills, previews). DiabloFilmMB: the same film as the instants of its motion blur
 // (film/shutter.ts), which scripts/render.mjs averages back to 30 fps. Its frame rate is nominal.
@@ -30,5 +31,8 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="Diablo7-az" component={Film7} durationInFrames={D7} fps={30} width={1080} height={1080} defaultProps={{lang: 'az', safe: false} as Film7Props} />
     <Composition id="Diablo7MB-en" component={Film7} durationInFrames={MB_FRAMES7} fps={30} width={1080} height={1080} defaultProps={{lang: 'en', safe: false, mb: true} as Film7Props} />
     <Composition id="Diablo7MB-az" component={Film7} durationInFrames={MB_FRAMES7} fps={30} width={1080} height={1080} defaultProps={{lang: 'az', safe: false, mb: true} as Film7Props} />
+    {/* Diablo8Frame-<lang>: a v8 styleframe (src/v8): the glass window and Diablo's cursor, with a placeholder screen. */}
+    <Composition id="Diablo8Frame-en" component={Frame8} durationInFrames={FRAME8_DURATION} fps={30} width={1080} height={1080} defaultProps={{lang: 'en'} as Frame8Props} />
+    <Composition id="Diablo8Frame-az" component={Frame8} durationInFrames={FRAME8_DURATION} fps={30} width={1080} height={1080} defaultProps={{lang: 'az'} as Frame8Props} />
   </>
 );
