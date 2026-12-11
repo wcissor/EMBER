@@ -17,6 +17,9 @@ Usage (from the project folder, after a render):
   python3 scripts/motion_blur.py --film=v6         the v6 film: measured on its English render (build/video6/en, from
                                                    `node scripts/render.mjs --film=v6 --lang=en --nomb`), written to
                                                    remotion/src/v6/shutter.ts; both languages share the schedule
+  python3 scripts/motion_blur.py --film=v7         the same for the v7 film (build/video7/en → remotion/src/v7/shutter.ts).
+                                                   Its floors: the page opening out of "Book it" and the send button
+                                                   growing into the bull, both from the film's own geometry (v7_floor)
 """
 import json
 import math
@@ -30,12 +33,16 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 PROJECT = os.path.dirname(HERE)
 BUILD = os.path.join(PROJECT, 'build')
-V6 = '--film=v6' in sys.argv
-OUT = os.path.join(PROJECT, 'remotion', 'src', 'v6' if V6 else 'film', 'shutter.ts')
-VIDEO = os.path.join(BUILD, 'video6', 'en') if V6 else os.path.join(BUILD, 'video')
-CUES = os.path.join(BUILD, 'cues6.en.json' if V6 else 'cues.json')
-SPEED = os.path.join(BUILD, 'motion-speed6.json' if V6 else 'motion-speed.json')
-COMP = 'Diablo6MB' if V6 else 'DiabloFilmMB'
+FILM = next((a.split('=')[1] for a in sys.argv if a.startswith('--film=')), 'v4')
+if FILM not in ('v4', 'v6', 'v7'):
+    sys.exit(f'--film={FILM}: v4, v6 or v7')
+V6 = FILM != 'v4'  # the later films, one schedule for both languages
+NUM = FILM[1:]
+OUT = os.path.join(PROJECT, 'remotion', 'src', FILM if V6 else 'film', 'shutter.ts')
+VIDEO = os.path.join(BUILD, f'video{NUM}', 'en') if V6 else os.path.join(BUILD, 'video')
+CUES = os.path.join(BUILD, f'cues{NUM}.en.json' if V6 else 'cues.json')
+SPEED = os.path.join(BUILD, f'motion-speed{NUM}.json' if V6 else 'motion-speed.json')
+COMP = f'Diablo{NUM}MB' if V6 else 'DiabloFilmMB'
 GAP = 2.0  # px between instants
 MAX = 64   # instants a frame
 SHUTTER = 0.5  # of a frame (180°)
@@ -44,6 +51,52 @@ W = H = 540  # analysis size (half the film's)
 SCALE = FULL / W
 # Frames whose motion flow cannot follow (see above): {frame: least instants}. Filled from the cameras' own speeds.
 FLOOR = {}
+
+
+def bezier(x1, y1, x2, y2):
+    """A CSS cubic-bezier easing, as Remotion's Easing.bezier: progress (0-1) to eased value."""
+    def f(u):
+        if u <= 0:
+            return 0.0
+        if u >= 1:
+            return 1.0
+        lo, hi = 0.0, 1.0
+        for _ in range(60):  # solve x(t) = u by bisection; x is monotonic for these curves
+            t = (lo + hi) / 2
+            x = 3 * (1 - t) ** 2 * t * x1 + 3 * (1 - t) * t ** 2 * x2 + t ** 3
+            lo, hi = (t, hi) if x < u else (lo, t)
+        t = (lo + hi) / 2
+        return 3 * (1 - t) ** 2 * t * y1 + 3 * (1 - t) * t ** 2 * y2 + t ** 3
+    return f
+
+
+def v7_floor(tl):
+    """The v7 film's two moves flow cannot follow, from its own geometry (src/v7/ping.tsx and thread.tsx), as least
+    instants a frame: the page opening out of "Book it" (EASE.enter over TL.page - TL.iris frames, from the pushed,
+    pressed button to past the frame's edges) and the send button growing into the bull (EASE.camera over 11 frames,
+    from the button at (950, 905), 64 px wide, to the centre, 300 px). Speed is the fastest edge's travel in a frame."""
+    enter, camera = bezier(0.16, 1, 0.3, 1), bezier(0.65, 0, 0.35, 1)
+    out = {}
+
+    def add(edges, start, n, fn):
+        # edges(e): the moving edges' positions at progress e; a frame's speed is the faster of its two neighbours
+        pos = [edges(fn((f - start) / n)) for f in range(start - 1, start + n + 2)]
+        step = [max(abs(b - a) for a, b in zip(p, q)) for p, q in zip(pos, pos[1:])]
+        for i in range(1, len(step)):
+            v = max(step[i - 1], step[i])
+            out[start - 1 + i] = max(out.get(start - 1 + i, 1), max(1, min(MAX, math.ceil(v * SHUTTER / GAP))))
+
+    # The iris: "Book it" (EN; the Azerbaijani "Al" is shorter and sits about 30 px further right, which changes these
+    # speeds by a few per cent) pushed 2.5 % with the card and pressed in, centre (883, 566), half-size (76, 31), to the
+    # centre at half-size 600.
+    x0, y0, hw0, hh0 = 883.0, 566.0, 76.0, 31.0
+    lerp = lambda a, b, e: a + (b - a) * e
+    add(lambda e: (lerp(x0 - hw0, -60, e), lerp(x0 + hw0, 1140, e), lerp(y0 - hh0, -60, e), lerp(y0 + hh0, 1140, e)),
+        tl['iris'], tl['page'] - tl['iris'], enter)
+    # The grow: centre (950, 905) to (540, 540), diameter 64 to 300.
+    add(lambda e: (lerp(950 - 32, 540 - 150, e), lerp(950 + 32, 540 + 150, e), lerp(905 - 32, 540 - 150, e), lerp(905 + 32, 540 + 150, e)),
+        tl['grow'], 11, camera)
+    return out
 
 
 def frames(scenes):
@@ -90,6 +143,11 @@ def flow_speed(a, b, dis):
 def main():
     cues = json.load(open(CUES))
     scenes, total_frames = cues['scenes'], cues['duration']
+    if FILM == 'v7':
+        FLOOR.update(v7_floor(cues['tl']))
+        # the frames after a hard cut start with no earlier frame to blur from: never across the cut
+        for cut in (cues['tl']['ping'], cues['tl']['bull']):
+            FLOOR.pop(cut, None)
     if '--reuse-flow' in sys.argv:
         flow = json.load(open(SPEED))['flow']
     else:

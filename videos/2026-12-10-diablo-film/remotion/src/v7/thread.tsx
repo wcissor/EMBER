@@ -545,8 +545,8 @@ const ErrandRow: React.FC<{f: number; i: number; layer: Layer}> = ({f, i, layer}
     </div>
   );
   if (layer === 'flight') return p.t < 1 ? words : null;
-  const card = ease(f, from + 4, 9, EASE.enter);
-  const icon = ease(f, from + 8, 8, EASE.settle);
+  const card = ease(f, from + 1, 8, EASE.enter); // the row opens under the words as they leave the bar
+  const icon = ease(f, from + 6, 8, EASE.settle);
   const run = ease(f, from + 10, 3, EASE.linear);
   const on = ease(f, TL.done[i], 7, EASE.enter);
   const res = ease(f, TL.done[i] + 2, 8, EASE.enter);

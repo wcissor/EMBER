@@ -13,6 +13,7 @@
 //   --resume keeps the complete frames an interrupted run left in ../build/frames and renders only the rest)
 // --film=v6 --lang=en|az renders the v6 film instead (src/v6, Diablo6-<lang> / Diablo6MB-<lang>) into
 //   ../build/video6/<lang>/A.mp4 … R.mp4, with its frames in ../build/frames6/<lang>; it has no poster.
+//   --film=v7 does the same for the v7 film (src/v7, Diablo7-<lang> / Diablo7MB-<lang>, ../build/video7/<lang>/A.mp4 … J.mp4).
 import path from 'node:path';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -29,14 +30,17 @@ const PYTHON = process.env.PYTHON || 'python3'; // with numpy and Pillow, for sc
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const args = process.argv.slice(2);
 const opt = (name, fallback) => (args.find((a) => a.startsWith(`--${name}=`)) || `=${fallback}`).split('=')[1];
-const V6 = opt('film', 'v4') === 'v6';
+const FILM = opt('film', 'v4');
+if (!['v4', 'v6', 'v7'].includes(FILM)) throw new Error(`--film=${FILM}: v4, v6 or v7`);
+const V6 = FILM !== 'v4'; // the later films: one per language, no poster
+const N = FILM.slice(1); // '6' or '7'
 const LANG = opt('lang', 'en');
 if (V6 && !['en', 'az'].includes(LANG)) throw new Error(`--lang=${LANG}: en or az`);
-const SRC = V6 ? 'src/v6' : 'src/film';
-const COMP = V6 ? `Diablo6-${LANG}` : 'DiabloFilm';
-const COMP_MB = V6 ? `Diablo6MB-${LANG}` : 'DiabloFilmMB';
-const videoDir = V6 ? path.resolve(root, '..', 'build', 'video6', LANG) : path.resolve(root, '..', 'build', 'video');
-const framesRoot = V6 ? path.resolve(root, '..', 'build', 'frames6', LANG) : path.resolve(root, '..', 'build', 'frames');
+const SRC = V6 ? `src/${FILM}` : 'src/film';
+const COMP = V6 ? `Diablo${N}-${LANG}` : 'DiabloFilm';
+const COMP_MB = V6 ? `Diablo${N}MB-${LANG}` : 'DiabloFilmMB';
+const videoDir = V6 ? path.resolve(root, '..', 'build', `video${N}`, LANG) : path.resolve(root, '..', 'build', 'video');
+const framesRoot = V6 ? path.resolve(root, '..', 'build', `frames${N}`, LANG) : path.resolve(root, '..', 'build', 'frames');
 const outDir = path.resolve(root, '..', 'out');
 fs.mkdirSync(videoDir, {recursive: true});
 fs.mkdirSync(outDir, {recursive: true});

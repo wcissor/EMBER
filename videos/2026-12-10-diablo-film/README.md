@@ -185,3 +185,49 @@ python3 scripts/motion_blur.py --film=v6                                  # → 
 
 Deliverables, for each language: `out/diablo-v6-<lang>-1080.mp4` (the master), `-nomusic.mp4` (the interface sound
 only) and `-preview.mp4` (a light copy for chat).
+
+## v7: one interface, one person (33 s, English and Azerbaijani)
+
+The v7 film shows Diablo as one simple interface: a single conversation and one input bar, with no feature names and
+no labels. It follows one person's day. Diablo watches a flight price for them every morning, messages them first when
+it drops below their limit, and books only after they tap "Book it". They ask for a small app to split the rent and
+Diablo writes it in front of them; then it takes three everyday errands off their hands. The camera pulls back to the
+whole day in one conversation, and the bar waits: "What's next?". Then the bull, "Just ask. Consider it done.", Get
+Diablo and Personal plans. `script/beats7.md` has the beat sheet.
+
+The Azerbaijani version has its own local scenes (Baku to Istanbul in manat, Murad instead of Sam, the electricity
+bill, Grandma's medicines) and its own tagline, "Sən de, Diablo etsin." Every word on screen is in
+`remotion/src/v7/copy.ts`. Before publishing, a native speaker should check the Azerbaijani, and the owner should
+confirm two claims on the end card: personal plans, and Azerbaijani support.
+
+| Path | What is in it |
+|---|---|
+| `script/beats7.md` | The beat sheet, frame by frame, with the sound and the Azerbaijani scenes |
+| `remotion/src/v7/` | The film (`Film7.tsx`): `config.ts` (timeline and layout), `copy.ts` (the words, en and az), `thread.tsx` (the conversation, its cards and the camera: A–C, E–I), `ping.tsx` (D, the message on the maroon field), `end.tsx` (J), `glyphs.tsx` (its own icons), `shutter.ts` (its motion-blur schedule). The theme, easing, mark and grain are v4's (`src/film`); a few pieces are v6's (`src/v6/ui.tsx`) |
+| `remotion/scripts/cues7.mjs` | Writes the cue frames for the sound (`build/cues7.<lang>.json`) |
+| `scripts/audio/make_audio7.py` | The v7 score and interface sound: v6's instruments and mastering, a new chord plan and the cues of the v7 timeline |
+| `scripts/assemble7.sh` | Joins the scenes and adds the sound, per language |
+| `scripts/qa7.py` | Measures the finished files, per language (`qa/measurements7-<lang>.md`) |
+| `qa/report7.md` | The v7 QA report |
+
+Compositions: `Diablo7-en` and `Diablo7-az` (30 fps), `Diablo7MB-en` and `Diablo7MB-az` (the instants of the motion
+blur). Rebuild, from this folder, for each language (`en` shown):
+
+```bash
+(cd remotion && node scripts/cues7.mjs)                                   # build/cues7.en.json and cues7.az.json
+python3 scripts/audio/make_audio7.py en                                   # build/audio7/en (not while a render runs)
+(cd remotion && node scripts/render.mjs --film=v7 --lang=en)              # the 10 scenes A–J with motion blur
+bash scripts/assemble7.sh en                                              # out/diablo-v7-en-*.mp4
+python3 scripts/qa7.py en                                                 # qa/measurements7-en.md
+```
+
+If the motion changes, measure it again before the final renders (the English render is measured and both languages
+use the schedule):
+
+```bash
+(cd remotion && node scripts/render.mjs --film=v7 --lang=en --nomb)
+python3 scripts/motion_blur.py --film=v7                                  # → remotion/src/v7/shutter.ts
+```
+
+Deliverables, for each language: `out/diablo-v7-<lang>-1080.mp4` (the master), `-nomusic.mp4` (the interface sound
+only) and `-preview.mp4` (a light copy for chat).
