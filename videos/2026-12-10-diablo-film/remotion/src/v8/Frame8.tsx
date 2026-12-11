@@ -11,7 +11,8 @@ import {serifW} from '../film/metrics';
 import {Lang, copy, setLang} from '../v7/copy';
 import {Backdrop} from './backdrop';
 import {DESK} from './config';
-import {GlassPane, GlassWindow, WIN} from './glass';
+import {GlassPane} from './glass';
+import {BrowserWindow, WIN} from './browser';
 import {DiabloCursor, Way, cursorAt} from './cursor';
 import {ensureFonts8} from './fonts8';
 import {COPY8} from './copy8';
@@ -41,7 +42,8 @@ const TURNS = [
   {open: 108, type: [110, 118], sent: 121},
 ];
 
-const inboxAt = (f: number): InboxState => {
+const inboxAt = (f0: number): InboxState => {
+  const f = Math.round(f0); // on whole frames, as in the film
   let i = -1;
   TURNS.forEach((t, k) => {
     if (f >= t.open) i = k;
@@ -101,18 +103,18 @@ export const Frame8: React.FC<Frame8Props> = ({lang}) => {
         <div style={{position: 'absolute', right: 12, top: (BAR.h - 56) / 2, width: 56, height: 56, borderRadius: 28, background: rgba(C.maroon, 0.9)}} />
       </GlassPane>
       {/* the window Diablo works in */}
-      <GlassWindow
+      <BrowserWindow
         x={W.x}
         y={W.y}
         w={W.w}
         h={W.h}
-        address="instagram.com"
+        address="instagram.com/direct/inbox"
         lift={0.4 + 0.4 * open}
         opacity={winA}
         transform={`translate(${dx.toFixed(2)}px, ${dy.toFixed(2)}px) scale(${s.toFixed(4)})`}
       >
         <Inbox f={f} st={inboxAt(f)} T={COPY8[lang].inbox} />
-      </GlassWindow>
+      </BrowserWindow>
       <DiabloCursor s={cur} a={curA} tag={tagA} />
       <Grain f={f} amount={0.03} />
     </AbsoluteFill>

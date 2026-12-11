@@ -12,7 +12,7 @@ import {serifW} from '../film/metrics';
 import {Copy, Lang, copy, setLang} from '../v7/copy';
 import {SafeArea} from '../v6/ui';
 import {Backdrop} from './backdrop';
-import {GlassWindow, WIN} from './glass';
+import {BrowserWindow, WIN} from './browser';
 import {DiabloCursor, Way, cursorAt} from './cursor';
 import {ensureFonts8} from './fonts8';
 import {COPY8} from './copy8';
@@ -22,7 +22,7 @@ import {chipCheck} from './chip';
 import {AgentCard, Bar, BigAsk, Bubble, ClockChip, Touch, bubbleRect, chipRect} from './convo';
 import {End8} from './end8';
 import {Intro8} from './intro8';
-import {BAR, CARD_AT, CARD_IN, DESK, INTRO, PHONE_AT, TL, Turn} from './config';
+import {BAR, CARD_AT, CARD_IN, DESK, INTRO, PHONE_AT, SEND, TL, Turn} from './config';
 import {MB_SAMPLES, MB_SHUTTER} from './shutter';
 import {INBOX, Inbox, InboxState} from './apps/inbox';
 import {BANK, Birbank} from './apps/birbank';
@@ -110,7 +110,8 @@ export const overview = (f: number, slot: Slot, c: {x: number; y: number}, i: nu
 };
 
 // ---- B and C: the inbox
-export const inboxAt = (f: number): InboxState => {
+export const inboxAt = (f0: number): InboxState => {
+  const f = Math.round(f0); // on whole frames: inside one frame's shutter the field never has two heights
   let t: Turn | null = null;
   for (const x of TL.turns) if (f >= x.open) t = x;
   if (!t) return {sel: -1, selAt: 0, typed: 0, sent: false, sentAt: 0};
@@ -202,8 +203,10 @@ export const waysFor = (T: Copy): Way[] => {
     {at: TL.momOff + 46, ...desk(WA.send), dur: 8},
     {at: TL.wa.sentAt, ...desk(WA.send), dur: 1, click: true},
     {at: TL.momOff + 100, ...chipCheck(chip.x, chip.y, T.agent.name), dur: 16},
-    // H: it waits by the bar
+    // H: it waits by the bar, then moves onto its button and presses it: the bar gathers into the button
     {at: TL.waitAt, x: BAR.x + BAR.w - 110, y: BAR.y + 36, dur: 20},
+    {at: TL.press - 1, x: SEND.x + 4, y: SEND.y + 6, dur: 10},
+    {at: TL.press, x: SEND.x + 4, y: SEND.y + 6, dur: 1, click: true},
   ];
 };
 
@@ -269,7 +272,10 @@ export const Film8: React.FC<Film8Props> = ({lang, safe = false, mb = false}) =>
 
   const cur = cursorAt(f, waysFor(T));
   const curA = Math.max(...SHOWN.map(([a, b]) => ease(f, a, 6, EASE.enter) * (1 - ease(f, b, 6, EASE.exit))));
-  const tagA = Math.max(...SHOWN.map(([a, b]) => ease(f, a + 4, 8, EASE.enter) * (1 - ease(f, b, 6, EASE.exit))));
+  // G: resting on the chip's check, just over the browser, the tag would lie on its toolbar: it fades while the cursor
+  // rests, and comes back as the cursor moves to the bar
+  const rest = ease(f, TL.momOff + 102, 8, EASE.exit) * (1 - ease(f, TL.waitAt, 8, EASE.enter));
+  const tagA = (1 - rest) * Math.max(...SHOWN.map(([a, b]) => ease(f, a + 4, 8, EASE.enter) * (1 - ease(f, b, 6, EASE.exit))));
 
   return (
     <AbsoluteFill style={{background: C.page, overflow: 'hidden'}}>
@@ -283,9 +289,9 @@ export const Film8: React.FC<Film8Props> = ({lang, safe = false, mb = false}) =>
       <ClockChip f={f} />
       {/* B, C: the shop's inbox */}
       {ib.a > 0.001 ? (
-        <GlassWindow x={DESK.x} y={DESK.y} w={DESK.w} h={DESK.h} address="instagram.com" lift={ib.lift} opacity={ib.a} transform={tf(ib)}>
+        <BrowserWindow x={DESK.x} y={DESK.y} w={DESK.w} h={DESK.h} address="instagram.com/direct/inbox" lift={ib.lift} opacity={ib.a} transform={tf(ib)}>
           <Inbox f={f} st={inboxAt(f)} T={T8.inbox} />
-        </GlassWindow>
+        </BrowserWindow>
       ) : null}
       {/* D to F: the morning card; in H, in its slot */}
       {cardView ? (
@@ -319,9 +325,9 @@ export const Film8: React.FC<Film8Props> = ({lang, safe = false, mb = false}) =>
       <AgentCard f={f} T={T} chipDone={ease(f, TL.wa.sentAt + 2, 8, EASE.enter)} chipA={1 - ease(f, TL.pull, 10, EASE.exit)} />
       {/* G: Mom, in WhatsApp */}
       {wa.a > 0.001 ? (
-        <GlassWindow x={DESK.x} y={DESK.y} w={DESK.w} h={DESK.h} address="web.whatsapp.com" lift={wa.lift} opacity={wa.a} transform={tf(wa)}>
+        <BrowserWindow x={DESK.x} y={DESK.y} w={DESK.w} h={DESK.h} address="web.whatsapp.com" lift={wa.lift} opacity={wa.a} transform={tf(wa)}>
           <WhatsApp f={f} st={TL.wa} T={T8.wa} mom={{name: T.mom.name, reply: T.mom.reply, pic: 'flower'}} />
-        </GlassWindow>
+        </BrowserWindow>
       ) : null}
       {/* the first ask, typing large */}
       <BigAsk f={f} T={T} />

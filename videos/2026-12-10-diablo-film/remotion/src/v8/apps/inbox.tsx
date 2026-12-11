@@ -1,8 +1,8 @@
 // The shop's inbox, drawn for the film after the layout of Instagram's direct messages in a desktop browser as public
 // tutorial videos showed it in 2026: the icon rail on the left; the conversations under the shop's name, with search,
 // the Primary / General / Requests tabs and unread dots; the open conversation, with the customer's profile at the top
-// of a new chat, grey bubbles for them and blue-violet ones for the shop; and the message field at the foot, whose
-// send button shows while there is text. It is drawn in code: the icons are the film's own (icons.tsx), the customers
+// of a new chat, grey bubbles for them and blue-violet ones for the shop; and the message field at the foot, where
+// the word Send shows while there is text. It is drawn in code: the icons are the film's own (icons.tsx), the customers
 // are made up and use drawn pictures (avatars.tsx), and no logo or artwork is copied. Diablo works it: a row opens,
 // the answer types fast, send, the answer lands as a bubble and the row reads "You: …". Everything else is ordinary
 // page layout, so the field grows with a long answer and the thread moves up as it would.
@@ -10,7 +10,7 @@ import React from 'react';
 import {EASE, ease, lerp} from '../../film/motion';
 import {SANS} from '../fonts8';
 import {Copy8} from '../copy8';
-import {Icon, IconName, SendGlyph} from './icons';
+import {Icon, IconName} from './icons';
 import {ProfilePic} from './avatars';
 
 /** The inbox's layout in screen pixels (the screen is 980 × 650), and the places the cursor goes. */
@@ -25,7 +25,7 @@ export const INBOX = {
   rowY: (i: number) => 190 + i * 84 + 42,
   headH: 80,
   /** The send button, on the field's last line however many lines the answer takes. */
-  send: {x: 920, y: 602},
+  send: {x: 949, y: 616}, // the word's lower right corner: the arrow leaves the word readable as it waits
 };
 
 /** What the inbox shows: the open conversation (-1: none) and the frame it opened, how much of its answer is typed
@@ -92,7 +92,7 @@ export const Inbox: React.FC<{f: number; st: InboxState; T: Copy8['inbox']}> = (
   const pop = st.sent ? ease(f, st.sentAt, 8, EASE.enter) : 0;
   // the caret holds while the answer types and blinks while it waits
   const typing = st.typed > 0 && st.typed < 1;
-  const caretOn = thread && !st.sent && (typing || (f - st.selAt) % 16 < 9);
+  const caretOn = thread && !st.sent && (typing || (Math.round(f) - st.selAt) % 16 < 9);
   const caret = <span style={{display: 'inline-block', width: 2.5, height: 28, marginLeft: 1, verticalAlign: -6, background: caretOn ? UI.ink : 'transparent'}} />;
   // opening a conversation reads it: the count on the rail goes down
   const unread = Math.min(UNREAD, T.threads.length) - (st.sel + 1);
@@ -265,8 +265,8 @@ export const Inbox: React.FC<{f: number; st: InboxState; T: Copy8['inbox']}> = (
                 </div>
               ) : null}
             </div>
-            {/* the message field: emoji at the left; voice, picture and sticker at the right, or the send button
-                while there is text */}
+            {/* the message field: emoji at the left; voice, picture and sticker at the right, or the word Send while
+                there is text */}
             <div style={{flex: 'none', padding: `0 ${PAD}px ${PAD}px`, opacity: paneIn}}>
               <div
                 style={{
@@ -295,9 +295,7 @@ export const Inbox: React.FC<{f: number; st: InboxState; T: Copy8['inbox']}> = (
                   )}
                 </div>
                 {draft ? (
-                  <div style={{flex: 'none', width: 60, height: 42, borderRadius: 21, background: UI.accent, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
-                    <SendGlyph size={24} color="#FFFFFF" />
-                  </div>
+                  <div style={{flex: 'none', height: 42, padding: '0 10px', display: 'flex', alignItems: 'center', ...text(24, 600, UI.accent, 42)}}>{T.send}</div>
                 ) : (
                   <div style={{flex: 'none', display: 'flex', gap: 14, margin: '0 8px 7px 0'}}>
                     <Icon name="mic" size={28} color={UI.ink} />

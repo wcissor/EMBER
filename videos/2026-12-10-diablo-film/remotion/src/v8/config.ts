@@ -106,7 +106,7 @@ const V8 = {
   pull: 930, // 34 frames
   placeholder: 944,
   waitAt: 952, // the cursor waits by the bar
-  curOut3: 1000,
+  curOut3: 1017, // just after the press: the cursor fades on the button as it grows
   out: 1004,
   press: 1014,
   grow: 1018,

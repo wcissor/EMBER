@@ -27,6 +27,8 @@ export type Copy8 = {
     active: string;
     viewProfile: string;
     placeholder: string;
+    /** The word at the field's right that sends, while there is text (the web sends with a word, the phone with a round button). */
+    send: string;
     /** The conversation pane before one is open. */
     empty: {title: string; text: string; button: string};
     threads: Thread[];
@@ -41,7 +43,6 @@ export type Copy8 = {
     text: string;
     reply: string;
     placeholder: string;
-    send: string;
     /** The phone's clock. */
     time: string;
   };
@@ -139,6 +140,7 @@ export const COPY8: Record<Lang, Copy8> = {
       active: 'Active now',
       viewProfile: 'View profile',
       placeholder: 'Message…',
+      send: 'Send',
       empty: {title: 'Your messages', text: 'Send a message to start a chat.', button: 'Send message'},
       threads: [
         {name: 'Leyla K.', pic: 'sunset', time: '23:58', ago: '2m', text: 'Hi, is the linen dress still in stock in M?', reply: 'Yes, M is in stock. Shall I hold one for you?'},
@@ -157,7 +159,6 @@ export const COPY8: Record<Lang, Copy8> = {
       text: 'Hi, the dress is too small. Can I get a refund?',
       reply: 'Done: $25 is back on your card. A courier will pick up the dress today.',
       placeholder: 'Message…',
-      send: 'Send',
       time: '07:42',
     },
     card: {doing: ['Refunding $25', 'Messaging Maya', 'Booking a courier']},
@@ -247,6 +248,7 @@ export const COPY8: Record<Lang, Copy8> = {
       active: 'İndi aktivdir',
       viewProfile: 'Profilə bax',
       placeholder: 'Mesaj…',
+      send: 'Göndər',
       empty: {title: 'Mesajlarınız', text: 'Söhbətə başlamaq üçün mesaj göndərin.', button: 'Mesaj göndər'},
       threads: [
         {name: 'Leyla K.', pic: 'sunset', time: '23:58', ago: '2 dəq', text: 'Salam, kətan donun M ölçüsü var?', reply: 'Bəli, var. Sizin üçün saxlayım?'},
@@ -265,7 +267,6 @@ export const COPY8: Record<Lang, Copy8> = {
       text: 'Salam, don kiçik gəldi. Pulu qaytara bilərsiz?',
       reply: '25\u00A0₼ kartınıza qaytarıldı. Kuryer donu bu gün götürəcək.',
       placeholder: 'Mesaj…',
-      send: 'Göndər',
       time: '07:42',
     },
     card: {doing: ['25\u00A0₼ qaytarılır', 'Ayselə yazılır', 'Kuryer çağırılır']},

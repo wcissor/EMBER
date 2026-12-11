@@ -166,15 +166,18 @@ export const WhatsApp: React.FC<{f: number; st: WaState; T: Copy8['wa']; mom: {n
   const L = WA.railW;
   const PAD = 16;
   const reminder = Array.from(T.reminder);
-  const sent = f >= st.sentAt;
-  const typedN = sent ? 0 : Math.round(clamp01((f - st.type[0]) / (st.type[1] - st.type[0])) * reminder.length);
+  // what is typed, sent and read changes on whole frames only: inside one frame's shutter the field never has two
+  // heights (the bubbles still arrive smoothly, on f)
+  const fr = Math.round(f);
+  const sent = fr >= st.sentAt;
+  const typedN = sent ? 0 : Math.round(clamp01((fr - st.type[0]) / (st.type[1] - st.type[0])) * reminder.length);
   const draft = reminder.slice(0, typedN).join('');
-  const delivered = f >= st.sentAt + 5;
-  const read = f >= st.readAt;
-  const typing = f >= st.typing[0] && f < st.typing[1];
-  const replied = f >= st.replyAt;
+  const delivered = fr >= st.sentAt + 5;
+  const read = fr >= st.readAt;
+  const typing = fr >= st.typing[0] && fr < st.typing[1];
+  const replied = fr >= st.replyAt;
   const status = typing ? T.typing : read ? T.online : T.lastSeen;
-  const caretOn = !sent && (typedN > 0 ? typedN < reminder.length || f % 16 < 9 : f >= st.type[0] - 4 && f % 16 < 9);
+  const caretOn = !sent && (typedN > 0 ? typedN < reminder.length || fr % 16 < 9 : fr >= st.type[0] - 4 && fr % 16 < 9);
   const ticks = <Ticks n={delivered ? 2 : 1} read={read} />;
   const unread = T.rows.reduce((n, r) => n + (r.unread ?? 0), 0);
 

@@ -290,7 +290,8 @@ for (const lang of ['en', 'az']) {
       note: {text: T8.bank.note, frames: typedBank(T8.bank.note, TL.bank.noteAt, 1, 2)},
     },
     // Diablo's clicks (all while its cursor is on screen), with where they land
-    clicks: ways.filter((w) => w.click).map((w) => ({at: w.at, x: r1(w.x), y: r1(w.y)})),
+    // (the last, on the bar's button, sounds with the press itself)
+    clicks: ways.filter((w) => w.click && w.at !== TL.press).map((w) => ({at: w.at, x: r1(w.x), y: r1(w.y)})),
     // Screen x (px) of what makes each sound (the frame is 1080 wide; 540 is the centre).
     layout: {
       width: m.W,

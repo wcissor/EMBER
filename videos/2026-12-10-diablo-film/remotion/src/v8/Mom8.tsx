@@ -11,7 +11,8 @@ import {EASE, ease, lerp} from '../film/motion';
 import {Lang, copy, setLang} from '../v7/copy';
 import {Backdrop} from './backdrop';
 import {DESK} from './config';
-import {GlassPane, GlassWindow, WIN} from './glass';
+import {GlassPane} from './glass';
+import {BrowserWindow, WIN} from './browser';
 import {DiabloCursor, Way, cursorAt} from './cursor';
 import {ensureFonts8} from './fonts8';
 import {COPY8} from './copy8';
@@ -66,7 +67,7 @@ export const Mom8: React.FC<Mom8Props> = ({lang}) => {
   ];
   const cur = cursorAt(f, ways);
   const curA = ease(f, 20, 6, EASE.enter);
-  const tagA = ease(f, 24, 8, EASE.enter);
+  const tagA = ease(f, 24, 8, EASE.enter) * (1 - ease(f, 102, 8, EASE.exit)); // it fades as the cursor rests on the check, as in the film
 
   return (
     <AbsoluteFill style={{background: C.page, overflow: 'hidden'}}>
@@ -81,7 +82,7 @@ export const Mom8: React.FC<Mom8Props> = ({lang}) => {
         <div style={{position: 'absolute', right: 12, top: (BAR.h - 56) / 2, width: 56, height: 56, borderRadius: 28, background: rgba(C.maroon, 0.9)}} />
       </GlassPane>
       {/* the window Diablo works in */}
-      <GlassWindow
+      <BrowserWindow
         x={W.x}
         y={W.y}
         w={W.w}
@@ -92,7 +93,7 @@ export const Mom8: React.FC<Mom8Props> = ({lang}) => {
         transform={`translate(${dx.toFixed(2)}px, ${dy.toFixed(2)}px) scale(${s.toFixed(4)})`}
       >
         <WhatsApp f={f} st={ST} T={T8} mom={{name: T.mom.name, reply: T.mom.reply, pic: 'flower'}} />
-      </GlassWindow>
+      </BrowserWindow>
       <DiabloCursor s={cur} a={curA} tag={tagA} />
       <Grain f={f} amount={0.03} />
     </AbsoluteFill>
