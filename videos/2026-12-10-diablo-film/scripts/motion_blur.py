@@ -74,7 +74,8 @@ def v7_floor(tl):
     """The v7 film's two moves flow cannot follow, from its own geometry (src/v7/ping.tsx and thread.tsx), as least
     instants a frame: the page opening out of "Book it" (EASE.enter over TL.page - TL.iris frames, from the pushed,
     pressed button to past the frame's edges) and the send button growing into the bull (EASE.camera over 11 frames,
-    from the button at (950, 905), 64 px wide, to the centre, 300 px). Speed is the fastest edge's travel in a frame."""
+    from the button at (950, 540), where the dive leaves the bar, 64 px wide, to the centre, 300 px). Speed is the
+    fastest edge's travel in a frame."""
     enter, camera = bezier(0.16, 1, 0.3, 1), bezier(0.65, 0, 0.35, 1)
     out = {}
 
@@ -93,8 +94,8 @@ def v7_floor(tl):
     lerp = lambda a, b, e: a + (b - a) * e
     add(lambda e: (lerp(x0 - hw0, -60, e), lerp(x0 + hw0, 1140, e), lerp(y0 - hh0, -60, e), lerp(y0 + hh0, 1140, e)),
         tl['iris'], tl['page'] - tl['iris'], enter)
-    # The grow: centre (950, 905) to (540, 540), diameter 64 to 300.
-    add(lambda e: (lerp(950 - 32, 540 - 150, e), lerp(950 + 32, 540 + 150, e), lerp(905 - 32, 540 - 150, e), lerp(905 + 32, 540 + 150, e)),
+    # The grow: centre (950, 540) to (540, 540), diameter 64 to 300 (the bar sits at the centre after the dive).
+    add(lambda e: (lerp(950 - 32, 540 - 150, e), lerp(950 + 32, 540 + 150, e), lerp(540 - 32, 540 - 150, e), lerp(540 + 32, 540 + 150, e)),
         tl['grow'], 11, camera)
     return out
 
