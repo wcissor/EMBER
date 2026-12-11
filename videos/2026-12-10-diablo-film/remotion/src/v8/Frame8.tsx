@@ -10,6 +10,7 @@ import {EASE, clamp01, ease, lerp} from '../film/motion';
 import {serifW} from '../film/metrics';
 import {Lang, copy, setLang} from '../v7/copy';
 import {Backdrop} from './backdrop';
+import {DESK} from './config';
 import {GlassPane, GlassWindow, WIN} from './glass';
 import {DiabloCursor, Way, cursorAt} from './cursor';
 import {ensureFonts8} from './fonts8';
@@ -23,7 +24,7 @@ export const FRAME8_DURATION = 150;
 const BUB = {font: 30, padX: 26, h: 64, right: 1000, top: 92};
 const BAR = {x: 110, y: 924, w: 860, h: 80};
 // the window Diablo works in
-const W = {x: 40, y: 182, w: 1000, h: 716};
+const W = DESK; // the window Diablo works in, as in the film
 const OPEN = 8; // the window opens out of the bubble, over 18 frames
 
 // where the screen's points land in the frame
@@ -105,7 +106,7 @@ export const Frame8: React.FC<Frame8Props> = ({lang}) => {
         y={W.y}
         w={W.w}
         h={W.h}
-        address="instagram.com/direct/inbox"
+        address="instagram.com"
         lift={0.4 + 0.4 * open}
         opacity={winA}
         transform={`translate(${dx.toFixed(2)}px, ${dy.toFixed(2)}px) scale(${s.toFixed(4)})`}

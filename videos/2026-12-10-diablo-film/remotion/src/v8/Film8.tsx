@@ -1,4 +1,4 @@
-// The v8 film (script/beats8.md): the ask, the shop's inbox through the night, the morning card and its three steps
+// The v8 film (script/beats8.md): its name, the ask, the shop's inbox through the night, the morning card and its three steps
 // done in the apps, the reminder for Mom at 20:00, the day pulled back around the one bar, and the mark. The app
 // moments keep the styleframes' timings (Frame8, Phone8, Mom8), shifted to their place in config.ts. No captions, no
 // voice. `lang` sets the words. For motion blur it also renders as Diablo8MB (`mb`): each frame becomes as many instants
@@ -21,7 +21,8 @@ import {PHONE, PHONE_WIN, PhoneWindow} from './phone';
 import {chipCheck} from './chip';
 import {AgentCard, Bar, BigAsk, Bubble, ClockChip, Touch, bubbleRect, chipRect} from './convo';
 import {End8} from './end8';
-import {BAR, CARD_AT, CARD_IN, DESK, PHONE_AT, TL, Turn} from './config';
+import {Intro8} from './intro8';
+import {BAR, CARD_AT, CARD_IN, DESK, INTRO, PHONE_AT, TL, Turn} from './config';
 import {MB_SAMPLES, MB_SHUTTER} from './shutter';
 import {INBOX, Inbox, InboxState} from './apps/inbox';
 import {BANK, Birbank} from './apps/birbank';
@@ -274,13 +275,15 @@ export const Film8: React.FC<Film8Props> = ({lang, safe = false, mb = false}) =>
     <AbsoluteFill style={{background: C.page, overflow: 'hidden'}}>
       <Backdrop f={f} />
       <Light f={f} />
+      {/* O: the film's name, before the ask */}
+      {f < INTRO ? <Intro8 f={f} lang={lang} /> : null}
       {/* the asks, risen out of the bar */}
       <Bubble f={f} text={T.ask1.full} from={TL.lift} out={TL.bubbleOut} />
       {f >= TL.lift2 ? <Bubble f={f} text={T.ask2} from={TL.lift2} out={TL.fold - 4} /> : null}
       <ClockChip f={f} />
       {/* B, C: the shop's inbox */}
       {ib.a > 0.001 ? (
-        <GlassWindow x={DESK.x} y={DESK.y} w={DESK.w} h={DESK.h} address="instagram.com/direct/inbox" lift={ib.lift} opacity={ib.a} transform={tf(ib)}>
+        <GlassWindow x={DESK.x} y={DESK.y} w={DESK.w} h={DESK.h} address="instagram.com" lift={ib.lift} opacity={ib.a} transform={tf(ib)}>
           <Inbox f={f} st={inboxAt(f)} T={T8.inbox} />
         </GlassWindow>
       ) : null}
@@ -316,7 +319,7 @@ export const Film8: React.FC<Film8Props> = ({lang, safe = false, mb = false}) =>
       <AgentCard f={f} T={T} chipDone={ease(f, TL.wa.sentAt + 2, 8, EASE.enter)} chipA={1 - ease(f, TL.pull, 10, EASE.exit)} />
       {/* G: Mom, in WhatsApp */}
       {wa.a > 0.001 ? (
-        <GlassWindow x={DESK.x} y={DESK.y} w={DESK.w} h={DESK.h} app="WhatsApp" lift={wa.lift} opacity={wa.a} transform={tf(wa)}>
+        <GlassWindow x={DESK.x} y={DESK.y} w={DESK.w} h={DESK.h} address="web.whatsapp.com" lift={wa.lift} opacity={wa.a} transform={tf(wa)}>
           <WhatsApp f={f} st={TL.wa} T={T8.wa} mom={{name: T.mom.name, reply: T.mom.reply, pic: 'flower'}} />
         </GlassWindow>
       ) : null}

@@ -10,6 +10,7 @@ import {Grain} from '../film/Grain';
 import {EASE, ease, lerp} from '../film/motion';
 import {Lang, copy, setLang} from '../v7/copy';
 import {Backdrop} from './backdrop';
+import {DESK} from './config';
 import {GlassPane, GlassWindow, WIN} from './glass';
 import {DiabloCursor, Way, cursorAt} from './cursor';
 import {ensureFonts8} from './fonts8';
@@ -23,7 +24,7 @@ export const MOM8_DURATION = 150;
 // the agent's chip at the top right, the bar at the bottom, the window between (as in the Instagram styleframe)
 const CHIP = {h: CHIP8.h, right: 1000, top: 92};
 const BAR = {x: 110, y: 924, w: 860, h: 80};
-const W = {x: 40, y: 182, w: 1000, h: 716};
+const W = DESK; // the window Diablo works in, as in the film
 const OPEN = 8; // the window opens out of the chip, over 18 frames
 const SX = W.x + WIN.inset;
 const SY = W.y + WIN.title;
@@ -85,7 +86,7 @@ export const Mom8: React.FC<Mom8Props> = ({lang}) => {
         y={W.y}
         w={W.w}
         h={W.h}
-        app="WhatsApp"
+        address="web.whatsapp.com"
         lift={0.4 + 0.4 * open}
         opacity={winA}
         transform={`translate(${dx.toFixed(2)}px, ${dy.toFixed(2)}px) scale(${s.toFixed(4)})`}

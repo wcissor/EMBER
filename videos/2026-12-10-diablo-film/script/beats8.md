@@ -1,14 +1,15 @@
-# v8 — beat sheet (39.3 s, 1080 × 1080, 30 fps)
+# v8 — beat sheet (41.3 s, 1080 × 1080, 30 fps)
 
 Status: built. The film is `Diablo8-<lang>` (`remotion/src/v8/Film8.tsx`); its timeline is `TL` in
-`remotion/src/v8/config.ts`, and the frames below are that timeline's. The owner is not recording screens, so the apps
+`remotion/src/v8/config.ts`, and the frames below are that timeline's. It opens on its name (scene O, the first bar),
+and the apps on the computer are in browser windows as on a Mac. The owner is not recording screens, so the apps
 are drawn for the film in code, in each app's real layout (see "How the apps are drawn"). The owner chose the apps:
 Instagram for the shop, Wolt for the courier, WhatsApp for Mom and Birbank for the refund. Each app moment was built
 first as a styleframe, and the film keeps their timings: `Diablo8Frame-<lang>` (Instagram), `Diablo8Bank-<lang>`
 (Birbank), `Diablo8Wolt-<lang>` (Wolt) and `Diablo8Mom-<lang>` (WhatsApp).
 
 v8 keeps the v7 story (`beats7.md`) but shows the work being done inside the apps. When the person says "run my
-Instagram shop", a liquid-glass window opens out of the conversation on the shop's Instagram inbox, and Diablo's own
+Instagram shop", a liquid-glass browser window opens out of the conversation on the shop's Instagram inbox, and Diablo's own
 cursor works through it fast: it opens a message, the answer types, Send, and on to the next. The other jobs in the
 film get the same treatment: the refund in the bank app, the pickup in the courier app, the reminder to Mom in the
 messaging app. The conversation stays the one place the person talks to; the windows are where Diablo works.
@@ -28,6 +29,15 @@ unfinished:
 
 It keeps Newsreader and Geist Mono, the grain, the bull and the end card. No captions, no voice, no charts or graphs.
 
+## The opening
+
+The owner asked for an opening like the launch films of AI companies. The film now says its name before the story
+(`remotion/src/v8/intro8.tsx`, one bar): on the soft light the bull settles in under "Introducing" in small capitals
+(Geist Mono, "Təqdim edirik" in Azerbaijani), the wordmark is drawn in beside it, and it holds for about a second. It
+is the end card's lockup, so the film opens and closes on the same mark. Then it lifts away, softening as it goes,
+while the conversation's bar comes up; the caret shows where the name was and the ask types from its first letter on
+the story's first downbeat. Two bells, the end card's F and A, mark the bull and the wordmark over an open chord.
+
 ## Diablo's cursor
 
 - Its own arrow, drawn for the film (not an operating system's pointer): maroon with a cream outline, and a small name
@@ -41,15 +51,16 @@ It keeps Newsreader and Geist Mono, the grain, the bull and the end card. No cap
 
 | Frames | Scene | What happens | App drawn |
 |---|---|---|---|
-| 0–92 | A Ask | "While I sleep," types large in the middle (2–22), drops into the bar (42), the rest types there (56–74) and is sent (90); the bubble rises to the top right | none |
-| 92–228 | B Instagram | A glass window opens out of the bubble on the shop's inbox (98). Diablo's cursor comes in with its tag and answers the evening's three new messages, faster each time: it opens the chat, the answer types, Send, and the row reads "You: …" (Leyla 138–164, Sam 176–196, Nora 206–219) | The inbox in the app's desktop layout: the icon rail, the conversations with search and tabs, the open chat with the customer's profile, the message field and its send button |
-| 228–326 | C Night | The bubble goes and the light dims (228–230); a clock comes in (236) and runs from 00:00 to 07:30, an hour on each eighth note (256–309), while the cursor answers two older messages (Ivy 252–265, Omar 276–288). The sun rises (309) and the inbox steps back (312) | The same inbox |
-| 326–420 | D Morning | Diablo messages first, as a glass card: "9 new orders. Maya wants a refund." [Later] [Refund $25]. The person taps Refund (384); the buttons give way to three steps and the card moves left to make room (398) | none |
-| 420–698 | E Refund | Each step is done in its app, the app's phone window opening out of the step and the step turning to its check as the window goes. The bank (416–512): the transfer tile, 25 typed, "Refund" as the comment, Continue, the receipt; "Refunded $25". Instagram on the phone (520–584): the chat with Maya, the answer types and is sent; "Messaged Maya". Wolt (588–690): pick up from Maya, the size, Send package, the tracking with the minutes; "Pickup booked" | Birbank on the phone: home, transfer by number, the receipt. Instagram on the phone: the chat with Maya. Wolt on the phone: sending a package, its tracking |
-| 698–790 | F Mom | The second ask, "Remind Mom about her pills.", types in the bar (698–714) and is sent (720); the morning card goes. Diablo's card for the job comes in (738): "Mom's pills", every evening at 20:00, texts Mom a reminder, Ready; it folds into a chip at the top (772–788) | none |
-| 790–930 | G Evening | The evening light (776); at 20:00 WhatsApp's window opens out of the chip on the chat with Mom (792). The cursor types the reminder (828–852) and sends it (856); its ticks turn blue (872), Mom is typing (880–900) and she answers: "Took them. Love you." (902) | WhatsApp as the desktop app for Windows: the rail, the chats, the chat with Mom, the message bar |
-| 930–1030 | H The day | The camera pulls back (930–964) on every window the day used, around the one bar: the inbox, the receipt, the chat with Maya, the tracking, the morning card with its three checks, WhatsApp. "What's next?" comes back in the bar (944) and the cursor waits by it (952). Then the windows go (1004), the cursor presses the bar's button (1014) and it grows (1018) | none (the same windows, small) |
-| 1030–1180 | I Mark | Cut to the bull (1030), the film's one whole-frame hit; the wordmark, "Your AI chief of staff.", Get Diablo, "Personal and business plans" | none |
+| 0–60 | O Opening | The film says its name, as a launch film does: on the soft light the bull settles in (2) under "Introducing" (5) and the wordmark is drawn in beside it (9); it holds, then lifts away as the bar comes up (46–59) and the ask's caret shows where it was (58) | none |
+| 60–152 | A Ask | "While I sleep," types large in the middle from its first letter (60–90), drops into the bar (102), the rest types there (116–134) and is sent (150); the bubble rises to the top right | none |
+| 152–288 | B Instagram | A glass browser window opens out of the bubble on the shop's inbox, at instagram.com (158). Diablo's cursor comes in with its tag and answers the evening's three new messages, faster each time: it opens the chat, the answer types, Send, and the row reads "You: …" (Leyla 198–224, Sam 236–256, Nora 266–279) | The inbox in the app's desktop layout: the icon rail, the conversations with search and tabs, the open chat with the customer's profile, the message field and its send button |
+| 288–386 | C Night | The bubble goes and the light dims (288–290); a clock comes in (296) and runs from 00:00 to 07:30, an hour on each eighth note (316–369), while the cursor answers two older messages (Ivy 312–325, Omar 336–348). The sun rises (369) and the inbox steps back (372) | The same inbox |
+| 386–480 | D Morning | Diablo messages first, as a glass card: "9 new orders. Maya wants a refund." [Later] [Refund $25]. The person taps Refund (444); the buttons give way to three steps and the card moves left to make room (458) | none |
+| 480–758 | E Refund | Each step is done in its app, the app's phone window opening out of the step and the step turning to its check as the window goes. The bank (476–572): the transfer tile, 25 typed, "Refund" as the comment, Continue, the receipt; "Refunded $25". Instagram on the phone (580–644): the chat with Maya, the answer types and is sent; "Messaged Maya". Wolt (648–750): pick up from Maya, the size, Send package, the tracking with the minutes; "Pickup booked" | Birbank on the phone: home, transfer by number, the receipt. Instagram on the phone: the chat with Maya. Wolt on the phone: sending a package, its tracking |
+| 758–850 | F Mom | The second ask, "Remind Mom about her pills.", types in the bar (758–774) and is sent (780); the morning card goes. Diablo's card for the job comes in (798): "Mom's pills", every evening at 20:00, texts Mom a reminder, Ready; it folds into a chip at the top (832–848) | none |
+| 850–990 | G Evening | The evening light (836); at 20:00 a browser window opens out of the chip on WhatsApp Web's chat with Mom (852). The cursor types the reminder (888–912) and sends it (916); its ticks turn blue (932), Mom is typing (940–960) and she answers: "Took them. Love you." (962) | WhatsApp Web in the browser (web.whatsapp.com): the rail, the chats, the chat with Mom, the message bar |
+| 990–1090 | H The day | The camera pulls back (990–1024) on every window the day used, around the one bar: the inbox, the receipt, the chat with Maya, the tracking, the morning card with its three checks, WhatsApp. "What's next?" comes back in the bar (1004) and the cursor waits by it (1012). Then the windows go (1064), the cursor presses the bar's button (1074) and it grows (1078) | none (the same windows, small) |
+| 1090–1240 | I Mark | Cut to the bull (1090), the film's one whole-frame hit; the wordmark, "Your AI chief of staff.", Get Diablo, "Personal and business plans" | none |
 
 The film has one whole-frame hit, the cut to the bull, within the brief's three. In H the windows are drawn at 0.31 to
 0.62 of their size: a tableau of the day to recognise, not to read, so their text is under the brief's 24 px there.
@@ -60,17 +71,20 @@ The score and the interface sound are made in code (`scripts/audio/make_audio8.p
 film's frames (a beat is 15 frames, a bar 60), and mixed to −14 LUFS with a true peak at or under −1 dBTP; a second mix
 leaves the music out. The music follows the day:
 
-- the ask: a pad and closed hats; a muffled kick and an arpeggio come in as Diablo answers the shop's messages (120);
-- the night (240): the arpeggio quickens to sixteenths and the clock ticks each hour; a soft roll and a riser into
-  the morning (300);
-- the morning card (330): a chime as it lands, a soft shaker while it waits for the tap, a reversed cymbal and a beat
-  of snare after the tap (390);
-- the work in the apps: the groove drops in on the downbeat as the bank opens (420), with claps and open hats;
-- the second ask: the claps rest while it is typed (690), one empty beat after the send, then the groove comes back
-  under Diablo's card (735);
-- the evening (780): the drums stop; the reminder goes over soft chords and Mom's answer lands on the home chord (900);
-- the day pulled back (930): ticks, then a heartbeat while the bar waits (945); a riser and a swell from 1005, a tenth
-  of a second of silence, and the bull (1030).
+- the opening: an open chord (IV) under the name, a bell as the bull settles (2) and another as the wordmark is drawn
+  in (9), a breath of air as it lifts away (47);
+- the ask (60): the story starts on the home chord, with a pad and closed hats; a muffled kick and an arpeggio come in
+  as Diablo answers the shop's messages (180);
+- the night (300): the arpeggio quickens to sixteenths and the clock ticks each hour; a soft roll and a riser into
+  the morning (360);
+- the morning card (390): a chime as it lands, a soft shaker while it waits for the tap, a reversed cymbal and a beat
+  of snare after the tap (450);
+- the work in the apps: the groove drops in on the downbeat as the bank opens (480), with claps and open hats;
+- the second ask: the claps rest while it is typed (750), one empty beat after the send, then the groove comes back
+  under Diablo's card (795);
+- the evening (840): the drums stop; the reminder goes over soft chords and Mom's answer lands on the home chord (960);
+- the day pulled back (990): ticks, then a heartbeat while the bar waits (1005); a riser and a swell from 1065, a tenth
+  of a second of silence, and the bull (1090).
 
 The interface has its own sounds, quiet and dry: typing, sends, the cursor's clicks (two samples, alternated), the
 windows opening and closing, the checks, the clock's hours, Mom's answer.
@@ -89,7 +103,10 @@ windows opening and closing, the checks, the clock's hours, Mom's answer.
     their place while there is text.
 - The app's neutral greys and its accent are matched by eye. Its logo and artwork are not copied: the icons are drawn
   for the film (`remotion/src/v8/apps/icons.tsx`), and the rail leaves out the logo at its top.
-- The app is named only by its address in the window's address pill (`instagram.com/direct/inbox`).
+- The computer's windows are browser windows as on a Mac, in the film's light glass (`remotion/src/v8/glass.tsx`):
+  the three window buttons, a capsule with the sidebar, back and forward, the address field with reload in the
+  middle, and a capsule with share, new tab and the tabs. An app there is named only by its address in that field
+  (instagram.com, web.whatsapp.com).
 - Everyone in the apps is made up and has a drawn picture (`remotion/src/v8/apps/avatars.tsx`: a sunset, a candle, the
   sea, leaves, a flower, or the plain silhouette of an account with no picture); no photos and no faces. The shop's
   own picture is a fig. The Instagram customers' messages came in through the evening (21:58 to 23:58) and are
@@ -127,9 +144,8 @@ windows opening and closing, the checks, the clock's hours, Mom's answer.
   link by SMS for the other person. The tracking follows the app's order screen: the map with the courier, the ring
   with the minutes, the status. The map is drawn for the film (`remotion/src/v8/apps/map.tsx`): no map tiles, no
   place names.
-- WhatsApp (`remotion/src/v8/apps/whatsapp.tsx`), as the desktop app for Windows, after the owner's screenshot: the
-  window's title "WhatsApp" with its three buttons (in the glass window's strip, `remotion/src/v8/glass.tsx`); the
-  narrow grey rail (the menu, chats with its green mark and unread count, calls, updates; starred, archived, settings
+- WhatsApp (`remotion/src/v8/apps/whatsapp.tsx`), as WhatsApp Web in the browser (web.whatsapp.com), in the layout of
+  the owner's screenshot of its desktop app, which the web version shares: the narrow grey rail (the menu, chats with its green mark and unread count, calls, updates; starred, archived, settings
   and the profile at the foot); the chats with the new-chat and filter buttons, the search field with its green
   underline, and rows whose time turns green with a count while unread, the open chat's row grey; the chat on its
   light background with the day written plainly, white and pale green bubbles without tails, the time and ticks in
@@ -155,5 +171,6 @@ windows opening and closing, the checks, the clock's hours, Mom's answer.
 - English amounts are in dollars, as in v7 ("Refund $25"), written the English way ($1,284.50). The bank is
   Azerbaijani, so its English screens could show manat instead (25 ₼, AZN), as the Azerbaijani version does.
 - Meta's rules for Instagram (above) have counterparts for Wolt, WhatsApp and Birbank: the apps are recognisable by their
-  layout and colours, WhatsApp by its window's title and the bank by its card names. None of their logos is drawn.
+  layout and colours, Instagram and WhatsApp by their addresses and the bank by its card names. None of their logos is
+  drawn.
 - Still open from v7: the end card's plans line, the made-up counts and the Azerbaijani wording (see `beats7.md`).

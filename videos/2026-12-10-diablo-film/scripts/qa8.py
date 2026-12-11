@@ -33,6 +33,7 @@ CUES = json.load(open(os.path.join(BUILD, f'cues8.{LANG}.json')))
 DUR = CUES['duration']
 LAST = DUR - 1
 TL = CUES['tl']
+INTRO = CUES['intro']['frames']  # the opening (scene O): the probes below are written in v8's frames and moved on by it
 HITS = {'the bull (the one hit)': TL['bull']}
 COL = qa.COL
 # The apps' colours, as remotion/src/v8/apps draws them (inbox.tsx and igphone.tsx, birbank.tsx, wolt.tsx, whatsapp.tsx).
@@ -121,7 +122,8 @@ def copy_check():
 
 # Still, empty patches (frame, x0, y0, x1, y1): the field below the morning card while it waits for the tap, the
 # empty white of the Instagram chat on the phone before Diablo types, the end card below the plans line.
-GRAIN_PATCHES = {'field': (350, 40, 760, 240, 900), 'app white': (536, 620, 260, 1000, 560), 'end card': (1150, 40, 820, 240, 1000)}
+GRAIN_PATCHES = {'field': (INTRO + 350, 40, 760, 240, 900), 'app white': (INTRO + 536, 620, 260, 1000, 560),
+                 'end card': (INTRO + 1150, 40, 820, 240, 1000)}
 
 
 def grain(fr):
@@ -167,28 +169,30 @@ def main():
     pause = sorted(int(n) for n in rng.choice(DUR, 10, replace=False))
     over = lambda c, a: ('over', c, a)  # a colour at an opacity, over the measured ground
     probes = {  # name: (frame, box, text colour, size); the boxes sit on the text, or beside it, in both languages
-        'The ask in its bubble (maroon)': (200, (720, 108, 960, 138), COL['maroon'], '30 px serif'),
-        "What's next? in the bar (muted at 85 %)": (200, (145, 945, 315, 980), over(COL['muted'], 0.85), '32 px serif'),
-        "The morning card's message (maroon)": (340, (330, 495, 660, 580), COL['maroon'], 'serif, sized to fit'),
-        "The morning card's time (muted)": (340, (678, 425, 750, 448), COL['muted'], '24 px mono'),
-        '"Later" on its outlined button (maroon)': (340, (452, 625, 510, 652), COL['maroon'], '28 px serif'),
-        'The refund on its maroon button (cream)': (340, (600, 625, 712, 652), COL['cream'], '28 px serif'),
-        'A step still to come (muted at 80 %)': (548, (130, 703, 345, 728), over(COL['muted'], 0.8), '30 px serif'),
-        "The reminder card's lines (muted)": (765, (540, 282, 760, 307), COL['muted'], '28 px serif'),
-        'The reminder chip over the field (maroon)': (860, (700, 110, 845, 135), COL['maroon'], '30 px serif'),
-        "The cursor's name tag (cream)": (860, (897, 891, 972, 912), COL['cream'], '24 px mono'),
-        "Instagram: the customer's bubble (ink)": (200, (588, 635, 700, 660), APP['ig']['ink'], '24 px'),
-        "Instagram: a conversation's last message (grey)": (200, (222, 810, 420, 835), APP['ig']['sub'], '24 px'),
-        "Instagram: the chat's time (grey)": (200, (737, 583, 800, 606), APP['ig']['sub'], '24 px'),
-        'Bank: a heading on the home page (grey)': (440, (617, 758, 790, 786), APP['bank']['sub'], '28 px'),
-        'Wolt: a second line (grey)': (634, (668, 489, 900, 513), APP['wolt']['sub'], '24 px'),
-        "WhatsApp: a sent message on its green bubble (ink)": (860, (620, 744, 950, 770), APP['wa']['ink'], '26 px'),
-        'WhatsApp: the time on the green bubble (green grey)': (860, (900, 785, 960, 805), APP['wa']['outTime'], '24 px'),
-        'WhatsApp: "last seen" in the header (grey)': (860, (566, 279, 800, 301), APP['wa']['sub'], '24 px'),
-        'WhatsApp: the day written over the doodles (grey)': (860, (712, 696, 806, 718), APP['wa']['sub'], '24 px'),
-        'The tagline on the end card (maroon)': (1150, (420, 525, 660, 556), COL['maroon'], '42 px serif'),
-        'The call to action on maroon (cream)': (1150, (480, 640, 600, 665), COL['cream'], '30 px serif'),
-        'The plans line on the end card (muted)': (1150, (350, 722, 730, 742), COL['muted'], '24 px mono'),
+        '"Introducing" over the opening (muted)': (36, (430, 384, 650, 412), COL['muted'], '28 px mono'),
+        "The address in the browser's field (dark grey)": (INTRO + 200, (457, 195, 623, 218), '#2C2C2E', '24 px'),
+        'The ask in its bubble (maroon)': (INTRO + 200, (720, 108, 960, 138), COL['maroon'], '30 px serif'),
+        "What's next? in the bar (muted at 85 %)": (INTRO + 200, (145, 945, 315, 980), over(COL['muted'], 0.85), '32 px serif'),
+        "The morning card's message (maroon)": (INTRO + 340, (330, 495, 660, 580), COL['maroon'], 'serif, sized to fit'),
+        "The morning card's time (muted)": (INTRO + 340, (678, 425, 750, 448), COL['muted'], '24 px mono'),
+        '"Later" on its outlined button (maroon)': (INTRO + 340, (452, 625, 510, 652), COL['maroon'], '28 px serif'),
+        'The refund on its maroon button (cream)': (INTRO + 340, (600, 625, 712, 652), COL['cream'], '28 px serif'),
+        'A step still to come (muted at 85 %)': (INTRO + 548, (130, 703, 345, 728), over(COL['muted'], 0.85), '30 px serif'),
+        "The reminder card's lines (muted)": (INTRO + 765, (540, 282, 760, 307), COL['muted'], '28 px serif'),
+        'The reminder chip over the field (maroon)': (INTRO + 860, (700, 110, 845, 135), COL['maroon'], '30 px serif'),
+        "The cursor's name tag (cream)": (INTRO + 860, (897, 891, 972, 912), COL['cream'], '24 px mono'),
+        "Instagram: the customer's bubble (ink)": (INTRO + 200, (588, 635, 700, 660), APP['ig']['ink'], '24 px'),
+        "Instagram: a conversation's last message (grey)": (INTRO + 200, (222, 810, 420, 835), APP['ig']['sub'], '24 px'),
+        "Instagram: the chat's time (grey)": (INTRO + 200, (737, 583, 800, 606), APP['ig']['sub'], '24 px'),
+        'Bank: a heading on the home page (grey)': (INTRO + 440, (617, 758, 790, 786), APP['bank']['sub'], '28 px'),
+        'Wolt: a second line (grey)': (INTRO + 634, (668, 489, 900, 513), APP['wolt']['sub'], '24 px'),
+        "WhatsApp: a sent message on its green bubble (ink)": (INTRO + 860, (620, 744, 950, 770), APP['wa']['ink'], '26 px'),
+        'WhatsApp: the time on the green bubble (green grey)': (INTRO + 860, (900, 785, 960, 805), APP['wa']['outTime'], '24 px'),
+        'WhatsApp: "last seen" in the header (grey)': (INTRO + 860, (566, 279, 800, 301), APP['wa']['sub'], '24 px'),
+        'WhatsApp: the day written over the doodles (grey)': (INTRO + 860, (712, 696, 806, 718), APP['wa']['sub'], '24 px'),
+        'The tagline on the end card (maroon)': (INTRO + 1150, (420, 525, 660, 556), COL['maroon'], '42 px serif'),
+        'The call to action on maroon (cream)': (INTRO + 1150, (480, 640, 600, 665), COL['cream'], '30 px serif'),
+        'The plans line on the end card (muted)': (INTRO + 1150, (350, 722, 730, 742), COL['muted'], '24 px mono'),
     }
     want = sorted({v[0] for v in probes.values()} | set(pause) | {0, LAST} | {n + k for n, *_ in GRAIN_PATCHES.values() for k in (0, 1)})
     fr = qa.frames_at(MASTER, want)

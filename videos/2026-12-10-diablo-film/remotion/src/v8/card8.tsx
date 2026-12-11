@@ -170,8 +170,8 @@ export const MorningCard: React.FC<{
                 >
                   <G7 name={s.glyph} size={23} />
                 </div>
-                {/* a step still to come stays readable (0.8 of the muted grey is 4.6:1 on the card) */}
-                {doneK < 1 ? label(T8.doing[i], C.muted, (started ? 1 : 0.8) * (1 - doneK), -6 * doneK) : null}
+                {/* a step still to come stays readable: 0.85 of the muted grey (0.8 measured 4.44:1 on the glass card) */}
+                {doneK < 1 ? label(T8.doing[i], C.muted, (started ? 1 : 0.85) * (1 - doneK), -6 * doneK) : null}
                 {doneK > 0 ? label(s.text, C.maroon, doneK, 6 * (1 - doneK)) : null}
                 <div style={{position: 'absolute', left: CARD8.w - PAD - 30, top: cy - 15, width: 30, height: 30}}>
                   {doing ? <Spinner f={f} size={30} /> : null}

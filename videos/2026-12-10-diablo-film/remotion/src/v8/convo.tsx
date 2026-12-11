@@ -11,7 +11,7 @@ import {G7} from '../v7/glyphs';
 import {Caret} from '../v6/ui';
 import {GlassPane} from './glass';
 import {AgentChip, CHIP, chipW} from './chip';
-import {AGENT, BAR, BUB, CHIP_AT, CLOCK, CLOCK_CHIP, SEND, TL, typedN} from './config';
+import {AGENT, BAR, BUB, CHIP_AT, CLOCK, CLOCK_CHIP, INTRO_AT, SEND, TL, typedN} from './config';
 
 const serif = (size: number, color: string = C.maroon, weight = 400): React.CSSProperties => ({
   fontFamily: FONT.serif,
@@ -28,12 +28,13 @@ export const BIG_Y = 470;
 export const DROP_N = 12;
 export const bigLeft = perLang((T) => 540 - serifW(T.ask1.big, BIG, 400, -0.02) / 2);
 
-/** The ask's first words, typed large in the middle; they drop into the bar, where the rest types. Their tracking
- *  eases to the bar's own as they shrink, so they land as the bar's text. */
+/** The ask's first words, typed large in the middle once the opening's name has lifted away (its caret shows first);
+ *  they drop into the bar, where the rest types. Their tracking eases to the bar's own as they shrink, so they land as
+ *  the bar's text. */
 export const BigAsk: React.FC<{f: number; T: Copy}> = ({f, T}) => {
   const fr = Math.round(f);
-  if (fr >= TL.drop + DROP_N) return null;
-  const n = T.ask1.pre + typedN(T.ask1.big.length - T.ask1.pre, TL.bigType, f);
+  if (fr < INTRO_AT.caret || fr >= TL.drop + DROP_N) return null;
+  const n = typedN(T.ask1.big.length, TL.bigType, f);
   const drop = ease(f, TL.drop, DROP_N, EASE.camera);
   const k = lerp(1, BAR.px / BIG, drop);
   const left = lerp(bigLeft(), BAR.x + BAR.pad, drop);
@@ -65,8 +66,10 @@ const barState = (f: number, T: Copy): BarState => {
   return {text: '', caret: fr >= TL.placeholder && fr < TL.press ? 'blink' : null, ready: 0, ph: ease(f, after + 8, 8, EASE.enter)};
 };
 
-/** The bar steps away while the morning card and the phone have the frame, and comes back for the second ask. */
-export const barA = (f: number) => 1 - ease(f, TL.cardIn, 12, EASE.exit) + ease(f, TL.type2[0] - 16, 12, EASE.enter);
+/** The bar comes up as the opening's name lifts away, steps away while the morning card and the phone have the frame,
+ *  and comes back for the second ask. */
+export const barA = (f: number) =>
+  ease(f, INTRO_AT.bar, 14, EASE.enter) - ease(f, TL.cardIn, 12, EASE.exit) + ease(f, TL.type2[0] - 16, 12, EASE.enter);
 
 /** The send button: pale until there is something to send, maroon while it is ready and a moment after the send. */
 const sendOn = (f: number, ready: number) =>

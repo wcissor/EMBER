@@ -1,18 +1,20 @@
 #!/usr/bin/env python3
-"""Score and sound for the v8 Diablo film (1080 x 1080, 39.3 s), synthesised in code: no samples, no third-party audio,
+"""Score and sound for the v8 Diablo film (1080 x 1080, 41.3 s), synthesised in code: no samples, no third-party audio,
 nothing from the reference film. The instruments, the effects, the loudness measures and the limiter are v7's
 (make_audio7.py), copied here so that the two films' sound can change apart.
 
 Reads the film's cues (build/cues8.<lang>.json, written by remotion/scripts/cues8.mjs from the same code the picture
 runs) and writes, at 48 kHz, into build/audio8/<lang>/:
-  music.wav    the score: 120 BPM in F major, a chord a bar or half a bar. A dark pad under the first ask, a muffled
+  music.wav    the score: 120 BPM in F major, a chord a bar or half a bar. An open IV under the opening's name, with
+               a bell as the bull settles and another as the wordmark is drawn in; a dark pad under the first ask, a muffled
                kick and the arpeggio as Diablo answers the shop's messages, sixteenths through the night (the clock
                ticks each hour), a soft roll into the morning card, a breakdown while the card waits for the tap, a
                reversed cymbal and a beat of snare into the work in the apps, the groove through the three steps, a
                rest while the second ask is typed, sixteenths under the new agent's card, no drums in the evening while
                the reminder goes and Mom types (IV, V) and her answer on I, a muffled pulse as the camera pulls back on
                the day, a heartbeat under the waiting bar and an Fmaj9 on the bull that rings out under the end card
-  sfx.wav      the interface sound: dry, quiet, one designed sound per reveal; Diablo's clicks and typing
+  sfx.wav      the interface sound: dry, quiet, one designed sound per reveal (air as the opening's name lifts away);
+               Diablo's clicks and typing
   mix.wav      the master: -14 LUFS integrated, true peak at most -1 dBTP; the music sits 2 dB under the interface
                sound and dips 3 dB more under each interface cue
   nomusic.wav  the sound effects alone at the master's gain, so music laid under them sits the same
@@ -49,10 +51,12 @@ TL = CUES['tl']
 LAY = CUES['layout']
 BEAT = CUES['beat']  # 15 frames = 0.5 s at 120 BPM
 BAR = 4 * BEAT  # 60 frames = 2 s
-DOWN = CUES['downbeat']  # bar 1 starts on frame 0
+DOWN = CUES['downbeat']  # bar 1 (the opening) starts on frame 0
 S16 = BEAT / 4  # a sixteenth: 3.75 frames
-END = CUES['duration']  # 1180 frames
-N = END * SR // FPS  # 1,888,000 samples
+END = CUES['duration']  # 1240 frames
+N = END * SR // FPS  # 1,984,000 samples
+INTRO = CUES['intro']['frames']  # the opening, one bar: the film says its name before the ask (frames 0-60)
+INTRO_AT = CUES['intro']['at']  # its moments: the bull, "Introducing", the wordmark, the lift away, the bar
 TAIL = 4 * SR  # room for tails past the end; the final fade trims them
 
 TARGET_LUFS = -14.0
@@ -599,21 +603,23 @@ def mouse_click(rng, variant=0):
 
 
 # ---------------------------------------------------------------------------------------------------------------
-# The score: 120 BPM in F major, a chord a bar (or half a bar) from frame 0 (bar k starts on frame 60(k - 1)). The work
-# in the apps (420: the bank opens) and the second ask's send (720) fall on downbeats; the morning card lands on the
-# half bar (330) after a soft roll. The card is IV then V, a question left open; the tap answers it and the work drops
-# in on I. The evening drops the drums: the reminder goes over vi and IV, Mom reads and types over V, and her answer
-# lands on I. The bull (1030) comes a third of a beat after the downbeat, on a tenth of a second of silence.
+# The score: 120 BPM in F major, a chord a bar (or half a bar) from frame 0 (bar k starts on frame 60(k - 1)). The
+# opening's bar is IV, open and still, under the film's name; the ask starts the story on I. The work in the apps
+# (480: the bank opens) and the second ask's send (780) fall on downbeats; the morning card lands on the half bar (390)
+# after a soft roll. The card is IV then V, a question left open; the tap answers it and the work drops in on I. The
+# evening drops the drums: the reminder goes over vi and IV, Mom reads and types over V, and her answer lands on I. The
+# bull (1090) comes a third of a beat after the downbeat, on a tenth of a second of silence.
 
-SEGMENTS = [(0, 'F'), (60, 'Dm'),  # the ask
-            (120, 'Bb'), (180, 'Gm'),  # the shop's inbox: three answers
-            (240, 'Dm'), (270, 'Bb'), (300, 'C'),  # the night; dawn and the roll into the morning
-            (330, 'Bb'), (360, 'C'),  # Diablo's morning card: IV, then V, waiting for the tap
-            (420, 'F'), (480, 'Dm'), (540, 'Bb'), (600, 'C'), (660, 'F'),  # the refund's three steps (the drop)
-            (720, 'Bb'), (750, 'C'),  # the second ask is sent; the agent's card folds into its chip
-            (780, 'Dm'), (840, 'Bb'), (870, 'C'), (900, 'F'),  # the evening: the reminder (vi, IV), Mom types (V), her answer (I)
-            (930, 'Bb'), (960, 'Gm'), (990, 'C'),  # the whole day; the bar waits
-            (1030, 'F')]  # the bull and the end card
+SEGMENTS = [(0, 'Bb'),  # the opening: the film's name
+            (60, 'F'), (120, 'Dm'),  # the ask
+            (180, 'Bb'), (240, 'Gm'),  # the shop's inbox: three answers
+            (300, 'Dm'), (330, 'Bb'), (360, 'C'),  # the night; dawn and the roll into the morning
+            (390, 'Bb'), (420, 'C'),  # Diablo's morning card: IV, then V, waiting for the tap
+            (480, 'F'), (540, 'Dm'), (600, 'Bb'), (660, 'C'), (720, 'F'),  # the refund's three steps (the drop)
+            (780, 'Bb'), (810, 'C'),  # the second ask is sent; the agent's card folds into its chip
+            (840, 'Dm'), (900, 'Bb'), (930, 'C'), (960, 'F'),  # the evening: the reminder (vi, IV), Mom types (V), her answer (I)
+            (990, 'Bb'), (1020, 'Gm'), (1050, 'C'),  # the whole day; the bar waits
+            (1090, 'F')]  # the bull and the end card
 PAD = {'F': [53, 60, 64, 67, 69], 'Dm': [50, 53, 60, 64, 69], 'Bb': [46, 53, 60, 62, 69], 'C': [48, 55, 58, 62, 65],
        'Gm': [55, 58, 62, 65, 69]}
 ARP = {'F': [65, 69, 72, 76, 79], 'Dm': [62, 65, 69, 72, 76], 'Bb': [58, 62, 65, 69, 72], 'C': [60, 65, 67, 70, 74],
@@ -641,23 +647,23 @@ def bar_after(fr):
     return DOWN + math.ceil((fr - DOWN) / BAR - 1e-9) * BAR
 
 
-SEND, SEND2 = TL['send'], TL['send2']  # 90 and 720
-WATCH = bar_after(TL['igOff'] + 20)  # 120: Diablo answers the shop's messages; a muffled kick and the arpeggio come in
-NIGHT = bar_after(TL['nightIn'])  # 240: the night; sixteenths, and the clock ticks each hour
-MORNING = beat_after(TL['cardIn'])  # 330: Diablo's morning card has landed
-DAWN = MORNING - 2 * BEAT  # 300: the sun comes up; a soft roll and riser into the morning
-TAP = TL['tap']  # 384: the refund, one tap
-DROP = TL['bankOff'] + 4  # 420: the bank opens out of its step on the downbeat; the groove drops in
-BUILD2 = DROP - 2 * BEAT  # 390: a reversed cymbal, then a beat of snare, into the work
-REST = beat_before(TL['type2'][0])  # 690: the second ask is typed; the claps and the open hats rest
-BUILD = SEND2 + BEAT  # 735: the groove back under the agent's card, one empty beat after the send
-EVENING = bar_after(TL['eveningIn'])  # 780: the evening light; the drums stop
-REPLY = DOWN + round((TL['wa']['replyAt'] - DOWN) / BEAT) * BEAT  # 900: Mom's answer (902) on I
-PULL = TL['pull']  # 930: the camera pulls back on the day
-WAIT = beat_after(TL['placeholder'])  # 945: the bar waits for what's next; a heartbeat
-PRESS = TL['press']  # 1014: the bar gathers into its button
-RISE = beat_before(PRESS)  # 1005: the riser and the swell into the bull start on the last beat before the press
-HIT = TL['bull']  # 1030: the bull (the whole-frame hit)
+SEND, SEND2 = TL['send'], TL['send2']  # 150 and 780
+WATCH = bar_after(TL['igOff'] + 20)  # 180: Diablo answers the shop's messages; a muffled kick and the arpeggio come in
+NIGHT = bar_after(TL['nightIn'])  # 300: the night; sixteenths, and the clock ticks each hour
+MORNING = beat_after(TL['cardIn'])  # 390: Diablo's morning card has landed
+DAWN = MORNING - 2 * BEAT  # 360: the sun comes up; a soft roll and riser into the morning
+TAP = TL['tap']  # 444: the refund, one tap
+DROP = TL['bankOff'] + 4  # 480: the bank opens out of its step on the downbeat; the groove drops in
+BUILD2 = DROP - 2 * BEAT  # 450: a reversed cymbal, then a beat of snare, into the work
+REST = beat_before(TL['type2'][0])  # 750: the second ask is typed; the claps and the open hats rest
+BUILD = SEND2 + BEAT  # 795: the groove back under the agent's card, one empty beat after the send
+EVENING = bar_after(TL['eveningIn'])  # 840: the evening light; the drums stop
+REPLY = DOWN + round((TL['wa']['replyAt'] - DOWN) / BEAT) * BEAT  # 960: Mom's answer (962) on I
+PULL = TL['pull']  # 990: the camera pulls back on the day
+WAIT = beat_after(TL['placeholder'])  # 1005: the bar waits for what's next; a heartbeat
+PRESS = TL['press']  # 1074: the bar gathers into its button
+RISE = beat_before(PRESS)  # 1065: the riser and the swell into the bull start on the last beat before the press
+HIT = TL['bull']  # 1090: the bull (the whole-frame hit)
 END_CUT = HIT - 3  # a tenth of a second of silence before it
 END_AT = {k: HIT + v for k, v in CUES['endAt'].items()}  # the end card's moments
 assert DROP % BAR == DOWN % BAR and SEND2 % BAR == DOWN % BAR, 'the drop and the second send fall on downbeats'
@@ -693,7 +699,7 @@ def backbeats(a, b):
 GROOVE = [(DROP, SEND2), (BUILD, EVENING)]  # kick on every beat, bass offbeats
 CLAPS = [(DROP, REST), (BUILD, EVENING)]  # clap on 2 and 4, open hat on the offbeats
 HATS16 = [(DROP + 2 * BAR, REST), (BUILD, EVENING)]  # sixteenths under the last two steps and under the agent's card
-TICKS8 = [(BAR, NIGHT), (PULL, WAIT)]  # closed hats on the offbeats (none in the night: the clock ticks there)
+TICKS8 = [(INTRO + BAR, NIGHT), (PULL, WAIT)]  # closed hats on the offbeats from the ask's second bar (none in the night: the clock ticks there)
 SHAKE = [(MORNING, BUILD2)]  # soft sixteenths while the card waits for the tap
 ARP_SPANS = [(WATCH, NIGHT, 8, 0.55), (NIGHT, DAWN, 16, 0.7), (MORNING, DROP, 8, 0.45), (DROP, DROP + 2 * BAR, 8, 0.75),
              (DROP + 2 * BAR, REST, 16, 0.72), (REST, SEND2, 8, 0.55), (BUILD, EVENING, 16, 0.75),
@@ -714,7 +720,7 @@ def bar_at(bar):
     return DOWN + (bar - 1) * BAR
 
 
-REF_A, REF_B = bar_at(9), bar_at(10)  # bar 9 (480-540, the refund sent in the bank): the reference groove
+REF_A, REF_B = DROP + BAR, DROP + 2 * BAR  # the bar after the drop (540-600, the refund sent in the bank): the reference groove
 
 
 def score():
@@ -844,10 +850,10 @@ def score():
     B['pad'].x *= duck(kick_list, 0.5, 0.11)[:, None]
     B['bass'].x *= duck([(fr, 1.0) for fr in kicks], 0.55, 0.07)[:, None]
     B['arp'].x *= duck(kick_list, 0.25, 0.08)[:, None]
-    # The pad: dark under the first ask, opening as Diablo gets to work and through the night, right up through the
+    # The pad: a little open under the opening's name, dark under the first ask, opening as Diablo gets to work and through the night, right up through the
     # roll, darker while the card waits, open in the grooves, dark and close in the evening until Mom answers, opening
     # wide as the camera pulls back on the day, dark again under the waiting bar.
-    B['pad'].x = tv_lowpass(B['pad'].x, [(0, 1100), (WATCH, 1500), (NIGHT, 2200), (DAWN, 2400), (MORNING - 1, 4500),
+    B['pad'].x = tv_lowpass(B['pad'].x, [(0, 1900), (INTRO_AT['out'], 1900), (INTRO + 6, 1100), (WATCH, 1500), (NIGHT, 2200), (DAWN, 2400), (MORNING - 1, 4500),
                                          (MORNING + 8, 1900), (TAP, 1900), (BUILD2, 2200), (DROP - 1, 4000), (DROP + 1, 2800),
                                          (REST, 2800), (REST + 3, 2000), (SEND2, 2000), (BUILD, 2800), (EVENING - 1, 2800),
                                          (EVENING + 4, 1500), (REPLY - 1, 1500), (REPLY + 8, 3400), (PULL, 3000),
@@ -900,6 +906,12 @@ def score():
     bells.put(bell(72, rng, tau=2.4), HIT, 0, 0, 'bell: the bull (C5)')
     bells.put(bell(77, rng, tau=2.4), END_AT['wordmark'], 0, 0, 'bell: the wordmark (F5)')
     bells.put(bell(81, rng, tau=2.6), END_AT['tagline'], -1, 0, 'bell: the tagline (A5)')
+    # The opening says the film's name with the end card's notes: F5 as the bull settles, A5 as the wordmark is drawn
+    # in, over the opening's IV (its own seed, so the bells above keep their sound). The pad is all that plays there,
+    # so they are set against the reference groove.
+    orng = np.random.default_rng(12)
+    bells.put(bell(77, orng, tau=2.2), INTRO_AT['mark'], -6, 0, 'bell: the opening, the bull (F5)', ref='global')
+    bells.put(bell(81, orng, tau=2.4), INTRO_AT['word'], -7, 0, 'bell: the opening, the wordmark (A5)', ref='global')
 
     sent = (gain(SENDS['bells']) * bells.x + gain(g['end'] + SENDS['end']) * B['end'].x
             + gain(g['crash'] - 12.0) * B['crash'].x)
@@ -1086,6 +1098,12 @@ def sound_effects(music):
     fx.put(whoosh(0.4, 1600, 500, rng, peak=0.4), END_AT['lockup'], -14, 0, 'the bull moves into the lockup')
     fx.put(light(place(hz(84), 0.2, rng)), END_AT['cta'], -9, 0, 'the call to action', duck=True)
     fx.put(light(blip(hz(96), rng, rise=0.2, tau=0.025)), END_AT['blink'], -16, pan_x(440), 'the bull blinks')
+
+    # O: the opening's name lifts away as the bar comes up: a breath of falling air (its own seed, so every sound above
+    # keeps its sound). The pad is all that plays there, so it is set against the music's whole level.
+    orng = np.random.default_rng(13)
+    fx.put(whoosh(0.5, 1500, 450, orng, peak=0.35, width=0.8, up=1.6, down=1.6), INTRO_AT['out'], -20, 0,
+           "the opening's name lifts away", ref='global')
     return fx.x + gain(-16.0) * reverb(fx.x, ROOM), fx.log, fx.duck
 
 

@@ -244,10 +244,11 @@ Deliverables, for each language: `out/diablo-v7-<lang>-1080.mp4` (the master), `
 only) and `-preview.mp4` (a light copy for chat). The two masters are committed on this branch so they can be
 fetched elsewhere; the other files in `out/` stay out of git.
 
-## v8: Diablo at work in the apps (39 s, English and Azerbaijani)
+## v8: Diablo at work in the apps (41 s, English and Azerbaijani)
 
 v8 keeps the v7 story but shows Diablo working inside the apps: a liquid-glass window opens out of the conversation,
-and Diablo's own cursor works through the app fast. Before bed the person asks Diablo to run their Instagram shop; the
+and Diablo's own cursor works through the app fast. It opens on its name, as a product's launch film does:
+"Introducing" over the bull and the wordmark, held, then lifting away as the conversation's bar comes up. Before bed the person asks Diablo to run their Instagram shop; the
 shop's inbox opens out of the ask and the cursor answers the evening's messages, faster each time, then two more
 through the night while a clock runs to 07:30. Diablo messages first, as a glass card: nine new orders, and Maya wants
 a refund. One tap, and each of its three steps is done in its app: the bank sends the $25, Instagram tells Maya, Wolt
@@ -256,19 +257,21 @@ pulls back on every window the day used, around the one bar, and the bar becomes
 Get Diablo, Personal and business plans.
 
 The look is softer than v7: soft light on the cream page, glass for the bar, the bubbles and the windows, and maroon
-only as an accent. The apps are drawn in code to match their real layout, as public tutorial videos show it, with
+only as an accent. The apps on the computer (Instagram, WhatsApp) sit in browser windows as on a Mac, named only by
+their address; the phone apps (the bank, Wolt, Instagram's chat) sit in a phone-shaped window. The apps are drawn in code to match their real layout, as public tutorial videos show it, with
 made-up people and amounts; no screenshots of real apps are used and no app logos are drawn. `script/beats8.md` has the
 beat sheet, how each app is drawn and the open choices (among them Meta's rules on showing Instagram's interface,
 Wolt's button colour, dollars or manat in English, and a native speaker's check of the Azerbaijani).
 
-| `remotion/src/v8/Film8.tsx` | The film, A–I: where the windows are, the camera, the pull back, and the motion-blur timing (`Diablo8-<lang>`, `Diablo8MB-<lang>`) |
+| `remotion/src/v8/Film8.tsx` | The film, O and A–I: the opening, where the windows are, the camera, the pull back, and the motion-blur timing (`Diablo8-<lang>`, `Diablo8MB-<lang>`) |
 | `remotion/src/v8/config.ts` | The timeline (`TL`) and the layout; the sound reads the same frames |
 | `remotion/src/v8/convo.tsx` | The conversation: the ask typing large and dropping into the glass bar, the bubbles, the night's clock, the tap, the agent card folding into its chip, the bar becoming the bull |
 | `remotion/src/v8/chip.tsx` | The agent's chip, out of which WhatsApp opens at 20:00 |
 | `remotion/src/v8/backdrop.tsx` | The page's soft light, drifting slowly (`Film8.tsx` lays the night's dusk and the evening's warmth over it) |
 | `remotion/src/v8/end8.tsx` | Scene I, the lockup, on v8's light |
+| `remotion/src/v8/intro8.tsx` | Scene O, the opening: "Introducing" over the end card's lockup, held, then lifting away as the bar comes up |
 | `remotion/src/v8/shutter.ts` | The motion-blur schedule, written by `scripts/motion_blur.py` |
-| `remotion/src/v8/glass.tsx` | The glass pane and the glass window (adapted from the first version's glass); the window's strip shows a site's address, or an app's title with its window buttons |
+| `remotion/src/v8/glass.tsx` | The glass pane (adapted from the first version's glass) and the glass browser window, as on a Mac: the window buttons, the sidebar, back and forward, the address field, share, new tab and the tabs |
 | `remotion/src/v8/cursor.tsx` | Diablo's cursor: its arrow, its name tag, its fast arced moves and its clicks |
 | `remotion/src/v8/phone.tsx` | The phone-shaped glass window for the phone apps, with its status bar and home indicator |
 | `remotion/src/v8/card8.tsx` | Diablo's morning message as a glass card, and its steps (spinner, then check) once the refund is tapped |
@@ -277,7 +280,7 @@ Wolt's button colour, dollars or manat in English, and a native speaker's check 
 | `remotion/src/v8/apps/birbank.tsx` | The bank app on the phone: home, transfer by number, the receipt |
 | `remotion/src/v8/apps/wolt.tsx` | The courier app on the phone: sending a package, its tracking |
 | `remotion/src/v8/apps/map.tsx` | The city map the courier app shows, drawn for the film |
-| `remotion/src/v8/apps/whatsapp.tsx` | The messaging app as the desktop app for Windows: the rail, the chats, the chat with Mom, the message bar |
+| `remotion/src/v8/apps/whatsapp.tsx` | The messaging app as WhatsApp Web in the browser, in the layout its desktop app shares: the rail, the chats, the chat with Mom, the message bar |
 | `remotion/src/v8/apps/money.tsx` | The manat sign, drawn (Geist has none) |
 | `remotion/src/v8/apps/icons.tsx` | The line icons the drawn apps use, drawn for the film |
 | `remotion/src/v8/apps/avatars.tsx` | Drawn profile pictures for the made-up people (no photos or faces) |
@@ -299,7 +302,7 @@ blur), and the styleframes above. Rebuild, from this folder, for each language (
 ```bash
 (cd remotion && node scripts/cues8.mjs)                                   # build/cues8.en.json and cues8.az.json
 python3 scripts/audio/make_audio8.py en                                   # build/audio8/en (not while a render runs)
-(cd remotion && node scripts/render.mjs --film=v8 --lang=en)              # the 9 scenes A–I with motion blur
+(cd remotion && node scripts/render.mjs --film=v8 --lang=en)              # the 10 scenes O and A–I with motion blur
 bash scripts/assemble8.sh en                                              # out/diablo-v8-en-*.mp4
 python3 scripts/qa8.py en                                                 # qa/measurements8-en.md
 ```

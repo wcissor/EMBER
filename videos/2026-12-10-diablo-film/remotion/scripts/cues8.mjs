@@ -256,11 +256,9 @@ for (const lang of ['en', 'az']) {
   const T = m.COPY[lang];
   const T8 = m.COPY8[lang];
   const TL = m.TL;
-  const pre = T.ask1.big.slice(0, T.ask1.pre);
-  const big = T.ask1.big.slice(T.ask1.pre); // the first words are on screen from frame 0: only the rest is typed
+  const big = T.ask1.big; // typed from its first letter as the opening's name clears
   const rest = T.ask1.full.slice(T.ask1.big.length);
   const bigW = m.serifW(T.ask1.big, m.BIG, 400, -0.02);
-  const preW = m.serifW(pre, m.BIG, 400, -0.02);
   const SX = m.DESK.x + m.WIN.inset;
   const SY = m.DESK.y + m.WIN.title;
   const SCR = {x: m.PHONE_AT.x + m.PHONE.bezel, y: m.PHONE_AT.y + m.PHONE.bezel};
@@ -272,8 +270,10 @@ for (const lang of ['en', 'az']) {
     fps: m.FPS,
     bpm: m.BPM,
     beat: m.BEAT,
-    downbeat: 0, // bar 1 starts on frame 0
+    downbeat: 0, // bar 1 (the opening) starts on frame 0
     duration: m.DURATION,
+    // the opening: its length, and its moments (the bull and "Introducing", the wordmark, the lift away, the bar)
+    intro: {frames: m.INTRO, at: m.INTRO_AT},
     scenes: m.SCENES,
     tl: TL,
     // the end card's moments, in frames after the cut to the bull (end8.tsx)
@@ -296,8 +296,8 @@ for (const lang of ['en', 'az']) {
       width: m.W,
       send: m.SEND.x,
       typeX: m.BAR.x + m.BAR.pad,
-      bigX: r1(m.bigLeft() + preW),
-      bigStep: r1((bigW - preW) / Math.max(1, big.length)),
+      bigX: r1(m.bigLeft()),
+      bigStep: r1(bigW / Math.max(1, big.length)),
       bubble: r1(m.bubbleRect(T.ask1.full).cx),
       bubble2: r1(m.bubbleRect(T.ask2).cx),
       inboxField: r1(SX + m.INBOX.listW + m.INBOX.railW + 40),

@@ -12,26 +12,43 @@ export const W = 1080;
 export const H = 1080;
 export const BPM = 120;
 export const BEAT = 15;
-export const DURATION = 1180; // 39.3 s
+/** The film opens on its name, as a product's launch film does: one bar (2 s) before the ask. Every frame of the story
+ *  after it is v8's, moved on by that bar (`TL` below is written as v8 had it and shifted). */
+export const INTRO = 60;
+/** The opening's moments: the bull and "Introducing", the wordmark, then all of it lifts away as the bar comes in and
+ *  the ask's caret shows where the name was (the ask types from its first letter: TL.bigType). */
+export const INTRO_AT = {mark: 2, eyebrow: 5, word: 9, out: 47, bar: 46, caret: 58};
+export const DURATION = INTRO + 1180; // 41.3 s
 
 export const SCENES = [
-  {id: 'A', name: 'Ask', from: 0, to: 92},
-  {id: 'B', name: 'Instagram', from: 92, to: 228},
-  {id: 'C', name: 'Night', from: 228, to: 326},
-  {id: 'D', name: 'Morning', from: 326, to: 420},
-  {id: 'E', name: 'Refund', from: 420, to: 698},
-  {id: 'F', name: 'Mom', from: 698, to: 790},
-  {id: 'G', name: 'Evening', from: 790, to: 930},
-  {id: 'H', name: 'The day', from: 930, to: 1030},
-  {id: 'I', name: 'Mark', from: 1030, to: 1180},
+  {id: 'O', name: 'Opening', from: 0, to: INTRO},
+  {id: 'A', name: 'Ask', from: INTRO + 0, to: INTRO + 92},
+  {id: 'B', name: 'Instagram', from: INTRO + 92, to: INTRO + 228},
+  {id: 'C', name: 'Night', from: INTRO + 228, to: INTRO + 326},
+  {id: 'D', name: 'Morning', from: INTRO + 326, to: INTRO + 420},
+  {id: 'E', name: 'Refund', from: INTRO + 420, to: INTRO + 698},
+  {id: 'F', name: 'Mom', from: INTRO + 698, to: INTRO + 790},
+  {id: 'G', name: 'Evening', from: INTRO + 790, to: INTRO + 930},
+  {id: 'H', name: 'The day', from: INTRO + 930, to: INTRO + 1030},
+  {id: 'I', name: 'Mark', from: INTRO + 1030, to: INTRO + 1180},
 ] as const;
 
 /** An inbox turn: the conversation opens, the answer types, it is sent. */
 export type Turn = {row: number; open: number; type: [number, number]; sent: number};
 
-export const TL = {
-  // A: the ask types large, drops into the bar, finishes there and is sent on the bar; it rises to the top right
-  bigType: [2, 22] as [number, number],
+/** Every frame in the timeline moved on by the opening (a turn's `row` is an index, not a frame). */
+const later = <V,>(v: V, key = ''): V => {
+  if (typeof v === 'number') return (key === 'row' ? v : v + INTRO) as V;
+  if (Array.isArray(v)) return v.map((x) => later(x)) as V;
+  if (v && typeof v === 'object') return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, later(x, k)])) as V;
+  return v;
+};
+
+/** The timeline as v8 wrote it, from the ask at 0; `TL` is the same moved on by INTRO. */
+const V8 = {
+  // A: the ask types large, drops into the bar, finishes there and is sent on the bar; it rises to the top right. It
+  // types from its first letter once the opening's name has cleared, from the story's first downbeat.
+  bigType: [0, 30] as [number, number],
   drop: 42,
   rest: [56, 74] as [number, number],
   ready: 75,
@@ -97,6 +114,7 @@ export const TL = {
   bull: 1030,
   endOff: 1030 - 840,
 };
+export const TL = later(V8);
 
 /** How many of n characters typed evenly over [a, b) are on screen at frame f (the first lands on a). */
 export const typedN = (n: number, span: [number, number], f0: number) => {
@@ -114,7 +132,7 @@ export const SEND = {x: BAR.x + BAR.w - 12 - 28, y: BAR.y + BAR.h / 2, d: 56};
 /** The person's bubbles at the top right. */
 export const BUB = {font: 30, padX: 26, h: 64, right: 1000, top: 92};
 /** The desktop windows (the inbox, WhatsApp). */
-export const DESK = {x: 40, y: 182, w: 1000, h: 716};
+export const DESK = {x: 50, y: 172, w: 980, h: 716};
 /** The morning card: where it arrives, and where it waits beside the phone. */
 export const CARD_IN = {x: 300, y: 382};
 export const CARD_AT = {x: 40, y: 331};

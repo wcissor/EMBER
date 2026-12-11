@@ -13,6 +13,8 @@ import {Pic} from './apps/avatars';
 export type Thread = {name: string; pic: Pic; time: string; ago: string; text: string; reply?: string};
 
 export type Copy8 = {
+  /** Over the film's name in the opening, as a launch film introduces its product. */
+  introducing: string;
   inbox: {
     /** The shop's account, at the top of the list. */
     handle: string;
@@ -127,6 +129,7 @@ export type Copy8 = {
 
 export const COPY8: Record<Lang, Copy8> = {
   en: {
+    introducing: 'Introducing',
     inbox: {
       handle: 'myshop',
       tabs: ['Primary', 'General', 'Requests'],
@@ -234,6 +237,7 @@ export const COPY8: Record<Lang, Copy8> = {
     },
   },
   az: {
+    introducing: 'Təqdim edirik',
     inbox: {
       handle: 'magazam',
       tabs: ['Əsas', 'Ümumi', 'Sorğular'],

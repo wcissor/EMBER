@@ -3,7 +3,7 @@
 # its mix (build/audio8/<lang>).
 #
 # Before this, from the project folder (en or az):
-#   (cd remotion && node scripts/cues8.mjs && node scripts/render.mjs --film=v8 --lang=en)   # the 9 scenes A–I
+#   (cd remotion && node scripts/cues8.mjs && node scripts/render.mjs --film=v8 --lang=en)   # the 10 scenes O, A–I
 #   python3 scripts/audio/make_audio8.py en                                                  # mix.wav and nomusic.wav
 # Then:  bash scripts/assemble8.sh en
 #
@@ -27,9 +27,9 @@ TAGS=h264_metadata=colour_primaries=1:transfer_characteristics=1:matrix_coeffici
 COLOUR=(-colorspace bt709 -color_primaries bt709 -color_trc bt709 -color_range tv)
 done_() { mv "$1.part.mp4" "$1.mp4" && echo "$1.mp4  $(du -h "$1.mp4" | cut -f1)"; }
 
-# The picture: the 9 scenes joined without re-encoding, in the film's order.
+# The picture: the 10 scenes joined without re-encoding, in the film's order.
 : > "$V/list.txt"
-for s in A B C D E F G H I; do
+for s in O A B C D E F G H I; do
   [ -f "$V/$s.mp4" ] || { echo "missing $V/$s.mp4" >&2; exit 1; }
   echo "file '$s.mp4'" >> "$V/list.txt"
 done
