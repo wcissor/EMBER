@@ -1093,7 +1093,7 @@ def sound_effects(music):
     fx.put(clip([(press_click(rng), 0, -8, pan_x(LAY['send'])), (whoomp(hz(36), rng, f0=150, tau=0.1, length=0.45, air=0.25), 2, 0,
                                                                   pan_x(LAY['send'], 0.25))]), PRESS - 2, -6,
            label='the bar gathers into its button', duck=True)
-    fx.put(whoosh((END_CUT - TL['grow']) / FPS, 300, 3000, rng, peak=0.95, width=1.0, up=2.6, down=0.6), TL['grow'], -7, 0,
+    fx.put(whoosh((END_CUT - TL['grow']) / FPS, 300, 3000, rng, peak=0.95, width=1.0, up=2.6, down=0.6), TL['grow'], -10, 0,
            'the button grows to the centre')
     fx.put(logo_hit(rng), HIT, 0, 0, 'the bull: boom')
 
@@ -1172,15 +1172,24 @@ def main():
 
     # Master: gain to -14 LUFS, then the true-peak limiter; repeat so the limiter's work is made up. The effects
     # have their own limiter first (as on a mixing desk), so their transients do not duck the music.
+    # The master limiter lets go in the silence before the hit: the build into the bull is limited on its own, so
+    # its release does not hold the boom down as it lands.
+    cut = smp(HIT - 1.5)
+
+    def master(x):
+        a, gr_a, c_a = limiter(x[:cut], CEILING_DBTP)
+        b, gr_b, c_b = limiter(x[cut:], CEILING_DBTP)
+        return np.concatenate([a, b]), min(gr_a, gr_b), np.concatenate([c_a, c_b])
+
     g_db = TARGET_LUFS - integrated(music + sfx)
     for _ in range(4):
         fx_lim, gr_fx, fx_curve = limiter(sfx * gain(g_db), FX_CEILING_DBTP, look_ms=2.0, release_ms=60.0)
-        mix, gr, g_curve = limiter(music * gain(g_db) + fx_lim, CEILING_DBTP)
+        mix, gr, g_curve = master(music * gain(g_db) + fx_lim)
         err = TARGET_LUFS - integrated(mix)
         if abs(err) < 0.03:
             break
         g_db += err
-    nomusic, gr_nm, _ = limiter(fx_lim, CEILING_DBTP)
+    nomusic, gr_nm, _ = master(fx_lim)
     m_lvl, s_lvl = music * gain(g_db), fx_lim
     write('mix.wav', mix)
     write('nomusic.wav', nomusic)
