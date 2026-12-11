@@ -268,7 +268,7 @@ Wolt's button colour, dollars or manat in English, and a native speaker's check 
 | `remotion/src/v8/backdrop.tsx` | The page's soft light, drifting slowly (`Film8.tsx` lays the night's dusk and the evening's warmth over it) |
 | `remotion/src/v8/end8.tsx` | Scene I, the lockup, on v8's light |
 | `remotion/src/v8/shutter.ts` | The motion-blur schedule, written by `scripts/motion_blur.py` |
-| `remotion/src/v8/glass.tsx` | The glass pane and the glass window (adapted from the first version's glass) |
+| `remotion/src/v8/glass.tsx` | The glass pane and the glass window (adapted from the first version's glass); the window's strip shows a site's address, or an app's title with its window buttons |
 | `remotion/src/v8/cursor.tsx` | Diablo's cursor: its arrow, its name tag, its fast arced moves and its clicks |
 | `remotion/src/v8/phone.tsx` | The phone-shaped glass window for the phone apps, with its status bar and home indicator |
 | `remotion/src/v8/card8.tsx` | Diablo's morning message as a glass card, and its steps (spinner, then check) once the refund is tapped |
@@ -277,7 +277,7 @@ Wolt's button colour, dollars or manat in English, and a native speaker's check 
 | `remotion/src/v8/apps/birbank.tsx` | The bank app on the phone: home, transfer by number, the receipt |
 | `remotion/src/v8/apps/wolt.tsx` | The courier app on the phone: sending a package, its tracking |
 | `remotion/src/v8/apps/map.tsx` | The city map the courier app shows, drawn for the film |
-| `remotion/src/v8/apps/whatsapp.tsx` | The messaging app in a desktop browser: the rail, the chats, the chat with Mom, the message bar |
+| `remotion/src/v8/apps/whatsapp.tsx` | The messaging app as the desktop app for Windows: the rail, the chats, the chat with Mom, the message bar |
 | `remotion/src/v8/apps/money.tsx` | The manat sign, drawn (Geist has none) |
 | `remotion/src/v8/apps/icons.tsx` | The line icons the drawn apps use, drawn for the film |
 | `remotion/src/v8/apps/avatars.tsx` | Drawn profile pictures for the made-up people (no photos or faces) |

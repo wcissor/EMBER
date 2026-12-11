@@ -85,7 +85,7 @@ export const Mom8: React.FC<Mom8Props> = ({lang}) => {
         y={W.y}
         w={W.w}
         h={W.h}
-        address="web.whatsapp.com"
+        app="WhatsApp"
         lift={0.4 + 0.4 * open}
         opacity={winA}
         transform={`translate(${dx.toFixed(2)}px, ${dy.toFixed(2)}px) scale(${s.toFixed(4)})`}

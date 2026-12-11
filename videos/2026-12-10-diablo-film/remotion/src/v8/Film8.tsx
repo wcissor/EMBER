@@ -316,7 +316,7 @@ export const Film8: React.FC<Film8Props> = ({lang, safe = false, mb = false}) =>
       <AgentCard f={f} T={T} chipDone={ease(f, TL.wa.sentAt + 2, 8, EASE.enter)} chipA={1 - ease(f, TL.pull, 10, EASE.exit)} />
       {/* G: Mom, in WhatsApp */}
       {wa.a > 0.001 ? (
-        <GlassWindow x={DESK.x} y={DESK.y} w={DESK.w} h={DESK.h} address="web.whatsapp.com" lift={wa.lift} opacity={wa.a} transform={tf(wa)}>
+        <GlassWindow x={DESK.x} y={DESK.y} w={DESK.w} h={DESK.h} app="WhatsApp" lift={wa.lift} opacity={wa.a} transform={tf(wa)}>
           <WhatsApp f={f} st={TL.wa} T={T8.wa} mom={{name: T.mom.name, reply: T.mom.reply, pic: 'flower'}} />
         </GlassWindow>
       ) : null}

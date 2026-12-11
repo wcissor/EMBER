@@ -51,6 +51,8 @@ export type Copy8 = {
   /** The courier app: the refunded customer's parcel, picked up at her door and brought back to the shop, then its
    *  tracking. */
   wolt: {
+    /** The address in the header, the shop's. */
+    address: string;
     title: string;
     /** The pick-up row before Diablo fills it, then filled; the drop-off is the shop's saved address. */
     fromEmpty: string;
@@ -72,11 +74,16 @@ export type Copy8 = {
   bank: {
     time: string;
     search: string;
+    /** The words under the four story circles. */
+    stories: [string, string, string, string];
+    /** The two bonus balances in the pills. */
+    bonus: [string, string];
     tiles: [string, string, string];
     cards: string;
-    all: string;
-    loans: string;
     accounts: {int: string; dec: string; name: string}[];
+    /** The mobile numbers: the heading, and the line's balance and number. */
+    mobile: string;
+    line: {int: string; dec: string; phone: string};
     cur: string;
     title: string;
     recipient: {initials: string; name: string; phone: string};
@@ -99,7 +106,6 @@ export type Copy8 = {
   wa: {
     chats: string;
     search: string;
-    chips: [string, string, string, string];
     lastSeen: string;
     online: string;
     typing: string;
@@ -114,8 +120,8 @@ export type Copy8 = {
     /** Mom's row before the reminder: her last message and its day. */
     momPreview: string;
     momWhen: string;
-    /** The other chats under Mom's. */
-    rows: {name: string; pic: Pic; time: string; text: string}[];
+    /** The other chats under Mom's; `unread` is the count on a row's badge. */
+    rows: {name: string; pic: Pic; time: string; text: string; unread?: number}[];
   };
 };
 
@@ -153,6 +159,7 @@ export const COPY8: Record<Lang, Copy8> = {
     },
     card: {doing: ['Refunding $25', 'Messaging Maya', 'Booking a courier']},
     wolt: {
+      address: 'myshop, Nizami Street',
       title: 'Send a package',
       fromEmpty: 'Add a pick-up address',
       from: ['Pick up: Maya R.', 'Yasamal, Sharifzade St'],
@@ -171,14 +178,16 @@ export const COPY8: Record<Lang, Copy8> = {
     bank: {
       time: '07:41',
       search: 'Search',
-      tiles: ['Transfer', 'Payments', 'History'],
+      stories: ['Bonus', 'Travel', 'Savings', 'Gifts'],
+      bonus: ['4.18', '1.90'],
+      tiles: ['Transfers', 'Payments', 'History'],
       cards: 'Cards and accounts',
-      all: 'All',
-      loans: 'Loans and credit lines',
       accounts: [
-        {int: '1\u00A0284', dec: '.50', name: 'Birbank Cashback'},
+        {int: '1,284', dec: '.50', name: 'Birbank Cashback'},
         {int: '86', dec: '.00', name: 'Birbank debet'},
       ],
+      mobile: 'Mobile numbers',
+      line: {int: '12', dec: '.40', phone: '+994\u00A055\u00A0\u2022\u2022\u2022\u00A0\u2022\u2022\u00A048'},
       cur: '$',
       title: 'Transfer by number',
       recipient: {initials: 'MR', name: 'Maya R.', phone: '+994\u00A050\u00A0\u2022\u2022\u2022\u00A0\u2022\u2022\u00A017'},
@@ -199,8 +208,7 @@ export const COPY8: Record<Lang, Copy8> = {
     },
     wa: {
       chats: 'Chats',
-      search: 'Search',
-      chips: ['All', 'Unread', 'Favourites', 'Groups'],
+      search: 'Search or start new chat',
       lastSeen: 'last seen today at 19:41',
       online: 'online',
       typing: 'typing\u2026',
@@ -217,9 +225,11 @@ export const COPY8: Record<Lang, Copy8> = {
       momPreview: 'Did you eat today?',
       momWhen: 'Yesterday',
       rows: [
-        {name: 'Book club', pic: 'leaves', time: '19:12', text: 'Ali: See you on Sunday'},
+        {name: 'Book club', pic: 'leaves', time: '19:12', text: 'Ali: See you on Sunday', unread: 2},
         {name: 'Ben', pic: 'sea', time: '18:40', text: 'Thanks, got it'},
-        {name: 'Office', pic: 'blank', time: '17:05', text: 'Tomorrow at 10'},
+        {name: 'Office', pic: 'blank', time: '17:05', text: 'Tomorrow at 10', unread: 1},
+        {name: 'Rauf', pic: 'sunset', time: '16:24', text: 'See you at 7'},
+        {name: 'Gym', pic: 'candle', time: '15:02', text: 'Class moved to Friday'},
       ],
     },
   },
@@ -256,6 +266,7 @@ export const COPY8: Record<Lang, Copy8> = {
     },
     card: {doing: ['25\u00A0₼ qaytarılır', 'Ayselə yazılır', 'Kuryer çağırılır']},
     wolt: {
+      address: 'magazam, Nizami küçəsi',
       title: 'Bağlama göndər',
       fromEmpty: 'Götürmə ünvanını seç',
       from: ['Götürmə: Aysel M.', 'Yasamal, Şərifzadə küç.'],
@@ -274,14 +285,16 @@ export const COPY8: Record<Lang, Copy8> = {
     bank: {
       time: '07:41',
       search: 'Axtar',
+      stories: ['Bonus', 'Səyahət', 'Əmanət', 'Hədiyyə'],
+      bonus: ['4,18', '1,90'],
       tiles: ['Köçürmə', 'Ödənişlər', 'Tarixçə'],
       cards: 'Kartlar və hesablar',
-      all: 'Hamısı',
-      loans: 'Kreditlər və kredit xətləri',
       accounts: [
-        {int: '1\u00A0284', dec: '.50', name: 'Birbank Cashback'},
-        {int: '86', dec: '.00', name: 'Birbank debet'},
+        {int: '1\u00A0284', dec: ',50', name: 'Birbank Cashback'},
+        {int: '86', dec: ',00', name: 'Birbank debet'},
       ],
+      mobile: 'Mobil nömrələr',
+      line: {int: '12', dec: ',40', phone: '+994\u00A055\u00A0\u2022\u2022\u2022\u00A0\u2022\u2022\u00A048'},
       cur: '₼',
       title: 'Nömrəyə köçürmə',
       recipient: {initials: 'AM', name: 'Aysel M.', phone: '+994\u00A050\u00A0\u2022\u2022\u2022\u00A0\u2022\u2022\u00A017'},
@@ -303,7 +316,6 @@ export const COPY8: Record<Lang, Copy8> = {
     wa: {
       chats: 'Çatlar',
       search: 'Axtar',
-      chips: ['Hamısı', 'Oxunmamış', 'Sevimlilər', 'Qruplar'],
       lastSeen: 'son görülmə bu gün 19:41',
       online: 'onlayn',
       typing: 'yazır\u2026',
@@ -320,9 +332,11 @@ export const COPY8: Record<Lang, Copy8> = {
       momPreview: 'Bu gün yemək yemisən?',
       momWhen: 'Dünən',
       rows: [
-        {name: 'Kitab klubu', pic: 'leaves', time: '19:12', text: 'Əli: Bazar günü görüşərik'},
+        {name: 'Kitab klubu', pic: 'leaves', time: '19:12', text: 'Əli: Bazar günü görüşərik', unread: 2},
         {name: 'Kamran', pic: 'sea', time: '18:40', text: 'Sağ ol, aldım'},
-        {name: 'Ofis', pic: 'blank', time: '17:05', text: 'Sabah saat 10-da'},
+        {name: 'Ofis', pic: 'blank', time: '17:05', text: 'Sabah saat 10-da', unread: 1},
+        {name: 'Rauf', pic: 'sunset', time: '16:24', text: 'Saat 7-də görüşərik'},
+        {name: 'İdman zalı', pic: 'candle', time: '15:02', text: 'Məşq cüməyə keçdi'},
       ],
     },
   },

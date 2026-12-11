@@ -47,8 +47,15 @@ export const routeAt = (t: number) => {
   return {x: pts[pts.length - 1][0], y: pts[pts.length - 1][1]};
 };
 
-export const CityMap: React.FC<{width: number; height: number; route?: boolean; children?: React.ReactNode}> = ({width, height, route = true, children}) => (
-  <svg width={width} height={height} viewBox={`0 0 ${MAP.w} ${MAP.h}`} preserveAspectRatio="xMidYMid slice" style={{display: 'block'}}>
+/** `top` picks the band of the map a short container shows (the map's y at its top edge); by default the middle. */
+export const CityMap: React.FC<{width: number; height: number; route?: boolean; top?: number; children?: React.ReactNode}> = ({width, height, route = true, top, children}) => (
+  <svg
+    width={width}
+    height={height}
+    viewBox={top === undefined ? `0 0 ${MAP.w} ${MAP.h}` : `0 ${top} ${MAP.w} ${(MAP.w * height) / width}`}
+    preserveAspectRatio="xMidYMid slice"
+    style={{display: 'block'}}
+  >
     <rect x={0} y={0} width={MAP.w} height={MAP.h} fill="#F2EFE9" />
     {/* parks */}
     <ellipse cx={70} cy={92} rx={48} ry={30} transform="rotate(-12 70 92)" fill="#D9EDCB" />

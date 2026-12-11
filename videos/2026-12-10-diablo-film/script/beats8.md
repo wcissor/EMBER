@@ -47,7 +47,7 @@ It keeps Newsreader and Geist Mono, the grain, the bull and the end card. No cap
 | 326–420 | D Morning | Diablo messages first, as a glass card: "9 new orders. Maya wants a refund." [Later] [Refund $25]. The person taps Refund (384); the buttons give way to three steps and the card moves left to make room (398) | none |
 | 420–698 | E Refund | Each step is done in its app, the app's phone window opening out of the step and the step turning to its check as the window goes. The bank (416–512): the transfer tile, 25 typed, "Refund" as the comment, Continue, the receipt; "Refunded $25". Instagram on the phone (520–584): the chat with Maya, the answer types and is sent; "Messaged Maya". Wolt (588–690): pick up from Maya, the size, Send package, the tracking with the minutes; "Pickup booked" | Birbank on the phone: home, transfer by number, the receipt. Instagram on the phone: the chat with Maya. Wolt on the phone: sending a package, its tracking |
 | 698–790 | F Mom | The second ask, "Remind Mom about her pills.", types in the bar (698–714) and is sent (720); the morning card goes. Diablo's card for the job comes in (738): "Mom's pills", every evening at 20:00, texts Mom a reminder, Ready; it folds into a chip at the top (772–788) | none |
-| 790–930 | G Evening | The evening light (776); at 20:00 WhatsApp's window opens out of the chip on the chat with Mom (792). The cursor types the reminder (828–852) and sends it (856); its ticks turn blue (872), Mom is typing (880–900) and she answers: "Took them. Love you." (902) | WhatsApp in a desktop browser: the rail, the chats, the chat with Mom, the message bar |
+| 790–930 | G Evening | The evening light (776); at 20:00 WhatsApp's window opens out of the chip on the chat with Mom (792). The cursor types the reminder (828–852) and sends it (856); its ticks turn blue (872), Mom is typing (880–900) and she answers: "Took them. Love you." (902) | WhatsApp as the desktop app for Windows: the rail, the chats, the chat with Mom, the message bar |
 | 930–1030 | H The day | The camera pulls back (930–964) on every window the day used, around the one bar: the inbox, the receipt, the chat with Maya, the tracking, the morning card with its three checks, WhatsApp. "What's next?" comes back in the bar (944) and the cursor waits by it (952). Then the windows go (1004), the cursor presses the bar's button (1014) and it grows (1018) | none (the same windows, small) |
 | 1030–1180 | I Mark | Cut to the bull (1030), the film's one whole-frame hit; the wordmark, "Your AI chief of staff.", Get Diablo, "Personal and business plans" | none |
 
@@ -99,29 +99,47 @@ windows opening and closing, the checks, the clock's hours, Mom's answer.
 - The phone apps sit in a phone-shaped glass window (`remotion/src/v8/phone.tsx`): a 430 × 932 screen with its status
   bar and home indicator, no hardware drawn around it. Nothing in the film is under 24 px, so they are drawn as a
   phone shows them with large text: the same layout and controls, bigger type, less on screen at once.
-- Birbank (`remotion/src/v8/apps/birbank.tsx`), after tutorial videos of 2025–26:
-  - home: the profile picture, the eye that hides balances, search, messages and the bell in red line; story tiles
-    with red rims; balance pills; white tiles for transfer, payments and history; the cards and accounts; the tab bar
-    with its first tab red;
-  - transfer by number: the red back arrow and info button, the person, the card to pay from, the amount and its
-    currency, quick amounts, send as a gift, a comment, and Continue turning red once there is an amount;
+- The owner then sent screenshots of three of the apps (Birbank's home screen, a Wolt category screen and WhatsApp's
+  desktop app for Windows), and the drawings were matched to them: their layout, colours (measured from the
+  screenshots, with text greys darkened where needed for 4.5:1) and type weights. The screenshots are not in the repo
+  and nothing in them is copied: the people, amounts and numbers are made up, and the pictures, icons and maps are
+  drawn for the film. A fourth, of Instagram, was a design concept rather than the app, so Instagram keeps the
+  layout of its real inbox.
+- Birbank (`remotion/src/v8/apps/birbank.tsx`):
+  - home, after the owner's screenshot: a light grey page under white pills and tiles; the profile picture, the eye
+    that hides balances, a wide white search pill, the bell and messages in grey line; round stories in pink rims with
+    a word under each (drawn objects, not the app's photos); two bonus balances in pills; three white tiles for
+    transfers, payments and history with red line icons; "Cards and accounts" and "Mobile numbers" in large grey with
+    a red plus, each with a small picture, a balance and a name; the tab bar with its first tab red, icons only (the
+    app's labels there would be under 24 px). The app's red is darkened a little (#E10B2A) so white on it and it on
+    the page both pass 4.5:1;
+  - transfer by number, after tutorial videos of 2025–26: the red back arrow and info button, the person, the card to
+    pay from, the amount and its currency, quick amounts, send as a gift, a comment, and Continue turning red once
+    there is an amount;
   - the receipt: the date and transaction number, a round mark with a green tick, the amount large, the number it went
-    to, Close in red. The bank's logo is not drawn: the round mark carries a transfer glyph.
-- Wolt (`remotion/src/v8/apps/wolt.tsx`): no public video shows the Packages form, so it is drawn from the app's
-  checkout screen (a round back button, a map with the route and the minutes, rows with blue icons and grey second
-  lines, outlined chips with the chosen one in blue, the full-width blue button) and the service as Wolt describes it:
-  small, medium or large, up to 8 kg, across the city within the hour, and a tracking link by SMS for the other person.
-  The tracking follows the app's order screen: the map with the courier, the ring with the minutes, the status. The
-  map is drawn for the film (`remotion/src/v8/apps/map.tsx`): no map tiles, no place names.
-- WhatsApp (`remotion/src/v8/apps/whatsapp.tsx`), in a desktop browser as tutorial videos of 2025–26 show it: the thin
-  icon rail; the chats with search, the filter chips (the chosen one pale green) and the rows; the chat on the beige
-  background with day pills, white and pale green bubbles with the time and ticks in the corner; the message bar with
-  +, stickers and the mic, which becomes the send button while there is text. Its background's doodles are drawn for
-  the film. The address pill reads `web.whatsapp.com`.
+    to, Close in red. No logo is drawn: not the bank's (the round mark carries a transfer glyph), the card network's,
+    the partners' by the bonus balances, or the mobile operator's (a SIM card stands in).
+- Wolt (`remotion/src/v8/apps/wolt.tsx`): no public video shows the Packages form, so it is drawn in the look of the
+  owner's screenshot (a round grey back button with the address and its chevron in the middle of the same row, a very
+  heavy title at the left under it, outlined chips) with the checkout screen's parts (a map with the route and the
+  minutes, rows with blue icons and grey second lines, the chosen chip in blue, the full-width blue button) and the
+  service as Wolt describes it: small, medium or large, up to 8 kg, across the city within the hour, and a tracking
+  link by SMS for the other person. The tracking follows the app's order screen: the map with the courier, the ring
+  with the minutes, the status. The map is drawn for the film (`remotion/src/v8/apps/map.tsx`): no map tiles, no
+  place names.
+- WhatsApp (`remotion/src/v8/apps/whatsapp.tsx`), as the desktop app for Windows, after the owner's screenshot: the
+  window's title "WhatsApp" with its three buttons (in the glass window's strip, `remotion/src/v8/glass.tsx`); the
+  narrow grey rail (the menu, chats with its green mark and unread count, calls, updates; starred, archived, settings
+  and the profile at the foot); the chats with the new-chat and filter buttons, the search field with its green
+  underline, and rows whose time turns green with a count while unread, the open chat's row grey; the chat on its
+  light background with the day written plainly, white and pale green bubbles without tails, the time and ticks in
+  the corner; the white message bar across the foot with emoji, attach and the mic, which becomes send while there is
+  text. Its background's doodles are drawn for the film.
 - Diablo's morning message is a glass card (`remotion/src/v8/card8.tsx`); after the tap its steps show a spinner while
   they are done and a check once they are, and the app windows open out of the step being done.
-- Screenshots of the real apps are not used: they are third-party interfaces and often show real people's accounts,
-  and the repo is public. The tutorial frames were only looked at to learn the layout; none is in the repo.
+- Screenshots of the real apps are not used in the film: they are third-party interfaces and often show real people's
+  accounts, and the repo is public. The tutorial frames and the owner's screenshots were only looked at to learn the
+  layout; none is in the repo.
 
 ## Open choices
 
@@ -134,8 +152,8 @@ windows opening and closing, the checks, the clock's hours, Mom's answer.
 - The Azerbaijani strings in the apps (`remotion/src/v8/copy8.ts`) want a native speaker's check.
 - Wolt's button keeps the app's own blue, and its white label is 3.0:1 on it, under the brief's 4.5:1 for text. A
   deeper blue (#0076B3, 4.9:1) would pass but no longer be the app's colour.
-- English amounts are in dollars, as in v7 ("Refund $25"). The bank is Azerbaijani, so its English screens could show
-  manat instead (25 ₼, AZN), as the Azerbaijani version does.
+- English amounts are in dollars, as in v7 ("Refund $25"), written the English way ($1,284.50). The bank is
+  Azerbaijani, so its English screens could show manat instead (25 ₼, AZN), as the Azerbaijani version does.
 - Meta's rules for Instagram (above) have counterparts for Wolt, WhatsApp and Birbank: the apps are recognisable by their
-  layout and colours, WhatsApp by its address and the bank by its card names. None of their logos is drawn.
+  layout and colours, WhatsApp by its window's title and the bank by its card names. None of their logos is drawn.
 - Still open from v7: the end card's plans line, the made-up counts and the Azerbaijani wording (see `beats7.md`).

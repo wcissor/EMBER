@@ -93,58 +93,73 @@ export const GlassPane: React.FC<PaneProps> = ({
 /** The title strip's height and the inset of the screen inside a window. */
 export const WIN = {title: 56, inset: 10, r: 30};
 
-/** A glass window for an app Diablo works in: a title strip with an address pill, and the app's screen inset in it.
- *  The strip's three dots are the film's own (soft maroon tints), not any operating system's. */
+/** A glass window for an app Diablo works in: a title strip and the app's screen inset in it. In a browser (`app`
+ *  unset) the strip holds three dots, the film's own (soft maroon tints, not any operating system's), and the page's
+ *  address in a pill; for a desktop app it holds the app's title at the left and the three window buttons (minimise,
+ *  maximise, close) at the right, drawn in the same soft tints. */
 export const GlassWindow: React.FC<{
   x: number;
   y: number;
   w: number;
   h: number;
-  address: string;
+  address?: string;
+  app?: string;
   lift?: number;
   opacity?: number;
   transform?: string;
   children?: React.ReactNode;
-}> = ({x, y, w, h, address, lift = 0.6, opacity = 1, transform, children}) => {
+}> = ({x, y, w, h, address = '', app, lift = 0.6, opacity = 1, transform, children}) => {
   const pillW = address.length * 24 * 0.6 + 44;
+  const mono: React.CSSProperties = {fontFamily: FONT.mono, fontWeight: 500, fontSize: 24, color: C.muted, whiteSpace: 'nowrap'};
   return (
     <GlassPane x={x} y={y} w={w} h={h} r={WIN.r} tint={0.46} frost={22} lift={lift} opacity={opacity} transform={transform}>
-      {[0, 1, 2].map((i) => (
-        <div
-          key={i}
-          style={{
-            position: 'absolute',
-            left: 24 + i * 24,
-            top: WIN.title / 2 - 7,
-            width: 14,
-            height: 14,
-            borderRadius: 7,
-            background: rgba(C.maroon, 0.16 - i * 0.03),
-          }}
-        />
-      ))}
-      <div
-        style={{
-          position: 'absolute',
-          left: w / 2 - pillW / 2,
-          top: WIN.title / 2 - 19,
-          width: pillW,
-          height: 38,
-          borderRadius: 19,
-          background: 'rgba(255,255,255,0.6)',
-          boxShadow: `inset 0 0 0 1px rgba(${WARM},0.06)`,
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          fontFamily: FONT.mono,
-          fontWeight: 500,
-          fontSize: 24,
-          color: C.muted,
-          whiteSpace: 'nowrap',
-        }}
-      >
-        {address}
-      </div>
+      {app ? (
+        <>
+          <div style={{position: 'absolute', left: 30, top: WIN.title / 2 - 15, lineHeight: '30px', ...mono}}>{app}</div>
+          <svg width={150} height={24} viewBox="0 0 150 24" style={{position: 'absolute', right: 28, top: WIN.title / 2 - 12}}>
+            <g fill="none" stroke={rgba(C.maroon, 0.42)} strokeWidth={1.8} strokeLinecap="round">
+              <path d="M8 12h16" />
+              <rect x="66" y="4" width="16" height="16" rx="2.5" />
+              <path d="M128 4l16 16M144 4l-16 16" />
+            </g>
+          </svg>
+        </>
+      ) : (
+        <>
+          {[0, 1, 2].map((i) => (
+            <div
+              key={i}
+              style={{
+                position: 'absolute',
+                left: 24 + i * 24,
+                top: WIN.title / 2 - 7,
+                width: 14,
+                height: 14,
+                borderRadius: 7,
+                background: rgba(C.maroon, 0.16 - i * 0.03),
+              }}
+            />
+          ))}
+          <div
+            style={{
+              position: 'absolute',
+              left: w / 2 - pillW / 2,
+              top: WIN.title / 2 - 19,
+              width: pillW,
+              height: 38,
+              borderRadius: 19,
+              background: 'rgba(255,255,255,0.6)',
+              boxShadow: `inset 0 0 0 1px rgba(${WARM},0.06)`,
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              ...mono,
+            }}
+          >
+            {address}
+          </div>
+        </>
+      )}
       <div
         style={{
           position: 'absolute',

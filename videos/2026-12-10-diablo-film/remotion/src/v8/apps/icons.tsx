@@ -50,7 +50,18 @@ export type IconName =
   | 'gear'
   | 'bike'
   | 'lock'
-  | 'check';
+  | 'check'
+  | 'banknote'
+  | 'wallet'
+  | 'bag'
+  | 'scan'
+  | 'chatdots'
+  | 'sim'
+  | 'filter'
+  | 'menu'
+  | 'star'
+  | 'archive'
+  | 'clip';
 
 const PATHS: Record<IconName, React.ReactNode> = {
   home: <path d="M3.5 10.2 12 3.4l8.5 6.8V19a1.6 1.6 0 0 1-1.6 1.6H15v-6.1H9v6.1H5.1A1.6 1.6 0 0 1 3.5 19z" />,
@@ -224,6 +235,54 @@ const PATHS: Record<IconName, React.ReactNode> = {
     </>
   ),
   check: <path d="m5 12.6 4.4 4.4L19 7.4" />,
+  banknote: (
+    <>
+      <path d="M2.6 6.4h18.8v11.2H2.6z" />
+      <circle cx="12" cy="12" r="2.8" />
+      <path d="M2.6 9.4a3 3 0 0 0 3-3M18.4 6.4a3 3 0 0 0 3 3M21.4 14.6a3 3 0 0 0-3 3M5.6 17.6a3 3 0 0 0-3-3" />
+    </>
+  ),
+  wallet: (
+    <>
+      <rect x="3.4" y="6.4" width="17.2" height="13" rx="2.8" />
+      <path d="M5.4 6.4V5.6A1.8 1.8 0 0 1 7.2 3.8h9.8M16.2 13h.2" />
+    </>
+  ),
+  bag: (
+    <>
+      <path d="M5.2 8.6h13.6l-1 10.8a1.8 1.8 0 0 1-1.8 1.6H8a1.8 1.8 0 0 1-1.8-1.6z" />
+      <path d="M9 8.6V7a3 3 0 0 1 6 0v1.6M12 11.8l1.7 2.3L12 16.4l-1.7-2.3z" />
+    </>
+  ),
+  scan: (
+    <>
+      <path d="M4 8.4V5.8A1.8 1.8 0 0 1 5.8 4h2.6M15.6 4h2.6A1.8 1.8 0 0 1 20 5.8v2.6M20 15.6v2.6a1.8 1.8 0 0 1-1.8 1.8h-2.6M8.4 20H5.8A1.8 1.8 0 0 1 4 18.2v-2.6" />
+      <path d="M12 7.4l3.1 4.6L12 16.6 8.9 12z" />
+    </>
+  ),
+  chatdots: (
+    <>
+      <path d="M5.6 4.2h12.8a2.4 2.4 0 0 1 2.4 2.4v8.4a2.4 2.4 0 0 1-2.4 2.4H10l-3.8 3.2v-3.2h-.6a2.4 2.4 0 0 1-2.4-2.4V6.6a2.4 2.4 0 0 1 2.4-2.4z" />
+      <circle cx="8.4" cy="10.8" r="0.55" />
+      <circle cx="12" cy="10.8" r="0.55" />
+      <circle cx="15.6" cy="10.8" r="0.55" />
+    </>
+  ),
+  sim: (
+    <>
+      <path d="M7.2 3.2h7.4l4.2 4.2v11.8a1.6 1.6 0 0 1-1.6 1.6h-10a1.6 1.6 0 0 1-1.6-1.6V4.8a1.6 1.6 0 0 1 1.6-1.6z" />
+      <path d="M8.8 11.2h6.4v6H8.8zM12 11.2v6M8.8 14.2h6.4" />
+    </>
+  ),
+  filter: <path d="M4 6.6h16M7 12h10M10 17.4h4" />,
+  menu: <path d="M4 6.4h16M4 12h16M4 17.6h16" />,
+  star: <path d="m12 3.6 2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z" />,
+  archive: (
+    <>
+      <path d="M3.6 4.4h16.8v4H3.6zM5.2 8.4v10a1.6 1.6 0 0 0 1.6 1.6h10.4a1.6 1.6 0 0 0 1.6-1.6v-10M9.6 12.2h4.8" />
+    </>
+  ),
+  clip: <path d="m19.4 11.6-7.2 7.2a4.4 4.4 0 0 1-6.2-6.2l7.6-7.6a2.9 2.9 0 0 1 4.1 4.1l-7.4 7.4a1.45 1.45 0 0 1-2.1-2.1l6.8-6.8" />,
 };
 
 /** A line icon, `size` px square. `fill` fills the shape too (an active tab). */
