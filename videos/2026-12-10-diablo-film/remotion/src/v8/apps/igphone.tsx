@@ -11,6 +11,7 @@ import {Copy8} from '../copy8';
 import {PHONE, HomeBar, StatusBar} from '../phone';
 import {Icon, SendGlyph} from './icons';
 import {ProfilePic} from './avatars';
+import {withManat} from './money';
 
 /** The same light theme as the inbox. */
 const UI = {
@@ -110,7 +111,7 @@ export const IgPhone: React.FC<{f: number; st: IgmState; T: Copy8['igm']}> = ({f
             <div style={{display: 'grid', gridTemplateRows: `${grow.toFixed(4)}fr`, justifyItems: 'end'}}>
               <div style={{minHeight: 0}}>
                 <Bubble out style={{opacity: Math.min(1, 1.5 * pop), transform: `scale(${lerp(0.7, 1, pop).toFixed(4)})`, transformOrigin: '100% 100%'}}>
-                  {T.reply}
+                  {withManat(T.reply, 26, '#FFFFFF')}
                 </Bubble>
               </div>
             </div>
@@ -136,7 +137,7 @@ export const IgPhone: React.FC<{f: number; st: IgmState; T: Copy8['igm']}> = ({f
             <Icon name="camera" size={26} color="#FFFFFF" stroke={2.2} />
           </div>
           <div style={{flex: '1 1 auto', minWidth: 0, padding: '7px 0', ...text(26, 400, UI.ink, 32), overflowWrap: 'break-word'}}>
-            {draft ? draft : <span style={{color: UI.sub}}>{active ? '' : T.placeholder}</span>}
+            {draft ? withManat(draft, 26, UI.ink) : <span style={{color: UI.sub}}>{active ? '' : T.placeholder}</span>}
             <span style={{display: 'inline-block', width: 2.5, height: 30, marginLeft: 1, verticalAlign: -7, background: caretOn ? UI.ink : 'transparent'}} />
           </div>
           {draft ? (

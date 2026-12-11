@@ -14,9 +14,12 @@ const EYE_L = 'M218.92 192.24C221.32 191.62 223.18 190.37 224.4 188.53C225.73 18
 /** The mark as the icon shows it (cropped at the icon's edges); the eyes are holes (even-odd). */
 export const MARK_PATH = TAIL + HEAD + EYE_R + EYE_L;
 /** The horn and tail tips beyond the icon's edges (drawn as their own shapes, joined to the mark). */
-export const MARK_TIPS =
-  'M202.17 0.13L202.70 -0.60L208.80 -4.10L214.80 -6.90L220.90 -10.10L226.90 -13.00L232.70 -16.10L234.20 -16.70L229.20 -16.00L223.50 -15.30L217.90 -13.80L212.20 -13.00L206.60 -12.00L200.90 -10.80L195.30 -10.00L189.60 -8.20L184.00 -6.70L178.40 -5.20L172.70 -3.10L167.10 -1.00L164.04 0.33L170.00 4.00L196.00 4.00Z' +
-  'M147.65 415L145.8 415.6L143.4 417L141 417.7L138.6 418.6L136.2 419.5L133.6 420.2L130.8 420.7L127.8 421L125.6 421L127.6 419.9L130.4 418.3L133.1 416.3L133.87 414.71L141 411L148 412.5Z';
+const HORN_TIP = 'M202.17 0.13L202.70 -0.60L208.80 -4.10L214.80 -6.90L220.90 -10.10L226.90 -13.00L232.70 -16.10L234.20 -16.70L229.20 -16.00L223.50 -15.30L217.90 -13.80L212.20 -13.00L206.60 -12.00L200.90 -10.80L195.30 -10.00L189.60 -8.20L184.00 -6.70L178.40 -5.20L172.70 -3.10L167.10 -1.00L164.04 0.33L170.00 4.00L196.00 4.00Z';
+const TAIL_TIP = 'M147.65 415L145.8 415.6L143.4 417L141 417.7L138.6 418.6L136.2 419.5L133.6 420.2L130.8 420.7L127.8 421L125.6 421L127.6 419.9L130.4 418.3L133.1 416.3L133.87 414.71L141 411L148 412.5Z';
+export const MARK_TIPS = HORN_TIP + TAIL_TIP;
+/** The mark's outlines one by one (each a single closed contour), for drawing it stroke by stroke: the head with
+ *  the big horn, the tail, the eyes, and the two tips beyond the icon's edges. */
+export const MARK_PARTS = {head: HEAD, horn: HORN_TIP, tail: TAIL, tailTip: TAIL_TIP, eyeL: EYE_L, eyeR: EYE_R};
 // the whole mark: x 74–377, y −16.7–421 in the icon's units; the tail's tip at (125.6, 421)
 export const FULL = {x: 70, y: -20, w: 312, h: 445, tipX: 125.6, tipY: 421};
 const EYES = [

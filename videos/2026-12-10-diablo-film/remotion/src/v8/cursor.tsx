@@ -67,13 +67,13 @@ const ARROW = 'M1 1 L1 22.6 L6.6 17.6 L10.3 26.2 L13.9 24.7 L10.3 16.3 L17.6 16.
 const SCALE = 1.7; // the arrow is about 30 × 45 px in the 1080 frame
 
 /** The cursor at its tip (x, y). `tag` fades the name tag in (0–1); `a` fades the whole cursor. */
-export const DiabloCursor: React.FC<{s: CursorState; a?: number; tag?: number; label?: string}> = ({s, a = 1, tag = 1, label = 'Diablo'}) => {
+export const DiabloCursor: React.FC<{s: CursorState; a?: number; tag?: number; label?: string; frameW?: number}> = ({s, a = 1, tag = 1, label = 'Diablo', frameW = 1080}) => {
   if (a <= 0.001) return null;
   const k = 1 - 0.14 * s.press;
   const rip = s.ripple >= 0 && s.ripple < 14 ? s.ripple / 14 : -1;
   // near the frame's right edge the tag swings to the left of the arrow, so it never runs off the frame
   const tagW = 10 + (26 * 312) / 445 + 8 + label.length * 24 * 0.6 + 14;
-  const flip = clamp01((s.x - (1080 - 40 - 26 - tagW)) / 60);
+  const flip = clamp01((s.x - (frameW - 40 - 26 - tagW)) / 60);
   const tagLeft = lerp(26, -tagW - 4, flip);
   return (
     <>

@@ -3,7 +3,8 @@
 // the light canvas: overlay would make it about five times stronger on maroon.
 import React, {useLayoutEffect, useRef} from 'react';
 
-export const Grain: React.FC<{f: number; amount: number}> = ({f, amount}) => {
+/** `w` × `h`: the frame it covers (the films before v9 are square). */
+export const Grain: React.FC<{f: number; amount: number; w?: number; h?: number}> = ({f, amount, w = 1080, h = 1080}) => {
   const ref = useRef<HTMLCanvasElement>(null);
   useLayoutEffect(() => {
     const c = ref.current;
@@ -31,9 +32,9 @@ export const Grain: React.FC<{f: number; amount: number}> = ({f, amount}) => {
   return (
     <canvas
       ref={ref}
-      width={540}
-      height={540}
-      style={{position: 'absolute', left: 0, top: 0, width: 1080, height: 1080, opacity: amount, pointerEvents: 'none'}}
+      width={w / 2}
+      height={h / 2}
+      style={{position: 'absolute', left: 0, top: 0, width: w, height: h, opacity: amount, pointerEvents: 'none'}}
     />
   );
 };

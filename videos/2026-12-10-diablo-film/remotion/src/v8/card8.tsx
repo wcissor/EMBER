@@ -68,7 +68,9 @@ export const MorningCard: React.FC<{
   steps: StepTimes;
   opacity?: number;
   lift?: number;
-}> = ({f, x, y, T, T8, tapAt, steps, opacity = 1, lift = 0.3}) => {
+  /** The white in the glass (v9 draws the card solid, as an app's card on the flat field). */
+  tint?: number;
+}> = ({f, x, y, T, T8, tapAt, steps, opacity = 1, lift = 0.3, tint = 0.62}) => {
   const tapped = f >= tapAt;
   const open = tapAt === NEVER ? 0 : ease(f, tapAt + 2, 12, EASE.camera);
   const h = lerp(CARD8.h0, CARD8.h1, open);
@@ -78,7 +80,7 @@ export const MorningCard: React.FC<{
   const actW = btnW(T.ping.act);
   const laterW = btnW(T.ping.later);
   return (
-    <GlassPane x={x} y={y} w={CARD8.w} h={h} r={CARD8.r} tint={0.62} frost={16} lift={lift} opacity={opacity}>
+    <GlassPane x={x} y={y} w={CARD8.w} h={h} r={CARD8.r} tint={tint} frost={16} lift={lift} opacity={opacity}>
       {/* the bull on its tile, the name, the time */}
       <div style={{position: 'absolute', left: PAD, top: 28, width: 52, height: 52, borderRadius: 15, background: C.maroon, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
         <MarkFull height={34} color={C.cream} />

@@ -1,6 +1,6 @@
-# v9 — beat sheet (47 s, 1920 × 1080, 30 fps)
+# v9 — beat sheet (49 s, 1920 × 1080, 30 fps)
 
-Status: planned. The film will be `Diablo9-<lang>` (`remotion/src/v9/Film9.tsx`), its timeline `TL` in
+Status: built. The film is `Diablo9-<lang>` (`remotion/src/v9/Film9.tsx`), its timeline `TL` in
 `remotion/src/v9/config.ts`; the frames below are that timeline's.
 
 v9 is the combined version the owner asked for: our story, our words and our brand, told in the film language of the
@@ -44,8 +44,8 @@ The owner asked for the best version, combined with ours, and left the open ques
 - **Type:** Newsreader for the statements (maroon, about 108 px), Geist inside the apps, Geist Mono for the clock.
 - **Devices:** the real dark browser window (`browser.tsx`) and a real-looking phone: black bezel, rounded corners,
   status bar, home indicator, no logo. Both are drawn large and the camera drifts slowly on them.
-- **Diablo's own interface:** the bar with its maroon send button, the person's bubbles in a soft pink, Diablo's in
-  white, its cards. The bar never carries a logo.
+- **Diablo's own interface:** the bar with its maroon send button, the person's bubbles in maroon with cream type (a
+  soft pink would read at about 1.2:1 against the field), Diablo's in white, its cards. The bar never carries a logo.
 
 ## Beats
 
@@ -53,18 +53,18 @@ Frames at 30 fps; 120 BPM (a beat is 15 frames, a bar 60).
 
 | Scene | Frames | What happens | Words (EN / AZ) |
 |---|---|---|---|
-| O | 0–150 | The bull's maroon tile appears on the field and becomes the bar's send button as the bar grows out of it. The ask types large above the bar, drops into it and is sent. It rises as the person's bubble; three dots, then Diablo answers. | "While I sleep, run my Instagram shop." · "On it. Sleep well." / "Mən yatanda Instagram mağazamı idarə et." · "Oldu. Rahat yat." |
-| T | 150–270 | The bubbles go. The bull draws itself in, the wordmark writes in beside it under a small pill, then the tagline. The music comes in. | "Introducing" · "Your AI chief of staff." / "Təqdim edirik" · "Sənin AI sağ əlin." |
-| N | 270–570 | Statement on the left. The browser slides in on the right on the shop's Instagram inbox; Diablo's cursor answers three messages, each faster. A clock under the statement runs through the night to 07:30 while two more are answered and the ages count up. | "It answers / while you sleep" / "Sən yatanda / cavab verir" |
-| M | 570–960 | Diablo's morning card lands on the right of a new statement. A fingertip taps the refund; the card opens on its three steps and moves left as the phone rises on the right: the refund in Birbank, the message to the customer on Instagram, the courier in Wolt. Each step checks off as its app finishes. | "It asks / before money moves" / "Pulu köçürməzdən / əvvəl soruşur" |
-| P | 960–1230 | The bar comes back; the second ask types and is sent; Diablo answers with the reminder's card. The statement moves to the right; on the left, the browser on WhatsApp at 20:00: the reminder goes to Mom, she types, answers, and a heart lands on Diablo's message. | "Remind Mom about her pills." · "It remembers / Mom's pills" / "Anama dərmanlarını xatırlat." · "Ananın dərmanlarını / da unutmur" |
-| E | 1230–1410 | The bar alone; it gathers into its button, the button becomes the bull, and the lockup holds: wordmark, tagline, the button, the plans. | "Get Diablo" · "Personal and business plans" / as v8 |
+| O | 0–180 | The bull's maroon tile appears on the field and becomes the bar's send button as the bar grows out of it. The ask types in the bar and is sent: its words rise out of the bar into the person's bubble and the bar steps down; three dots, then Diablo answers. | "While I sleep, run my Instagram shop." · "On it. Sleep well." / "Mən yatanda Instagram mağazamı idarə et." · "Oldu. Rahat yat." |
+| T | 180–300 | The bubbles go. The bull draws itself in, the wordmark writes in beside it under a small pill, then the tagline. The music comes in. | "Introducing" · "Your AI chief of staff." / "Təqdim edirik" · "Sənin AI sağ əlin." |
+| N | 300–576 | Statement on the left. The browser rises in on the right on the shop's Instagram inbox; Diablo's cursor answers three messages, each faster. A clock under the statement runs through the night to 07:30 while two more are answered and the ages count up. | "It answers / while you sleep" / "Sən yatanda / cavab verir" |
+| M | 576–990 | Diablo's morning card lands on the left; the statement builds on the right. A fingertip taps the refund; the statement goes, the card opens on its three steps and moves over as the phone rises on the right: the refund in Birbank, the message to the customer on Instagram, the courier in Wolt. Each step checks off as its app finishes. | "It asks / before money moves" / "Pulu köçürməzdən / əvvəl soruşur" |
+| P | 990–1300 | The bar comes back; the second ask types and is sent; Diablo answers with the reminder's card. The statement builds on the left; on the right, the browser on WhatsApp at 20:00: the reminder goes to Mom, she types, answers, and a heart lands on Diablo's message. | "Remind Mom about her pills." · "It remembers / Mom's pills" / "Anama dərmanlarını xatırlat." · "Ananın / dərmanlarını / da unutmur" |
+| E | 1300–1470 | The bar alone; it gathers into its button, the button becomes the bull, and the lockup holds: wordmark, tagline, the button, the plans. | "Get Diablo" · "Personal and business plans" / as v8 |
 
 ## Sound
 
 - O: no music. Soft interface sound only: the tile, the bar opening, key ticks under the typing, the send, the dots,
   the answer.
-- T: the groove comes in on the name (frame 150) and carries the film: 120 BPM, a 16th-note pulse, a round bass, a
+- T: the groove comes in as the button becomes the tile (frame 180) and carries the film: 120 BPM, a 16th-note pulse, a round bass, a
   soft chord on the bar; nothing harsh.
 - N to P: the groove continues under the apps; interface sound for the sends, the clock's hours, the tap, each
   step's check and the heart. A breath (the pulse drops out for a bar) before M and before E.

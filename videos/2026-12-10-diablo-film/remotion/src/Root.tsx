@@ -13,6 +13,8 @@ import {Bank8, Wolt8, Phone8Props, PHONE8_DURATION} from './v8/Phone8';
 import {Mom8, Mom8Props, MOM8_DURATION} from './v8/Mom8';
 import {Film8, Film8Props, MB_FRAMES8} from './v8/Film8';
 import {DURATION as D8} from './v8/config';
+import {Film9, Film9Props, MB_FRAMES9} from './v9/Film9';
+import {DURATION as D9} from './v9/config';
 
 // DiabloFilm: the film at 30 fps (stills, previews). DiabloFilmMB: the same film as the instants of its motion blur
 // (film/shutter.ts), which scripts/render.mjs averages back to 30 fps. Its frame rate is nominal.
@@ -51,5 +53,10 @@ export const RemotionRoot: React.FC = () => (
     {/* Diablo8Mom-<lang>: a v8 styleframe of the messaging app at 20:00 (src/v8/Mom8.tsx): the reminder to Mom and her answer. */}
     <Composition id="Diablo8Mom-en" component={Mom8} durationInFrames={MOM8_DURATION} fps={30} width={1080} height={1080} defaultProps={{lang: 'en'} as Mom8Props} />
     <Composition id="Diablo8Mom-az" component={Mom8} durationInFrames={MOM8_DURATION} fps={30} width={1080} height={1080} defaultProps={{lang: 'az'} as Mom8Props} />
+    {/* Diablo9-en / Diablo9-az: the v9 film (src/v9), 16:9: v8's story in the reference film's language. Diablo9MB-<lang>: its motion-blur instants. */}
+    <Composition id="Diablo9-en" component={Film9} durationInFrames={D9} fps={30} width={1920} height={1080} defaultProps={{lang: 'en'} as Film9Props} />
+    <Composition id="Diablo9-az" component={Film9} durationInFrames={D9} fps={30} width={1920} height={1080} defaultProps={{lang: 'az'} as Film9Props} />
+    <Composition id="Diablo9MB-en" component={Film9} durationInFrames={MB_FRAMES9} fps={30} width={1920} height={1080} defaultProps={{lang: 'en', mb: true} as Film9Props} />
+    <Composition id="Diablo9MB-az" component={Film9} durationInFrames={MB_FRAMES9} fps={30} width={1920} height={1080} defaultProps={{lang: 'az', mb: true} as Film9Props} />
   </>
 );

@@ -54,7 +54,44 @@ const UI = {
 };
 
 /** What the chat shows at frame f: the reminder typing (frames), sent, delivered and read; Mom typing; her answer. */
-export type WaState = {type: [number, number]; sentAt: number; readAt: number; typing: [number, number]; replyAt: number};
+/** `heartAt` (optional): the frame Mom's heart lands on the reminder as a reaction. */
+export type WaState = {type: [number, number]; sentAt: number; readAt: number; typing: [number, number]; replyAt: number; heartAt?: number};
+
+/** A heart, drawn for the film (no emoji): two lobes and a point, in a 24 × 24 box. */
+const HEART = 'M12 20.6c-.4 0-.8-.15-1.1-.42C6.2 16.06 3 13.2 3 9.4 3 6.62 5.12 4.5 7.8 4.5c1.6 0 3.12.78 4.2 2.04C13.08 5.28 14.6 4.5 16.2 4.5 18.88 4.5 21 6.62 21 9.4c0 3.8-3.2 6.66-7.9 10.78-.3.27-.7.42-1.1.42z';
+
+/** A reaction under a message, as the app shows one: a small white badge overlapping the bubble's foot, holding the
+ *  heart. It pops in, a little past its size and back. */
+const Reaction: React.FC<{f: number; at: number}> = ({f, at}) => {
+  const t = f - at;
+  if (t < 0) return null;
+  const k = ease(f, at, 7, EASE.enter);
+  const s = lerp(0.3, 1, k) + 0.18 * Math.sin(clamp01(t / 12) * Math.PI) * (1 - clamp01((t - 6) / 10));
+  return (
+    <div
+      style={{
+        position: 'absolute',
+        left: 14,
+        bottom: -28,
+        height: 36,
+        padding: '0 9px',
+        borderRadius: 18,
+        background: '#FFFFFF',
+        boxShadow: '0 1px 3px rgba(0,0,0,0.16), 0 0 0 1px rgba(0,0,0,0.04)',
+        display: 'flex',
+        alignItems: 'center',
+        opacity: Math.min(1, 2 * k),
+        transform: `scale(${s.toFixed(4)})`,
+        transformOrigin: '50% 50%',
+      }}
+    >
+      <svg width={24} height={24} viewBox="0 0 24 24" style={{display: 'block'}}>
+        <path d={HEART} fill="#E8384F" />
+        <path d="M7.6 7.4c-1.2.3-2 1.3-2.1 2.5" fill="none" stroke="rgba(255,255,255,0.55)" strokeWidth={1.4} strokeLinecap="round" />
+      </svg>
+    </div>
+  );
+};
 
 const text = (size: number, weight: 400 | 600 | 700, color: string, lh = 30): React.CSSProperties => ({
   fontFamily: SANS,
@@ -316,9 +353,13 @@ export const WhatsApp: React.FC<{f: number; st: WaState; T: Copy8['wa']; mom: {n
             <Day label={T.today} />
             {sent ? (
               <Arrive f={f} at={st.sentAt} out>
-                <Bubble out time={T.sentAt} ticks={ticks}>
-                  {T.reminder}
-                </Bubble>
+                {/* with a reaction, the bubble makes room under it for the badge, as the app does */}
+                <div style={{position: 'relative', marginBottom: st.heartAt !== undefined ? 26 * ease(f, st.heartAt, 6, EASE.enter) : 0}}>
+                  <Bubble out time={T.sentAt} ticks={ticks}>
+                    {T.reminder}
+                  </Bubble>
+                  {st.heartAt !== undefined ? <Reaction f={f} at={st.heartAt} /> : null}
+                </div>
               </Arrive>
             ) : null}
             {replied ? (
