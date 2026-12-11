@@ -155,9 +155,9 @@ def main():
     pause = sorted(int(n) for n in rng.choice(DUR, 10, replace=False))
     hexmix = lambda a, b, t: '#' + ''.join(f'{round(x * t + y * (1 - t)):02X}' for x, y in zip(qa.hexrgb(a), qa.hexrgb(b)))
     probes = {  # name: (frame, box, text colour, size)
-        "The message on its card over the maroon field (cream)": (270, (120, 452, 600, 508), COL['cream'], '40 px serif'),
+        "The message on its card over the maroon field (cream)": (270, (120, 452, 600, 508), COL['cream'], '48 px serif'),
         "The message's time on its card (pink)": (270, (950, 380, 1000, 410), '#E2A4A6', '24 px mono'),
-        "What's next? in the bar (muted at 85 %)": (818, (150, 520, 460, 560), hexmix(COL['muted'], COL['card'], 0.85), '30 px serif'),
+        "What's next? in the bar (muted at 85 %)": (818, (150, 520, 460, 560), hexmix(COL['muted'], COL['card'], 0.85), '33 px serif'),
         'A sent message on its bubble (maroon)': (200, (640, 112, 1020, 146), COL['maroon'], '30 px serif'),
     }
     want = sorted({v[0] for v in probes.values()} | set(pause) | {0, LAST} | {n + k for n, *_ in GRAIN_PATCHES.values() for k in (0, 1)})
