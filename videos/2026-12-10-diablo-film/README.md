@@ -326,3 +326,73 @@ node scripts/stills.mjs --comp=Diablo8Mom-en --clean 50 149
 
 Deliverables, for each language: `out/diablo-v8-<lang>-1080.mp4` (the master), `-nomusic.mp4` (the interface sound
 only) and `-preview.mp4` (a light copy for chat).
+
+## v9: the combined film (49 s, 16:9, English and Azerbaijani)
+
+v9 is the combined version the owner asked for on 11 December: v8's story, words and brand, told in the film language
+of the reference film (a 16:9 product launch film, studied frame by frame; none of its frames, words, interface, music
+or sound are used, only the way it is made). The bull's maroon tile appears on a flat warm field and grows into the
+bar; the person asks Diablo to run their Instagram shop while they sleep, and Diablo answers. "Introducing", the name
+and the line come in with the music. Then three short statements in the serif, each beside the device it is about,
+alternating sides: "It answers / while you sleep" beside the shop's inbox in the browser through the night, a clock
+running to 07:30; "It asks / before money moves" beside the morning card, its tap and its three steps on the phone
+(the refund in Birbank, the message to the customer on Instagram, the courier in Wolt); "It remembers / Mom's pills"
+beside WhatsApp at 20:00, where Mom answers and a heart lands. The bar gathers into the bull for the lockup: Get
+Diablo, Personal and business plans.
+
+The look: one flat warm field from the Diablo palette (a faint grain only), Diablo's own interface solid in white and
+maroon, the apps in a real dark browser window and on a real-looking phone (a metal band, a black bezel, no logo).
+The interface is alive: typing dots, bubbles pushing up, counts, a touch on the phone. Music and interface sound, no
+voice, and no whole-frame hits. `script/beats9.md` has the owner's choices, the reference film's language as measured,
+the beats and the sound.
+
+| File | What it is |
+|---|---|
+| `script/beats9.md` | The beat sheet, the look and the sound |
+| `remotion/src/v9/Film9.tsx` | The film, scenes O, T, N, M, P and E: where everything is, the camera, the moves between scenes, and the motion-blur timing (`Diablo9-<lang>`, `Diablo9MB-<lang>`) |
+| `remotion/src/v9/config.ts` | The timeline (`TL`) and the layout at 1920 × 1080; the sound reads the same frames |
+| `remotion/src/v9/chat9.tsx` | Diablo's own interface: the bar, the bubbles, the typing dots, the reminder's card, and the tile that opens and closes the film |
+| `remotion/src/v9/title9.tsx` | The name: the bull drawing itself into its tile, "Introducing", the wordmark and the line; the end card's button |
+| `remotion/src/v9/statement.tsx` | The statements in the serif, each word fading and sharpening in after the one before |
+| `remotion/src/v9/handset.tsx` | The real-looking phone the phone apps sit in |
+| `remotion/src/v9/touch9.tsx` | Diablo's touch on the phone, moving in its cursor's arcs |
+| `remotion/src/v9/copy9.ts` | The words, in English and Azerbaijani: the first answer and the statements, on top of v7's and v8's |
+| `remotion/src/v9/shutter.ts` | The motion-blur schedule, written by `scripts/motion_blur.py` |
+| `qa/styleframes9/` | Sixteen stills of the film, twelve in English and four in Azerbaijani |
+| `remotion/scripts/cues9.mjs` | Writes the cue frames, the words typed, the clicks and taps, the layout and the analytic speeds for the sound and the blur (`build/cues9.<lang>.json`) |
+| `scripts/audio/make_audio9.py` | The v9 score and interface sound: v8's instruments and mastering, a chord a bar at 120 BPM in F, the cues of the v9 timeline |
+| `scripts/assemble9.sh` | Joins the scenes and adds the sound, per language |
+| `scripts/qa9.py` | Measures the finished files, per language (`qa/measurements9-<lang>.md`) |
+| `qa/report9.md` | The v9 QA report |
+
+v9 draws the apps with v8's code (`remotion/src/v8/apps/`), its dark browser window (`remotion/src/v8/browser.tsx`), its
+cursor and its morning card, and the film's theme and mark (`remotion/src/film/`).
+
+Compositions: `Diablo9-en` and `Diablo9-az` (1920 × 1080, 30 fps), and `Diablo9MB-en` and `Diablo9MB-az` (the instants
+of the motion blur). Rebuild, from this folder, for each language (`en` shown):
+
+```bash
+(cd remotion && node scripts/cues9.mjs)                                   # build/cues9.en.json and cues9.az.json
+python3 scripts/audio/make_audio9.py en                                   # build/audio9/en (not while a render runs)
+(cd remotion && node scripts/render.mjs --film=v9 --lang=en)              # the 6 scenes O T N M P E with motion blur
+bash scripts/assemble9.sh en                                              # out/diablo-v9-en-*.mp4
+python3 scripts/qa9.py en                                                 # qa/measurements9-en.md
+```
+
+If the motion changes, measure it again before the final renders (the English render is measured and both languages
+use the schedule; each frame also gets at least the instants its fastest move needs, from `build/cues9.en.json`):
+
+```bash
+(cd remotion && node scripts/render.mjs --film=v9 --lang=en --nomb)
+python3 scripts/motion_blur.py --film=v9                                  # → remotion/src/v9/shutter.ts
+```
+
+The stills, from `remotion/` (they land in `qa/stills/`):
+
+```bash
+node scripts/stills.mjs --comp=Diablo9-en --clean 70 160 270 340 471 640 760 830 920 1100 1265 1420
+node scripts/stills.mjs --comp=Diablo9-az --clean 270 471 760 1265
+```
+
+Deliverables, for each language: `out/diablo-v9-<lang>-1080.mp4` (the master), `-nomusic.mp4` (the interface sound
+only) and `-preview.mp4` (a light copy for chat).
