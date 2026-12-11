@@ -625,7 +625,7 @@ def dive_hit(rng):
 # plan at 300, the retest at 900) and the Saturday field (960) fall on downbeats; the chat (630) and the bull (1110) are
 # the chord changes inside a bar, because the dive and the press land there.
 
-SEGMENTS = [(0, 'F'), (60, 'Dm'), (120, 'Bb'), (180, 'Gm'), (240, 'C'),  # the open, the code, the parts, the sentence
+SEGMENTS = [(0, 'F'), (60, 'Dm'), (120, 'Bb'), (180, 'Gm'), (240, 'C'),  # the open, the parts, the sentence
             (300, 'F'), (360, 'Dm'), (420, 'Bb'), (480, 'C'), (540, 'F'), (600, 'C'),  # the plan to the dive
             (630, 'Dm'), (660, 'Bb'),  # the chat (breakdown)
             (720, 'F'), (780, 'Dm'), (840, 'C'),  # the topics, the insight, the change: V into
@@ -654,8 +654,9 @@ GROOVE2 = TL['blob']  # 720: the groove comes back as the chat card becomes the 
 TOPICS = TL['topics'][0] - 1  # 735: claps and open hats back with the topics
 REST2 = TL['press']  # 830-900: the change is typed; the clap and the open hats rest
 HIT2 = TL['field2']  # 960: the last test's dot has grown into the field (whole-frame hit 2)
+HIT2_CUT = HIT2 - 2  # a fifteenth of a second of silence before it, so it lands as a hit
 BUILD2 = HIT2 - BEAT  # 945: one beat of roll over the kick
-BAR3 = TL['bar3']  # 1020: your turn; the groove stops
+BAR3 = 1020  # your turn: the groove stops on the bar line; the card becomes your bar at TL.bar3 (1026)
 WAIT = BAR3 + BEAT  # 1035: the bar waits for you; a heartbeat
 PRESS3 = TL['press3']  # 1080
 HIT = TL['bull']  # 1110: the bull (whole-frame hit 3)
@@ -766,7 +767,7 @@ def score():
             B['roll'].add(s, fr, db=db - 16 * (1 - u) ** 1.4, label=label if k == 0 else None)
     roll(beat_frames(BUILD1, BUILD1 + BEAT, step=BEAT / 2) + beat_frames(BUILD1 + BEAT, BUILD1 + 1.5 * BEAT, step=S16)
          + beat_frames(BUILD1 + 1.5 * BEAT, DIVE_CUT, step=S16 / 2), 1.0, 1.45, 'roll into the dive')
-    roll(beat_frames(BUILD2, BUILD2 + BEAT / 2, step=S16) + beat_frames(BUILD2 + BEAT / 2, HIT2 - 1, step=S16 / 2), 1.1, 1.5,
+    roll(beat_frames(BUILD2, BUILD2 + BEAT / 2, step=S16) + beat_frames(BUILD2 + BEAT / 2, HIT2_CUT, step=S16 / 2), 1.1, 1.5,
          'roll into the Saturday field', db=-4.0)
     roll(beat_frames(PRESS3, PRESS3 + BEAT, step=S16) + beat_frames(PRESS3 + BEAT, END_CUT, step=S16 / 2), 1.05, 1.6,
          'roll into the bull', db=-1.5)
@@ -786,11 +787,11 @@ def score():
     # Risers: the dive and the bull (cut a tenth of a second before each hit), a short one as the last dot grows.
     B['riser'].add(build_riser((DIVE_CUT - BUILD1 - 6) / FPS, rng), BUILD1 + 6, label='riser: the dive')
     r2 = TL['passed2'] + 2
-    B['riser'].add(build_riser((HIT2 - 1 - r2) / FPS, rng), r2, db=-3.0, label='riser: the last dot grows into the field')
+    B['riser'].add(build_riser((HIT2_CUT - r2) / FPS, rng), r2, db=-3.0, label='riser: the last dot grows into the field')
     B['riser'].add(build_riser((END_CUT - PRESS3) / FPS, rng), PRESS3, label='riser: into the bull')
     # Swells: the hit's own chord, reverberated and reversed, so each hit is drawn in by its tail.
     for at, cut, chord, label in ((BUILD1, DIVE_CUT, 'Dm', 'swell into the chat field'),
-                                  (BUILD2, HIT2, 'Bb', 'swell into the Saturday field'),
+                                  (BUILD2, HIT2_CUT, 'Bb', 'swell into the Saturday field'),
                                   (PRESS3, END_CUT, 'F', 'swell into the bull')):
         burst = pad_chord(PAD[chord] + [72, 76], 0.06, rng, attack=0.005, release=0.08, cutoff=4200)
         wet = reverb(np.pad(burst, ((0, 3 * SR), (0, 0))), HALL)
@@ -813,10 +814,10 @@ def score():
     B['bass'].add(bass_note(ROOT['C'], (DIVE_CUT - BUILD1) / FPS, 0.9, decay=1.2), BUILD1)
     B['bass'].add(bass_note(ROOT['C'], (END_CUT - PRESS3) / FPS, 0.9, decay=1.2), PRESS3)
 
-    # ---- Pad: a chord a segment from frame 0 to the bull, each ending clean at the cuts before the dive and the bull.
+    # ---- Pad: a chord a segment from frame 0 to the bull, each ending clean at the cuts before the three hits.
     for i, (a, ch) in enumerate(SEGMENTS[:-1]):
         b = SEGMENTS[i + 1][0]
-        cut = {DIVE_HIT: DIVE_CUT, HIT: END_CUT}.get(b)
+        cut = {DIVE_HIT: DIVE_CUT, HIT2: HIT2_CUT, HIT: END_CUT}.get(b)
         dur = ((cut or b) - a) / FPS
         B['pad'].add(pad_chord(PAD[ch], dur, rng, attack=0.6 if a == 0 else 0.12, release=0.02 if cut else 1.2, cutoff=9000), a)
 
@@ -869,10 +870,11 @@ def score():
         g[k] = level + v - loudest(kpow(B[k].x), len(B[k].x), 0.4)[0]
     g['end'] = level + END_LU - window_lufs(kpow(B['end'].x), smp(HIT), smp(HIT + BAR))
 
-    # Everything but the crashes and the end chord stops a tenth of a second before the dive and the bull (reverbs
-    # included), and nothing of it rings on into the end card.
+    # Everything but the crashes and the end chord stops just before each of the three hits (reverbs included), and
+    # nothing of it rings on into the end card.
     pre = ('pad', 'arp', 'bass', 'kick', 'kicklp', 'heart', 'clap', 'hats', 'perc', 'roll', 'riser', 'swell')
     gate = automation([(0, 0), (DIVE_CUT - 0.6, 0), (DIVE_CUT, -60), (DIVE_HIT - 0.05, -60), (DIVE_HIT, 0),
+                       (HIT2_CUT - 0.6, 0), (HIT2_CUT, -60), (HIT2 - 0.05, -60), (HIT2, 0),
                        (END_CUT - 0.6, 0), (END_CUT, -60), (HIT - 0.05, -60), (HIT, 0)])[:, None]
     gate[smp(HIT):] = 0.0
     bed_pre = sum(gain(g[k]) * B[k].x for k in pre)
@@ -947,12 +949,8 @@ def sound_effects(music):
         for i, (fr, m) in enumerate(zip(frames, notes)):
             fx.put(tock(hz(m), 0.03, rng, glide=0.0, glass=0.18, breath=0.3), fr, over - 0.3 * i, pan_x(x), f'{label} {i + 1} passes')
 
-    # A, B: the cut, the code card.
-    fx.put(light(thump(150, 72, 0.08, rng, length=0.4, air=0.25)), TL['cut'], -5, 0, 'the hard cut: a soft low knock')
-    fx.put(whoosh(0.3, 500, 1800, rng, peak=0.4), TL['cardGrow'], -11, 0, 'the pill grows into the code card')
-    for i, (fr, m) in enumerate(zip(TL['codeLines'], [72, 74, 77, 79, 81, 84, 86])):
-        fx.put(tock(hz(m), 0.035, rng, glide=0.0, glass=0.15, breath=0.25), fr, -11 - 0.4 * i, pan_x(420), f'code line {i + 1}')
-    fx.put(whoosh(0.28, 1800, 600, rng, peak=0.5), TL['cardShrink'], -12, 0, 'the card shrinks to a square')
+    # A, B: the cut; the square lands.
+    fx.put(light(thump(150, 72, 0.08, rng, length=0.4, air=0.25)), TL['cut'], -5, 0, 'the hard cut: the square lands')
 
     # C: the parts orbit; the camera flies through the square into the page.
     fx.put(clip([(blip(hz(m), rng, rise=0.25, tau=0.06), 3 * i, -1.0 * i, pan_x(x)) for i, (m, x) in
@@ -1033,7 +1031,7 @@ def sound_effects(music):
     fx.put(paper(rng, 1), TL['rowsIn'], -13, 0, 'the tests appear again')
     checks(TL['rechecks'], [79, 81, 84, 86], 540, -8, 'retest')
     fx.put(light(place(hz(89), 0.25, rng)), TL['newCheck'], -6, 0, 'the new test (Saturday) passes')
-    iris = (HIT2 - 1 - TL['iris2']) / FPS
+    iris = (HIT2_CUT - TL['iris2']) / FPS
     fx.put(whoosh(iris + 0.04, 380, 3000, rng, peak=0.92, width=1.1, up=2.6, down=0.8), TL['iris2'], -6, 0, 'the last dot grows into the field')
     fx.put(whoomp(hz(34), rng, f0=130, tau=0.2, length=0.8, air=0.3, band=(1400, 450)), HIT2, -2, 0, 'the Saturday field: whoomp (hit 2)')
 
@@ -1045,9 +1043,8 @@ def sound_effects(music):
     # P: the card becomes your bar; the page opens out of it; the press; the button grows into the bull.
     fx.put(whoosh(0.4, 500, 1500, rng, peak=0.4), TL['bar3'], -11, 0, 'the card becomes the bar')
     fx.put(whoosh(0.5, 900, 3200, rng, peak=0.55, width=1.0, up=2.2, down=1.2), TL['pageOpen'], -12, 0, 'the page opens out of the bar')
-    fx.put(clip([(press_click(rng), 0, -6, pan_x(LAY['send'])),
-                 (whoomp(hz(36), rng, f0=150, tau=0.1, length=0.45, air=0.25), 2, -2, pan_x(LAY['send'], 0.25))]),
-           PRESS3 - 2, -3, label='the press')
+    fx.put(whoomp(hz(36), rng, f0=150, tau=0.1, length=0.45, air=0.25), PRESS3, -5, pan_x(LAY['send'], 0.25),
+           'the bar gathers into the button')
     fx.put(whoosh((END_CUT - TL['grow']) / FPS, 300, 3000, rng, peak=0.95, width=1.0, up=2.6, down=0.6), TL['grow'], -5, 0,
            'the button grows to the centre')
     fx.put(logo_hit(rng), HIT, 0, 0, 'the bull: boom (hit 3)')

@@ -147,7 +147,9 @@ and no voice. The picture tells the story in one continuous camera with morphs. 
 vertical line that ends in a ring: no counters, no numbers, no version labels. After the logs, one sentence changes
 the system. The tests run again with a new one ("Offers Saturday visits"), and the patient asks about Saturday in the
 same chat and gets a yes. Then the bar is yours: "What will you build?", the bull and the tagline.
-`script/beats6.md` has the beat sheet.
+`script/beats6.md` has the beat sheet. v6.1 fixes what an independent review found in v6 (doubled letters while
+typing, blur on text, a test list that moved while it was checked, a Learn turn too fast to read, a Saturday reply
+on screen for under a second); the list is at the end of the beat sheet.
 
 The same picture is made in two languages. Every word on screen is in `remotion/src/v6/copy.ts`. A native speaker
 should check the Azerbaijani before it is published.

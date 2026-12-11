@@ -12,10 +12,10 @@ export const DURATION = 1260; // 42 s
 
 export const SCENES = [
   {id: 'A', name: 'Open', from: 0, to: 75},
-  {id: 'B', name: 'Code', from: 75, to: 150},
-  {id: 'C', name: 'Parts', from: 150, to: 225},
-  {id: 'D', name: 'Sentence', from: 225, to: 262},
-  {id: 'E', name: 'Bar', from: 262, to: 295},
+  {id: 'B', name: 'Parts', from: 75, to: 140},
+  {id: 'C', name: 'Fly', from: 140, to: 177},
+  {id: 'D', name: 'Sentence', from: 177, to: 221},
+  {id: 'E', name: 'Bar', from: 221, to: 295},
   {id: 'F', name: 'Plan', from: 295, to: 360},
   {id: 'G', name: 'Agents', from: 360, to: 418},
   {id: 'H', name: 'Tools', from: 418, to: 456},
@@ -36,26 +36,22 @@ export const TL = {
   // A: the bull sharpens, the name types beside it
   markSharp: 18,
   wordType: [24, 28, 31, 34, 37, 40],
-  cut: 75, // the hard cut into the code card (the other is the cut onto the bull)
-  // B: the code card
-  cardGrow: 78,
-  codeLines: [92, 96, 100, 104, 108, 112, 116],
-  cardShrink: 132,
-  // C: the parts circle the square; the fly-through
-  orbit: 152,
-  fly: 200,
-  page: 225,
-  // D, E: the sentence types large, drops into the bar, is sent
-  headline: [226, 260] as [number, number], // the large part types over these frames
-  drop: 262,
-  rest: [269, 280] as [number, number], // the rest types in the bar
-  ready: 281,
+  cut: 75, // the hard cut into the parts (the other is the cut onto the bull)
+  // B, C: the parts circle the square (the infrastructure), slowly enough to read; the fly-through into the page
+  orbit: 77,
+  fly: 152,
+  page: 177,
+  // D, E: the sentence types large from a fixed left edge, drops into the bar, finishes, and waits a second; send
+  headline: [179, 219] as [number, number], // the large part types over these frames
+  drop: 221, // into the bar, in 12 frames
+  rest: [234, 252] as [number, number], // the rest types in the bar
+  ready: 253,
   send: 285,
   collapse: 288,
   // F: the plan
   open: 295,
-  rows: [304, 311, 318, 325],
-  lift: 346, // the card blurs away; the first agent lifts out of it
+  rows: [301, 305, 309, 313],
+  lift: 346, // the card fades; the first agent lifts out of it
   // G: the agents
   message: 368,
   branches: 378,
@@ -63,11 +59,10 @@ export const TL = {
   // H: the tools
   tilt: 418,
   tools: [430, 445],
-  // I: the tests
-  testsIn: 452, // the rows come in, their dots empty
-  checks: [474, 490, 508, 526], // each row passes on the active line (its dot turns for 8 frames first)
-  steps: [478, 496, 514, 532], // the list moves up one row
-  passed: 546, // the last dot rings: all tests pass
+  // I: the tests, framed whole and still: each row passes in place
+  testsIn: 452, // the rows come in, their dots empty, as the camera settles on the list
+  checks: [490, 501, 512, 523], // each row passes (its dot turns for 8 frames first)
+  passed: 534, // the last dot rings: all tests pass
   // J: the channels and the dive
   run: 560,
   branch: 566,
@@ -81,11 +76,12 @@ export const TL = {
   messages: [645, 656, 664, 672],
   blob: 720, // the card becomes the first topic; the page opens out of it
   // L: the topics
-  topics: [736, 742, 746, 750, 754],
-  ring: 765, // Saturday visits is marked
-  shrink: 772, // the others leave
+  topics: [735, 738, 741, 744, 747],
+  ring: 750, // Saturday visits is marked
+  dim: 756, // the others step back
+  shrink: 776, // the others leave; the marked circle's fill fades, its ring stays
   // M: the insight, the change
-  card: 780, // the marked topic becomes the insight card's chip
+  card: 784, // the marked topic's ring becomes the insight card's chip
   press: 830, // "Change it"
   bar: 834,
   change: [842, 862] as [number, number],
@@ -94,21 +90,22 @@ export const TL = {
   collapse2: 888,
   // N: the tests again
   dot: 894, // the bar has gathered into its button; the button becomes the dot at the top of the line
-  line: 904, // the line draws down from the dot as it lands
-  rowsIn: 904,
-  rechecks: [910, 914, 918, 922],
-  newCheck: 931, // the new test (its dot turns from 923)
-  passed2: 936,
-  iris2: 950, // the last dot grows into the field (in 10 frames)
-  // O: Saturday, on WhatsApp
+  line: 900, // the line draws down from the dot as it lands
+  rowsIn: 900,
+  rechecks: [906, 909, 912, 915], // the four pass again in a quick run
+  newRun: 913, // then the new test runs on its own
+  newCheck: 925,
+  passed2: 928,
+  iris2: 952, // the last dot grows into the field (in 8 frames)
+  // O: Saturday, on WhatsApp: the question is there as the field lands, and the answer holds for 1.5 s
   field2: 960,
-  pill2: 963,
-  phone2: 972,
-  reply2: 984,
+  pill2: 960,
+  phone2: 961,
+  reply2: 968,
   // P: your turn
-  bar3: 1020, // the chat card becomes the empty bar; the page opens out of it
-  pageOpen: 1032, // once the card has become the bar
-  blinkFrom: 1037,
+  bar3: 1026, // the chat card becomes the empty bar (the groove has stopped on the bar line at 1020); the page opens out of it
+  pageOpen: 1038, // once the card has become the bar
+  blinkFrom: 1043,
   press3: 1080,
   grow: 1090,
   // Q, R: the lockup
@@ -122,18 +119,22 @@ export const TL = {
 
 /** The step words at the lower left: one word for each step, on from `at`, out at `out`. */
 export const STEPS = [
-  {key: 'describe', at: 228, out: 292},
+  {key: 'describe', at: 181, out: 292},
   {key: 'plan', at: 298, out: 356},
-  {key: 'build', at: 364, out: 456},
-  {key: 'test', at: 462, out: 558},
-  {key: 'live', at: 566, out: 714},
+  {key: 'build', at: 364, out: 448},
+  {key: 'test', at: 456, out: 556},
+  {key: 'live', at: 564, out: 714},
   {key: 'learn', at: 726, out: 826},
   {key: 'improve', at: 834, out: 1010},
 ] as const;
 
-/** How many of n characters typed evenly over [a, b) are on screen at frame f (the first lands on a). */
-export const typedN = (n: number, span: [number, number], f: number) =>
-  f < span[0] ? 0 : Math.min(n, Math.floor(((f - span[0]) * n) / (span[1] - span[0])) + 1);
+/** How many of n characters typed evenly over [a, b) are on screen at frame f (the first lands on a). Typing changes
+ *  on whole frames only: every motion-blur instant of a frame shows the same characters, so no keystroke is averaged
+ *  into a double image. */
+export const typedN = (n: number, span: [number, number], f0: number) => {
+  const f = Math.round(f0);
+  return f < span[0] ? 0 : Math.min(n, Math.floor(((f - span[0]) * n) / (span[1] - span[0])) + 1);
+};
 /** The frame the i-th of n characters typed over [a, b) lands on. */
 export const typedFrame = (i: number, n: number, span: [number, number]) => span[0] + (i * (span[1] - span[0])) / n;
 
@@ -154,7 +155,7 @@ export const G_CAM0 = {x: 540, y: 430, s: 1.12};
 export const ACTIVE_Y = 470;
 
 // K–L: the topics, circles whose areas follow how often each came up (no numbers on screen). Each circle touches the
-// first and the one before it, spiralling clockwise from the top right; the cluster is centred at (540, 500).
+// first and the one before it, spiralling clockwise from the top right; the cluster is centred at (540, 540), clear of the tag.
 export const TOPIC_D0 = 500;
 const packTopics = (counts: number[]) => {
   const k = TOPIC_D0 / Math.sqrt(counts[0]);
@@ -181,7 +182,7 @@ const packTopics = (counts: number[]) => {
   const x1 = Math.max(...c.map((p, i) => p.x + r[i]));
   const y0 = Math.min(...c.map((p, i) => p.y - r[i]));
   const y1 = Math.max(...c.map((p, i) => p.y + r[i]));
-  return c.map((p, i) => ({x: p.x - (x0 + x1) / 2 + 540, y: p.y - (y0 + y1) / 2 + 500, d: 2 * r[i]}));
+  return c.map((p, i) => ({x: p.x - (x0 + x1) / 2 + 540, y: p.y - (y0 + y1) / 2 + 540, d: 2 * r[i]}));
 };
 export const TOPIC_LAYOUT = packTopics([412, 138, 96, 52, 40]); // demo counts (never on screen): the smallest circle holds its name at 28 px
 export const SAT = 3; // Saturday visits
@@ -194,4 +195,4 @@ export const BTN = {x: BAR.x + BAR.w / 2 - 34 - 22, y: BAR.y, d: 68};
 export const RETEST = {x: 540, top: 170, y0: 250, pitch: 100, end: 770};
 
 // K, O: the chat card.
-export const PHONE = {x: 540, y: 500, w: 560, h: 760, r: 52};
+export const PHONE = {x: 540, y: 540, w: 560, h: 740, r: 52}; // its top at y 170, clear of the tag

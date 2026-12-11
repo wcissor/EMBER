@@ -75,12 +75,12 @@ const Bubble: React.FC<{m: Laid; x: number; y: number; scale?: number; round?: n
 const CardContent: React.FC<{f: number; M: Laid[]; phone: number; at: number[]; content: number; clear: number}> = ({f, M, phone, at, content, clear}) => {
   const T = copy();
   return (
-    <div style={{position: 'absolute', left: LEFT, top: TOP, width: PHONE.w, height: PHONE.h, opacity: content, filter: clear > 0 && clear < 1 ? `blur(${3 * clear}px)` : undefined}}>
+    <div style={{position: 'absolute', left: LEFT, top: TOP, width: PHONE.w, height: PHONE.h, opacity: content * (1 - clear)}}>
       <div style={{position: 'absolute', left: B.inset, top: 32, width: 52, height: 52, borderRadius: 26, background: rgba(C.cream, 0.14), display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
         <Glyph name="chat" size={26} color={C.cream} stroke={1.8} />
       </div>
       <div style={{position: 'absolute', left: B.inset + 68, top: 30, fontFamily: FONT.serif, fontWeight: 500, fontSize: 28, lineHeight: '32px', color: C.cream, whiteSpace: 'pre'}}>{T.chat.title}</div>
-      <div style={{position: 'absolute', left: B.inset + 68, top: 66, fontFamily: FONT.mono, fontWeight: 500, fontSize: 22, lineHeight: '24px', color: C.pink, whiteSpace: 'pre'}}>{T.chat.channel}</div>
+      <div style={{position: 'absolute', left: B.inset + 68, top: 64, fontFamily: FONT.mono, fontWeight: 500, fontSize: 24, lineHeight: '26px', color: C.pink, whiteSpace: 'pre'}}>{T.chat.channel}</div>
       <div style={{position: 'absolute', left: B.inset, right: B.inset, top: 112, height: 1.5, background: rgba(C.cream, 0.16)}} />
       <div
         style={{
@@ -170,7 +170,7 @@ export const SceneK: React.FC<{f: number}> = ({f}) => {
         <Box x={cx} y={cy} w={cw} h={ch} style={{borderRadius: cr, background: rgba(C.cream, 0.09), border: `1.5px solid ${rgba(C.cream, 0.3)}`, opacity: glass}} />
         {whiteDisc > 0 ? <Box x={cx} y={cy} w={topic.d * whiteDisc} h={topic.d * whiteDisc} style={{borderRadius: topic.d, background: C.card}} /> : null}
         <CardContent f={f} M={M} phone={TL.phone} at={at} content={content} clear={clear} />
-        <div style={{opacity: pillIn * (1 - clear), filter: pillIn < 1 ? `blur(${(1 - pillIn) * 6}px)` : clear > 0 && clear < 1 ? `blur(${3 * clear}px)` : undefined}}>
+        <div style={{opacity: pillIn * (1 - clear)}}>
           <Bubble m={M[0]} x={b0x} y={b0y} scale={lerp(PILL_K, 1, t0) * (0.9 + 0.1 * pillIn)} round={1 - t0} />
         </div>
       </AbsoluteFill>
@@ -186,10 +186,10 @@ export const SceneO: React.FC<{f: number}> = ({f}) => {
   if (f < TL.field2 || f >= TL.bar3) return null;
   const M = chatO();
   const at = [TL.phone2, TL.reply2];
-  const pillIn = ease(f, TL.pill2, 10, EASE.enter);
+  const pillIn = ease(f, TL.pill2 - 1, 5, EASE.enter); // in with the field: the question is there as it lands
   const t0 = arrivedAt(f, 0, TL.phone2, at);
-  const clear = ease(f, TL.bar3 - 8, 7, EASE.camera);
-  const content = Math.min(ease(f, TL.phone2 + 7, 10, EASE.enter), 1 - clear);
+  const clear = ease(f, TL.bar3 - 5, 5, EASE.camera);
+  const content = ease(f, TL.phone2 + 5, 8, EASE.enter);
   const push = pushO(f);
   const pill = {w: M[0].w * PILL_K, h: M[0].h * PILL_K};
   const cw = lerp(pill.w, PHONE.w, t0);
@@ -206,7 +206,7 @@ export const SceneO: React.FC<{f: number}> = ({f}) => {
       <AbsoluteFill style={{transform: `scale(${push})`, transformOrigin: `${PHONE.x}px ${PHONE.y}px`}}>
         <Box x={540} y={cy} w={cw} h={ch} style={{borderRadius: cr, background: rgba(C.cream, 0.09), border: `1.5px solid ${rgba(C.cream, 0.3)}`, opacity: glass}} />
         <CardContent f={f} M={M} phone={TL.phone2} at={at} content={content} clear={clear} />
-        <div style={{opacity: pillIn * (1 - clear), filter: pillIn < 1 ? `blur(${(1 - pillIn) * 6}px)` : clear > 0 && clear < 1 ? `blur(${3 * clear}px)` : undefined}}>
+        <div style={{opacity: pillIn * (1 - clear)}}>
           <Bubble m={M[0]} x={b0x} y={b0y} scale={lerp(PILL_K, 1, t0) * (0.9 + 0.1 * pillIn)} round={1 - t0} />
         </div>
       </AbsoluteFill>

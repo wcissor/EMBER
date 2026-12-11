@@ -1,12 +1,12 @@
 // Scenes G–J share one world: everything hangs on one line, and the camera travels down it.
 // G: the front desk branches to its three helpers while a patient's message arrives (the camera pulls back).
-// H: the line runs down through the two tools Booking uses. I: the four tests hang on the line, one row a step, as in
-// the reference film: each dot turns while its test runs, then fills with a tick; the last dot rings and "All tests
-// pass" comes in beside it (words, no score). J: the line branches into the channels; WhatsApp is chosen and the
-// camera dives into its tile, whose maroon becomes the field of scene K.
+// H: the line runs down through the two tools Booking uses (the tree above fades as the camera leaves it). I: the
+// camera settles on the four tests, framed whole and still: each dot turns while its test runs, then fills with a
+// tick, in place; the last dot rings and "All tests pass" comes in beside it (words, no score). J: the line branches
+// into the channels; WhatsApp is chosen and the camera dives into its tile, whose maroon becomes the field of scene K.
 import React from 'react';
 import {AbsoluteFill} from 'remotion';
-import {ACTIVE_Y, CHANNEL, CHILD_X, CHILD_Y, END_Y, G_CAM0, MESSAGE, ROOT, TEST_PITCH, TEST_Y0, TL, TOOL_Y} from './config';
+import {CHANNEL, CHILD_X, CHILD_Y, END_Y, G_CAM0, MESSAGE, ROOT, TEST_PITCH, TEST_Y0, TL, TOOL_Y} from './config';
 import {copy} from './copy';
 import {C, FONT, TYPE, mix} from '../film/theme';
 import {EASE, bump, clamp01, ease} from '../film/motion';
@@ -14,9 +14,14 @@ import {Glyph} from '../film/Glyph';
 import {serifW} from '../film/metrics';
 import {Box, Cam, FieldShape, Node, Pill, TestDot, World, camAt} from './ui';
 
-const CY_TESTS = TEST_Y0 + (540 - ACTIVE_Y); // the camera that puts the first test on the active line
-const CY_END = END_Y + (540 - ACTIVE_Y);
+/** The camera that frames the four tests and the end dot whole, a little above the frame's centre. */
+const CY_LIST = (TEST_Y0 + END_Y) / 2 + 20;
 const CY_CHANNELS = CHANNEL.y - 15;
+/** The tree and the tools fade as the camera leaves them, before they reach the band under the tag. */
+const treeOut = (f: number) => ease(f, 432, 12, EASE.exit);
+const toolsOut = (f: number) => ease(f, 458, 12, EASE.exit);
+/** The test rows fade as the camera travels on to the channels (the end dot and its words stay). */
+const rowsOut = (f: number) => ease(f, TL.run + 2, 12, EASE.exit);
 const CHILD_GLYPHS = ['file', 'calendarCheck', 'person'];
 const TOOL_GLYPHS = ['calendar', 'calendarCheck'];
 const CHANNEL_GLYPHS = ['chat', 'window', 'phone', 'mail'];
@@ -24,20 +29,14 @@ const CHANNEL_GLYPHS = ['chat', 'window', 'phone', 'mail'];
 /** The world camera of scenes G–J. */
 export const camGJ = (f: number): Cam => {
   if (f < TL.tilt) return camAt(f, [[360, G_CAM0], [TL.tilt, {x: 540, y: 380, s: 1}]], (t) => 1 - Math.pow(1 - t, 1.6));
-  if (f < TL.steps[0])
+  if (f < TL.run)
     return camAt(f, [
       [TL.tilt, {x: 540, y: 380, s: 1}],
       [448, {x: 540, y: 640, s: 1}],
-      [456, {x: 540, y: 652, s: 1}],
-      [474, {x: 540, y: CY_TESTS, s: 1}],
+      [454, {x: 540, y: 652, s: 1}],
+      [486, {x: 540, y: CY_LIST, s: 1}],
     ]);
-  if (f < TL.run) {
-    // one row a step (the reference's step curve), each step adding its own eased share
-    let y = CY_TESTS;
-    for (const s of TL.steps) y += TEST_PITCH * ease(f, s, 20, EASE.step);
-    return {x: 540, y, s: 1};
-  }
-  if (f < TL.dive) return camAt(f, [[TL.run, {x: 540, y: CY_END, s: 1}], [TL.run + 30, {x: 540, y: CY_CHANNELS, s: 1}]], EASE.camera);
+  if (f < TL.dive) return camAt(f, [[TL.run, {x: 540, y: CY_LIST, s: 1}], [TL.run + 34, {x: 540, y: CY_CHANNELS, s: 1}]], EASE.camera);
   return diveCam(f);
 };
 
@@ -84,7 +83,7 @@ export const EndDot: React.FC<{x: number; y: number; f: number; at: number; labe
   const ring = ease(f, at + 2, 14, EASE.settle);
   const d = 18 + 12 * fill;
   const lw = serifW(label, 44);
-  const lt = ease(f, at + 3, 14, EASE.enter);
+  const lt = ease(f, at + 1, 9, EASE.enter);
   return (
     <>
       <svg width={1080} height={200} style={{position: 'absolute', left: 0, top: y - 100, overflow: 'visible'}}>
@@ -102,7 +101,6 @@ export const EndDot: React.FC<{x: number; y: number; f: number; at: number; labe
           alignItems: 'center',
           opacity: labelA * lt,
           transform: `translateX(${(1 - lt) * 26}px)`,
-          filter: lt < 1 ? `blur(${(1 - lt) * 3}px)` : undefined,
         }}
       >
         <span style={{fontFamily: FONT.serif, fontWeight: 500, fontSize: 44, lineHeight: 1, letterSpacing: '-0.01em', color: C.maroon, whiteSpace: 'pre'}}>{label}</span>
@@ -133,10 +131,12 @@ export const BuildWorld: React.FC<{f: number}> = ({f}) => {
       <AbsoluteFill style={{maskImage: mask, WebkitMaskImage: mask, opacity: 1 - clear}}>
         <World cam={cam}>
           <svg width={1080} height={2400} style={{position: 'absolute', left: 0, top: 0, overflow: 'visible'}}>
-            <Line d={`M${MESSAGE.x} ${MESSAGE.y + 34} L${ROOT.x} ${ROOT.y - 42}`} draw={ease(f, TL.message + 6, 8, EASE.camera)} />
-            {CHILD_X.map((x, i) => (
-              <Line key={i} d={elbow(ROOT.x, ROOT.y + 42, x, 372, x, CHILD_Y - 42)} draw={branch} />
-            ))}
+            <g opacity={1 - treeOut(f)}>
+              <Line d={`M${MESSAGE.x} ${MESSAGE.y + 34} L${ROOT.x} ${ROOT.y - 42}`} draw={ease(f, TL.message + 6, 8, EASE.camera)} />
+              {CHILD_X.map((x, i) => (
+                <Line key={i} d={elbow(ROOT.x, ROOT.y + 42, x, 372, x, CHILD_Y - 42)} draw={branch} />
+              ))}
+            </g>
             <Line d={`M540 ${CHILD_Y + 42} L540 ${TOOL_Y[1] + 40}`} draw={trunk} />
             <Line d={`M540 ${TOOL_Y[1] + 40} L540 ${END_Y - 9}`} draw={testsLine} />
             <Line d={`M540 ${END_Y + 15} L540 ${CHANNEL.bar - 26}`} draw={endLine} />
@@ -144,23 +144,27 @@ export const BuildWorld: React.FC<{f: number}> = ({f}) => {
               <Line key={i} d={elbow(540, CHANNEL.bar - 26, x, CHANNEL.bar, x, CHANNEL.y - CHANNEL.size / 2)} draw={channelLine} />
             ))}
           </svg>
-          <Message f={f} />
-          {T.tree.children.map((name, i) => {
-            const t = ease(f, TL.children[i], 10, EASE.settle);
-            return (
-              <div key={i} style={{position: 'absolute', inset: 0, opacity: t, transform: `translateY(${(1 - t) * 18}px)`}}>
-                <Node x={CHILD_X[i]} y={CHILD_Y} name={name} glyph={CHILD_GLYPHS[i]} />
-              </div>
-            );
-          })}
-          <Node x={ROOT.x} y={ROOT.y} name={T.tree.root} glyph="chat" />
+          {treeOut(f) < 1 ? (
+            <div style={{position: 'absolute', inset: 0, opacity: 1 - treeOut(f)}}>
+              <Message f={f} />
+              {T.tree.children.map((name, i) => {
+                const t = ease(f, TL.children[i], 10, EASE.settle);
+                return (
+                  <div key={i} style={{position: 'absolute', inset: 0, opacity: t, transform: `translateY(${(1 - t) * 18}px)`}}>
+                    <Node x={CHILD_X[i]} y={CHILD_Y} name={name} glyph={CHILD_GLYPHS[i]} />
+                  </div>
+                );
+              })}
+              <Node x={ROOT.x} y={ROOT.y} name={T.tree.root} glyph="chat" />
+            </div>
+          ) : null}
           {T.tools.map((name, i) => {
-            const a = ease(f, TL.tools[i], 12, EASE.settle);
-            return <Pill key={i} x={540} y={TOOL_Y[i]} name={name} glyph={TOOL_GLYPHS[i]} style={{opacity: a, transform: `translateY(${(1 - a) * 36}px) scale(${0.94 + 0.06 * a})`}} />;
+            const a = ease(f, TL.tools[i], 12, EASE.settle) * (1 - toolsOut(f));
+            return a > 0 ? <Pill key={i} x={540} y={TOOL_Y[i]} name={name} glyph={TOOL_GLYPHS[i]} style={{opacity: a, transform: `translateY(${(1 - Math.min(1, ease(f, TL.tools[i], 12, EASE.settle))) * 36}px) scale(${0.94 + 0.06 * Math.min(1, ease(f, TL.tools[i], 12, EASE.settle))})`}} /> : null;
           })}
           {T.tests.map((q, i) => {
             const y = TEST_Y0 + i * TEST_PITCH;
-            const a = ease(f, TL.testsIn + i * 3, 12, EASE.enter);
+            const a = ease(f, TL.testsIn + i * 3, 12, EASE.enter) * (1 - rowsOut(f));
             const s = testState(f, TL.checks[i]);
             return (
               <div key={i} style={{position: 'absolute', inset: 0, opacity: a}}>

@@ -1,7 +1,8 @@
 // Scenes L and M: what the conversations show, and the change it leads to.
 // L: this week's topics as circles whose areas follow how often each came up (names only, no counts); Saturday visits
-// is marked. M: the marked circle becomes the chip of an insight card; "Change it" opens the prompt bar (the card
-// becomes the bar, the button its send button); one sentence; send; the bar collapses into its button.
+// is marked with a ring and held while the others step back, then they leave and the marked circle's fill fades. M:
+// its ring becomes the chip of an insight card; "Change it" opens the prompt bar (the card becomes the bar, the button
+// its send button); one sentence; send; the bar collapses into its button.
 import React from 'react';
 import {AbsoluteFill} from 'remotion';
 import {BAR, BTN, SAT, TL, TOPIC_LAYOUT, typedN} from './config';
@@ -30,7 +31,7 @@ const TopicText: React.FC<{i: number; color: string; a: number}> = ({i, color, a
 };
 
 export const SceneL: React.FC<{f: number}> = ({f}) => {
-  if (f < 735 || f >= 790) return null;
+  if (f < 735 || f >= TL.shrink + 16) return null;
   return (
     <AbsoluteFill>
       {TOPIC_LAYOUT.map((p, i) => {
@@ -38,7 +39,8 @@ export const SceneL: React.FC<{f: number}> = ({f}) => {
         const pop = i === 0 ? 1 : ease(f, TL.topics[i], 12, EASE.settle);
         const seen = i === 0 || f >= TL.topics[i] ? 1 : 0;
         const out = ease(f, TL.shrink + SHRINK_AT[i], 9, EASE.exit);
-        const text = Math.min(ease(f, TL.topics[i] + (i === 0 ? 0 : 4), 10, EASE.enter), 1 - ease(f, TL.shrink + SHRINK_AT[i], 4, EASE.exit));
+        const text = Math.min(ease(f, TL.topics[i] + (i === 0 ? 0 : 3), 8, EASE.enter), 1 - ease(f, TL.shrink + SHRINK_AT[i], 4, EASE.exit));
+        const dim = 1 - 0.65 * ease(f, TL.dim, 8, EASE.camera); // the others step back while the mark holds
         const white = i === 0;
         if (seen * (1 - out) <= 0) return null;
         return (
@@ -53,6 +55,7 @@ export const SceneL: React.FC<{f: number}> = ({f}) => {
               background: white ? C.card : C.maroon,
               boxShadow: white ? `0 1px 2px rgba(85,1,25,${0.05 * ease(f, 735, 8, EASE.linear)}), 0 8px 24px rgba(85,1,25,${0.07 * ease(f, 735, 8, EASE.linear)})` : undefined,
               transform: `scale(${pop * (1 - out)})`,
+              opacity: dim,
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
@@ -92,14 +95,18 @@ export const Marked: React.FC<{f: number}> = ({f}) => {
   const P = TOPIC_LAYOUT[SAT];
   const pop = ease(f, TL.topics[SAT], 12, EASE.settle);
   const ring = ease(f, TL.ring, 12, EASE.camera);
-  const text = Math.min(ease(f, TL.topics[SAT] + 4, 10, EASE.enter), 1 - ease(f, TL.card - 6, 5, EASE.exit));
+  // The circle and its name stay whole while the ring holds, and fade before the ring changes shape: nothing is
+  // left inside the capsule as it becomes the chip.
+  const fillOut = ease(f, TL.shrink - 2, 6, EASE.exit);
+  const text = Math.min(ease(f, TL.topics[SAT] + 3, 8, EASE.enter), 1 - fillOut);
   const toChip = ease(f, TL.card - 4, 16, EASE.settle);
   const exit = ease(f, TL.press + 4, 6, EASE.exit);
-  const markBump = 1 + 0.08 * bump(f, TL.ring, 12);
+  // A small lift as it is marked; the ring stays inside the 10 px gap to its neighbours.
+  const markBump = 1 + 0.02 * bump(f, TL.ring, 12);
   const x = lerp(P.x, G.chipPos.x, toChip);
   const y = lerp(P.y, G.chipPos.y, toChip);
   const d = P.d * pop * markBump;
-  const rr = (P.d / 2 + 11) * markBump;
+  const rr = (P.d / 2 + 5) * markBump;
   const w = lerp(2 * rr, G.chip.w, toChip);
   const h = lerp(2 * rr, G.chip.h, toChip);
   const fill = ease(f, TL.card + 3, 8, EASE.linear);
@@ -114,8 +121,7 @@ export const Marked: React.FC<{f: number}> = ({f}) => {
         style={{
           borderRadius: d / 2,
           background: C.maroon,
-          opacity: 1 - toChip,
-          transform: `scale(${1 - 0.85 * toChip})`,
+          opacity: 1 - fillOut,
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
@@ -174,7 +180,7 @@ export const SceneM: React.FC<{f: number}> = ({f}) => {
   x = lerp(x, BTN.x, collapse);
   r = lerp(r, BTN.d / 2, collapse);
   // "Change it" → the send button
-  const btnIn = ease(f, TL.card + 18, 12, EASE.settle);
+  const btnIn = ease(f, TL.card + 12, 12, EASE.settle);
   const toSend = ease(f, TL.bar, 12, EASE.settle);
   const bw = lerp(G.btn.w, BTN.d, toSend);
   const bh = lerp(G.btn.h, BTN.d, toSend);
@@ -185,7 +191,7 @@ export const SceneM: React.FC<{f: number}> = ({f}) => {
   const n = typedN(T.change.length, TL.change, f);
   const typing = f < TL.ready2;
   const textA = ease(f, TL.change[0] - 2, 3, EASE.linear) * (1 - ease(f, TL.collapse2, 4, EASE.exit));
-  const title = ease(f, TL.card + 12, 12, EASE.enter);
+  const title = ease(f, TL.card + 8, 12, EASE.enter);
   return (
     <AbsoluteFill>
       <Box
@@ -198,7 +204,6 @@ export const SceneM: React.FC<{f: number}> = ({f}) => {
           borderRadius: r,
           boxShadow: shadowK(1 - collapse),
           opacity: f >= TL.card + 2 ? 1 : 0,
-          filter: collapse > 0 && collapse < 1 ? `blur(${4 * Math.sin(collapse * Math.PI)}px)` : undefined,
           overflow: 'hidden',
         }}
       >
@@ -226,7 +231,7 @@ export const SceneM: React.FC<{f: number}> = ({f}) => {
           overflow: 'hidden',
         }}
       >
-        <span style={{...TYPE.node, fontSize: 28, color: C.cream, opacity: 1 - ease(f, TL.bar - 1, 4, EASE.linear), whiteSpace: 'nowrap'}}>{T.insight.button}</span>
+        <span style={{...TYPE.node, fontSize: 28, color: C.cream, opacity: 1 - ease(f, TL.press + 1, 3, EASE.linear), whiteSpace: 'nowrap'}}>{T.insight.button}</span>
         {toSend > 0 ? (
           <div style={{position: 'absolute', inset: 0, opacity: ease(f, TL.bar + 4, 6, EASE.enter)}}>
             <SendButton x={bw / 2} y={bh / 2} d={Math.min(bw, bh)} on={Math.min(1, on)} style={{background: 'transparent'}} />

@@ -1,12 +1,13 @@
 // Scene N: the change is tested before it goes live. The send button becomes the dot at the top of a line; the four
-// tests hang on it again with the new one under them. The four pass in a quick run, the new one turns a moment longer
-// and passes, the last dot rings ("All tests pass"), and then it grows into the maroon field of scene O.
+// tests hang on it again with the new one under them. The four pass in a quick run; then the new one runs on its own,
+// its "New" tag lifting, and passes; the last dot rings ("All tests pass") and holds; then it grows into the maroon
+// field of scene O.
 import React from 'react';
 import {AbsoluteFill} from 'remotion';
 import {BTN, RETEST, TL} from './config';
 import {copy, perLang} from './copy';
 import {C, CHIP, TYPE, mix, monoW} from '../film/theme';
-import {EASE, ease, lerp} from '../film/motion';
+import {EASE, bump, ease, lerp} from '../film/motion';
 import {Glyph} from '../film/Glyph';
 import {serifW} from '../film/metrics';
 import {Box, FieldShape, TestDot, disc} from './ui';
@@ -38,6 +39,7 @@ export const Retest: React.FC<{f: number}> = ({f}) => {
   const line = ease(f, TL.line, 18, EASE.camera);
   const iris = f >= TL.iris2 ? irisR(f) : 0;
   const newA = ease(f, TL.rowsIn + 12, 10, EASE.enter);
+  const newLift = bump(f, TL.newRun, 14); // the tag lifts as the new test starts its own run
   return (
     <AbsoluteFill>
       <svg width={1080} height={1080} style={{position: 'absolute', left: 0, top: 0}}>
@@ -54,15 +56,18 @@ export const Retest: React.FC<{f: number}> = ({f}) => {
       {rows.map((q, i) => {
         const y = RETEST.y0 + i * RETEST.pitch;
         const a = ease(f, TL.rowsIn + 2 * i, 10, EASE.enter);
-        const s = testState(f, checks[i]);
         const isNew = i === rows.length - 1;
+        // the new test runs on its own, from newRun until it passes (the others run 8 frames each, in a quick sweep)
+        const s = isNew
+          ? {run: ease(f, TL.newRun, 3, EASE.linear), spin: Math.max(0, f - TL.newRun) * 34, on: ease(f, TL.newCheck, 7, EASE.enter), pop: bump(f, TL.newCheck, 9)}
+          : testState(f, checks[i]);
         return (
           <div key={i} style={{position: 'absolute', inset: 0, opacity: a, transform: `translateY(${(1 - a) * 12}px)`}}>
             <TestDot x={X} y={y} d={34} run={s.run} on={s.on} spin={s.spin} pop={s.pop} />
             <div style={{position: 'absolute', left: X + 42, top: y - 18, display: 'flex', alignItems: 'center', gap: 16}}>
               <span style={{...TYPE.row, color: mix(C.muted, C.maroon, s.on)}}>{q}</span>
               {isNew ? (
-                <span style={{...TYPE.chip, color: CHIP.tool.fg, background: CHIP.tool.bg, borderRadius: 10, padding: '8px 13px', opacity: newA}}>{T.newTag}</span>
+                <span style={{...TYPE.chip, color: CHIP.tool.fg, background: CHIP.tool.bg, borderRadius: 10, padding: '8px 13px', opacity: newA, display: 'inline-block', transform: `translateY(${-6 * newLift}px) scale(${1 + 0.06 * newLift})`}}>{T.newTag}</span>
               ) : null}
             </div>
           </div>

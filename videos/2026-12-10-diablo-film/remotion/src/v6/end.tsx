@@ -1,7 +1,7 @@
 // Scenes P–R, in screen space.
 // P: your turn. Scene O's chat card (empty now) becomes the prompt bar and the page opens out of it: an empty bar, its
-//    caret waiting under "What will you build?". The button fills, the bar gathers into it, and the button grows to
-//    the centre of the frame. Q (a hard cut): the button is the bull, which settles into the lockup. R: the tagline
+//    caret waiting under "What will you build?". On the beat the bar gathers into its button, which fills maroon as it
+//    takes the bar in (nothing is sent from an empty bar), and the button grows to the centre of the frame. Q (a hard cut): the button is the bull, which settles into the lockup. R: the tagline
 //    and the call to action (v4's ending).
 import React from 'react';
 import {AbsoluteFill} from 'remotion';
@@ -47,8 +47,7 @@ export const SceneP: React.FC<{f: number}> = ({f}) => {
   const grow = ease(f, TL.grow, 18, EASE.camera);
   const place = ease(f, TL.bar3 + 10, 10, EASE.enter) * (1 - ease(f, TL.press3, 4, EASE.exit));
   const btnIn = ease(f, TL.bar3 + 8, 10, EASE.settle); // once the bar's end has passed the button's place
-  const on = ease(f, TL.press3, 4, EASE.linear);
-  const press = bump(f, TL.press3, 6);
+  const on = ease(f, TL.press3 + 2, 5, EASE.linear); // fills as the bar gathers into it, not before
   // the card → the bar → the button
   let w = lerp(PHONE.w * K0, BAR.w, m);
   let h = lerp(PHONE.h * K0, BAR.h, m);
@@ -92,13 +91,12 @@ export const SceneP: React.FC<{f: number}> = ({f}) => {
               opacity: white,
               boxShadow: shadowK(ease(f, TL.pageOpen + 4, 10, EASE.linear) * (1 - collapse)),
               overflow: 'hidden',
-              filter: collapse > 0 && collapse < 1 ? `blur(${4 * Math.sin(collapse * Math.PI)}px)` : undefined,
             }}
           >
             <div style={{position: 'absolute', left: TEXT_LEFT + 16 - (x - w / 2), top: h / 2 - 22, ...TYPE.bar, color: rgba(C.muted, 0.85), opacity: place}}>{T.placeholder}</div>
           </Box>
           <Box x={TEXT_LEFT} y={470} w={2.5} h={38} style={{background: C.maroon, opacity: caretA}} />
-          <SendButton x={BTN.x} y={BTN.y} d={BTN.d} on={on} press={press} style={{opacity: btnIn, transform: `scale(${(0.7 + 0.3 * btnIn) * (1 - 0.1 * press)})`}} />
+          <SendButton x={BTN.x} y={BTN.y} d={BTN.d} on={on} style={{opacity: btnIn, transform: `scale(${0.7 + 0.3 * btnIn})`}} />
         </AbsoluteFill>
       ) : (
         <Box x={gx} y={gy} w={gd} h={gd} style={{borderRadius: gd / 2, background: C.maroon, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
@@ -146,7 +144,8 @@ export const SceneVW: React.FC<{f: number}> = ({f}) => {
           height: 140,
           display: 'flex',
           alignItems: 'center',
-          clipPath: `inset(-20px ${(1 - word) * 100}% -20px 0)`,
+          maskImage: `linear-gradient(to right, black ${lerp(-30, 100, word)}%, transparent ${lerp(0, 130, word)}%)`,
+          WebkitMaskImage: `linear-gradient(to right, black ${lerp(-30, 100, word)}%, transparent ${lerp(0, 130, word)}%)`,
           transform: `translateX(${(1 - word) * -24}px)`,
         }}
       >
@@ -170,7 +169,6 @@ export const SceneVW: React.FC<{f: number}> = ({f}) => {
             whiteSpace: 'pre',
             opacity: tag,
             transform: `translateY(${(1 - tag) * 12}px)`,
-            filter: tag < 1 ? `blur(${(1 - tag) * 3}px)` : undefined,
           }}
         >
           {line}

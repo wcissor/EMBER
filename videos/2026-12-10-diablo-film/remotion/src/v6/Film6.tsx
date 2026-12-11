@@ -30,7 +30,7 @@ for (const k of MB_SAMPLES) {
 }
 export const MB_FRAMES6 = instants;
 
-/** The frames that open on a hard cut (into the code card; onto the bull). Their shutter opens at the cut, so none of
+/** The frames that open on a hard cut (into the parts; onto the bull). Their shutter opens at the cut, so none of
  *  their instants shows the shot before it: a centred shutter would average the two shots into a double image. */
 const CUT_FRAMES = new Set<number>([TL.cut, TL.bull]);
 
@@ -84,7 +84,7 @@ export const Film6: React.FC<Film6Props> = ({lang, safe = false, mb = false}) =>
       <SceneO f={f} />
       <SceneP f={f} />
       <SceneVW f={f} />
-      <TruthTag f={f} from={TL.cardGrow} out={TL.press3} field={fieldAt6} shape={shapeAt6} />
+      <TruthTag f={f} from={TL.cut + 3} out={TL.press3} field={fieldAt6} shape={shapeAt6} />
       <StepWord f={f} field={fieldAt6} shape={shapeAt6} />
       <Grain f={n} amount={0.03} />
       {safe ? <SafeArea /> : null}
