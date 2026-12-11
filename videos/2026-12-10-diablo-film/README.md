@@ -255,14 +255,26 @@ as public tutorial videos show it, with made-up people; no screenshots of real a
 |---|---|
 | `remotion/src/v8/glass.tsx` | The glass pane and the glass window (adapted from the first version's glass) |
 | `remotion/src/v8/cursor.tsx` | Diablo's cursor: its arrow, its name tag, its fast arced moves and its clicks |
+| `remotion/src/v8/phone.tsx` | The phone-shaped glass window for the phone apps, with its status bar and home indicator |
+| `remotion/src/v8/card8.tsx` | Diablo's morning message as a glass card, and its steps (spinner, then check) once the refund is tapped |
 | `remotion/src/v8/apps/inbox.tsx` | The shop's inbox, drawn in Instagram's desktop layout: the icon rail, the conversations, the open chat, the message field |
+| `remotion/src/v8/apps/birbank.tsx` | The bank app on the phone: home, transfer by number, the receipt |
+| `remotion/src/v8/apps/wolt.tsx` | The courier app on the phone: sending a package, its tracking |
+| `remotion/src/v8/apps/map.tsx` | The city map the courier app shows, drawn for the film |
+| `remotion/src/v8/apps/whatsapp.tsx` | The messaging app in a desktop browser: the rail, the chats, the chat with Mom, the message bar |
+| `remotion/src/v8/apps/money.tsx` | The manat sign, drawn (Geist has none) |
 | `remotion/src/v8/apps/icons.tsx` | The line icons the drawn apps use, drawn for the film |
 | `remotion/src/v8/apps/avatars.tsx` | Drawn profile pictures for the made-up people (no photos or faces) |
 | `remotion/src/v8/copy8.ts` | The words in the apps, in English and Azerbaijani (made-up customers, night-time messages) |
-| `remotion/src/v8/fonts8.ts` | Geist for the apps' text, on top of the film's Newsreader and Geist Mono |
+| `remotion/src/v8/fonts8.ts` | Geist for the apps' text (400, 600, 700, 800), on top of the film's Newsreader and Geist Mono |
 | `remotion/src/v8/Frame8.tsx` | The `Diablo8Frame-<lang>` styleframe: the "run my Instagram shop" moment, 5 s |
-| `qa/styleframes8/` | Five English stills and one Azerbaijani still of that moment, and silent 5 s clips in both languages |
+| `remotion/src/v8/Phone8.tsx` | The `Diablo8Bank-<lang>` and `Diablo8Wolt-<lang>` styleframes: the refund and the pickup, 4 s each |
+| `remotion/src/v8/Mom8.tsx` | The `Diablo8Mom-<lang>` styleframe: the reminder to Mom at 20:00 and her answer, 5 s |
+| `qa/styleframes8/` | Stills of each moment and silent clips of each in both languages |
 
 ```bash
 node scripts/stills.mjs --comp=Diablo8Frame-en --clean 18 46 58 74 140
+node scripts/stills.mjs --comp=Diablo8Bank-en --clean 28 66 119
+node scripts/stills.mjs --comp=Diablo8Wolt-en --clean 44 119
+node scripts/stills.mjs --comp=Diablo8Mom-en --clean 50 149
 ```

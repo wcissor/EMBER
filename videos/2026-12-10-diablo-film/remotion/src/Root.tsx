@@ -9,6 +9,8 @@ import {DURATION as D6} from './v6/config';
 import {Film7, Film7Props, MB_FRAMES7} from './v7/Film7';
 import {DURATION as D7} from './v7/config';
 import {Frame8, Frame8Props, FRAME8_DURATION} from './v8/Frame8';
+import {Bank8, Wolt8, Phone8Props, PHONE8_DURATION} from './v8/Phone8';
+import {Mom8, Mom8Props, MOM8_DURATION} from './v8/Mom8';
 
 // DiabloFilm: the film at 30 fps (stills, previews). DiabloFilmMB: the same film as the instants of its motion blur
 // (film/shutter.ts), which scripts/render.mjs averages back to 30 fps. Its frame rate is nominal.
@@ -34,5 +36,13 @@ export const RemotionRoot: React.FC = () => (
     {/* Diablo8Frame-<lang>: a v8 styleframe (src/v8): the glass window and Diablo's cursor, with a placeholder screen. */}
     <Composition id="Diablo8Frame-en" component={Frame8} durationInFrames={FRAME8_DURATION} fps={30} width={1080} height={1080} defaultProps={{lang: 'en'} as Frame8Props} />
     <Composition id="Diablo8Frame-az" component={Frame8} durationInFrames={FRAME8_DURATION} fps={30} width={1080} height={1080} defaultProps={{lang: 'az'} as Frame8Props} />
+    {/* Diablo8Bank-<lang>, Diablo8Wolt-<lang>: v8 styleframes of the phone apps (src/v8/Phone8.tsx): the refund in the bank app, the pickup in the courier app. */}
+    <Composition id="Diablo8Bank-en" component={Bank8} durationInFrames={PHONE8_DURATION} fps={30} width={1080} height={1080} defaultProps={{lang: 'en'} as Phone8Props} />
+    <Composition id="Diablo8Bank-az" component={Bank8} durationInFrames={PHONE8_DURATION} fps={30} width={1080} height={1080} defaultProps={{lang: 'az'} as Phone8Props} />
+    <Composition id="Diablo8Wolt-en" component={Wolt8} durationInFrames={PHONE8_DURATION} fps={30} width={1080} height={1080} defaultProps={{lang: 'en'} as Phone8Props} />
+    <Composition id="Diablo8Wolt-az" component={Wolt8} durationInFrames={PHONE8_DURATION} fps={30} width={1080} height={1080} defaultProps={{lang: 'az'} as Phone8Props} />
+    {/* Diablo8Mom-<lang>: a v8 styleframe of the messaging app at 20:00 (src/v8/Mom8.tsx): the reminder to Mom and her answer. */}
+    <Composition id="Diablo8Mom-en" component={Mom8} durationInFrames={MOM8_DURATION} fps={30} width={1080} height={1080} defaultProps={{lang: 'en'} as Mom8Props} />
+    <Composition id="Diablo8Mom-az" component={Mom8} durationInFrames={MOM8_DURATION} fps={30} width={1080} height={1080} defaultProps={{lang: 'az'} as Mom8Props} />
   </>
 );

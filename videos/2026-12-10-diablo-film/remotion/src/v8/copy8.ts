@@ -1,8 +1,10 @@
 // The words on the app screens of v8, in English and in Azerbaijani. The shop, the customers, their messages, the
-// shop's answers and the times are made up; the times are at night, because the owner is asleep. No exclamation marks.
-// The interface words follow the app's own labels as public tutorial videos showed them. A number and its word are
-// joined by a no-break space (\u00A0), so a bubble never ends a line on the number. The Azerbaijani is set in
-// Azerbaijan (a customer in Ganja), and it and the app's labels in it want a native speaker's check before publishing.
+// shop's answers, the addresses, the amounts and the times are made up; the Instagram messages come at night, because
+// the owner is asleep. No exclamation marks. The interface words follow each app's own labels as public tutorial
+// videos showed them; where the videos did not show a screen (the courier app's form for sending a package), the
+// words follow the app's own description of the service. A number and its word are joined by a no-break space
+// (\u00A0), so a line never ends on the number. The Azerbaijani is set in Azerbaijan (a customer in Ganja, a courier in
+// Baku, a bank card in manat), and it and the apps' labels in it want a native speaker's check before publishing.
 import {Lang} from '../v7/copy';
 import {Pic} from './apps/avatars';
 
@@ -27,6 +29,80 @@ export type Copy8 = {
     empty: {title: string; text: string; button: string};
     threads: Thread[];
   };
+  /** Diablo's morning message (beat D) and the steps it reports as it works (beat E). */
+  card: {
+    /** Each step while it is being done; the done wording is v7's `steps`. */
+    doing: [string, string, string];
+  };
+  /** The courier app: the refunded customer's parcel, picked up at her door and brought back to the shop, then its
+   *  tracking. */
+  wolt: {
+    title: string;
+    /** The pick-up row before Diablo fills it, then filled; the drop-off is the shop's saved address. */
+    fromEmpty: string;
+    from: [string, string];
+    to: [string, string];
+    size: string;
+    sizes: [string, string, string];
+    eta: [string, string];
+    sms: string;
+    send: string;
+    /** Tracking: the minutes in the ring and the words under it, the line above the status, the status. */
+    minutes: string;
+    mins: [string, string];
+    caps: string;
+    status: string;
+    statusSub: string;
+  };
+  /** The bank app: its home screen, a transfer to a phone number, the receipt. Amounts in `cur` after the number. */
+  bank: {
+    time: string;
+    search: string;
+    tiles: [string, string, string];
+    cards: string;
+    all: string;
+    loans: string;
+    accounts: {int: string; dec: string; name: string}[];
+    cur: string;
+    title: string;
+    recipient: {initials: string; name: string; phone: string};
+    payFrom: string;
+    card: string;
+    details: string;
+    amount: string;
+    value: string;
+    currency: string;
+    quick: [string, string, string];
+    gift: string;
+    comment: string;
+    note: string;
+    next: string;
+    date: string;
+    txid: string;
+    close: string;
+  };
+  /** The messaging app on the computer: the chats, and the chat with Mom at 20:00. */
+  wa: {
+    chats: string;
+    search: string;
+    chips: [string, string, string, string];
+    lastSeen: string;
+    online: string;
+    typing: string;
+    yesterday: string;
+    today: string;
+    /** Yesterday's messages with Mom, oldest first. */
+    history: {out: boolean; text: string; time: string}[];
+    reminder: string;
+    sentAt: string;
+    replyAt: string;
+    placeholder: string;
+    /** Mom's row before the reminder: her last message and its day. */
+    momPreview: string;
+    momWhen: string;
+    /** The other chats under Mom's. */
+    rows: {name: string; pic: Pic; time: string; text: string}[];
+  };
 };
 
 export const COPY8: Record<Lang, Copy8> = {
@@ -50,6 +126,77 @@ export const COPY8: Record<Lang, Copy8> = {
         {name: 'Mia L.', pic: 'flower', time: '23:58', ago: '2h', text: 'Loved the scarf, thanks'},
       ],
     },
+    card: {doing: ['Refunding $25', 'Messaging Maya', 'Booking a courier']},
+    wolt: {
+      title: 'Send a package',
+      fromEmpty: 'Add a pick-up address',
+      from: ['Pick up: Maya R.', 'Yasamal, Sharifzade St'],
+      to: ['Drop off: myshop', 'Nizami Street'],
+      size: 'Package size',
+      sizes: ['Small', 'Medium', 'Large'],
+      eta: ['Delivery in 35\u201345 min', '6.2 km delivery distance'],
+      sms: 'Maya gets a tracking link by SMS',
+      send: 'Send package',
+      minutes: '38',
+      mins: ['minutes', 'until delivered'],
+      caps: 'PACKAGE FROM MAYA R.',
+      status: 'A courier is on the way.',
+      statusSub: 'Maya got a tracking link by SMS.',
+    },
+    bank: {
+      time: '07:41',
+      search: 'Search',
+      tiles: ['Transfer', 'Payments', 'History'],
+      cards: 'Cards and accounts',
+      all: 'All',
+      loans: 'Loans and credit lines',
+      accounts: [
+        {int: '1\u00A0284', dec: '.50', name: 'Birbank Cashback'},
+        {int: '86', dec: '.00', name: 'Birbank debet'},
+      ],
+      cur: '$',
+      title: 'Transfer by number',
+      recipient: {initials: 'MR', name: 'Maya R.', phone: '+994\u00A050\u00A0\u2022\u2022\u2022\u00A0\u2022\u2022\u00A017'},
+      payFrom: 'Pay from',
+      card: 'Birbank Cashback',
+      details: 'Transfer details',
+      amount: 'Amount',
+      value: '25',
+      currency: 'USD',
+      quick: ['+10', '+20', '+50'],
+      gift: 'Send as a gift',
+      comment: 'Comment',
+      note: 'Refund',
+      next: 'Continue',
+      date: '11 December, 07:41',
+      txid: 'Transaction ID: 1-1290457318',
+      close: 'Close',
+    },
+    wa: {
+      chats: 'Chats',
+      search: 'Search',
+      chips: ['All', 'Unread', 'Favourites', 'Groups'],
+      lastSeen: 'last seen today at 19:41',
+      online: 'online',
+      typing: 'typing\u2026',
+      yesterday: 'Yesterday',
+      today: 'Today',
+      history: [
+        {out: false, text: 'Did you eat today?', time: '18:02'},
+        {out: true, text: 'Yes, Mom. I\u2019ll call you tomorrow.', time: '18:10'},
+      ],
+      reminder: 'Mom, it\u2019s 8\u00A0pm. Time for your pills.',
+      sentAt: '20:00',
+      replyAt: '20:01',
+      placeholder: 'Type a message',
+      momPreview: 'Did you eat today?',
+      momWhen: 'Yesterday',
+      rows: [
+        {name: 'Book club', pic: 'leaves', time: '19:12', text: 'Ali: See you on Sunday'},
+        {name: 'Ben', pic: 'sea', time: '18:40', text: 'Thanks, got it'},
+        {name: 'Office', pic: 'blank', time: '17:05', text: 'Tomorrow at 10'},
+      ],
+    },
   },
   az: {
     inbox: {
@@ -69,6 +216,77 @@ export const COPY8: Record<Lang, Copy8> = {
         {name: 'İlahə P.', pic: 'leaves', time: '01:31', ago: '45 dəq', text: 'Çox sağ olun, çatdı.'},
         {name: 'Orxan S.', pic: 'blank', time: '00:47', ago: '1 saat', text: 'Hədiyyə qablaşdırması var?'},
         {name: 'Aytən L.', pic: 'flower', time: '23:58', ago: '2 saat', text: 'Şərf çox xoşuma gəldi, sağ olun'},
+      ],
+    },
+    card: {doing: ['25\u00A0₼ qaytarılır', 'Ayselə yazılır', 'Kuryer çağırılır']},
+    wolt: {
+      title: 'Bağlama göndər',
+      fromEmpty: 'Götürmə ünvanını seç',
+      from: ['Götürmə: Aysel M.', 'Yasamal, Şərifzadə küç.'],
+      to: ['Çatdırılma: magazam', 'Nizami küçəsi'],
+      size: 'Bağlamanın ölçüsü',
+      sizes: ['Kiçik', 'Orta', 'Böyük'],
+      eta: ['Çatdırılma: 35\u201345 dəq', 'Məsafə: 6,2 km'],
+      sms: 'Aysel izləmə linkini SMS ilə alacaq',
+      send: 'Bağlamanı göndər',
+      minutes: '38',
+      mins: ['dəqiqə', 'çatdırılmaya qədər'],
+      caps: 'AYSELDƏN BAĞLAMA',
+      status: 'Kuryer yoldadır.',
+      statusSub: 'Aysel SMS ilə izləmə linki aldı.',
+    },
+    bank: {
+      time: '07:41',
+      search: 'Axtar',
+      tiles: ['Köçürmə', 'Ödənişlər', 'Tarixçə'],
+      cards: 'Kartlar və hesablar',
+      all: 'Hamısı',
+      loans: 'Kreditlər və kredit xətləri',
+      accounts: [
+        {int: '1\u00A0284', dec: '.50', name: 'Birbank Cashback'},
+        {int: '86', dec: '.00', name: 'Birbank debet'},
+      ],
+      cur: '₼',
+      title: 'Nömrəyə köçürmə',
+      recipient: {initials: 'AM', name: 'Aysel M.', phone: '+994\u00A050\u00A0\u2022\u2022\u2022\u00A0\u2022\u2022\u00A017'},
+      payFrom: 'Ödəmək',
+      card: 'Birbank Cashback',
+      details: 'Köçürmənin detalları',
+      amount: 'Məbləğ',
+      value: '25',
+      currency: 'AZN',
+      quick: ['+10', '+20', '+50'],
+      gift: 'Hədiyyə kimi göndər',
+      comment: 'Şərh',
+      note: 'Geri qaytarma',
+      next: 'Davam et',
+      date: '11 Dekabr, 07:41',
+      txid: 'Əməliyyat ID: 1-1290457318',
+      close: 'Bağla',
+    },
+    wa: {
+      chats: 'Çatlar',
+      search: 'Axtar',
+      chips: ['Hamısı', 'Oxunmamış', 'Sevimlilər', 'Qruplar'],
+      lastSeen: 'son görülmə bu gün 19:41',
+      online: 'onlayn',
+      typing: 'yazır\u2026',
+      yesterday: 'Dünən',
+      today: 'Bu gün',
+      history: [
+        {out: false, text: 'Bu gün yemək yemisən?', time: '18:02'},
+        {out: true, text: 'Bəli, ana. Sabah zəng edərəm.', time: '18:10'},
+      ],
+      reminder: 'Anacan, saat 8-dir. Dərman vaxtıdır.',
+      sentAt: '20:00',
+      replyAt: '20:01',
+      placeholder: 'Mesaj yazın',
+      momPreview: 'Bu gün yemək yemisən?',
+      momWhen: 'Dünən',
+      rows: [
+        {name: 'Kitab klubu', pic: 'leaves', time: '19:12', text: 'Əli: Bazar günü görüşərik'},
+        {name: 'Kamran', pic: 'sea', time: '18:40', text: 'Sağ ol, aldım'},
+        {name: 'Ofis', pic: 'blank', time: '17:05', text: 'Sabah saat 10-da'},
       ],
     },
   },
