@@ -10,7 +10,7 @@ import {Pic} from './apps/avatars';
 
 /** A conversation in the inbox: who, their picture, the clock time and the age of their message, what they wrote, and
  *  the answer Diablo sends (if it answers it here). */
-export type Thread = {name: string; pic: Pic; time: string; ago: string; text: string; reply?: string};
+export type Thread = {name: string; pic: Pic; time: string; text: string; reply?: string};
 
 export type Copy8 = {
   /** Over the film's name in the opening, as a launch film introduces its product. */
@@ -23,6 +23,8 @@ export type Copy8 = {
     you: string;
     /** The age of a message just sent. */
     now: string;
+    /** An older message's age in the list, worked out from the clock: {n} is the number. */
+    age: {m: string; h: string};
     /** Under the customer's name in the conversation. */
     active: string;
     viewProfile: string;
@@ -137,18 +139,19 @@ export const COPY8: Record<Lang, Copy8> = {
       search: 'Search',
       you: 'You: ',
       now: 'now',
+      age: {m: '{n}m', h: '{n}h'},
       active: 'Active now',
       viewProfile: 'View profile',
       placeholder: 'Message…',
       send: 'Send',
       empty: {title: 'Your messages', text: 'Send a message to start a chat.', button: 'Send message'},
       threads: [
-        {name: 'Leyla K.', pic: 'sunset', time: '23:58', ago: '2m', text: 'Hi, is the linen dress still in stock in M?', reply: 'Yes, M is in stock. Shall I hold one for you?'},
-        {name: 'Sam T.', pic: 'candle', time: '23:53', ago: '7m', text: 'Can I order two of the fig candles?', reply: 'Done: 2\u00A0fig candles. Payment link on its way.'},
-        {name: 'Nora B.', pic: 'sea', time: '23:40', ago: '20m', text: 'Do you ship abroad?', reply: 'Yes, worldwide, in 5\u00A0to\u00A07\u00A0days.'},
-        {name: 'Ivy P.', pic: 'leaves', time: '23:15', ago: '45m', text: 'Thank you, it arrived.', reply: 'So glad it reached you. Enjoy it.'},
-        {name: 'Omar S.', pic: 'blank', time: '22:59', ago: '1h', text: 'Is there a gift wrap option?', reply: 'Yes, gift wrap is free. Add a note at checkout.'},
-        {name: 'Mia L.', pic: 'flower', time: '21:58', ago: '2h', text: 'Loved the scarf, thanks', reply: 'Thank you, Mia. So glad you love it.'},
+        {name: 'Leyla K.', pic: 'sunset', time: '23:58', text: 'Hi, is the linen dress still in stock in M?', reply: 'Yes, M is in stock. Shall I hold one for you?'},
+        {name: 'Sam T.', pic: 'candle', time: '23:53', text: 'Can I order two of the fig candles?', reply: 'Done: 2\u00A0fig candles. Payment link on its way.'},
+        {name: 'Nora B.', pic: 'sea', time: '23:40', text: 'Do you ship abroad?', reply: 'Yes, worldwide, in 5\u00A0to\u00A07\u00A0days.'},
+        {name: 'Ivy P.', pic: 'leaves', time: '23:15', text: 'Thank you, it arrived.', reply: 'So glad it reached you. Enjoy it.'},
+        {name: 'Omar S.', pic: 'blank', time: '22:59', text: 'Is there a gift wrap option?', reply: 'Yes, gift wrap is free. Add a note at checkout.'},
+        {name: 'Mia L.', pic: 'flower', time: '21:58', text: 'Loved the scarf, thanks', reply: 'Thank you, Mia. So glad you love it.'},
       ],
     },
     igm: {
@@ -159,7 +162,7 @@ export const COPY8: Record<Lang, Copy8> = {
       text: 'Hi, the dress is too small. Can I get a refund?',
       reply: 'Done: $25 is back on your card. A courier will pick up the dress today.',
       placeholder: 'Message…',
-      time: '07:42',
+      time: '07:32',
     },
     card: {doing: ['Refunding $25', 'Messaging Maya', 'Booking a courier']},
     wolt: {
@@ -180,7 +183,7 @@ export const COPY8: Record<Lang, Copy8> = {
       statusSub: 'Maya got a tracking link by SMS.',
     },
     bank: {
-      time: '07:41',
+      time: '07:31',
       search: 'Search',
       stories: ['Bonus', 'Travel', 'Savings', 'Gifts'],
       bonus: ['4.18', '1.90'],
@@ -206,7 +209,7 @@ export const COPY8: Record<Lang, Copy8> = {
       comment: 'Comment',
       note: 'Refund',
       next: 'Continue',
-      date: '11 December, 07:41',
+      date: '11 December, 07:31',
       txid: 'Transaction ID: 1-1290457318',
       close: 'Close',
     },
@@ -245,18 +248,19 @@ export const COPY8: Record<Lang, Copy8> = {
       search: 'Axtar',
       you: 'Siz: ',
       now: 'indi',
+      age: {m: '{n} dəq', h: '{n} saat'},
       active: 'İndi aktivdir',
       viewProfile: 'Profilə bax',
       placeholder: 'Mesaj…',
       send: 'Göndər',
       empty: {title: 'Mesajlarınız', text: 'Söhbətə başlamaq üçün mesaj göndərin.', button: 'Mesaj göndər'},
       threads: [
-        {name: 'Leyla K.', pic: 'sunset', time: '23:58', ago: '2 dəq', text: 'Salam, kətan donun M ölçüsü var?', reply: 'Bəli, var. Sizin üçün saxlayım?'},
-        {name: 'Samir T.', pic: 'candle', time: '23:53', ago: '7 dəq', text: 'Əncir şamından iki dənə sifariş edə bilərəm?', reply: 'Oldu: 2\u00A0əncir şamı. Ödəniş linkini göndərirəm.'},
-        {name: 'Nərmin B.', pic: 'sea', time: '23:40', ago: '20 dəq', text: 'Gəncəyə çatdırırsınız?', reply: 'Bəli, Gəncəyə 2\u00A0günə çatdırırıq.'},
-        {name: 'İlahə P.', pic: 'leaves', time: '23:15', ago: '45 dəq', text: 'Çox sağ olun, çatdı.', reply: 'Şad olduq, xoş istifadə edin.'},
-        {name: 'Orxan S.', pic: 'blank', time: '22:59', ago: '1 saat', text: 'Hədiyyə qablaşdırması var?', reply: 'Bəli, pulsuzdur. Sifarişdə qeyd yazın.'},
-        {name: 'Aytən L.', pic: 'flower', time: '21:58', ago: '2 saat', text: 'Şərf çox xoşuma gəldi, sağ olun', reply: 'Çox sağ olun, Aytən. Şad olduq.'},
+        {name: 'Leyla K.', pic: 'sunset', time: '23:58', text: 'Salam, kətan donun M ölçüsü var?', reply: 'Bəli, var. Sizin üçün saxlayım?'},
+        {name: 'Samir T.', pic: 'candle', time: '23:53', text: 'Əncir şamından iki dənə sifariş edə bilərəm?', reply: 'Oldu: 2\u00A0əncir şamı. Ödəniş linkini göndərirəm.'},
+        {name: 'Nərmin B.', pic: 'sea', time: '23:40', text: 'Gəncəyə çatdırırsınız?', reply: 'Bəli, Gəncəyə 2\u00A0günə çatdırırıq.'},
+        {name: 'İlahə P.', pic: 'leaves', time: '23:15', text: 'Çox sağ olun, çatdı.', reply: 'Şad olduq, xoş istifadə edin.'},
+        {name: 'Orxan S.', pic: 'blank', time: '22:59', text: 'Hədiyyə qablaşdırması var?', reply: 'Bəli, pulsuzdur. Sifarişdə qeyd yazın.'},
+        {name: 'Aytən L.', pic: 'flower', time: '21:58', text: 'Şərf çox xoşuma gəldi, sağ olun', reply: 'Çox sağ olun, Aytən. Şad olduq.'},
       ],
     },
     igm: {
@@ -267,7 +271,7 @@ export const COPY8: Record<Lang, Copy8> = {
       text: 'Salam, don kiçik gəldi. Pulu qaytara bilərsiz?',
       reply: '25\u00A0₼ kartınıza qaytarıldı. Kuryer donu bu gün götürəcək.',
       placeholder: 'Mesaj…',
-      time: '07:42',
+      time: '07:32',
     },
     card: {doing: ['25\u00A0₼ qaytarılır', 'Ayselə yazılır', 'Kuryer çağırılır']},
     wolt: {
@@ -288,7 +292,7 @@ export const COPY8: Record<Lang, Copy8> = {
       statusSub: 'Aysel SMS ilə izləmə linki aldı.',
     },
     bank: {
-      time: '07:41',
+      time: '07:31',
       search: 'Axtar',
       stories: ['Bonus', 'Səyahət', 'Əmanət', 'Hədiyyə'],
       bonus: ['4,18', '1,90'],
@@ -314,7 +318,7 @@ export const COPY8: Record<Lang, Copy8> = {
       comment: 'Şərh',
       note: 'Geri qaytarma',
       next: 'Davam et',
-      date: '11 Dekabr, 07:41',
+      date: '11 dekabr, 07:31',
       txid: 'Əməliyyat ID: 1-1290457318',
       close: 'Bağla',
     },

@@ -115,6 +115,7 @@ const WOLT_WAYS: Way[] = [
   {at: WOLT_ST.fromAt, ...scr(WOLT.from), dur: 11, click: true},
   {at: WOLT_ST.sizeAt, ...scr(WOLT.size(0)), dur: 8, click: true},
   {at: WOLT_ST.sendAt, ...scr(WOLT.send), dur: 7, click: true},
+  {at: WOLT_ST.sendAt + 9, x: scr(WOLT.send).x + 120, y: scr(WOLT.send).y + 14, dur: 7}, // off the spinner, as in the film
   {at: 90, ...statusAt(2), dur: 12},
 ];
 

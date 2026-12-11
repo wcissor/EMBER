@@ -141,6 +141,6 @@ export const PHONE_AT = {x: 584, y: 61};
 /** The clock chip, top centre. */
 export const CLOCK_CHIP = {h: 64, top: 92};
 /** The agent's card under the second ask. */
-export const AGENT = {w: 560, h: 180, right: 1000, top: 182, r: 34};
+export const AGENT = {w: 560, h: 196, right: 1000, top: 182, r: 34}; // the second line ends 24 px above its foot, as the glyph sits 24 px below its top
 /** The agent's chip, top right. */
 export const CHIP_AT = {right: 1000, top: 92};

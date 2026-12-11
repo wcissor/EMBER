@@ -208,23 +208,28 @@ export const ClockChip: React.FC<{f: number}> = ({f}) => {
 // ---- D: the person's tap
 /** A soft ring where the person's finger lands. */
 export const Touch: React.FC<{f: number; x: number; y: number}> = ({f, x, y}) => {
-  const t = (f - TL.tap + 2) / 14;
-  if (t < 0 || t > 1) return null;
-  const r = lerp(16, 46, EASE.enter(t));
-  const a = t < 0.2 ? t / 0.2 : 1 - (t - 0.2) / 0.8;
+  // a fingertip, as a phone's screen recording shows touches: a light disc with a dark hairline (it reads on the maroon
+  // button and on the cream card alike) comes down just before the tap, rests through the button's press, and lifts off
+  // into a ring while the buttons give way to the steps
+  const t = f - TL.tap;
+  if (t < -4 || t > 16) return null;
+  const R = 25;
+  const down = ease(t, -4, 4, EASE.enter);
+  const up = ease(t, 4, 7, EASE.exit);
+  const a = down * (1 - up);
+  const s = lerp(1.3, 1, down) * lerp(1, 1.12, up);
+  const k = ease(t, 2, 14, EASE.enter);
+  const ringR = lerp(R, R + 30, k);
+  const ringA = t < 2 ? 0 : 1 - k;
   return (
-    <div
-      style={{
-        position: 'absolute',
-        left: x - r,
-        top: y - r,
-        width: 2 * r,
-        height: 2 * r,
-        borderRadius: r,
-        background: `rgba(255,255,255,${(0.28 * a).toFixed(3)})`,
-        boxShadow: `0 0 0 3px rgba(255,255,255,${(0.85 * a).toFixed(3)})`,
-      }}
-    />
+    <>
+      {ringA > 0.001 ? (
+        <div style={{position: 'absolute', left: x - ringR, top: y - ringR, width: 2 * ringR, height: 2 * ringR, borderRadius: ringR, boxSizing: 'border-box', border: `2px solid rgba(255,255,255,${(0.8 * ringA).toFixed(3)})`, boxShadow: `0 0 0 1px rgba(40,12,22,${(0.22 * ringA).toFixed(3)})`}} />
+      ) : null}
+      {a > 0.001 ? (
+        <div style={{position: 'absolute', left: x - R, top: y - R, width: 2 * R, height: 2 * R, borderRadius: R, boxSizing: 'border-box', background: `rgba(255,255,255,${(0.52 * a).toFixed(3)})`, border: `1.5px solid rgba(40,12,22,${(0.24 * a).toFixed(3)})`, boxShadow: `0 3px 10px rgba(40,12,22,${(0.2 * a).toFixed(3)})`, transform: `scale(${s.toFixed(4)})`}} />
+      ) : null}
+    </>
   );
 };
 

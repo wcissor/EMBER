@@ -106,7 +106,7 @@ const Form: React.FC<{f: number; st: WoltState; T: Copy8['wolt']}> = ({f, st, T}
   const spin = pressed ? (f - st.sendAt) * 30 : 0;
   return (
     <div style={{position: 'absolute', inset: 0, background: '#FFFFFF'}}>
-      <StatusBar time="07:43" color={WOLT_UI.ink} />
+      <StatusBar time="07:33" color={WOLT_UI.ink} />
       {/* header: the back button, the address in the middle with its chevron; the heavy title under them */}
       <RoundButton x={18} y={60} icon="left" />
       <div style={{position: 'absolute', left: 74, right: 18, top: 68, display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 4}}>
@@ -228,7 +228,7 @@ const Tracking: React.FC<{f: number; at: number; T: Copy8['wolt']}> = ({f, at, T
         </CityMap>
         <div style={{position: 'absolute', left: 0, right: 0, bottom: 0, height: 60, background: 'linear-gradient(rgba(255,255,255,0), #FFFFFF)'}} />
       </div>
-      <StatusBar time="07:43" color={WOLT_UI.ink} />
+      <StatusBar time="07:33" color={WOLT_UI.ink} />
       <RoundButton x={18} y={63} icon="chevron" bg="#FFFFFF" />
       {/* the ring */}
       <div

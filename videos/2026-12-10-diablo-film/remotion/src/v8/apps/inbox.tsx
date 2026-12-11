@@ -82,7 +82,20 @@ const Bubble: React.FC<{out?: boolean; style?: React.CSSProperties; children: Re
   </div>
 );
 
-export const Inbox: React.FC<{f: number; st: InboxState; T: Copy8['inbox']}> = ({f, st, T}) => {
+/** Minutes after midnight of a clock time; the evening before counts back from it ('23:58' is -2). */
+const minutesOf = (hhmm: string) => {
+  const v = Number(hhmm.slice(0, 2)) * 60 + Number(hhmm.slice(3, 5));
+  return v >= 12 * 60 ? v - 24 * 60 : v;
+};
+
+/** The list's age of a message `mins` old: now, then minutes, then hours. */
+const ageText = (mins: number, T: Copy8['inbox']) =>
+  mins < 1 ? T.now : mins < 60 ? T.age.m.replace('{n}', String(mins)) : T.age.h.replace('{n}', String(Math.floor(mins / 60)));
+
+/** The clock the list's ages count from: minutes after midnight now, and when each row was answered (by row). */
+export type InboxClock = {now: number; answered: (number | undefined)[]};
+
+export const Inbox: React.FC<{f: number; st: InboxState; T: Copy8['inbox']; clock?: InboxClock}> = ({f, st, T, clock = {now: 0, answered: []}}) => {
   const thread = st.sel >= 0 ? T.threads[st.sel] : null;
   const paneIn = ease(f, st.selAt, 4, EASE.linear);
   const answer = Array.from(thread?.reply ?? '');
@@ -193,7 +206,7 @@ export const Inbox: React.FC<{f: number; st: InboxState; T: Copy8['inbox']}> = (
                   {answered ? `${T.you}${t.reply}` : t.text}
                 </span>
                 {/* no-break spaces: a flex item drops a leading space */}
-                <span style={{flex: 'none'}}>{`\u00A0·\u00A0${answered ? T.now : t.ago}`}</span>
+                <span style={{flex: 'none'}}>{`\u00A0·\u00A0${ageText(clock.now - (answered ? (clock.answered[i] ?? clock.now) : minutesOf(t.time)), T)}`}</span>
               </div>
             </div>
             {isNew ? <div style={{position: 'absolute', right: PAD + 2, top: INBOX.rowH / 2 - 6, width: 12, height: 12, borderRadius: 6, background: UI.accent}} /> : null}

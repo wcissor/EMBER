@@ -22,9 +22,9 @@ import {chipCheck} from './chip';
 import {AgentCard, Bar, BigAsk, Bubble, ClockChip, Touch, bubbleRect, chipRect} from './convo';
 import {End8} from './end8';
 import {Intro8} from './intro8';
-import {BAR, CARD_AT, CARD_IN, DESK, INTRO, PHONE_AT, SEND, TL, Turn} from './config';
+import {BAR, CARD_AT, CARD_IN, CLOCK, DESK, INTRO, PHONE_AT, SEND, TL, Turn} from './config';
 import {MB_SAMPLES, MB_SHUTTER} from './shutter';
-import {INBOX, Inbox, InboxState} from './apps/inbox';
+import {INBOX, Inbox, InboxClock, InboxState} from './apps/inbox';
 import {BANK, Birbank} from './apps/birbank';
 import {IGM, IgPhone} from './apps/igphone';
 import {WOLT, Wolt} from './apps/wolt';
@@ -118,6 +118,16 @@ export const inboxAt = (f0: number): InboxState => {
   return {sel: t.row, selAt: t.open, typed: clamp01((f - t.type[0]) / (t.type[1] - t.type[0])), sent: f >= t.sent, sentAt: t.sent};
 };
 
+/** The clock the list's ages count from (the clock chip's time, in minutes after midnight), and when each answered
+ *  row was answered: through the night "now" turns into hours, as the list would show it. */
+const clockMin = (f: number) => {
+  const t = CLOCK[TL.hours.filter((h) => Math.round(f) >= h).length];
+  return Number(t.slice(0, 2)) * 60 + Number(t.slice(3, 5));
+};
+const ANSWERED: (number | undefined)[] = [];
+for (const t of TL.turns) ANSWERED[t.row] = clockMin(t.sent);
+export const inboxClock = (f: number): InboxClock => ({now: clockMin(f), answered: ANSWERED});
+
 /** Out of the ask's bubble (Frame8), stepping back at TL.igOut; in the day's overview from TL.pull. */
 export const inboxPlace = (f: number, T: Copy): Place => {
   if (f >= TL.pull) return overview(f, SLOT.inbox, DESK_C, 0);
@@ -196,6 +206,8 @@ export const waysFor = (T: Copy): Way[] => {
     {at: TL.wolt.fromAt, ...scr(WOLT.from), dur: 11, click: true},
     {at: TL.wolt.sizeAt, ...scr(WOLT.size(0)), dur: 8, click: true},
     {at: TL.wolt.sendAt, ...scr(WOLT.send), dur: 7, click: true},
+    // off the button's middle, so its spinner shows
+    {at: TL.wolt.sendAt + 9, x: scr(WOLT.send).x + 120, y: scr(WOLT.send).y + 14, dur: 7},
     {at: TL.stepDone[2], ...statusAt(2), dur: 12},
     // G: out of the chip, a click in the message bar, Send, then to rest on the chip's check
     {at: TL.momOff + 16, x: chip.x - 6, y: chip.y + chip.h / 2, dur: 1},
@@ -290,7 +302,7 @@ export const Film8: React.FC<Film8Props> = ({lang, safe = false, mb = false}) =>
       {/* B, C: the shop's inbox */}
       {ib.a > 0.001 ? (
         <BrowserWindow x={DESK.x} y={DESK.y} w={DESK.w} h={DESK.h} address="instagram.com/direct/inbox" lift={ib.lift} opacity={ib.a} transform={tf(ib)}>
-          <Inbox f={f} st={inboxAt(f)} T={T8.inbox} />
+          <Inbox f={f} st={inboxAt(f)} T={T8.inbox} clock={inboxClock(f)} />
         </BrowserWindow>
       ) : null}
       {/* D to F: the morning card; in H, in its slot */}
