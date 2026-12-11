@@ -1,8 +1,9 @@
 # Renders, intermediate audio and installs stay out of git (the repo is public).
 out/*.mp4
-# The two v7 masters are committed so they can be fetched from another chat.
+# The v7 masters and the v8 English preview are committed so they can be fetched from another chat.
 !out/diablo-v7-en-1080.mp4
 !out/diablo-v7-az-1080.mp4
+!out/diablo-v8-en-preview.mp4
 out/*.png
 out/*.jpg
 build/

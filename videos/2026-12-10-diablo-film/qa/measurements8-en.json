@@ -1,0 +1,985 @@
+{
+ "language": "en",
+ "files": [
+  {
+   "file": "diablo-v8-en-1080.mp4",
+   "size_mb": 54.0,
+   "duration_s": 39.333,
+   "bitrate_mbps": 11.0,
+   "video": "h264 High L4.1, 1080x1080, yuv420p, 30/1 (avg 30/1)",
+   "colour": "bt709/bt709/bt709, tv range",
+   "video_mbps": 10.7,
+   "audio": "aac LC, 48000 Hz, 2 ch, 322 kbps",
+   "audio_start_s": 0.0,
+   "video_start_s": 0.0,
+   "faststart": true,
+   "atoms": "ftyp moov free mdat",
+   "frames": 1180,
+   "first_pts": 0.0,
+   "cfr": true,
+   "min_step_ms": 33.33,
+   "max_step_ms": 33.33,
+   "peak_1s_mbps": 14.1
+  },
+  {
+   "file": "diablo-v8-en-nomusic.mp4",
+   "size_mb": 53.6,
+   "duration_s": 39.333,
+   "bitrate_mbps": 10.9,
+   "video": "h264 High L4.1, 1080x1080, yuv420p, 30/1 (avg 30/1)",
+   "colour": "bt709/bt709/bt709, tv range",
+   "video_mbps": 10.7,
+   "audio": "aac LC, 48000 Hz, 2 ch, 233 kbps",
+   "audio_start_s": 0.0,
+   "video_start_s": 0.0,
+   "faststart": true,
+   "atoms": "ftyp moov free mdat",
+   "frames": 1180,
+   "first_pts": 0.0,
+   "cfr": true,
+   "min_step_ms": 33.33,
+   "max_step_ms": 33.33,
+   "peak_1s_mbps": 14.1
+  },
+  {
+   "file": "diablo-v8-en-preview.mp4",
+   "size_mb": 25.7,
+   "duration_s": 39.333,
+   "bitrate_mbps": 5.2,
+   "video": "h264 High L4.1, 1080x1080, yuv420p, 30/1 (avg 30/1)",
+   "colour": "bt709/bt709/bt709, tv range",
+   "video_mbps": 5.0,
+   "audio": "aac LC, 48000 Hz, 2 ch, 202 kbps",
+   "audio_start_s": 0.0,
+   "video_start_s": 0.0,
+   "faststart": true,
+   "atoms": "ftyp moov free mdat",
+   "frames": 1180,
+   "first_pts": 0.0,
+   "cfr": true,
+   "min_step_ms": 33.33,
+   "max_step_ms": 33.33,
+   "peak_1s_mbps": 8.8
+  }
+ ],
+ "loudness": {
+  "diablo-v8-en-1080.mp4": {
+   "integrated_lufs": -14.0,
+   "lra_lu": 5.5,
+   "true_peak_dbtp": -1.7
+  },
+  "diablo-v8-en-nomusic.mp4": {
+   "integrated_lufs": -21.7,
+   "lra_lu": 8.3,
+   "true_peak_dbtp": -4.0
+  },
+  "diablo-v8-en-preview.mp4": {
+   "integrated_lufs": -14.1,
+   "lra_lu": 5.5,
+   "true_peak_dbtp": -1.7
+  }
+ },
+ "sync": {
+  "diablo-v8-en-1080.mp4": {
+   "lag_samples": 0,
+   "lag_ms": 0.0,
+   "correlation": 0.9999,
+   "decoded_s": 39.339,
+   "reference_s": 39.333
+  },
+  "diablo-v8-en-nomusic.mp4": {
+   "lag_samples": 0,
+   "lag_ms": 0.0,
+   "correlation": 0.9999,
+   "decoded_s": 39.339,
+   "reference_s": 39.333
+  },
+  "diablo-v8-en-preview.mp4": {
+   "lag_samples": 0,
+   "lag_ms": 0.0,
+   "correlation": 0.9992,
+   "decoded_s": 39.339,
+   "reference_s": 39.333
+  }
+ },
+ "mix_report": {
+  "integrated_lufs": -14.01,
+  "true_peak_dbtp": -1.8,
+  "master_gain_db": -7.17,
+  "limiter_max_reduction_db": -2.67,
+  "fx_limiter_max_reduction_db": -2.94,
+  "nomusic_integrated_lufs": -21.64,
+  "nomusic_true_peak_dbtp": -4.0,
+  "nomusic_limiter_max_reduction_db": 0.0,
+  "music_integrated_lufs": -14.34,
+  "stem_gains_db": {
+   "kick": 0.0,
+   "bass": -0.8,
+   "clap": 4.0,
+   "hats": -0.9,
+   "pad": -1.4,
+   "arp": -12.1,
+   "kicklp": -7.9,
+   "heart": -13.9,
+   "perc": -5.7,
+   "roll": 8.5,
+   "crash": -1.2,
+   "riser": 3.7,
+   "swell": -0.8,
+   "end": 1.6
+  },
+  "stems_bar9_lufs": {
+   "pad": -22.7,
+   "arp": -25.2,
+   "bass": -18.2,
+   "kick": -16.7,
+   "clap": -24.2,
+   "hats": -27.2
+  },
+  "scenes_loudest_3s_lufs": [
+   {
+    "scene": "A Ask",
+    "mix": -17.9,
+    "music": -18.9,
+    "sfx": -24.2,
+    "window": "loudest 3 s"
+   },
+   {
+    "scene": "B Instagram",
+    "mix": -16.6,
+    "music": -17.1,
+    "sfx": -24.2,
+    "window": "loudest 3 s"
+   },
+   {
+    "scene": "C Night",
+    "mix": -15.0,
+    "music": -15.5,
+    "sfx": -22.6,
+    "window": "loudest 3 s"
+   },
+   {
+    "scene": "D Morning",
+    "mix": -13.3,
+    "music": -13.7,
+    "sfx": -21.2,
+    "window": "loudest 3 s"
+   },
+   {
+    "scene": "E Refund",
+    "mix": -11.8,
+    "music": -11.7,
+    "sfx": -20.4,
+    "window": "loudest 3 s"
+   },
+   {
+    "scene": "F Mom",
+    "mix": -12.3,
+    "music": -12.3,
+    "sfx": -21.1,
+    "window": "loudest 3 s"
+   },
+   {
+    "scene": "G Evening",
+    "mix": -13.0,
+    "music": -12.9,
+    "sfx": -21.6,
+    "window": "loudest 3 s"
+   },
+   {
+    "scene": "H The day",
+    "mix": -12.4,
+    "music": -13.3,
+    "sfx": -17.8,
+    "window": "loudest 3 s"
+   },
+   {
+    "scene": "I Mark",
+    "mix": -11.5,
+    "music": -12.2,
+    "sfx": -17.7,
+    "window": "loudest 3 s"
+   }
+  ],
+  "samples": 1888000,
+  "seconds": 39.333333333333336
+ },
+ "hit_check": {
+  "the bull (the one hit)": {
+   "cue_frame": 1030,
+   "onset_frame": 1030.32,
+   "offset_ms": 10.6,
+   "gap_frames": [
+    1027,
+    1030
+   ],
+   "gap_master_rms_dbfs": -78.8,
+   "gap_master_peak_dbfs": -53.2,
+   "gap_mix_wav_peak_dbfs": -83.1
+  }
+ },
+ "flashes": {
+  "frames": 1180,
+  "windows": 225,
+  "window_px": 135,
+  "max_changes_in_1s": 7,
+  "max_flashes_in_1s": 3,
+  "worst_at": {
+   "frames": [
+    253,
+    279
+   ],
+   "x": 540,
+   "y": 742
+  },
+  "max_overlapping_pairs_in_1s": 6,
+  "overlapping_worst_at": {
+   "frames": [
+    601,
+    626
+   ],
+   "x": 742,
+   "y": 540
+  },
+  "largest_transitions": [
+   {
+    "swing": 0.838,
+    "from_frame": 1017,
+    "to_frame": 1029
+   },
+   {
+    "swing": 0.836,
+    "from_frame": 1009,
+    "to_frame": 1029
+   },
+   {
+    "swing": 0.826,
+    "from_frame": 1008,
+    "to_frame": 1027
+   }
+  ],
+  "max_saturated_red_fraction": 0.01741
+ },
+ "copy": {
+  "language": "en",
+  "strings_checked": 199,
+  "banned_word_hits": [],
+  "exclamation_marks": [],
+  "source_hits": []
+ },
+ "grain": {
+  "field": {
+   "frames": [
+    350,
+    351
+   ],
+   "box": [
+    40,
+    760,
+    240,
+    900
+   ],
+   "std_levels": 1.27
+  },
+  "app white": {
+   "frames": [
+    536,
+    537
+   ],
+   "box": [
+    620,
+    260,
+    1000,
+    560
+   ],
+   "std_levels": 1.32
+  },
+  "end card": {
+   "frames": [
+    1150,
+    1151
+   ],
+   "box": [
+    40,
+    820,
+    240,
+    1000
+   ],
+   "std_levels": 1.27
+  }
+ },
+ "contrast": [
+  {
+   "pair": "The ask in its bubble (maroon)",
+   "frame": 200,
+   "size": "30 px serif",
+   "text": "#550119",
+   "background_rgb": [
+    249,
+    240,
+    231
+   ],
+   "ratio": 13.27
+  },
+  {
+   "pair": "What's next? in the bar (muted at 85 %)",
+   "frame": 200,
+   "size": "32 px serif",
+   "text": "#664650 at 85 %",
+   "background_rgb": [
+    248,
+    242,
+    238
+   ],
+   "ratio": 5.09
+  },
+  {
+   "pair": "The morning card's message (maroon)",
+   "frame": 340,
+   "size": "serif, sized to fit",
+   "text": "#550119",
+   "background_rgb": [
+    251,
+    242,
+    234
+   ],
+   "ratio": 13.52
+  },
+  {
+   "pair": "The morning card's time (muted)",
+   "frame": 340,
+   "size": "24 px mono",
+   "text": "#664650",
+   "background_rgb": [
+    249,
+    236,
+    230
+   ],
+   "ratio": 7.11
+  },
+  {
+   "pair": "\"Later\" on its outlined button (maroon)",
+   "frame": 340,
+   "size": "28 px serif",
+   "text": "#550119",
+   "background_rgb": [
+    251,
+    239,
+    233
+   ],
+   "ratio": 13.26
+  },
+  {
+   "pair": "The refund on its maroon button (cream)",
+   "frame": 340,
+   "size": "28 px serif",
+   "text": "#FCF8EE",
+   "background_rgb": [
+    84,
+    4,
+    26
+   ],
+   "ratio": 14.05
+  },
+  {
+   "pair": "A step still to come (muted at 80 %)",
+   "frame": 548,
+   "size": "30 px serif",
+   "text": "#664650 at 80 %",
+   "background_rgb": [
+    248,
+    239,
+    234
+   ],
+   "ratio": 4.44
+  },
+  {
+   "pair": "The reminder card's lines (muted)",
+   "frame": 765,
+   "size": "28 px serif",
+   "text": "#664650",
+   "background_rgb": [
+    249,
+    242,
+    236
+   ],
+   "ratio": 7.41
+  },
+  {
+   "pair": "The reminder chip over the field (maroon)",
+   "frame": 860,
+   "size": "30 px serif",
+   "text": "#550119",
+   "background_rgb": [
+    250,
+    228,
+    216
+   ],
+   "ratio": 12.21
+  },
+  {
+   "pair": "The cursor's name tag (cream)",
+   "frame": 860,
+   "size": "24 px mono",
+   "text": "#FCF8EE",
+   "background_rgb": [
+    84,
+    4,
+    24
+   ],
+   "ratio": 14.07
+  },
+  {
+   "pair": "Instagram: the customer's bubble (ink)",
+   "frame": 200,
+   "size": "24 px",
+   "text": "#0C1014",
+   "background_rgb": [
+    236,
+    236,
+    237
+   ],
+   "ratio": 16.17
+  },
+  {
+   "pair": "Instagram: a conversation's last message (grey)",
+   "frame": 200,
+   "size": "24 px",
+   "text": "#666666",
+   "background_rgb": [
+    252,
+    252,
+    252
+   ],
+   "ratio": 5.6
+  },
+  {
+   "pair": "Instagram: the chat's time (grey)",
+   "frame": 200,
+   "size": "24 px",
+   "text": "#666666",
+   "background_rgb": [
+    251,
+    251,
+    251
+   ],
+   "ratio": 5.55
+  },
+  {
+   "pair": "Bank: a heading on the home page (grey)",
+   "frame": 440,
+   "size": "28 px",
+   "text": "#585F5E",
+   "background_rgb": [
+    242,
+    243,
+    244
+   ],
+   "ratio": 5.89
+  },
+  {
+   "pair": "Wolt: a second line (grey)",
+   "frame": 634,
+   "size": "24 px",
+   "text": "#5F6064",
+   "background_rgb": [
+    251,
+    251,
+    252
+   ],
+   "ratio": 6.07
+  },
+  {
+   "pair": "WhatsApp: a sent message on its green bubble (ink)",
+   "frame": 860,
+   "size": "26 px",
+   "text": "#111111",
+   "background_rgb": [
+    224,
+    248,
+    212
+   ],
+   "ratio": 16.68
+  },
+  {
+   "pair": "WhatsApp: the time on the green bubble (green grey)",
+   "frame": 860,
+   "size": "24 px",
+   "text": "#55684A",
+   "background_rgb": [
+    222,
+    246,
+    211
+   ],
+   "ratio": 5.26
+  },
+  {
+   "pair": "WhatsApp: \"last seen\" in the header (grey)",
+   "frame": 860,
+   "size": "24 px",
+   "text": "#5A5A5A",
+   "background_rgb": [
+    249,
+    249,
+    249
+   ],
+   "ratio": 6.55
+  },
+  {
+   "pair": "WhatsApp: the day written over the doodles (grey)",
+   "frame": 860,
+   "size": "24 px",
+   "text": "#5A5A5A",
+   "background_rgb": [
+    237,
+    235,
+    231
+   ],
+   "ratio": 5.79
+  },
+  {
+   "pair": "The tagline on the end card (maroon)",
+   "frame": 1150,
+   "size": "42 px serif",
+   "text": "#550119",
+   "background_rgb": [
+    243,
+    231,
+    225
+   ],
+   "ratio": 12.34
+  },
+  {
+   "pair": "The call to action on maroon (cream)",
+   "frame": 1150,
+   "size": "30 px serif",
+   "text": "#FCF8EE",
+   "background_rgb": [
+    84,
+    7,
+    26
+   ],
+   "ratio": 13.92
+  },
+  {
+   "pair": "The plans line on the end card (muted)",
+   "frame": 1150,
+   "size": "24 px mono",
+   "text": "#664650",
+   "background_rgb": [
+    240,
+    223,
+    218
+   ],
+   "ratio": 6.36
+  },
+  {
+   "pair": "Type on the page",
+   "frame": null,
+   "size": "all sizes",
+   "text": "#550119",
+   "background_rgb": [
+    245,
+    239,
+    228
+   ],
+   "ratio": 13.06
+  },
+  {
+   "pair": "Type on a card",
+   "frame": null,
+   "size": "all sizes",
+   "text": "#550119",
+   "background_rgb": [
+    255,
+    252,
+    247
+   ],
+   "ratio": 14.61
+  },
+  {
+   "pair": "Labels on a card",
+   "frame": null,
+   "size": "24 px",
+   "text": "#664650",
+   "background_rgb": [
+    255,
+    252,
+    247
+   ],
+   "ratio": 8.03
+  },
+  {
+   "pair": "Cream type on maroon",
+   "frame": null,
+   "size": "all sizes",
+   "text": "#FCF8EE",
+   "background_rgb": [
+    85,
+    1,
+    25
+   ],
+   "ratio": 14.1
+  },
+  {
+   "pair": "Instagram: text on white",
+   "frame": null,
+   "size": "24 px and up",
+   "text": "#0C1014",
+   "background_rgb": [
+    255,
+    255,
+    255
+   ],
+   "ratio": 19.09
+  },
+  {
+   "pair": "Instagram: grey text on white",
+   "frame": null,
+   "size": "24 px",
+   "text": "#666666",
+   "background_rgb": [
+    255,
+    255,
+    255
+   ],
+   "ratio": 5.74
+  },
+  {
+   "pair": "Instagram: grey text on the grey fills",
+   "frame": null,
+   "size": "24 px",
+   "text": "#666666",
+   "background_rgb": [
+    239,
+    242,
+    245
+   ],
+   "ratio": 5.11
+  },
+  {
+   "pair": "Instagram: text on the customer's bubble",
+   "frame": null,
+   "size": "24 px",
+   "text": "#0C1014",
+   "background_rgb": [
+    239,
+    239,
+    239
+   ],
+   "ratio": 16.61
+  },
+  {
+   "pair": "Instagram: white on the shop's blue-violet bubble",
+   "frame": null,
+   "size": "24 px",
+   "text": "#FFFFFF",
+   "background_rgb": [
+    81,
+    84,
+    239
+   ],
+   "ratio": 5.43
+  },
+  {
+   "pair": "Instagram: white on the unread count",
+   "frame": null,
+   "size": "24 px bold",
+   "text": "#FFFFFF",
+   "background_rgb": [
+    228,
+    22,
+    58
+   ],
+   "ratio": 4.69
+  },
+  {
+   "pair": "Bank: text on white",
+   "frame": null,
+   "size": "24 px and up",
+   "text": "#111111",
+   "background_rgb": [
+    255,
+    255,
+    255
+   ],
+   "ratio": 18.88
+  },
+  {
+   "pair": "Bank: text on the home page",
+   "frame": null,
+   "size": "24 px and up",
+   "text": "#111111",
+   "background_rgb": [
+    247,
+    246,
+    246
+   ],
+   "ratio": 17.51
+  },
+  {
+   "pair": "Bank: grey text on the home page",
+   "frame": null,
+   "size": "24 px",
+   "text": "#585F5E",
+   "background_rgb": [
+    247,
+    246,
+    246
+   ],
+   "ratio": 6.06
+  },
+  {
+   "pair": "Bank: grey text on white",
+   "frame": null,
+   "size": "24 px",
+   "text": "#585F5E",
+   "background_rgb": [
+    255,
+    255,
+    255
+   ],
+   "ratio": 6.54
+  },
+  {
+   "pair": "Bank: grey text on its fields",
+   "frame": null,
+   "size": "24 px",
+   "text": "#585F5E",
+   "background_rgb": [
+    242,
+    242,
+    244
+   ],
+   "ratio": 5.84
+  },
+  {
+   "pair": "Bank: the search word on its white pill",
+   "frame": null,
+   "size": "24 px",
+   "text": "#656463",
+   "background_rgb": [
+    255,
+    255,
+    255
+   ],
+   "ratio": 5.9
+  },
+  {
+   "pair": "Bank: white on its red",
+   "frame": null,
+   "size": "28 px bold",
+   "text": "#FFFFFF",
+   "background_rgb": [
+    225,
+    11,
+    42
+   ],
+   "ratio": 4.9
+  },
+  {
+   "pair": "Bank: red text on white (Close)",
+   "frame": null,
+   "size": "26 px bold",
+   "text": "#E10B2A",
+   "background_rgb": [
+    255,
+    255,
+    255
+   ],
+   "ratio": 4.9
+  },
+  {
+   "pair": "Wolt: text on white",
+   "frame": null,
+   "size": "24 px and up",
+   "text": "#202125",
+   "background_rgb": [
+    255,
+    255,
+    255
+   ],
+   "ratio": 16.08
+  },
+  {
+   "pair": "Wolt: grey text on white",
+   "frame": null,
+   "size": "24 px",
+   "text": "#5F6064",
+   "background_rgb": [
+    255,
+    255,
+    255
+   ],
+   "ratio": 6.28
+  },
+  {
+   "pair": "Wolt: blue text on white",
+   "frame": null,
+   "size": "24 px",
+   "text": "#0076B3",
+   "background_rgb": [
+    255,
+    255,
+    255
+   ],
+   "ratio": 4.95
+  },
+  {
+   "pair": "Wolt: white on its blue button (the app's own colour; an open choice)",
+   "frame": null,
+   "size": "28 px bold",
+   "text": "#FFFFFF",
+   "background_rgb": [
+    0,
+    157,
+    224
+   ],
+   "ratio": 3.04
+  },
+  {
+   "pair": "WhatsApp: text on the white panel",
+   "frame": null,
+   "size": "24 px and up",
+   "text": "#111111",
+   "background_rgb": [
+    252,
+    252,
+    252
+   ],
+   "ratio": 18.41
+  },
+  {
+   "pair": "WhatsApp: a last message on the list",
+   "frame": null,
+   "size": "24 px",
+   "text": "#5A5A5A",
+   "background_rgb": [
+    252,
+    252,
+    252
+   ],
+   "ratio": 6.72
+  },
+  {
+   "pair": "WhatsApp: a last message on the open row",
+   "frame": null,
+   "size": "24 px",
+   "text": "#5A5A5A",
+   "background_rgb": [
+    233,
+    233,
+    233
+   ],
+   "ratio": 5.68
+  },
+  {
+   "pair": "WhatsApp: times and the placeholder on the panel",
+   "frame": null,
+   "size": "24 px",
+   "text": "#636363",
+   "background_rgb": [
+    252,
+    252,
+    252
+   ],
+   "ratio": 5.86
+  },
+  {
+   "pair": "WhatsApp: the time in a white bubble",
+   "frame": null,
+   "size": "24 px",
+   "text": "#636363",
+   "background_rgb": [
+    255,
+    255,
+    255
+   ],
+   "ratio": 6.01
+  },
+  {
+   "pair": "WhatsApp: the day over the chat's background",
+   "frame": null,
+   "size": "24 px",
+   "text": "#5A5A5A",
+   "background_rgb": [
+    240,
+    239,
+    235
+   ],
+   "ratio": 5.99
+  },
+  {
+   "pair": "WhatsApp: text on the owner's green bubble",
+   "frame": null,
+   "size": "26 px",
+   "text": "#111111",
+   "background_rgb": [
+    226,
+    252,
+    214
+   ],
+   "ratio": 17.2
+  },
+  {
+   "pair": "WhatsApp: the time on the owner's green bubble",
+   "frame": null,
+   "size": "24 px",
+   "text": "#55684A",
+   "background_rgb": [
+    226,
+    252,
+    214
+   ],
+   "ratio": 5.52
+  },
+  {
+   "pair": "WhatsApp: an unread time (green)",
+   "frame": null,
+   "size": "24 px",
+   "text": "#0C7D47",
+   "background_rgb": [
+    252,
+    252,
+    252
+   ],
+   "ratio": 5.07
+  },
+  {
+   "pair": "WhatsApp: white on an unread count",
+   "frame": null,
+   "size": "24 px bold",
+   "text": "#FFFFFF",
+   "background_rgb": [
+    23,
+    128,
+    69
+   ],
+   "ratio": 4.99
+  },
+  {
+   "pair": "WhatsApp: \"typing\u2026\" on the open row",
+   "frame": null,
+   "size": "24 px",
+   "text": "#0A6E45",
+   "background_rgb": [
+    233,
+    233,
+    233
+   ],
+   "ratio": 5.2
+  }
+ ],
+ "pause_frames": [
+  33,
+  150,
+  156,
+  174,
+  572,
+  586,
+  693,
+  707,
+  838,
+  934
+ ]
+}
