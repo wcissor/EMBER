@@ -20,6 +20,9 @@ Usage (from the project folder, after a render):
   python3 scripts/motion_blur.py --film=v7         the same for the v7 film (build/video7/en → remotion/src/v7/shutter.ts).
                                                    Its floors come from the speeds the cue export measures on the
                                                    film's own camera and layout code (v7_floor; run cues7.mjs first)
+  python3 scripts/motion_blur.py --film=v8         the same for the v8 film (build/video8/en → remotion/src/v8/shutter.ts),
+                                                   its floors from cues8.mjs (the windows opening and closing, the
+                                                   cursor, the pull-back, the bar gathering into its button)
   --gap=1                                          instants at most 1 px apart instead of 2 (smoother when paused, about
                                                    twice the instants in fast frames)
   --keep=C,G,J                                     keep these scenes' instants as the current schedule has them (scenes
@@ -39,8 +42,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 PROJECT = os.path.dirname(HERE)
 BUILD = os.path.join(PROJECT, 'build')
 FILM = next((a.split('=')[1] for a in sys.argv if a.startswith('--film=')), 'v4')
-if FILM not in ('v4', 'v6', 'v7'):
-    sys.exit(f'--film={FILM}: v4, v6 or v7')
+if FILM not in ('v4', 'v6', 'v7', 'v8'):
+    sys.exit(f'--film={FILM}: v4, v6, v7 or v8')
 V6 = FILM != 'v4'  # the later films, one schedule for both languages
 NUM = FILM[1:]
 OUT = os.path.join(PROJECT, 'remotion', 'src', FILM if V6 else 'film', 'shutter.ts')
@@ -60,7 +63,7 @@ FLOOR = {}
 
 
 def v7_floor(cues):
-    """The v7 film's moves flow cannot follow, as least instants a frame: the speeds remotion/scripts/cues7.mjs measures
+    """The v7 and v8 films' moves flow cannot follow, as least instants a frame: the speeds remotion/scripts/cues7.mjs measures
     on the film's own camera, scroll and layout code (cues `motion`: the furthest any point of a moving piece travels
     from each frame to the next: the drop into the bar, the words flying into the thread, the cards opening out of
     their pills, the page opening out of the refund button, the scrolls, the pull-back, the dock, the dive, the bar
@@ -120,10 +123,11 @@ def flow_speed(a, b, dis):
 def main():
     cues = json.load(open(CUES))
     scenes, total_frames = cues['scenes'], cues['duration']
-    if FILM == 'v7':
+    if FILM in ('v7', 'v8'):
         FLOOR.update(v7_floor(cues))
         # the frames after a hard cut start with no earlier frame to blur from: never across the cut
-        for cut in (cues['tl']['ping'], cues['tl']['bull']):
+        cuts = (cues['tl']['ping'], cues['tl']['bull']) if FILM == 'v7' else (cues['tl']['bull'],)
+        for cut in cuts:
             FLOOR.pop(cut, None)
     if '--reuse-flow' in sys.argv:
         flow = json.load(open(SPEED))['flow']

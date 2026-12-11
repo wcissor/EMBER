@@ -29,6 +29,20 @@ export type Copy8 = {
     empty: {title: string; text: string; button: string};
     threads: Thread[];
   };
+  /** The shop's chat with the refunded customer, on the phone (beat E): her message, and Diablo's answer. */
+  igm: {
+    name: string;
+    handle: string;
+    pic: Pic;
+    /** The day and time over her message. */
+    day: string;
+    text: string;
+    reply: string;
+    placeholder: string;
+    send: string;
+    /** The phone's clock. */
+    time: string;
+  };
   /** Diablo's morning message (beat D) and the steps it reports as it works (beat E). */
   card: {
     /** Each step while it is being done; the done wording is v7's `steps`. */
@@ -118,13 +132,24 @@ export const COPY8: Record<Lang, Copy8> = {
       placeholder: 'Message…',
       empty: {title: 'Your messages', text: 'Send a message to start a chat.', button: 'Send message'},
       threads: [
-        {name: 'Leyla K.', pic: 'sunset', time: '02:14', ago: '2m', text: 'Hi, is the linen dress still in stock in M?', reply: 'Yes, M is in stock. Shall I hold one for you?'},
-        {name: 'Sam T.', pic: 'candle', time: '02:09', ago: '7m', text: 'Can I order two of the fig candles?', reply: 'Done: 2\u00A0fig candles. Payment link on its way.'},
-        {name: 'Nora B.', pic: 'sea', time: '01:56', ago: '20m', text: 'Do you ship abroad?', reply: 'Yes, worldwide, in 5\u00A0to\u00A07\u00A0days.'},
-        {name: 'Ivy P.', pic: 'leaves', time: '01:31', ago: '45m', text: 'Thank you, it arrived.'},
-        {name: 'Omar S.', pic: 'blank', time: '00:47', ago: '1h', text: 'Is there a gift wrap option?'},
-        {name: 'Mia L.', pic: 'flower', time: '23:58', ago: '2h', text: 'Loved the scarf, thanks'},
+        {name: 'Leyla K.', pic: 'sunset', time: '23:58', ago: '2m', text: 'Hi, is the linen dress still in stock in M?', reply: 'Yes, M is in stock. Shall I hold one for you?'},
+        {name: 'Sam T.', pic: 'candle', time: '23:53', ago: '7m', text: 'Can I order two of the fig candles?', reply: 'Done: 2\u00A0fig candles. Payment link on its way.'},
+        {name: 'Nora B.', pic: 'sea', time: '23:40', ago: '20m', text: 'Do you ship abroad?', reply: 'Yes, worldwide, in 5\u00A0to\u00A07\u00A0days.'},
+        {name: 'Ivy P.', pic: 'leaves', time: '23:15', ago: '45m', text: 'Thank you, it arrived.', reply: 'So glad it reached you. Enjoy it.'},
+        {name: 'Omar S.', pic: 'blank', time: '22:59', ago: '1h', text: 'Is there a gift wrap option?', reply: 'Yes, gift wrap is free. Add a note at checkout.'},
+        {name: 'Mia L.', pic: 'flower', time: '21:58', ago: '2h', text: 'Loved the scarf, thanks', reply: 'Thank you, Mia. So glad you love it.'},
       ],
+    },
+    igm: {
+      name: 'Maya R.',
+      handle: 'maya.r',
+      pic: 'sea',
+      day: 'Today 07:12',
+      text: 'Hi, the dress is too small. Can I get a refund?',
+      reply: 'Done: $25 is back on your card. A courier will pick up the dress today.',
+      placeholder: 'Message…',
+      send: 'Send',
+      time: '07:42',
     },
     card: {doing: ['Refunding $25', 'Messaging Maya', 'Booking a courier']},
     wolt: {
@@ -210,13 +235,24 @@ export const COPY8: Record<Lang, Copy8> = {
       placeholder: 'Mesaj…',
       empty: {title: 'Mesajlarınız', text: 'Söhbətə başlamaq üçün mesaj göndərin.', button: 'Mesaj göndər'},
       threads: [
-        {name: 'Leyla K.', pic: 'sunset', time: '02:14', ago: '2 dəq', text: 'Salam, kətan donun M ölçüsü var?', reply: 'Bəli, var. Sizin üçün saxlayım?'},
-        {name: 'Samir T.', pic: 'candle', time: '02:09', ago: '7 dəq', text: 'Əncir şamından iki dənə sifariş edə bilərəm?', reply: 'Oldu: 2\u00A0əncir şamı. Ödəniş linkini göndərirəm.'},
-        {name: 'Nərmin B.', pic: 'sea', time: '01:56', ago: '20 dəq', text: 'Gəncəyə çatdırırsınız?', reply: 'Bəli, Gəncəyə 2\u00A0günə çatdırırıq.'},
-        {name: 'İlahə P.', pic: 'leaves', time: '01:31', ago: '45 dəq', text: 'Çox sağ olun, çatdı.'},
-        {name: 'Orxan S.', pic: 'blank', time: '00:47', ago: '1 saat', text: 'Hədiyyə qablaşdırması var?'},
-        {name: 'Aytən L.', pic: 'flower', time: '23:58', ago: '2 saat', text: 'Şərf çox xoşuma gəldi, sağ olun'},
+        {name: 'Leyla K.', pic: 'sunset', time: '23:58', ago: '2 dəq', text: 'Salam, kətan donun M ölçüsü var?', reply: 'Bəli, var. Sizin üçün saxlayım?'},
+        {name: 'Samir T.', pic: 'candle', time: '23:53', ago: '7 dəq', text: 'Əncir şamından iki dənə sifariş edə bilərəm?', reply: 'Oldu: 2\u00A0əncir şamı. Ödəniş linkini göndərirəm.'},
+        {name: 'Nərmin B.', pic: 'sea', time: '23:40', ago: '20 dəq', text: 'Gəncəyə çatdırırsınız?', reply: 'Bəli, Gəncəyə 2\u00A0günə çatdırırıq.'},
+        {name: 'İlahə P.', pic: 'leaves', time: '23:15', ago: '45 dəq', text: 'Çox sağ olun, çatdı.', reply: 'Şad olduq, xoş istifadə edin.'},
+        {name: 'Orxan S.', pic: 'blank', time: '22:59', ago: '1 saat', text: 'Hədiyyə qablaşdırması var?', reply: 'Bəli, pulsuzdur. Sifarişdə qeyd yazın.'},
+        {name: 'Aytən L.', pic: 'flower', time: '21:58', ago: '2 saat', text: 'Şərf çox xoşuma gəldi, sağ olun', reply: 'Çox sağ olun, Aytən. Şad olduq.'},
       ],
+    },
+    igm: {
+      name: 'Aysel M.',
+      handle: 'aysel.m',
+      pic: 'sea',
+      day: 'Bu gün 07:12',
+      text: 'Salam, don kiçik gəldi. Pulu qaytara bilərsiz?',
+      reply: '25\u00A0₼ kartınıza qaytarıldı. Kuryer donu bu gün götürəcək.',
+      placeholder: 'Mesaj…',
+      send: 'Göndər',
+      time: '07:42',
     },
     card: {doing: ['25\u00A0₼ qaytarılır', 'Ayselə yazılır', 'Kuryer çağırılır']},
     wolt: {

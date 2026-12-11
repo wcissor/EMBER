@@ -8,21 +8,20 @@ import {AbsoluteFill, useCurrentFrame} from 'remotion';
 import {C, FONT, rgba} from '../film/theme';
 import {Grain} from '../film/Grain';
 import {EASE, ease, lerp} from '../film/motion';
-import {serifW} from '../film/metrics';
 import {Lang, copy, setLang} from '../v7/copy';
-import {G7} from '../v7/glyphs';
 import {Backdrop} from './backdrop';
 import {GlassPane, GlassWindow, WIN} from './glass';
 import {DiabloCursor, Way, cursorAt} from './cursor';
 import {ensureFonts8} from './fonts8';
 import {COPY8} from './copy8';
 import {WA, WaState, WhatsApp} from './apps/whatsapp';
+import {AgentChip, CHIP as CHIP8, chipCheck, chipW} from './chip';
 
 export type Mom8Props = {lang: Lang};
 export const MOM8_DURATION = 150;
 
 // the agent's chip at the top right, the bar at the bottom, the window between (as in the Instagram styleframe)
-const CHIP = {h: 64, right: 1000, top: 92, font: 30};
+const CHIP = {h: CHIP8.h, right: 1000, top: 92};
 const BAR = {x: 110, y: 924, w: 860, h: 80};
 const W = {x: 40, y: 182, w: 1000, h: 716};
 const OPEN = 8; // the window opens out of the chip, over 18 frames
@@ -41,8 +40,7 @@ export const Mom8: React.FC<Mom8Props> = ({lang}) => {
 
   // the chip: the agent's glyph, its name, its time, and a check once the reminder has gone
   const name = T.agent.name;
-  const nameW = serifW(name, CHIP.font, 400);
-  const cw = 14 + 40 + 14 + nameW + 18 + 5 * 24 * 0.6 + 16 + 30 + 16;
+  const cw = chipW(name);
   const cx = CHIP.right - cw;
   const cy = CHIP.top;
   const done = ease(f, ST.sentAt + 2, 8, EASE.enter);
@@ -63,7 +61,7 @@ export const Mom8: React.FC<Mom8Props> = ({lang}) => {
     {at: 34, ...field, dur: 12, click: true},
     {at: 46, ...send, dur: 8},
     {at: ST.sentAt, ...send, dur: 1, click: true},
-    {at: 100, x: cx + cw - 16 - 15 + 6, y: cy + CHIP.h / 2 + 6, dur: 16},
+    {at: 100, ...chipCheck(cx, cy, name), dur: 16},
   ];
   const cur = cursorAt(f, ways);
   const curA = ease(f, 20, 6, EASE.enter);
@@ -73,35 +71,7 @@ export const Mom8: React.FC<Mom8Props> = ({lang}) => {
     <AbsoluteFill style={{background: C.page, overflow: 'hidden'}}>
       <Backdrop f={f} />
       {/* the agent's chip */}
-      <GlassPane x={cx} y={cy} w={cw} h={CHIP.h} r={CHIP.h / 2} tint={0.62} frost={14} lift={0.1}>
-        <div style={{position: 'absolute', left: 12, top: 12, width: 40, height: 40, borderRadius: 20, background: rgba(C.maroon, 0.08), display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
-          <G7 name={T.agent.glyph} size={22} />
-        </div>
-        <div style={{position: 'absolute', left: 68, top: 0, height: CHIP.h, display: 'flex', alignItems: 'center', gap: 18, whiteSpace: 'nowrap'}}>
-          <span style={{fontFamily: FONT.serif, fontWeight: 400, fontSize: CHIP.font, lineHeight: 1, color: C.maroon}}>{name}</span>
-          <span style={{fontFamily: FONT.mono, fontWeight: 500, fontSize: 24, lineHeight: 1, color: C.muted}}>{T.evening}</span>
-        </div>
-        <div style={{position: 'absolute', right: 16, top: (CHIP.h - 30) / 2, width: 30, height: 30}}>
-          <div style={{position: 'absolute', inset: 3, borderRadius: 12, border: `2px solid ${rgba(C.maroon, 0.16)}`, opacity: 1 - done}} />
-          {done > 0 ? (
-            <div
-              style={{
-                position: 'absolute',
-                inset: 0,
-                borderRadius: 15,
-                background: C.maroon,
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                transform: `scale(${lerp(0.5, 1, done).toFixed(4)})`,
-                opacity: done,
-              }}
-            >
-              <G7 name="check" size={20} color={C.cream} stroke={2.6} />
-            </div>
-          ) : null}
-        </div>
-      </GlassPane>
+      <AgentChip x={cx} y={cy} name={name} glyph={T.agent.glyph} when={T.evening} done={done} />
       {/* the bar, waiting */}
       <GlassPane x={BAR.x} y={BAR.y} w={BAR.w} h={BAR.h} r={BAR.h / 2} tint={0.6} frost={16} lift={0.15}>
         <div style={{position: 'absolute', left: 34, top: 0, height: BAR.h, display: 'flex', alignItems: 'center'}}>

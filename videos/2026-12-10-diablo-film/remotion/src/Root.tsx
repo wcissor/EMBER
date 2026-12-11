@@ -11,6 +11,8 @@ import {DURATION as D7} from './v7/config';
 import {Frame8, Frame8Props, FRAME8_DURATION} from './v8/Frame8';
 import {Bank8, Wolt8, Phone8Props, PHONE8_DURATION} from './v8/Phone8';
 import {Mom8, Mom8Props, MOM8_DURATION} from './v8/Mom8';
+import {Film8, Film8Props, MB_FRAMES8} from './v8/Film8';
+import {DURATION as D8} from './v8/config';
 
 // DiabloFilm: the film at 30 fps (stills, previews). DiabloFilmMB: the same film as the instants of its motion blur
 // (film/shutter.ts), which scripts/render.mjs averages back to 30 fps. Its frame rate is nominal.
@@ -33,6 +35,11 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="Diablo7-az" component={Film7} durationInFrames={D7} fps={30} width={1080} height={1080} defaultProps={{lang: 'az', safe: false} as Film7Props} />
     <Composition id="Diablo7MB-en" component={Film7} durationInFrames={MB_FRAMES7} fps={30} width={1080} height={1080} defaultProps={{lang: 'en', safe: false, mb: true} as Film7Props} />
     <Composition id="Diablo7MB-az" component={Film7} durationInFrames={MB_FRAMES7} fps={30} width={1080} height={1080} defaultProps={{lang: 'az', safe: false, mb: true} as Film7Props} />
+    {/* Diablo8-en / Diablo8-az: the v8 film (src/v8): the work shown inside the apps. Diablo8MB-<lang>: its motion-blur instants. */}
+    <Composition id="Diablo8-en" component={Film8} durationInFrames={D8} fps={30} width={1080} height={1080} defaultProps={{lang: 'en', safe: false} as Film8Props} />
+    <Composition id="Diablo8-az" component={Film8} durationInFrames={D8} fps={30} width={1080} height={1080} defaultProps={{lang: 'az', safe: false} as Film8Props} />
+    <Composition id="Diablo8MB-en" component={Film8} durationInFrames={MB_FRAMES8} fps={30} width={1080} height={1080} defaultProps={{lang: 'en', safe: false, mb: true} as Film8Props} />
+    <Composition id="Diablo8MB-az" component={Film8} durationInFrames={MB_FRAMES8} fps={30} width={1080} height={1080} defaultProps={{lang: 'az', safe: false, mb: true} as Film8Props} />
     {/* Diablo8Frame-<lang>: a v8 styleframe (src/v8): the glass window and Diablo's cursor, with a placeholder screen. */}
     <Composition id="Diablo8Frame-en" component={Frame8} durationInFrames={FRAME8_DURATION} fps={30} width={1080} height={1080} defaultProps={{lang: 'en'} as Frame8Props} />
     <Composition id="Diablo8Frame-az" component={Frame8} durationInFrames={FRAME8_DURATION} fps={30} width={1080} height={1080} defaultProps={{lang: 'az'} as Frame8Props} />

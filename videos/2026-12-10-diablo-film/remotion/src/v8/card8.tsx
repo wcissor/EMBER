@@ -93,7 +93,7 @@ export const MorningCard: React.FC<{
       ))}
       {/* the buttons, until the tap */}
       {open < 1 ? (
-        <div style={{position: 'absolute', inset: 0, opacity: 1 - open}}>
+        <div style={{position: 'absolute', inset: 0, opacity: 1 - clamp01(open / 0.4)}}>
           <div
             style={{
               position: 'absolute',
@@ -134,7 +134,7 @@ export const MorningCard: React.FC<{
       ) : null}
       {/* the steps, once tapped */}
       {open > 0 ? (
-        <div style={{position: 'absolute', inset: 0, opacity: open}}>
+        <div style={{position: 'absolute', inset: 0, opacity: clamp01((open - 0.3) / 0.7), overflow: 'hidden', borderRadius: CARD8.r}}>
           <div style={{position: 'absolute', left: PAD, right: PAD, top: 222, height: 1.5, background: rgba(C.maroon, 0.1)}} />
           {T.steps.map((s, i) => {
             const t = steps[i] ?? {start: NEVER, done: NEVER};

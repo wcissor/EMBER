@@ -14,6 +14,7 @@
 // --film=v6 --lang=en|az renders the v6 film instead (src/v6, Diablo6-<lang> / Diablo6MB-<lang>) into
 //   ../build/video6/<lang>/A.mp4 … R.mp4, with its frames in ../build/frames6/<lang>; it has no poster.
 //   --film=v7 does the same for the v7 film (src/v7, Diablo7-<lang> / Diablo7MB-<lang>, ../build/video7/<lang>/A.mp4 … J.mp4).
+//   --film=v8 does the same for the v8 film (src/v8, Diablo8-<lang> / Diablo8MB-<lang>, ../build/video8/<lang>/A.mp4 … I.mp4).
 import path from 'node:path';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -31,9 +32,9 @@ const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..')
 const args = process.argv.slice(2);
 const opt = (name, fallback) => (args.find((a) => a.startsWith(`--${name}=`)) || `=${fallback}`).split('=')[1];
 const FILM = opt('film', 'v4');
-if (!['v4', 'v6', 'v7'].includes(FILM)) throw new Error(`--film=${FILM}: v4, v6 or v7`);
+if (!['v4', 'v6', 'v7', 'v8'].includes(FILM)) throw new Error(`--film=${FILM}: v4, v6, v7 or v8`);
 const V6 = FILM !== 'v4'; // the later films: one per language, no poster
-const N = FILM.slice(1); // '6' or '7'
+const N = FILM.slice(1); // '6', '7' or '8'
 const LANG = opt('lang', 'en');
 if (V6 && !['en', 'az'].includes(LANG)) throw new Error(`--lang=${LANG}: en or az`);
 const SRC = V6 ? `src/${FILM}` : 'src/film';
