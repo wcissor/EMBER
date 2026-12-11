@@ -654,7 +654,7 @@ GROOVE2 = TL['blob']  # 720: the groove comes back as the chat card becomes the 
 TOPICS = TL['topics'][0] - 1  # 735: claps and open hats back with the topics
 REST2 = TL['press']  # 830-900: the change is typed; the clap and the open hats rest
 HIT2 = TL['field2']  # 960: the last test's dot has grown into the field (whole-frame hit 2)
-HIT2_CUT = HIT2 - 2  # a fifteenth of a second of silence before it, so it lands as a hit
+HIT2_CUT = HIT2 - 3  # a tenth of a second of silence before it, as before the other two hits
 BUILD2 = HIT2 - BEAT  # 945: one beat of roll over the kick
 BAR3 = 1020  # your turn: the groove stops on the bar line; the card becomes your bar at TL.bar3 (1026)
 WAIT = BAR3 + BEAT  # 1035: the bar waits for you; a heartbeat
@@ -809,7 +809,8 @@ def score():
     for bar in range(1, END // BAR + 2):
         for step, iv, length, v in BASS16:
             fr = bar_at(bar) + step * S16
-            if in_any(fr, GROOVE):
+            # The bass rests in the roll's beat before hit 2, so the hit brings the first low end in a while.
+            if in_any(fr, GROOVE) and not BUILD2 <= fr < HIT2:
                 B['bass'].add(bass_note(ROOT[chord_at(fr)] + iv, length * S16 / FPS, v, decay=0.35), fr)
     B['bass'].add(bass_note(ROOT['C'], (DIVE_CUT - BUILD1) / FPS, 0.9, decay=1.2), BUILD1)
     B['bass'].add(bass_note(ROOT['C'], (END_CUT - PRESS3) / FPS, 0.9, decay=1.2), PRESS3)
@@ -1107,6 +1108,11 @@ def main():
     music *= duck([(DIVE_HIT, 1.0), (HIT2, 1.0), (HIT, 1.6)], 1.0 - float(gain(-2.5)), 0.14)[:N, None]
     sfx, fx_log = sound_effects(music)
     sfx = finish(sfx)
+    # The tenth of a second before hit 2 is silent in everything, the effects and the bells' tails included (the
+    # gate in score() only quiets the bed), so the field lands on silence like the other two hits.
+    dip = automation([(0, 0), (HIT2_CUT - 0.6, 0), (HIT2_CUT, -60), (HIT2 - 0.05, -60), (HIT2, 0)])[:N, None]
+    music *= dip
+    sfx *= dip
 
     # Master: gain to -14 LUFS, then the true-peak limiter; repeat so the limiter's work is made up. The effects
     # have their own limiter first (as on a mixing desk), so their transients do not duck the music.

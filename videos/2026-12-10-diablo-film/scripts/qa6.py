@@ -52,9 +52,10 @@ def av_offset(path, ref_name):
 
 
 def hit_check(path):
-    """The three whole-frame hits in the finished file: where each one's low end starts (as in qa.py) and how quiet
-    the gap before each is. The second hit has no gap by design (the field grows out of the last test's dot over a
-    roll), so its gap numbers are only for the record."""
+    """The three whole-frame hits in the finished file: where each one's low end starts and how quiet the gap before
+    each is. Each hit comes after a tenth of a second of silence (from v6.1 on), so the onset is looked for from the
+    start of that gap: the bass under a roll can sit within 6 dB of the hit's low end, and a search from six frames
+    before would find the bass instead of the hit."""
     a = qa.decoded_audio(path).mean(axis=1)
     low = signal.sosfilt(signal.butter(4, 120, 'lowpass', fs=SR, output='sos'), a)
     w = int(0.002 * SR)
@@ -63,7 +64,7 @@ def hit_check(path):
     db = lambda x: round(float(20 * np.log10(max(x, 1e-9))), 1)
     out = {}
     for name, h in HITS.items():
-        lo, hi = round((h - 6) * SR / FPS), round((h + 6) * SR / FPS)
+        lo, hi = round((h - 3) * SR / FPS), round((h + 6) * SR / FPS)
         e = env[lo:hi]
         k = int(np.argmax(e >= 0.5 * e.max()))
         g0, g1 = round((h - 3) * SR / FPS), round((h - 0.5) * SR / FPS)
@@ -172,7 +173,7 @@ def main():
     for name, fg, bg, size in (
             ('Type on the page', 'maroon', 'page', 'all sizes'), ('Type on a card', 'maroon', 'card', 'all sizes'),
             ('Labels and the tagline on the page', 'muted', 'page', '24-34 px'), ('Labels on a card', 'muted', 'card', '24 px'),
-            ('Code strings on the card', 'rose', 'card', '23 px mono'), ('Cream type on maroon', 'cream', 'maroon', 'all sizes'),
+            ('Cream type on maroon', 'cream', 'maroon', 'all sizes'),
             ('Cream type on the opening field', 'cream', 'deep', 'all sizes')):
         rows.append({'pair': name, 'frame': None, 'size': size, 'text': f'{fg} {COL[fg]}', 'background_rgb': [int(c) for c in qa.hexrgb(COL[bg])],
                      'ratio': round(qa.contrast(qa.hexrgb(COL[fg]), qa.hexrgb(COL[bg])), 2)})

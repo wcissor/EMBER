@@ -44,7 +44,9 @@ export const HeadlineBar: React.FC<{f: number}> = ({f}) => {
   const collapse = ease(f, TL.collapse, 6, EASE.accel);
   const n = typedN(T.headline.length, TL.headline, f);
   const bigText = T.headline.slice(0, n);
-  const showBig = f < TL.drop + DROP_N; // the large line lands at drop + 12, and the bar's own text takes over then
+  // The hand-overs happen on whole frames, so no frame of the motion blur shows both layers on top of each other.
+  const fr = Math.round(f);
+  const showBig = fr < TL.drop + DROP_N; // the large line lands at drop + 12, and the bar's own text takes over then
   const k = lerp(1, 33 / BIG, drop);
   const left = lerp(bigLeft0(), TEXT_LEFT, drop);
   const midY = lerp(470, LINE1_Y, drop);
@@ -57,7 +59,7 @@ export const HeadlineBar: React.FC<{f: number}> = ({f}) => {
   const [l1, l2] = [sentence.slice(0, T.sentence[0].length), sentence.slice(T.sentence[0].length + 1)];
   const typingNow = f < TL.ready;
   // A cut, not a crossfade: the large line and the bar's text cannot sit on each other letter for letter.
-  const textA = (f >= TL.drop + DROP_N ? 1 : 0) * (1 - ease(f, TL.collapse, 4, EASE.exit));
+  const textA = (fr >= TL.drop + DROP_N ? 1 : 0) * (1 - ease(f, TL.collapse, 4, EASE.exit));
   return (
     <World cam={cam}>
       {f >= TL.drop - 1 ? (
@@ -104,7 +106,7 @@ export const HeadlineBar: React.FC<{f: number}> = ({f}) => {
           }}
         >
           <span style={TYPE.display}>{bigText}</span>
-          {f < TL.drop ? <Caret f={f} h={96} typing={n < T.headline.length} style={{marginLeft: 6}} /> : null}
+          {fr < TL.drop ? <Caret f={f} h={96} typing={n < T.headline.length} style={{marginLeft: 6}} /> : null}
         </div>
       ) : null}
     </World>

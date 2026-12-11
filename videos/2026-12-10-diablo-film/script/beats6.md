@@ -22,7 +22,7 @@ The three whole-frame hits are 630, 960 and 1110.
 | 720–780 | L Topics | The chat gathers into the first of five topic circles; "Saturday visits" is ringed and held while the others dim | Learn | Pops, low to high; a bell |
 | 780–894 | M Change | The ringed topic becomes the insight card ("Patients want Saturday visits"); Change it: the change is typed and sent | Learn, then Improve | Paper; keys; press and smaller whoomp; one empty beat |
 | 894–960 | N Tests again | The button becomes the first dot; the four tests pass again; the new one ("Offers Saturday visits") lifts its New tag and runs its own check; the end dot grows into the field | Improve | The groove drops in again; tocks a step higher; bells; a riser |
-| 960–1020 | O Saturday | Hit 2: the field. "Are you open on Saturday?" "Yes, from 9 to 13. Shall I book you in?", readable for about 1.5 s | Improve | Two frames of silence, then the whoomp; the lift (B♭) |
+| 960–1020 | O Saturday | Hit 2: the field. "Are you open on Saturday?" "Yes, from 9 to 13. Shall I book you in?", readable for about 1.5 s | Improve | A tenth of a second of silence, then the whoomp; the lift (B♭) |
 | 1020–1110 | P Your turn | The chat card becomes an empty prompt bar; the page opens out of it like a card; "What will you build?" with a waiting caret; the bar gathers into its filled button, which grows to the centre | | The groove stops; a heartbeat; a soft whoomp; a roll and a riser into silence |
 | 1110–1155 | Q Mark | Hit 3: the bull, hard cut; it settles into the lockup; the name appears behind a soft edge | | Boom; F major 9 |
 | 1155–1260 | R End card | "Your own AI agents and infrastructure, built from one sentence." Build yours | | Bells C–F–A over the end chord |
@@ -64,4 +64,5 @@ Azerbaijani before it is published.
 - The chat's channel label is 24 px.
 - At your turn the button fills as the bar gathers into it, so it never sends an empty bar. The name appears behind a
   soft edge, never as a sliced letter.
-- Sound: the code card's sounds are gone, two frames of silence come before hit 2, and the last press has no click.
+- Sound: the code card's sounds are gone; hit 2 lands on a tenth of a second of silence, like the other two
+  hits; the last press has no click.

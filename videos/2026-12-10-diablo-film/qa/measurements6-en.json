@@ -3,12 +3,12 @@
  "files": [
   {
    "file": "diablo-v6-en-1080.mp4",
-   "size_mb": 54.6,
+   "size_mb": 54.0,
    "duration_s": 42.0,
-   "bitrate_mbps": 10.4,
+   "bitrate_mbps": 10.3,
    "video": "h264 High L4.1, 1080x1080, yuv420p, 30/1 (avg 30/1)",
    "colour": "bt709/bt709/bt709, tv range",
-   "video_mbps": 10.1,
+   "video_mbps": 10.0,
    "audio": "aac LC, 48000 Hz, 2 ch, 316 kbps",
    "audio_start_s": 0.0,
    "video_start_s": 0.0,
@@ -19,17 +19,17 @@
    "cfr": true,
    "min_step_ms": 33.33,
    "max_step_ms": 33.33,
-   "peak_1s_mbps": 11.5
+   "peak_1s_mbps": 11.4
   },
   {
    "file": "diablo-v6-en-nomusic.mp4",
-   "size_mb": 53.9,
+   "size_mb": 53.2,
    "duration_s": 42.0,
-   "bitrate_mbps": 10.3,
+   "bitrate_mbps": 10.1,
    "video": "h264 High L4.1, 1080x1080, yuv420p, 30/1 (avg 30/1)",
    "colour": "bt709/bt709/bt709, tv range",
-   "video_mbps": 10.1,
-   "audio": "aac LC, 48000 Hz, 2 ch, 181 kbps",
+   "video_mbps": 10.0,
+   "audio": "aac LC, 48000 Hz, 2 ch, 166 kbps",
    "audio_start_s": 0.0,
    "video_start_s": 0.0,
    "faststart": true,
@@ -39,7 +39,7 @@
    "cfr": true,
    "min_step_ms": 33.33,
    "max_step_ms": 33.33,
-   "peak_1s_mbps": 11.5
+   "peak_1s_mbps": 11.4
   },
   {
    "file": "diablo-v6-en-preview.mp4",
@@ -59,24 +59,24 @@
    "cfr": true,
    "min_step_ms": 33.33,
    "max_step_ms": 33.33,
-   "peak_1s_mbps": 7.7
+   "peak_1s_mbps": 7.8
   }
  ],
  "loudness": {
   "diablo-v6-en-1080.mp4": {
    "integrated_lufs": -14.0,
-   "lra_lu": 6.5,
-   "true_peak_dbtp": -1.8
+   "lra_lu": 6.2,
+   "true_peak_dbtp": -1.7
   },
   "diablo-v6-en-nomusic.mp4": {
-   "integrated_lufs": -20.4,
-   "lra_lu": 11.5,
+   "integrated_lufs": -20.2,
+   "lra_lu": 10.4,
    "true_peak_dbtp": -4.0
   },
   "diablo-v6-en-preview.mp4": {
    "integrated_lufs": -14.1,
-   "lra_lu": 6.4,
-   "true_peak_dbtp": -1.6
+   "lra_lu": 6.1,
+   "true_peak_dbtp": -1.5
   }
  },
  "sync": {
@@ -90,14 +90,14 @@
   "diablo-v6-en-nomusic.mp4": {
    "lag_samples": 0,
    "lag_ms": 0.0,
-   "correlation": 0.9999,
+   "correlation": 1.0,
    "decoded_s": 42.005,
    "reference_s": 42.0
   },
   "diablo-v6-en-preview.mp4": {
    "lag_samples": 0,
    "lag_ms": 0.0,
-   "correlation": 0.9984,
+   "correlation": 0.9974,
    "decoded_s": 42.005,
    "reference_s": 42.0
   }
@@ -105,162 +105,162 @@
  "mix_report": {
   "integrated_lufs": -14.01,
   "true_peak_dbtp": -1.8,
-  "master_gain_db": -10.12,
-  "limiter_max_reduction_db": -2.98,
-  "fx_limiter_max_reduction_db": -3.09,
-  "nomusic_integrated_lufs": -20.37,
+  "master_gain_db": -10.02,
+  "limiter_max_reduction_db": -3.41,
+  "fx_limiter_max_reduction_db": -3.62,
+  "nomusic_integrated_lufs": -20.15,
   "nomusic_true_peak_dbtp": -4.0,
   "nomusic_limiter_max_reduction_db": 0.0,
-  "music_integrated_lufs": -14.44,
+  "music_integrated_lufs": -14.43,
   "stem_gains_db": {
    "kick": 0.0,
    "bass": -0.8,
    "clap": 4.0,
    "hats": -0.9,
    "pad": -1.6,
-   "arp": -10.2,
+   "arp": -9.9,
    "kicklp": -8.9,
    "heart": -14.5,
-   "perc": -5.5,
-   "roll": 5.9,
-   "crash": -2.1,
-   "riser": 4.4,
-   "swell": -0.4,
-   "end": 1.9
+   "perc": -5.7,
+   "roll": 5.6,
+   "crash": -2.0,
+   "riser": 4.2,
+   "swell": -1.2,
+   "end": 1.8
   },
   "stems_bar7_lufs": {
-   "pad": -23.7,
-   "arp": -26.2,
-   "bass": -19.2,
-   "kick": -17.7,
-   "clap": -25.2,
-   "hats": -28.2
+   "pad": -23.6,
+   "arp": -26.1,
+   "bass": -19.1,
+   "kick": -17.6,
+   "clap": -25.1,
+   "hats": -28.1
   },
   "scenes_loudest_3s_lufs": [
    {
     "scene": "A Open",
-    "mix": -19.0,
-    "music": -19.5,
-    "sfx": -29.0,
+    "mix": -18.9,
+    "music": -19.3,
+    "sfx": -29.7,
     "window": "loudest 3 s"
    },
    {
-    "scene": "B Code",
-    "mix": -17.8,
-    "music": -18.4,
-    "sfx": -27.8,
-    "window": "loudest 3 s"
-   },
-   {
-    "scene": "C Parts",
-    "mix": -18.1,
+    "scene": "B Parts",
+    "mix": -17.9,
     "music": -18.2,
-    "sfx": -26.5,
+    "sfx": -29.7,
+    "window": "loudest 3 s"
+   },
+   {
+    "scene": "C Fly",
+    "mix": -17.7,
+    "music": -18.0,
+    "sfx": -28.1,
     "window": "loudest 3 s"
    },
    {
     "scene": "D Sentence",
-    "mix": -17.0,
-    "music": -18.2,
-    "sfx": -23.0,
+    "mix": -17.6,
+    "music": -18.4,
+    "sfx": -25.2,
     "window": "loudest 3 s"
    },
    {
     "scene": "E Bar",
-    "mix": -14.8,
-    "music": -15.6,
+    "mix": -14.7,
+    "music": -15.4,
     "sfx": -22.0,
     "window": "loudest 3 s"
    },
    {
     "scene": "F Plan",
-    "mix": -12.8,
-    "music": -13.4,
-    "sfx": -20.3,
+    "mix": -12.7,
+    "music": -13.3,
+    "sfx": -20.6,
     "window": "loudest 3 s"
    },
    {
     "scene": "G Agents",
-    "mix": -12.9,
+    "mix": -12.8,
     "music": -13.4,
-    "sfx": -19.9,
+    "sfx": -20.0,
     "window": "loudest 3 s"
    },
    {
     "scene": "H Tools",
-    "mix": -13.1,
-    "music": -13.6,
+    "mix": -12.8,
+    "music": -13.5,
     "sfx": -20.6,
     "window": "loudest 3 s"
    },
    {
     "scene": "I Tests",
-    "mix": -11.7,
-    "music": -11.4,
-    "sfx": -22.8,
+    "mix": -11.6,
+    "music": -11.6,
+    "sfx": -22.3,
     "window": "loudest 3 s"
    },
    {
     "scene": "J Channels",
-    "mix": -11.5,
-    "music": -11.4,
-    "sfx": -18.5,
+    "mix": -11.6,
+    "music": -11.6,
+    "sfx": -18.8,
     "window": "loudest 3 s"
    },
    {
     "scene": "K Chat",
-    "mix": -12.8,
-    "music": -13.9,
-    "sfx": -19.1,
+    "mix": -13.0,
+    "music": -14.2,
+    "sfx": -19.4,
     "window": "loudest 3 s"
    },
    {
     "scene": "L Topics",
-    "mix": -12.1,
-    "music": -12.3,
-    "sfx": -21.7,
+    "mix": -12.2,
+    "music": -12.4,
+    "sfx": -21.4,
     "window": "loudest 3 s"
    },
    {
     "scene": "M Change",
-    "mix": -12.1,
-    "music": -12.2,
-    "sfx": -20.4,
+    "mix": -12.2,
+    "music": -12.3,
+    "sfx": -19.7,
     "window": "loudest 3 s"
    },
    {
     "scene": "N Tests again",
-    "mix": -11.7,
-    "music": -12.3,
-    "sfx": -18.0,
+    "mix": -11.9,
+    "music": -12.2,
+    "sfx": -18.7,
     "window": "loudest 3 s"
    },
    {
     "scene": "O Saturday",
-    "mix": -12.0,
-    "music": -12.6,
-    "sfx": -18.4,
+    "mix": -12.2,
+    "music": -12.4,
+    "sfx": -20.3,
     "window": "loudest 3 s"
    },
    {
     "scene": "P Your turn",
-    "mix": -13.3,
-    "music": -14.1,
-    "sfx": -19.4,
+    "mix": -13.4,
+    "music": -14.2,
+    "sfx": -19.8,
     "window": "loudest 3 s"
    },
    {
     "scene": "Q Mark",
-    "mix": -12.6,
-    "music": -13.2,
-    "sfx": -19.4,
+    "mix": -12.7,
+    "music": -13.3,
+    "sfx": -19.8,
     "window": "loudest 3 s"
    },
    {
     "scene": "R End card",
-    "mix": -13.0,
+    "mix": -13.1,
     "music": -13.6,
-    "sfx": -21.6,
+    "sfx": -21.7,
     "window": "loudest 3 s"
    }
   ],
@@ -270,27 +270,27 @@
  "hit_check": {
   "the chat field (hit 1)": {
    "cue_frame": 630,
-   "onset_frame": 630.3,
-   "offset_ms": 10.1,
+   "onset_frame": 630.31,
+   "offset_ms": 10.2,
    "gap_frames": [
     627,
     630
    ],
-   "gap_master_rms_dbfs": -30.0,
-   "gap_master_peak_dbfs": -22.1,
-   "gap_mix_wav_peak_dbfs": -18.1
+   "gap_master_rms_dbfs": -33.7,
+   "gap_master_peak_dbfs": -25.7,
+   "gap_mix_wav_peak_dbfs": -20.5
   },
   "the Saturday field (hit 2)": {
    "cue_frame": 960,
-   "onset_frame": 954.03,
-   "offset_ms": -198.8,
+   "onset_frame": 960.9,
+   "offset_ms": 30.0,
    "gap_frames": [
     957,
     960
    ],
-   "gap_master_rms_dbfs": -13.2,
-   "gap_master_peak_dbfs": -2.4,
-   "gap_mix_wav_peak_dbfs": -2.0
+   "gap_master_rms_dbfs": -75.1,
+   "gap_master_peak_dbfs": -55.3,
+   "gap_mix_wav_peak_dbfs": -65.2
   },
   "the bull (hit 3)": {
    "cue_frame": 1110,
@@ -300,49 +300,49 @@
     1107,
     1110
    ],
-   "gap_master_rms_dbfs": -41.6,
-   "gap_master_peak_dbfs": -28.4,
-   "gap_mix_wav_peak_dbfs": -24.6
+   "gap_master_rms_dbfs": -40.9,
+   "gap_master_peak_dbfs": -26.1,
+   "gap_mix_wav_peak_dbfs": -23.1
   }
  },
  "flashes": {
   "frames": 1260,
   "windows": 225,
   "window_px": 135,
-  "max_changes_in_1s": 4,
+  "max_changes_in_1s": 5,
   "max_flashes_in_1s": 2,
   "worst_at": {
    "frames": [
-    621,
-    647
+    656,
+    676
    ],
-   "x": 270,
-   "y": 405
+   "x": 540,
+   "y": 742
   },
   "max_overlapping_pairs_in_1s": 4,
   "overlapping_worst_at": {
    "frames": [
     648,
-    676
+    675
    ],
-   "x": 540,
-   "y": 540
+   "x": 405,
+   "y": 607
   },
   "largest_transitions": [
    {
-    "swing": 0.95,
-    "from_frame": 87,
-    "to_frame": 148
+    "swing": 0.931,
+    "from_frame": 1041,
+    "to_frame": 1109
    },
    {
-    "swing": 0.95,
-    "from_frame": 87,
-    "to_frame": 140
+    "swing": 0.931,
+    "from_frame": 173,
+    "to_frame": 329
    },
    {
-    "swing": 0.95,
-    "from_frame": 87,
-    "to_frame": 139
+    "swing": 0.931,
+    "from_frame": 171,
+    "to_frame": 330
    }
   ],
   "max_saturated_red_fraction": 0.00135
@@ -366,7 +366,7 @@
     240,
     900
    ],
-   "std_levels": 1.03
+   "std_levels": 1.04
   },
   "maroon field": {
    "frames": [
@@ -450,11 +450,11 @@
    "size": "24 px mono",
    "text": "#E9D3D6",
    "background_rgb": [
-    85,
+    84,
     1,
     24
    ],
-   "ratio": 10.51
+   "ratio": 10.58
   },
   {
    "pair": "Truth tag on the Saturday field",
@@ -515,18 +515,6 @@
     247
    ],
    "ratio": 8.03
-  },
-  {
-   "pair": "Code strings on the card",
-   "frame": null,
-   "size": "23 px mono",
-   "text": "rose #7A394C",
-   "background_rgb": [
-    255,
-    252,
-    247
-   ],
-   "ratio": 8.15
   },
   {
    "pair": "Cream type on maroon",
