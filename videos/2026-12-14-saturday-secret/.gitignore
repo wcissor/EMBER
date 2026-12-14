@@ -1,0 +1,11 @@
+# Rebuildable outputs. The repo is public: no real people's faces, voices or private data.
+remotion/node_modules/
+remotion/out/
+remotion/public/audio/
+build/
+out/*.mp4
+!out/saturday-secret-en-A.mp4
+out/*.wav
+qa/stills/
+__pycache__/
+*.tmp.*

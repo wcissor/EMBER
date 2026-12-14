@@ -1,0 +1,42 @@
+{
+  "_doc": "The script as data. Each beat is one shot; its lines play in order with the given gap (frames) before each. pre/post pad the shot. scripts/build_timeline.py turns this plus the chosen voice takes into src/timeline.json.",
+  "lines": {
+    "hA": {"speaker": "mum", "text": "My son vanishes every Saturday.", "accent": "Saturday."},
+    "hB": {"speaker": "son", "text": "Mum doesn’t know where I go on Saturdays.", "accent": "Saturdays."},
+    "hC": {"speaker": "mum", "text": "Where’s your kid on Saturday mornings?", "accent": "Saturday"},
+    "m1": {"speaker": "mum", "text": "8 am. Not a word to me.", "accent": "8 am."},
+    "m2": {"speaker": "mum", "text": "So last Saturday, I followed him.", "accent": "followed"},
+    "m3": {"speaker": "mum", "text": "He went to the seaside. In December.", "accent": "December."},
+    "m4": {"speaker": "mum", "text": "Then he started picking up trash.", "accent": "trash."},
+    "s1": {"speaker": "son", "text": "Mum?"},
+    "m5": {"speaker": "mum", "text": "How much do they pay you?", "accent": "pay"},
+    "s2": {"speaker": "son", "text": "Nothing."},
+    "m6": {"speaker": "mum", "text": "Nothing?"},
+    "s3": {"speaker": "son", "text": "Every job ad I open says “experience required.”", "accent": "required.”"},
+    "s4": {"speaker": "son", "text": "It’s not trash, Mum. I’m picking up experience.", "accent": "experience."},
+    "m7": {"speaker": "mum", "text": "Where did you even find this?"},
+    "s5": {"speaker": "son", "text": "VolunTrack. Free roles in Baku and online. A moderator checks every one.", "accent": "VolunTrack."},
+    "m8": {"speaker": "mum", "text": "Hmm. Anything for mums?", "accent": "mums?"}
+  },
+  "hooks": {
+    "A": [{"shot": "hookA", "pre": 3, "post": 10, "lines": [["hA", 0]]}],
+    "B": [{"shot": "hookB", "pre": 3, "post": 10, "lines": [["hB", 0]]}],
+    "C": [{"shot": "hookC", "pre": 3, "post": 10, "lines": [["hC", 0]]}]
+  },
+  "body": [
+    {"shot": "sneak", "pre": 10, "post": 8, "lines": [["m1", 0]]},
+    {"shot": "shades", "pre": 4, "post": 10, "lines": [["m2", 0]]},
+    {"shot": "boulevard", "pre": 6, "post": 8, "lines": [["m3", 0]]},
+    {"shot": "pickup", "pre": 4, "post": 12, "lines": [["m4", 0]]},
+    {"shot": "spotted", "pre": 8, "post": 8, "lines": [["s1", 0]]},
+    {"shot": "pay1", "pre": 4, "post": 4, "lines": [["m5", 0]]},
+    {"shot": "pay2", "pre": 3, "post": 4, "lines": [["s2", 0]]},
+    {"shot": "pay3", "pre": 2, "post": 12, "lines": [["m6", 0]]},
+    {"shot": "jobs", "pre": 6, "post": 10, "lines": [["s3", 0]]},
+    {"shot": "notTrash", "pre": 4, "post": 18, "lines": [["s4", 0]]},
+    {"shot": "where", "pre": 4, "post": 6, "lines": [["m7", 0]]},
+    {"shot": "vt", "pre": 4, "post": 14, "lines": [["s5", 0]]},
+    {"shot": "mums", "pre": 16, "post": 22, "lines": [["m8", 0]]},
+    {"shot": "end", "pre": 0, "post": 84, "lines": []}
+  ]
+}

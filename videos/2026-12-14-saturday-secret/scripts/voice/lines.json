@@ -1,0 +1,152 @@
+[
+ {
+  "id": "hA",
+  "take": "hA-pj",
+  "ref": "build/voice-refs/mum-proud-24k.wav",
+  "text": "My son vanishes every Saturday.",
+  "seeds": [
+   2
+  ],
+  "lm_ref": "build/voice-refs/af_jessica-24k.wav"
+ },
+ {
+  "id": "hB",
+  "take": "hBw-son",
+  "ref": "build/voice-refs/bm_lewis-up-24k.wav",
+  "text": "[whispering] Mum doesn't know where I go on Saturdays.",
+  "seeds": [
+   4
+  ]
+ },
+ {
+  "id": "hC",
+  "take": "hC-dp",
+  "ref": "build/voice-refs/mum-proud-24k.wav",
+  "text": "Where's your kid on Saturday mornings?",
+  "seeds": [
+   3
+  ]
+ },
+ {
+  "id": "m1",
+  "take": "m1-pj",
+  "ref": "build/voice-refs/mum-proud-24k.wav",
+  "text": "Eight a.m. Not a word to me.",
+  "seeds": [
+   2
+  ],
+  "lm_ref": "build/voice-refs/af_jessica-24k.wav"
+ },
+ {
+  "id": "m2",
+  "take": "m2-dp",
+  "ref": "build/voice-refs/mum-proud-24k.wav",
+  "text": "So last Saturday, I followed him.",
+  "seeds": [
+   1
+  ]
+ },
+ {
+  "id": "m3",
+  "take": "m3-pi",
+  "ref": "build/voice-refs/mum-proud-24k.wav",
+  "text": "He went to the seaside. In December.",
+  "seeds": [
+   2
+  ],
+  "lm_ref": "build/voice-refs/bf_isabella-24k.wav"
+ },
+ {
+  "id": "m4",
+  "take": "m4-dp",
+  "ref": "build/voice-refs/mum-proud-24k.wav",
+  "text": "Then he started picking up trash.",
+  "seeds": [
+   1
+  ]
+ },
+ {
+  "id": "s1",
+  "take": "s1t-son",
+  "ref": "build/voice-refs/bm_lewis-up-24k.wav",
+  "text": "[surprised] Mum?",
+  "seeds": [
+   1
+  ]
+ },
+ {
+  "id": "m5",
+  "take": "m5-dp",
+  "ref": "build/voice-refs/mum-proud-24k.wav",
+  "text": "How much do they pay you?",
+  "seeds": [
+   2
+  ]
+ },
+ {
+  "id": "s2",
+  "take": "s2-son",
+  "ref": "build/voice-refs/bm_lewis-up-24k.wav",
+  "text": "Nothing.",
+  "seeds": [
+   3
+  ]
+ },
+ {
+  "id": "m6",
+  "take": "m6t-pj",
+  "ref": "build/voice-refs/mum-proud-24k.wav",
+  "text": "[surprised] Nothing?",
+  "seeds": [
+   3
+  ],
+  "lm_ref": "build/voice-refs/af_jessica-24k.wav"
+ },
+ {
+  "id": "s3",
+  "take": "s3-son",
+  "ref": "build/voice-refs/bm_lewis-up-24k.wav",
+  "text": "Every job ad I open says, experience required.",
+  "seeds": [
+   1
+  ]
+ },
+ {
+  "id": "s4",
+  "take": "s4-son",
+  "ref": "build/voice-refs/bm_lewis-up-24k.wav",
+  "text": "It's not trash, Mum. I'm picking up experience.",
+  "seeds": [
+   4
+  ]
+ },
+ {
+  "id": "m7",
+  "take": "m7-pi",
+  "ref": "build/voice-refs/mum-proud-24k.wav",
+  "text": "Where did you even find this?",
+  "seeds": [
+   2
+  ],
+  "lm_ref": "build/voice-refs/bf_isabella-24k.wav"
+ },
+ {
+  "id": "s5",
+  "take": "s5-son",
+  "ref": "build/voice-refs/bm_lewis-up-24k.wav",
+  "text": "VolunTrack. Free roles in Baku and online. A moderator checks every one.",
+  "seeds": [
+   2
+  ]
+ },
+ {
+  "id": "m8",
+  "take": "m8h-pj",
+  "ref": "build/voice-refs/mum-proud-24k.wav",
+  "text": "Hmm. Anything for mums?",
+  "seeds": [
+   3
+  ],
+  "lm_ref": "build/voice-refs/af_jessica-24k.wav"
+ }
+]

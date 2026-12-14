@@ -1,0 +1,82 @@
+{
+ "hA": {
+  "file": "build/voice-takes/hA-s2.wav",
+  "tts": "My son vanishes every Saturday.",
+  "tempo": 1.0
+ },
+ "hB": {
+  "file": "build/voice-takes/hB-s4.wav",
+  "tts": "Mum doesn't know where I go on Saturdays.",
+  "tempo": 1.0
+ },
+ "hC": {
+  "file": "build/voice-takes/hC-s3.wav",
+  "tts": "Where's your kid on Saturday mornings?",
+  "tempo": 1.0
+ },
+ "m1": {
+  "file": "build/voice-takes/m1-s2.wav",
+  "tts": "Eight a.m. Not a word to me.",
+  "tempo": 1.0
+ },
+ "m2": {
+  "file": "build/voice-takes/m2-s1.wav",
+  "tts": "So last Saturday, I followed him.",
+  "tempo": 1.0
+ },
+ "m3": {
+  "file": "build/voice-takes/m3-s2.wav",
+  "tts": "He went to the seaside. In December.",
+  "tempo": 1.0
+ },
+ "m4": {
+  "file": "build/voice-takes/m4-s1.wav",
+  "tts": "Then he started picking up trash.",
+  "tempo": 1.0
+ },
+ "s1": {
+  "file": "build/voice-takes/s1-s1.wav",
+  "tts": "Mum?",
+  "tempo": 1.0
+ },
+ "m5": {
+  "file": "build/voice-takes/m5-s2.wav",
+  "tts": "How much do they pay you?",
+  "tempo": 1.0
+ },
+ "s2": {
+  "file": "build/voice-takes/s2-s3.wav",
+  "tts": "Nothing.",
+  "tempo": 1.0
+ },
+ "m6": {
+  "file": "build/voice-takes/m6-s3.wav",
+  "tts": "Nothing?",
+  "tempo": 1.0
+ },
+ "s3": {
+  "file": "build/voice-takes/s3-s1.wav",
+  "tts": "Every job ad I open says, experience required.",
+  "tempo": 1.0
+ },
+ "s4": {
+  "file": "build/voice-takes/s4-s4.wav",
+  "tts": "It's not trash, Mum. I'm picking up experience.",
+  "tempo": 1.0
+ },
+ "m7": {
+  "file": "build/voice-takes/m7-s2.wav",
+  "tts": "Where did you even find this?",
+  "tempo": 1.0
+ },
+ "s5": {
+  "file": "build/voice-takes/s5-s2.wav",
+  "tts": "VolunTrack. Free roles in Baku and online. A moderator checks every one.",
+  "tempo": 1.0
+ },
+ "m8": {
+  "file": "build/voice-takes/m8-s3.wav",
+  "tts": "Hmm. Anything for mums?",
+  "tempo": 1.0
+ }
+}

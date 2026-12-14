@@ -1,0 +1,27 @@
+{
+  "name": "saturday-secret",
+  "version": "1.0.0",
+  "private": true,
+  "description": "VolunTrack reel «Şənbə sirri» / The Saturday secret: a toy-like 3D skit drawn in code with Remotion and three.js",
+  "license": "UNLICENSED",
+  "scripts": {
+    "dev": "remotion studio",
+    "typecheck": "tsc"
+  },
+  "dependencies": {
+    "@react-three/fiber": "9.8.2",
+    "@remotion/bundler": "4.0.526",
+    "@remotion/cli": "4.0.526",
+    "@remotion/renderer": "4.0.526",
+    "@remotion/three": "4.0.526",
+    "react": "19.2.3",
+    "react-dom": "19.2.3",
+    "remotion": "4.0.526",
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.7",
+    "@types/three": "0.187.0",
+    "typescript": "5.9.3"
+  }
+}
