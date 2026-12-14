@@ -1,5 +1,5 @@
 // Timing shared by the shots and the sound cues (../cues.ts): pure functions of a beat, no drawing here.
-import {lineIn, wordAt, type BeatT} from '../timeline';
+import {LINES, lineIn, wordAt, type BeatT} from '../timeline';
 
 /** Sneak: the clock close-up cuts to the wide right after "8 am." */
 export const sneakCut = (b: BeatT) => wordAt(b, 'm1', 1) + 12;
@@ -14,10 +14,15 @@ export const jobsTimes = (b: BeatT) => {
   const open = wordAt(b, 's3', 0) + 4;
   return {raise: open - 10, open, ins: [open + 8, open + 13, open + 18], stamp: wordAt(b, 's3', 6), close: b.dur - 9};
 };
-/** Not trash: the bag goes up, the CV opens out of it, the new line is added. */
-export const notTrashTimes = (b: BeatT) => ({raise: wordAt(b, 's4', 0) - 4, open: wordAt(b, 's4', 4), add: wordAt(b, 's4', 7), close: b.dur - 9});
-/** VolunTrack: phone up, the catalog opens out of it and its cards rise. */
+/** Not trash: the bag goes up, the CV opens out of it on "trash", the new line is added on "picking", and the card
+ *  stays up through the beat's long tail (about 2 s with the new line in) before it closes. */
+export const notTrashTimes = (b: BeatT) => ({raise: wordAt(b, 's4', 0) - 4, open: wordAt(b, 's4', 2), add: wordAt(b, 's4', 5), close: b.dur - 9});
+/** Mums: the son turns to us and grins once "Anything for mums?" is over and its caption has gone. */
+export const mumsTurn = (b: BeatT) => lineIn(b, 'm8').at + LINES.m8.dur + 6;
+/** VolunTrack: phone up, the catalog opens out of it and its cards rise; in the pause after "online." the list
+ *  scrolls so all three roles are on screen for the rest of the line and the beat's tail. */
 export const vtTimes = (b: BeatT) => {
   const open = wordAt(b, 's5', 0) - 2;
-  return {raise: open - 10, open, rise: open + 8, close: b.dur - 8};
+  const rise = open + 8;
+  return {raise: open - 10, open, rise, scroll: [rise + 72, rise + 102] as const, close: b.dur - 8};
 };

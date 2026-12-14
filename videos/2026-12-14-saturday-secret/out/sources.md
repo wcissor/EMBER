@@ -10,7 +10,7 @@ Checked on 14 Dec 2026. The skit is fiction and reads as fiction; nothing on scr
 | «8 am», «In December», every Saturday | fiction: the story's details |
 | the job board: «Jobs near you», «Search: Baku», «Shop assistant», «Café barista», «Office junior», «Baku · Full-time / Part-time», the red «Experience required» tags | fiction: a generic job board drawn for the skit, no real company, site or listing |
 | the CV: «My CV», «High school, Year 11», «No experience yet» (crossed out), «Beach clean-up volunteer», «Mavi Ləpə Initiative», «Saturdays · 3 months», «Teamwork · Sorting and logging» | fiction: the son's CV |
-| the newspaper's masthead «THE MORNING» | fiction: a generic prop name, with no real paper's logo, type or layout |
+| the newspaper's masthead «NEWS» | fiction: a plain word, not any real paper's or newsletter's title, logo, type or layout |
 | the three organisations in the catalog | fiction: invented for the series, searched on the web (below) |
 
 ## Invented organisations
@@ -30,6 +30,8 @@ Azerbaijani letters. None matched a real organisation. Not searched again for th
 Drawn in code to match voluntrack.site's English catalog, read on 8 Dec 2026 for «Əsl husser»
 (`remotion/src/ui/Screens.tsx`): «Open roles», «Filter by your exact age, interests, and participation format.», the
 category chips «All», «Environment», «Education», the category names and colours, the age and «Offline» format labels.
+One colour is changed: Environment's green is #147A3A instead of the site's #15803D, a touch darker so its label reads
+at 4.8:1 on its tint.
 There's no capture of the live site, no production data and no count. The site's code was not changed.
 
 The logo on the phone and the end card is VolunTrack's own 2026 logo, traced to vectors for an earlier part of the

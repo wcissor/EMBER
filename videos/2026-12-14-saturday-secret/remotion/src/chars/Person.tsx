@@ -57,6 +57,10 @@ export type Props = {
   glassesT?: number; // 0 = pushed up on the head … 1 = on the eyes (overrides sunglassesUp)
   backpack?: boolean;
   gloves?: boolean;
+  /** Socks instead of shoes (the son sneaking out carries his shoes). */
+  socks?: boolean;
+  /** Right index finger out, 0…1 (pointing). */
+  pointR?: number;
   holdR?: React.ReactNode; // attached to the right hand
   holdL?: React.ReactNode;
   scale?: number;
@@ -181,8 +185,8 @@ const Hair: React.FC<{look: Look; pal: Palette}> = ({look, pal}) => {
   );
 };
 
-const Arm: React.FC<{side: -1 | 1; sh: [number, number, number]; el: number; sleeve: THREE.Material; hand: THREE.Material; hold?: React.ReactNode}> = ({
-  side, sh, el, sleeve, hand, hold,
+const Arm: React.FC<{side: -1 | 1; sh: [number, number, number]; el: number; sleeve: THREE.Material; hand: THREE.Material; hold?: React.ReactNode; point?: number}> = ({
+  side, sh, el, sleeve, hand, hold, point = 0,
 }) => (
   <group position={[side * 0.33, 0.55, 0]} rotation={sh}>
     <M geo={sphere(0.088, 18, 14)} m={sleeve} />
@@ -190,12 +194,13 @@ const Arm: React.FC<{side: -1 | 1; sh: [number, number, number]; el: number; sle
     <group position={[0, -0.29, 0]} rotation={[el, 0, 0]}>
       <M geo={capsule(0.072, 0.13)} m={sleeve} p={[0, -0.1, 0]} />
       <M geo={sphere(0.086, 18, 14)} m={hand} p={[0, -0.25, 0]} s={[1, 1.05, 0.9]} />
+      {point > 0.01 ? <M geo={capsule(0.03, 0.1)} m={hand} p={[0, -0.25 - 0.11 * point, 0.035]} s={[1, point, 1]} /> : null}
       <group position={[0, -0.27, 0.02]}>{hold}</group>
     </group>
   </group>
 );
 
-export const Person: React.FC<Props> = ({look, pose: p, sunglasses, sunglassesUp, glassesT, backpack, gloves, holdL, holdR, scale = 1, outfit = 'home'}) => {
+export const Person: React.FC<Props> = ({look, pose: p, sunglasses, sunglassesUp, glassesT, backpack, gloves, socks, pointR, holdL, holdR, scale = 1, outfit = 'home'}) => {
   const spy = look === 'mum' && outfit === 'spy';
   // sunglasses: 0 = pushed up on the hair, 1 = on the eyes, above 1 = slid down the nose
   const gt = glassesT ?? (sunglassesUp ? 0 : 1);
@@ -215,8 +220,14 @@ export const Person: React.FC<Props> = ({look, pose: p, sunglasses, sunglassesUp
       {[-1, 1].map((s) => (
         <group key={s} position={[s * 0.12, 0.44, 0]} rotation={[s < 0 ? p.legL : p.legR, 0, 0]}>
           <M geo={capsule(0.09, 0.24)} m={bottom} p={[0, -0.19, 0]} />
-          <M geo={rbox(0.2, 0.1, 0.3, 0.045)} m={shoe} p={[0, -0.39, 0.045]} />
-          <M geo={rbox(0.205, 0.035, 0.31, 0.015)} m={sole} p={[0, -0.43, 0.045]} />
+          {socks ? (
+            <M geo={rbox(0.17, 0.085, 0.27, 0.04)} m={mat('#4E5568', {rough: 0.95})} p={[0, -0.395, 0.04]} />
+          ) : (
+            <>
+              <M geo={rbox(0.2, 0.1, 0.3, 0.045)} m={shoe} p={[0, -0.39, 0.045]} />
+              <M geo={rbox(0.205, 0.035, 0.31, 0.015)} m={sole} p={[0, -0.43, 0.045]} />
+            </>
+          )}
         </group>
       ))}
       {/* body from the hips up */}
@@ -264,7 +275,7 @@ export const Person: React.FC<Props> = ({look, pose: p, sunglasses, sunglassesUp
           </group>
         ) : null}
         <Arm side={-1} sh={p.shL} el={p.elL} sleeve={top} hand={hand} hold={holdL} />
-        <Arm side={1} sh={p.shR} el={p.elR} sleeve={top} hand={hand} hold={holdR} />
+        <Arm side={1} sh={p.shR} el={p.elR} sleeve={top} hand={hand} hold={holdR} point={pointR} />
         {/* head */}
         <group position={[0, 0.62, 0]} rotation={[p.headPitch, p.headYaw, p.headRoll]}>
           <M geo={cylinder(0.085, 0.095, 0.1)} m={skin} p={[0, 0.03, 0]} />

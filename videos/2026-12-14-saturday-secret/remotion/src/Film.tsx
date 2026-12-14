@@ -50,7 +50,7 @@ const Overlay: React.FC<P> = ({b, f, gf}) => {
     const from = phoneRect(vtPose(b, T.open, gf - f + T.open), vtCam(b, T.open));
     return (
       <ScreenCard f={f} open={T.open} close={T.close} from={from}>
-        <CatalogScreen f={f} rise={T.rise} scroll={0.55 * ramp(f, T.rise + 95, T.rise + 130)} />
+        <CatalogScreen f={f} rise={T.rise} scroll={ramp(f, T.scroll[0], T.scroll[1])} />
       </ScreenCard>
     );
   }
@@ -89,7 +89,8 @@ export const Film: React.FC<{hook: Hook; clean?: boolean}> = ({hook, clean}) => 
       {clean ? null : (
         <>
           <Overlay b={b} f={f} gf={gf} />
-          <BeatCaptions f={f} b={b} />
+          {/* in the last shot the caption leaves before the son turns to camera, so it never crosses his face */}
+          <BeatCaptions f={f} b={b} hold={b.shot === 'mums' ? 6 : undefined} />
         </>
       )}
     </AbsoluteFill>

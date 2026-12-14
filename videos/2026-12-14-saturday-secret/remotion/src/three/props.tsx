@@ -65,8 +65,8 @@ export const Newspaper: React.FC<{p?: V3; r?: V3; holes?: boolean}> = ({p, r, ho
     c.fillRect(0, 0, 512, 704);
     c.fillStyle = '#2B2B2B';
     if (side === 'L') {
-      c.font = 'bold 64px Georgia, serif';
-      c.fillText('THE MORNING', 34, 86);
+      c.font = 'bold 84px Georgia, serif';
+      c.fillText('NEWS', 34, 90);
       c.fillRect(30, 104, 452, 5);
     }
     c.fillStyle = '#4A4A4A';

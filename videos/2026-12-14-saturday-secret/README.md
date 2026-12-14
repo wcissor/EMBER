@@ -1,6 +1,6 @@
 # «Şənbə sirri» / The Saturday secret (English)
 
-A 39-second vertical reel for VolunTrack (1080×1920, 30 fps), drawn in code as a toy-like 3D skit with Remotion and
+A 41-second vertical reel for VolunTrack (1080×1920, 30 fps), drawn in code as a toy-like 3D skit with Remotion and
 three.js. There's no footage, no stock and no AI-generated image or video.
 
 **Story.** Every Saturday the son slips out of the flat at 8 am. Mum follows him in a trench coat, sunglasses and a
@@ -30,7 +30,7 @@ questions out loud. Two whole-frame hits only: the sunglasses landing and «Noth
 | `out/posting-en.md` | caption, hashtags, pinned comment, alt text, AI label, test plan |
 | `out/sources.md` | what is fiction, the invented organisations, where each string and claim comes from |
 | `out/licenses/` | fonts, voices, tools |
-| `out/qa/` | the QA report (specs, loudness, flashes, the end card's QR code), the speech checks and contact sheets |
+| `out/qa/` | the QA report (specs, loudness, flashes, the end card's QR code), the speech checks, contact sheets, and the independent review's findings with what changed (`review.md`) |
 | `remotion/` | the film: `src/Film.tsx` (one composition, the hook chosen by props), `src/shots/` (staging and cameras), `src/sets/`, `src/chars/`, `src/three/` (rig, toy materials, props), `src/ui/` (captions, phone screens, end card) |
 | `remotion/src/ui/qrData.ts` | the end card's QR code for https://voluntrack.site, written by `remotion/scripts/make_qr.mjs` |
 | `remotion/src/beats.json` | the script: beats, lines, on-screen words |
@@ -54,6 +54,8 @@ From this folder, in order. Each step writes into `build/` (not in git) unless n
 
    `lines.json` holds the chosen take of each line (reference voices, text, seed). `eval_takes.py` scores takes
    without listening (words heard, pace, pitch, closeness to the reference voice); it was used to pick them.
+   After a change to a beat's padding in `beats.json` only, `python3 -I scripts/build_timeline.py --replace` places
+   the same lines again, with no voices or transcription needed.
 2. **Cues:** `cd remotion && node scripts/cues.mjs` → `build/cues-<A/B/C>.json` (every sound's frame, from the
    same timing functions the shots use).
 3. **Sound:** `python3 scripts/make_audio.py A` (then `B`, `C`) → `build/audio/<hook>/mix.wav`, `nomusic.wav` and

@@ -20,6 +20,16 @@ export const handMatrix = (p: Pose, side: 'L' | 'R', scale = 1) => {
     .multiply(m4([0, -0.27, 0.02], [0, 0, 0]));
 };
 
+/** World position of a point in a character's head frame (the head box's centre; the face is at +z 0.31). */
+export const headPoint = (p: Pose, local: V3, scale = 1): V3 => {
+  const m = m4([p.x, p.y, p.z], [0, p.rotY, 0], [scale, scale, scale])
+    .multiply(m4([0, 0.44, 0], [p.lean, 0, p.tilt], [1, p.squash, 1]))
+    .multiply(m4([0, 0.62, 0], [p.headPitch, p.headYaw, p.headRoll]))
+    .multiply(m4([0, 0.37, 0], [0, 0, 0]));
+  const v = new THREE.Vector3(...local).applyMatrix4(m);
+  return [v.x, v.y, v.z];
+};
+
 /** World position of a point given in a prop's local frame (prop placed at `pp`, `pr` inside the hand). */
 export const inHand = (p: Pose, side: 'L' | 'R', pp: V3, pr: V3, local: V3 = [0, 0, 0], scale = 1): V3 => {
   const m = handMatrix(p, side, scale).multiply(m4(pp, pr));

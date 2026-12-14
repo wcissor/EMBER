@@ -21,7 +21,10 @@ render() { # name props frames
     "${BROWSER[@]}" --timeout=240000 --log=warn \
     && mv "$OUT/$name.tmp.mp4" "$OUT/$name.mp4" && echo "done $name $(( $(date +%s) - t0 ))s" || { echo "FAIL $name"; return 1; }
 }
-render hookA '{"hook":"A"}' 0-78
-render hookB '{"hook":"B"}' 0-78
-render hookC '{"hook":"C"}' 0-77
-render body '{"hook":"A"}' 79-1177
+# Lengths come from the timeline, so a change to the beats' padding needs no edit here.
+len_of() { python3 -I -c "import json,sys; t=json.load(open(sys.argv[1])); print(t['body']['dur'] if sys.argv[2]=='body' else t['hooks'][sys.argv[2]]['dur'])" src/timeline.json "$1"; }
+HA=$(len_of A); HB=$(len_of B); HC=$(len_of C); BD=$(len_of body)
+render hookA '{"hook":"A"}' "0-$((HA - 1))"
+render hookB '{"hook":"B"}' "0-$((HB - 1))"
+render hookC '{"hook":"C"}' "0-$((HC - 1))"
+render body '{"hook":"A"}' "$HA-$((HA + BD - 1))"

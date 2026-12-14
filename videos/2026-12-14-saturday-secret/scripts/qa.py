@@ -173,7 +173,8 @@ def main():
             lines.append(f"| {h} | {r[0] or 'not read'} | {r[1] or 'not read'} | {'pass' if r[0] == SITE else 'FAIL'} |")
     lines += ['', 'Contact sheets (one frame per second): `contact-<A/B/C>.jpg`. First and last frames: '
               '`first-<A/B/C>.jpg`, `last-<A/B/C>.jpg`. Spoken words against the script: `speech-<A/B/C>.md` '
-              '(`scripts/qa_speech.py`).', '', '## Not measured here', '',
+              '(`scripts/qa_speech.py`). The independent review\'s findings and what changed for each: `review.md`.', '',
+              '## Not measured here', '',
               '- How it sounds: the voices\' acting, the mix balance, and that nothing clips or hisses on a phone speaker '
               'and on headphones.',
               '- How it looks in motion: continuity between shots, who holds what and where people look, and that every '

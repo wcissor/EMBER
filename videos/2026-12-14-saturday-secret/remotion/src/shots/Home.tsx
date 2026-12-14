@@ -45,15 +45,18 @@ export const HookA: React.FC<ShotP> = ({b, f}) => {
   const L = lineIn(b, 'hA');
   const close = wordAt(b, 'hA', 2); // "vanishes"
   const door = kf(f, [[0, 0.85], [close - 6, 0.85], [close + 8, 0, EASE.in]]);
-  const sz = kf(f, [[0, -2.45], [close - 4, -3.0, EASE.linear]]);
+  // he is in the doorway at the start, walks on into the hall, and the door shuts behind him on "vanishes"
+  const sz = kf(f, [[0, -2.35], [close - 4, -2.95, EASE.linear], [close + 8, -3.35, EASE.linear]]);
+  const son = tiptoe(f, 2.14, sz, Math.PI, f / 3.2);
   const mum = seated(f, {browL: -0.35, browR: -0.15, smile: -0.1, headRoll: -0.04, eyeX: kf(f, [[close + 10, 0], [close + 16, 0.7], [L.at + 46, 0.7], [L.at + 52, 0]])}, b);
-  const cam = mixCam(closeUp(FACE, -0.12, {dist: 4.6}), closeUp(FACE, -0.12, {dist: 4.05}), ramp(f, 0, b.dur, EASE.linear));
+  // Mum left of centre, the door right of her head: the son is seen, not hidden behind her
+  const cam = mixCam(closeUp(FACE, 0.05, {dist: 4.6, side: 0.3}), closeUp(FACE, 0.05, {dist: 4.05, side: 0.27}), ramp(f, 0, b.dur, EASE.linear));
   return (
     <Stage cam={cam} bg={APT_BG} exposure={EXPO}>
       <Lights l={APT_LIGHT} />
       <Apartment doorOpen={door} />
       <Person look="mum" scale={SEAT.s} pose={mum} holdR={<Tea p={mum} />} />
-      {f < close + 4 ? <Person look="son" pose={tiptoe(f, 2.12, sz, Math.PI, f / 3.2)} backpack /> : null}
+      {f <= close + 8 ? <Person look="son" pose={son} backpack socks holdR={<Shoes p={[0.04, 0.02, 0.06]} r={upright(son, 'R', [0, 0, 0])} />} /> : null}
     </Stage>
   );
 };
@@ -84,7 +87,7 @@ export const HookB: React.FC<ShotP> = ({b, f}) => {
       <pointLight position={[2.3, 1.9, -3.6]} intensity={2.2} distance={6} decay={1.4} color="#FFE6C8" />
       <Apartment doorOpen={1.2} hallBack={false} />
       <Person look="mum" scale={SEAT.s} pose={mum} holdR={<Tea p={mum} />} />
-      <Person look="son" pose={son} backpack />
+      <Person look="son" pose={son} backpack socks />
     </Stage>
   );
 };
@@ -97,7 +100,7 @@ export const HookC: React.FC<ShotP> = ({b, f}) => {
     f,
     {
       lean: 0.12 * arm,
-      shR: [-0.95 - 1.05 * arm, 0, 0.12 - 0.47 * arm], elR: -1.0 + 0.85 * arm,
+      shR: [-0.95 - 0.55 * arm, 0, 0.12 + 0.1 * arm], elR: -1.0 + 0.92 * arm,
       browL: 0.15 + 0.45 * arm, browR: -0.2, smile: 0.1, headRoll: 0.05 * arm,
     },
     b,
@@ -107,7 +110,7 @@ export const HookC: React.FC<ShotP> = ({b, f}) => {
     <Stage cam={cam} bg={APT_BG} exposure={EXPO}>
       <Lights l={APT_LIGHT} />
       <Apartment />
-      <Person look="mum" scale={SEAT.s} pose={mum} />
+      <Person look="mum" scale={SEAT.s} pose={mum} pointR={arm} />
     </Stage>
   );
 };
@@ -131,7 +134,7 @@ export const Sneak: React.FC<ShotP> = ({b, f}) => {
       <Lights l={APT_LIGHT} />
       <Apartment doorOpen={door} />
       <Person look="mum" scale={SEAT.s} pose={mum} holdR={<Tea p={mum} />} />
-      {f < E + 6 ? <Person look="son" pose={son} backpack holdR={<Shoes p={[0.04, 0.02, 0.06]} r={upright(son, 'R', [0, 0, 0])} />} /> : null}
+      {f < E + 6 ? <Person look="son" pose={son} backpack socks holdR={<Shoes p={[0.04, 0.02, 0.06]} r={upright(son, 'R', [0, 0, 0])} />} /> : null}
     </Stage>
   );
 };

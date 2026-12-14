@@ -23,7 +23,7 @@ export const VT = {
   onNightSoft: '#AEB8CE',
 };
 const CAT = {
-  eco: {name: 'Environment', cat: '#15803D', b: '#3DDC84'},
+  eco: {name: 'Environment', cat: '#147A3A', b: '#3DDC84'}, // the site's #15803D, a touch darker: 4.8:1 on the card
   edu: {name: 'Education', cat: '#966000', b: '#FFC53D'},
   sports: {name: 'Sports & Health', cat: '#0B7285', b: '#22D3EE'},
   events: {name: 'Events & Logistics', cat: '#C2410C', b: '#FF8A3D'},
@@ -103,7 +103,7 @@ export const JobsScreen: React.FC<{f: number; ins: number[]; stamp: number}> = (
   <div style={{...base, position: 'absolute', inset: 0, background: '#F3F4F6'}}>
     <div style={{position: 'absolute', left: 0, top: 0, width: SCREEN.w, height: 150, background: '#FFFFFF', borderBottom: '2px solid #E3E5EA'}}>
       <div style={{position: 'absolute', left: 40, top: 30, fontSize: 40, fontWeight: 800}}>Jobs near you</div>
-      <div style={{position: 'absolute', left: 40, top: 92, width: 680, height: 40, borderRadius: 20, background: '#F0F1F4', color: '#8A90A0', fontSize: 24, fontWeight: 600, lineHeight: '40px', paddingLeft: 22, boxSizing: 'border-box'}}>
+      <div style={{position: 'absolute', left: 40, top: 92, width: 680, height: 40, borderRadius: 20, background: '#F0F1F4', color: '#5B6275', fontSize: 24, fontWeight: 600, lineHeight: '40px', paddingLeft: 22, boxSizing: 'border-box'}}>
         Search: Baku
       </div>
     </div>
@@ -164,7 +164,7 @@ export const CVScreen: React.FC<{f: number; add: number}> = ({f, add}) => {
       <div style={{position: 'absolute', left: 48, top: 172, fontSize: 28, fontWeight: 800, color: VT.inkSoft, letterSpacing: '0.12em'}}>EDUCATION</div>
       <div style={{position: 'absolute', left: 48, top: 216, fontSize: 34, fontWeight: 700}}>High school, Year 11</div>
       <div style={{position: 'absolute', left: 48, top: 300, fontSize: 28, fontWeight: 800, color: VT.inkSoft, letterSpacing: '0.12em'}}>EXPERIENCE</div>
-      <div style={{position: 'absolute', left: 48, top: 344, fontSize: 34, fontWeight: 600, color: '#9AA1B2', opacity: 1 - 0.5 * strike}}>
+      <div style={{position: 'absolute', left: 48, top: 344, fontSize: 34, fontWeight: 600, color: '#5B6275'}}>
         No experience yet
         <div style={{position: 'absolute', left: -6, top: 22, height: 4, width: 312 * strike, background: '#D63B3B', borderRadius: 2}} />
       </div>
@@ -203,10 +203,10 @@ const ROLES = [
   {cat: 'sports' as const, title: 'Youth run water station', org: 'Səkkizinci Addım Sports Union', meta: 'Sports & Health · 16+ years · Offline'},
 ];
 
-/** `rise` = frame the cards rise in; `scroll` (0…1) scrolls the list a little (the mum scrolling). */
+/** `rise` = frame the cards rise in; `scroll` (0…1) scrolls the list until all three cards are on screen. */
 export const CatalogScreen: React.FC<{f: number; rise: number; scroll?: number}> = ({f, rise, scroll = 0}) => (
   <div style={{...base, position: 'absolute', inset: 0, background: VT.paper}}>
-    <div style={{position: 'absolute', left: 0, top: -scroll * 120, width: SCREEN.w, height: 1300}}>
+    <div style={{position: 'absolute', left: 0, top: -scroll * 300, width: SCREEN.w, height: 1300}}>
       <div style={{position: 'absolute', left: 0, top: 0, width: SCREEN.w, height: 318, background: VT.night}}>
         <div style={{position: 'absolute', left: 36, top: 30, display: 'flex', alignItems: 'center', gap: 16}}>
           <Logo size={64} />
@@ -287,7 +287,7 @@ export const EndCard: React.FC<{f: number}> = ({f}) => {
   const rise = (t: number) => `translateY(${Math.round((1 - t) * 20)}px)`;
   const row: React.CSSProperties = {position: 'absolute', left: 90, width: 850, textAlign: 'center'};
   return (
-    <div style={{...base, position: 'absolute', inset: 0, background: VT.night}}>
+    <div style={{...base, position: 'absolute', inset: 0, background: VT.ink}}>
       <div
         style={{
           position: 'absolute',
@@ -297,7 +297,7 @@ export const EndCard: React.FC<{f: number}> = ({f}) => {
           opacity: a,
         }}
       >
-        <Logo size={END.logo.size} />
+        <Logo size={END.logo.size} bg={VT.ink} />
       </div>
       <div style={{...row, top: END.word.y, fontSize: 84, lineHeight: '90px', fontWeight: 800, color: '#FFFFFF', letterSpacing: '-0.035em', opacity: b, transform: rise(b)}}>
         VolunTrack

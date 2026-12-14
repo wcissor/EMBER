@@ -3,7 +3,7 @@
 // shots/Beach.tsx, ui/Screens.tsx); keep them in step when a shot's timing changes.
 import {BODY, LINES, hookBeats, hookDur, lineIn, wordAt, type BeatT} from './timeline';
 import type {Hook} from './config';
-import {boulevardCut, jobsTimes, notTrashTimes, pay3Hit, shadesHit, sneakCut, vtTimes} from './shots/times';
+import {boulevardCut, jobsTimes, mumsTurn, notTrashTimes, pay3Hit, shadesHit, sneakCut, vtTimes} from './shots/times';
 
 export type Cue = {t: number; kind: string; beat: string};
 
@@ -132,14 +132,14 @@ export const cues = (h: Hook): Cue[] => {
     p(T.raise, 'phoneUp');
     p(T.open, 'cardOpen');
     p(T.rise, 'listRise');
-    p(T.rise + 95, 'scroll');
+    p(T.scroll[0], 'scroll');
     p(T.close, 'cardClose');
   }
   {
     const b = body('mums');
     const p = on('mums', H + b.start);
     p(wordAt(b, 'm8', 1) - 6, 'look');
-    p(lineEnd(b, 'm8') - 2, 'grin');
+    p(mumsTurn(b), 'grin');
   }
   {
     const b = body('end');

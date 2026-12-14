@@ -137,6 +137,26 @@ const drawWallpaper = (c: CanvasRenderingContext2D) => {
   for (let x = 0; x < 256; x += 64) for (let y = 0; y < 256; y += 64) c.fillRect(x + 30, y - 2, 4, 4);
 };
 
+/** Wallpaper for one piece of the back wall, the pattern pinned to the wall itself (0.9 m tiles counted from x 0,
+ *  y 0), so the pieces around the door meet without a seam. */
+const TILE = 0.9;
+const WALL_TOP = 4.0; // high enough that no shot sees past the top of the wall
+const wallPaper = (x0: number, y0: number, w: number, h: number) => {
+  const m = texMat(`wallpaper:${x0}:${y0}:${w}:${h}`, 256, 256, drawWallpaper, {rough: 0.9}) as THREE.MeshStandardMaterial;
+  if (m.map) {
+    m.map.wrapS = m.map.wrapT = THREE.RepeatWrapping;
+    m.map.repeat.set(w / TILE, h / TILE);
+    m.map.offset.set(x0 / TILE, y0 / TILE);
+  }
+  return m;
+};
+/** The back wall's papered pieces around the door (opening x 1.62–2.58, y 0–2.12): [left x, bottom y, width, height]. */
+const WALL: [number, number, number, number][] = [
+  [-4.0, 0.9, 5.62, WALL_TOP - 0.9],
+  [2.58, 0.9, 1.42, WALL_TOP - 0.9],
+  [1.62, 2.12, 0.96, WALL_TOP - 2.12],
+];
+
 const drawParquet = (c: CanvasRenderingContext2D) => {
   const cols = ['#9B6B45', '#8E603D', '#A47450', '#94653F'];
   for (let y = 0; y < 512; y += 32) {
@@ -213,15 +233,10 @@ export const WallClock: React.FC<{p: V3; minutes?: number; s?: number}> = ({p, m
 };
 
 export const Apartment: React.FC<{doorOpen?: number; clockMinutes?: number; hallBack?: boolean}> = ({doorOpen = 0, clockMinutes = 480, hallBack = true}) => {
-  const paper = texMat('wallpaper', 256, 256, drawWallpaper, {rough: 0.9}) as THREE.MeshStandardMaterial;
-  if (paper.map) {
-    paper.map.wrapS = paper.map.wrapT = THREE.RepeatWrapping;
-    paper.map.repeat.set(6, 2.6);
-  }
   const paperSide = texMat('wallpaperSide', 256, 256, drawWallpaper, {rough: 0.9}) as THREE.MeshStandardMaterial;
   if (paperSide.map) {
     paperSide.map.wrapS = paperSide.map.wrapT = THREE.RepeatWrapping;
-    paperSide.map.repeat.set(4, 2.6);
+    paperSide.map.repeat.set(4, 2.6 * (WALL_TOP / 3.2));
   }
   const floor = texMat('parquet', 512, 512, drawParquet, {rough: 0.6}) as THREE.MeshStandardMaterial;
   if (floor.map) {
@@ -242,11 +257,11 @@ export const Apartment: React.FC<{doorOpen?: number; clockMinutes?: number; hall
     <group>
       {/* floor */}
       <mesh geometry={plane(9, 8)} material={floor} rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, 0.8]} receiveShadow />
-      {/* back wall in pieces around the door (opening x 1.62–2.58, y 0–2.12) */}
-      <mesh geometry={plane(5.62, 2.3)} material={paper} position={[-1.19, 2.05, -2.2]} receiveShadow />
-      <mesh geometry={plane(1.42, 2.3)} material={paper} position={[3.29, 2.05, -2.2]} receiveShadow />
-      <mesh geometry={plane(0.96, 1.08)} material={paper} position={[2.1, 2.66, -2.2]} receiveShadow />
-      {[[-1.19, 2.05, 5.62, 2.3], [3.29, 2.05, 1.42, 2.3], [2.1, 2.66, 0.96, 1.08], [-1.19, 0.45, 5.62, 0.9], [3.29, 0.45, 1.42, 0.9]].map(([x, y, w, h]) => (
+      {/* back wall in pieces around the door, papered on the room side and dark on the hall side */}
+      {WALL.map(([x0, y0, w, h]) => (
+        <mesh key={`p${x0}${y0}`} geometry={plane(w, h)} material={wallPaper(x0, y0, w, h)} position={[x0 + w / 2, y0 + h / 2, -2.2]} receiveShadow />
+      ))}
+      {[...WALL.map(([x0, y0, w, h]) => [x0 + w / 2, y0 + h / 2, w, h]), [-1.19, 0.45, 5.62, 0.9], [3.29, 0.45, 1.42, 0.9]].map(([x, y, w, h]) => (
         <mesh key={`${x}${y}`} geometry={plane(w, h)} material={mat('#4C3D33', {rough: 1})} position={[x, y, -2.23]} rotation={[0, Math.PI, 0]} />
       ))}
       <M geo={rbox(5.62, 0.9, 0.04, 0.01)} m={teal} p={[-1.19, 0.45, -2.19]} cast={false} />
@@ -254,7 +269,7 @@ export const Apartment: React.FC<{doorOpen?: number; clockMinutes?: number; hall
       <M geo={rbox(5.62, 0.06, 0.06, 0.02)} m={trim} p={[-1.19, 0.92, -2.17]} cast={false} />
       <M geo={rbox(1.42, 0.06, 0.06, 0.02)} m={trim} p={[3.29, 0.92, -2.17]} cast={false} />
       {/* left wall with window */}
-      <mesh geometry={plane(6, 3.2)} material={paperSide} position={[-3.2, 1.6, 0.8]} rotation={[0, Math.PI / 2, 0]} receiveShadow />
+      <mesh geometry={plane(6, WALL_TOP)} material={paperSide} position={[-3.2, WALL_TOP / 2, 0.8]} rotation={[0, Math.PI / 2, 0]} receiveShadow />
       <M geo={rbox(0.04, 0.9, 6, 0.01)} m={teal} p={[-3.19, 0.45, 0.8]} cast={false} />
       <group position={[-3.17, 1.62, -0.7]}>
         <M geo={rbox(0.08, 1.4, 1.2, 0.02)} m={mat('#DDEBF4', {emissive: '#EAF3FA', emissiveIntensity: 0.9})} cast={false} receive={false} />

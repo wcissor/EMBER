@@ -73,7 +73,7 @@ export const Caption: React.FC<{f: number; chunk: Chunk; y?: number}> = ({f, chu
 
 /** All captions of a beat (its lines), each line's last chunk held until `holdTo` frames after it ends (capped by the
  *  next line's start or the beat's end). */
-export const BeatCaptions: React.FC<{f: number; b: BeatT; hold?: number; y?: number; hide?: (id: string) => boolean}> = ({f, b, hold = 10, y, hide}) => (
+export const BeatCaptions: React.FC<{f: number; b: BeatT; hold?: number; y?: number; hide?: (id: string) => boolean}> = ({f, b, hold = 16, y, hide}) => (
   <>
     {b.lines.map((l, i) => {
       if (hide && hide(l.id)) return null;

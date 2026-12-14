@@ -2,6 +2,8 @@
 
 Usage: HF_HUB_OFFLINE=1 python3 -I scripts/build_timeline.py <picks.json> [whisper_model]
        python3 -I scripts/build_timeline.py --fake      (stand-in timing for building shots before the takes exist)
+       python3 -I scripts/build_timeline.py --replace   (keep the lines in timeline.json, place them again after a
+                                                         change to the beats' pre/post padding or gaps)
 picks.json: {"hA": {"file": "/abs/take.wav", "tts": "text the take was made from", "tempo": 1.0}, ...}
 
 For each line: trims the take's silence (−45 dBFS, 50 ms kept), optionally speeds it up without changing pitch
@@ -168,6 +170,9 @@ def main() -> None:
     beats = json.load(open(BEATS))
     if sys.argv[1] == '--fake':
         lines = fake_lines(beats)
+    elif sys.argv[1] == '--replace':
+        with open(OUT) as fh:
+            lines = json.load(fh)['lines']
     else:
         lines = real_lines(beats, json.load(open(sys.argv[1])), sys.argv[2] if len(sys.argv) > 2 else 'medium')
     hooks = {}
