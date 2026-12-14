@@ -11,22 +11,68 @@ Nothing has been posted or scheduled. Posting waits for your OK.
 | `saturday-secret-en-<A/B/C>-nomusic.mp4` | voices, sea and foley only, for adding a sound in the app (at about 20 %, under the voices) |
 | `captions-en-<A/B/C>.srt` | for platforms that take a captions file (YouTube); the captions are also burnt in |
 
-## Caption (en)
+## Caption (en), Instagram
 
 ```
-My son vanishes every Saturday. So I followed him.
+My son vanishes every Saturday at 8 am. So I followed him.
+
 Volunteer roles in Baku and online. All free, all checked by a moderator: voluntrack.site
+
 Would you have followed him too?
+
+#volunteering #baku #cv #firstjob #voluntrack
 ```
 
-The second line is the site's own English hero text, word for word (voluntrack.site, read 8 Dec 2026), with the link
-after the colon. The last line asks for comments; the film's own last line («Anything for mums?») is left open for the
-same reason.
+The first line keeps the story's open loop (it shows over the reel while it plays) and works with all three hooks. The
+second is the site's own English hero text, word for word (voluntrack.site, read 8 Dec 2026), with the link after the
+colon. The last line asks for comments; the film's own last line («Anything for mums?») is left open for the same
+reason. Links aren't clickable in Instagram and TikTok captions: the domain is there to be typed, and the end card has
+the QR code.
 
-## Caption (en), short (TikTok, Shorts)
+## Caption (en), TikTok
 
 ```
-My son vanishes every Saturday. So I followed him. Free volunteer roles in Baku and online: voluntrack.site
+My son vanishes every Saturday at 8 am, so I followed him. Free volunteer roles in Baku and online, each checked by a moderator: voluntrack.site #volunteering #baku #firstjob #voluntrack
+```
+
+## YouTube Shorts
+
+Title:
+
+```
+My son vanishes every Saturday at 8 am. So I followed him.
+```
+
+Description:
+
+```
+He leaves at 8 am every Saturday and won't say where. So I followed him to the seaside.
+
+Volunteer roles in Baku and online. All free, all checked by a moderator: voluntrack.site
+
+#volunteering #baku #firstjob #voluntrack
+```
+
+## Other angles (one per post, not mixed)
+
+For people looking for a first job (asks for sends):
+
+```
+No job without experience. No experience without a job. My son found a way around it.
+
+Volunteer roles in Baku and online. All free, all checked by a moderator: voluntrack.site
+
+Send this to someone looking for their first job.
+```
+
+For parents (asks for comments):
+
+```
+My son had a Saturday secret. Now I want one too.
+
+Volunteer roles in Baku and online. All free, all checked by a moderator: voluntrack.site
+
+Mums, would you join him?
 ```
 
 ## Hashtags
