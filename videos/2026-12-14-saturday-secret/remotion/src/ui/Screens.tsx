@@ -5,6 +5,7 @@ import React from 'react';
 import {Easing, interpolate} from 'remotion';
 import {FONT} from '../fonts';
 import {LOGO, LOGO_DIAMONDS, LOGO_MONOGRAM, LOGO_POINTS} from './logoData';
+import {QR} from './qrData';
 
 export const SCREEN = {x: 160, y: 292, w: 760, h: 820};
 
@@ -260,22 +261,54 @@ export const CatalogScreen: React.FC<{f: number; rise: number; scroll?: number}>
 );
 
 // ───────────────────────────── End card ─────────────────────────────
+/** End card stack, centred on the safe zone (x 90–940, y 269–1248): logo, wordmark, the site's QR code on a white
+ * tile with its 4-module quiet zone, the link as its caption, then the share ask. Whole pixels everywhere, so the
+ * QR modules (9 px each) land on the pixel grid once the entrance settles. */
+const END = {cx: 515, logo: {y: 326, size: 200}, word: {y: 550}, qr: {y: 684, module: 9}, url: {y: 999}, pill: {y: 1093}};
+const QR_TILE = (QR.size + 8) * END.qr.module; // 297 px
+
+export const SiteQR: React.FC<{module: number}> = ({module}) => (
+  <svg
+    width={(QR.size + 8) * module}
+    height={(QR.size + 8) * module}
+    viewBox={`-4 -4 ${QR.size + 8} ${QR.size + 8}`}
+    shapeRendering="crispEdges"
+    style={{display: 'block'}}
+  >
+    <rect x={-4} y={-4} width={QR.size + 8} height={QR.size + 8} rx={2.2} fill="#FFFFFF" />
+    <path d={QR.path} fill={VT.ink} />
+  </svg>
+);
+
 export const EndCard: React.FC<{f: number}> = ({f}) => {
   const a = ease(f, 0, 12);
   const b = ease(f, 6, 12);
   const c = ease(f, 14, 12);
+  const rise = (t: number) => `translateY(${Math.round((1 - t) * 20)}px)`;
+  const row: React.CSSProperties = {position: 'absolute', left: 90, width: 850, textAlign: 'center'};
   return (
     <div style={{...base, position: 'absolute', inset: 0, background: VT.night}}>
-      <div style={{position: 'absolute', left: 515, top: 470, transform: `translate(-50%, -50%) scale(${0.94 + 0.06 * a})`, opacity: a}}>
-        <Logo size={260} />
+      <div
+        style={{
+          position: 'absolute',
+          left: END.cx - END.logo.size / 2,
+          top: END.logo.y,
+          transform: `scale(${0.94 + 0.06 * a})`,
+          opacity: a,
+        }}
+      >
+        <Logo size={END.logo.size} />
       </div>
-      <div style={{position: 'absolute', left: 90, width: 850, top: 650, textAlign: 'center', fontSize: 92, fontWeight: 800, color: '#FFFFFF', letterSpacing: '-0.035em', opacity: b, transform: `translateY(${(1 - b) * 20}px)`}}>
+      <div style={{...row, top: END.word.y, fontSize: 84, lineHeight: '90px', fontWeight: 800, color: '#FFFFFF', letterSpacing: '-0.035em', opacity: b, transform: rise(b)}}>
         VolunTrack
       </div>
-      <div style={{position: 'absolute', left: 90, width: 850, top: 770, textAlign: 'center', fontSize: 50, fontWeight: 700, color: '#AEC8F5', opacity: b, transform: `translateY(${(1 - b) * 20}px)`}}>
+      <div style={{position: 'absolute', left: Math.round(END.cx - QR_TILE / 2), top: END.qr.y, opacity: b, transform: rise(b)}}>
+        <SiteQR module={END.qr.module} />
+      </div>
+      <div style={{...row, top: END.url.y, fontSize: 46, lineHeight: '46px', fontWeight: 700, color: '#AEC8F5', opacity: b, transform: rise(b)}}>
         voluntrack.site
       </div>
-      <div style={{position: 'absolute', left: 90, width: 850, top: 960, textAlign: 'center', opacity: c, transform: `translateY(${(1 - c) * 20}px)`}}>
+      <div style={{...row, top: END.pill.y, opacity: c, transform: rise(c)}}>
         <span style={{display: 'inline-block', padding: '18px 36px', borderRadius: 999, background: '#FFFFFF', color: VT.ink, fontSize: 52, fontWeight: 800}}>
           Send this to your mum
         </span>

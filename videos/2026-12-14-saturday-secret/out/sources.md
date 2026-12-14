@@ -43,6 +43,7 @@ series (`remotion/src/ui/logoData.ts`).
 | «How much do they pay you?» — «Nothing.» | mum and the son | volunteering is unpaid; the roles are free to join (the same hero text) |
 | «Every job ad I open says “experience required.”» | the son | his complaint in the story, not a statistic |
 | voluntrack.site | end card, caption | the live site |
+| the QR code | end card | encodes https://voluntrack.site, the same code as on «Qonşunun qızı»'s end card (`remotion/scripts/make_qr.mjs`, error correction M). Read back from the last frame of each finished file on 14 Dec 2026 (`out/qa/report.md`) |
 
 ## Reference videos
 

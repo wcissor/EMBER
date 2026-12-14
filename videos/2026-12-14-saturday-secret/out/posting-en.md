@@ -41,13 +41,15 @@ My son vanishes every Saturday. So I followed him. Free volunteer roles in Baku 
 Send this to your mum ↓
 ```
 
-It repeats the end card, so the share has one ask. If mums answer «Anything for mums?» in the comments, reply with the
+It repeats the end card, so the share has one ask. The end card also carries a QR code that opens
+https://voluntrack.site (read back from every finished file); it's on screen for the last 2 seconds, so people scan it
+from another screen or a screenshot. If mums answer «Anything for mums?» in the comments, reply with the
 catalog's age filter (the site's own words: «Filter by your exact age, interests, and participation format.»).
 
 ## Alt text (en)
 
 ```
-A toy-like 3D skit. Every Saturday a teenage boy slips out of the flat at 8 am. His mum follows him in a trench coat and sunglasses to the seaside, where he is picking up trash. He isn't paid: every job ad wants experience, so he volunteers, and he shows her the role he found on VolunTrack. She asks if there's anything for mums.
+A toy-like 3D skit. Every Saturday a teenage boy slips out of the flat at 8 am. His mum follows him in a trench coat and sunglasses to the seaside, where he is picking up trash. He isn't paid: every job ad wants experience, so he volunteers, and he shows her the role he found on VolunTrack. She asks if there's anything for mums. The end card shows the VolunTrack logo, a QR code for voluntrack.site and the words "Send this to your mum".
 ```
 
 ## AI label

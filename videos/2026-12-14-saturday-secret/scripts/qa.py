@@ -3,8 +3,8 @@
 Usage: python3 scripts/qa.py [A B C]      (from the project folder, after scripts/assemble.sh)
 For each version: specs (codec, size, frame rate, frame count, colour, audio, faststart), loudness and true peak
 (ffmpeg's EBU R128 meter), the length of picture vs. sound, a flash count (WCAG 2.3.1: no more than 3 general
-flashes in any second), a 1-frame-per-second contact sheet and the first and last frames. What still needs a person's
-eyes or ears is listed at the end of the report.
+flashes in any second), the end card's QR code decoded from the last frame (OpenCV), a 1-frame-per-second contact sheet
+and the first and last frames. What still needs a person's eyes or ears is listed at the end of the report.
 """
 import json
 import os
@@ -18,6 +18,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, 'out')
 QA = os.path.join(OUT, 'qa')
 W, H, FPS = 1080, 1920, 30
+SITE = 'https://voluntrack.site'
 
 
 def sh(args, **kw):
@@ -109,6 +110,21 @@ def flashes(y):
     return worst, len(ev)
 
 
+def qr_last_frame(path):
+    """Decode the QR code on the last frame, at full size and at a quarter size (a small code in a phone photo)."""
+    try:
+        import cv2
+    except ImportError:
+        return None
+    raw = sh(['ffmpeg', '-v', 'error', '-sseof', '-0.05', '-i', path, '-update', '1', '-frames:v', '1', '-f', 'rawvideo',
+              '-pix_fmt', 'bgr24', '-']).stdout
+    img = np.frombuffer(raw, np.uint8).reshape(H, W, 3)
+    det = cv2.QRCodeDetector()
+    full = det.detectAndDecode(img)[0]
+    quarter = det.detectAndDecode(cv2.resize(img, (W // 4, H // 4), interpolation=cv2.INTER_AREA))[0]
+    return full, quarter
+
+
 def sheet(path, out, cols=8):
     tmp = out + '.part.jpg'
     sh(['ffmpeg', '-v', 'error', '-y', '-i', path, '-vf', f'fps=1,scale=216:-1,tile={cols}x5:padding=6:color=0x0B1530',
@@ -119,7 +135,7 @@ def sheet(path, out, cols=8):
 def main():
     hooks = sys.argv[1:] or ['A', 'B', 'C']
     os.makedirs(QA, exist_ok=True)
-    rows, notes = [], []
+    rows, notes, qrs = [], [], []
     for h in hooks:
         for kind in ('', '-nomusic'):
             name = f'saturday-secret-en-{h}{kind}.mp4'
@@ -129,6 +145,7 @@ def main():
         y = frames_gray(main_file)
         worst, changes = flashes(y)
         notes.append((h, worst, changes, len(y)))
+        qrs.append((h, qr_last_frame(main_file)))
         sheet(main_file, os.path.join(QA, f'contact-{h}.jpg'))
         for tag, args in (('first', ['-i', main_file, '-frames:v', '1']),
                           ('last', ['-sseof', '-0.05', '-i', main_file, '-update', '1', '-frames:v', '1'])):
@@ -147,8 +164,21 @@ def main():
               'result |', '|---|---|---|---|---|']
     for h, worst, changes, n in notes:
         lines.append(f"| {h} | {n} | {changes} | {worst} | {'pass' if worst <= 3 else 'FAIL'} |")
+    lines += ['', '## End card QR code', '', f'Decoded from the last frame of each file with the score; it must open '
+              f'{SITE}.', '', '| version | full size | quarter size | result |', '|---|---|---|---|']
+    for h, r in qrs:
+        if r is None:
+            lines.append(f'| {h} | not checked (no OpenCV) | | CHECK |')
+        else:
+            lines.append(f"| {h} | {r[0] or 'not read'} | {r[1] or 'not read'} | {'pass' if r[0] == SITE else 'FAIL'} |")
     lines += ['', 'Contact sheets (one frame per second): `contact-<A/B/C>.jpg`. First and last frames: '
-              '`first-<A/B/C>.jpg`, `last-<A/B/C>.jpg`.', '']
+              '`first-<A/B/C>.jpg`, `last-<A/B/C>.jpg`. Spoken words against the script: `speech-<A/B/C>.md` '
+              '(`scripts/qa_speech.py`).', '', '## Not measured here', '',
+              '- How it sounds: the voices\' acting, the mix balance, and that nothing clips or hisses on a phone speaker '
+              'and on headphones.',
+              '- How it looks in motion: continuity between shots, who holds what and where people look, and that every '
+              'beat reads with the sound off.',
+              '- Whether the QR code scans from a real phone pointed at another screen.', '']
     rep = os.path.join(QA, 'report.md')
     with open(rep + '.part', 'w') as fh:
         fh.write('\n'.join(lines))

@@ -6,7 +6,7 @@ three.js. There's no footage, no stock and no AI-generated image or video.
 **Story.** Every Saturday the son slips out of the flat at 8 am. Mum follows him in a trench coat, sunglasses and a
 newspaper. He's on the seaside in December, picking up trash. He isn't paid: job ads all want experience, so he's
 getting it as a volunteer, and he found the role on VolunTrack. The film ends on mum's open question, «Anything for
-mums?», and the end card «Send this to your mum».
+mums?», and the end card: the logo, a QR code that opens voluntrack.site, and «Send this to your mum».
 
 **Method.** The first line is a riddle; each answer closes one loop and opens the next (where does he go → the
 seaside → trash? → how much do they pay → nothing → why → experience → where did you find it). Mum asks the viewer's
@@ -30,12 +30,14 @@ questions out loud. Two whole-frame hits only: the sunglasses landing and «Noth
 | `out/posting-en.md` | caption, hashtags, pinned comment, alt text, AI label, test plan |
 | `out/sources.md` | what is fiction, the invented organisations, where each string and claim comes from |
 | `out/licenses/` | fonts, voices, tools |
-| `out/qa/` | the QA report and contact sheets |
+| `out/qa/` | the QA report (specs, loudness, flashes, the end card's QR code), the speech checks and contact sheets |
 | `remotion/` | the film: `src/Film.tsx` (one composition, the hook chosen by props), `src/shots/` (staging and cameras), `src/sets/`, `src/chars/`, `src/three/` (rig, toy materials, props), `src/ui/` (captions, phone screens, end card) |
+| `remotion/src/ui/qrData.ts` | the end card's QR code for https://voluntrack.site, written by `remotion/scripts/make_qr.mjs` |
 | `remotion/src/beats.json` | the script: beats, lines, on-screen words |
 | `remotion/src/timeline.json` | the timing the film and the sound both read (written by `scripts/build_timeline.py`) |
 | `scripts/voice/` | how the voices are made (below) |
 | `scripts/make_audio.py` | the whole soundtrack in code: score, sea, wind, foley, room, mix and master |
+| `scripts/qa.py`, `scripts/qa_speech.py` | the measured checks on the finished files (below) |
 
 ## Rebuild
 
@@ -62,6 +64,11 @@ From this folder, in order. Each step writes into `build/` (not in git) unless n
 6. **Assemble:** `scripts/assemble.sh` → the six MP4s in `out/` (hook + body joined, one encode to BT.709 limited
    range, AAC 48 kHz 320 kb/s, faststart).
 7. **Captions:** `python3 scripts/srt.py A B C`.
+8. **QA:** `python3 -I scripts/qa.py A B C` → `out/qa/report.md`, contact sheets, first and last frames, and the
+   end card's QR code read back from each file; `HF_HUB_OFFLINE=1 python3 -I scripts/qa_speech.py A [model]` (then
+   `B`, `C`) → `out/qa/speech-<hook>.md`, the words heard against the script.
+
+The QR code only needs making again if the link changes: `cd remotion && node scripts/make_qr.mjs`.
 
 ## Voices
 
