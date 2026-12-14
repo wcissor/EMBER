@@ -205,7 +205,8 @@ export const Pay1: React.FC<ShotP> = ({b, f, gf}) => {
   const L = lineIn(b, 'm5');
   const up = 1 - ramp(f, L.at - 6, L.at + 6, EASE.inOut);
   const mum = mumAtRail(f, {...paperArms(up, 0.26), browL: 0.25, browR: -0.15, headPitch: 0.26}, b);
-  const cam = mixCam(mumCam(3.9), mumCam(3.6), ramp(f, 0, b.dur, EASE.linear));
+  // Pulled back and aimed lower than the default, so her chin clears the caption line.
+  const cam = mixCam(mumCam(4.2, -0.62, Math.PI + 0.12, 0.24), mumCam(3.9, -0.62, Math.PI + 0.12, 0.24), ramp(f, 0, b.dur, EASE.linear));
   return (
     <Sea gf={gf} cam={cam} litter={false}>
       <MumRail p={mum} paperUp={up} pitch={0.26} />
@@ -310,7 +311,8 @@ export const Where: React.FC<ShotP> = ({b, f, gf}) => {
     },
     b,
   );
-  const cam = mixCam(mumCam(3.7), mumCam(3.35), ramp(f, 0, b.dur, EASE.linear));
+  // As in Pay1: her chin clears the caption, and the sunglasses she pushes up stay in frame.
+  const cam = mixCam(mumCam(4.1, -0.62, Math.PI + 0.12, 0.22), mumCam(3.8, -0.62, Math.PI + 0.12, 0.22), ramp(f, 0, b.dur, EASE.linear));
   return (
     <Sea gf={gf} cam={cam} litter={false}>
       <MumRail p={mum} paperUp={0} glasses={1 - off} />
