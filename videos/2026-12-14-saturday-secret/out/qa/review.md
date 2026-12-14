@@ -40,3 +40,22 @@ final render, and the measured checks in `report.md` were run again on the new f
   are read along with it, so the house style stays.
 - **Tool names in the docs.** `README.md` and `licenses/` name the open-source voice and transcription models: they
   are the licence records, and none of them is a voice service the reel was made with.
+
+## Second round: notes on the delivered cut
+
+Two notes came back on the delivered cut. Both are fixed in this version.
+
+- **Mum's voice changed from line to line.** Her lines had been made with three different rhythm references (an
+  American and a British Kokoro voice, and her own Azerbaijani clip), so her accent and pitch moved between lines.
+  «Where's your kid on Saturday mornings?», «So last Saturday, I followed him.» and «Then he started picking up
+  trash.» sat 2.7–3.6 semitones above the hook line. Now all ten of her lines use the hook's setting: her timbre, with
+  af_jessica steering the rhythm. Six lines (hC, m2, m3, m4, m5, m7) were voiced again, seven takes each. The kept
+  take is the one closest to the hook in pitch and voice, with every word heard. Apart from her surprised «Nothing?»,
+  her lines now sit within 2 semitones of each other; before, they spread over 4.2.
+- **The son's mouth hardly moved.** On the beach his lip sync read the film's frame number instead of the shot's own,
+  so his mouth stayed shut through all five beach lines. Only the whispered hook B worked. His lip sync now reads the
+  shot's frame. He is also seen saying the first words of his three long lines before each phone card opens: the job
+  board opens on «open», the CV on «Mum.», the catalog on «Free». The red «Experience required» tags, the new CV entry
+  and the three catalog roles stay on screen as long as before.
+
+The new takes change the timing a little: the reel is 41.2 s (hook C 41.1 s).

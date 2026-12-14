@@ -78,7 +78,8 @@ Both voices are synthetic and made locally; no voice of a real person is copied.
 
 - **Mum:** the series' designed mum voice, «Ana (Qonşunun qızı)», made with a voice-design tool for «Qonşunun qızı»
   (no real person). Her English lines are spoken by Chatterbox Turbo (MIT) from a short clip of her own Azerbaijani
-  take; two Kokoro voices (Apache 2.0) steer the rhythm of some lines.
+  take. One Kokoro voice (af_jessica, Apache 2.0) steers the rhythm of every one of her lines, so her accent and
+  pitch stay the same from the first line to the last.
 - **The son:** a new voice: Kokoro's bm_lewis raised 1.5 semitones, used as the reference for Chatterbox Turbo.
 
 Disclose the synthetic voices with the platform's AI label when posting (`out/posting-en.md`).

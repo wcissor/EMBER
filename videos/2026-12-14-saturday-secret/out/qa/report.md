@@ -4,20 +4,20 @@ Measured by `scripts/qa.py`. Targets: H.264 High, 1080×1920, 30 fps, yuv420p, B
 
 | file | frames | video | audio | length (picture / sound) | LUFS | true peak | faststart | size | specs |
 |---|---|---|---|---|---|---|---|---|---|
-| `saturday-secret-en-A.mp4` | 1232 | h264 High, 1080×1920, 30/1 fps, yuv420p, tv range, bt709/bt709/bt709 | aac LC, 48000 Hz, 2 ch, 305 kb/s | 41.067 s / 41.066 s | -14.0 | -1.7 dBTP | yes | 25.2 MB | pass |
-| `saturday-secret-en-A-nomusic.mp4` | 1232 | h264 High, 1080×1920, 30/1 fps, yuv420p, tv range, bt709/bt709/bt709 | aac LC, 48000 Hz, 2 ch, 299 kb/s | 41.067 s / 41.066 s | -13.6 | -1.8 dBTP | yes | 25.2 MB | pass |
-| `saturday-secret-en-B.mp4` | 1232 | h264 High, 1080×1920, 30/1 fps, yuv420p, tv range, bt709/bt709/bt709 | aac LC, 48000 Hz, 2 ch, 303 kb/s | 41.067 s / 41.066 s | -14.0 | -1.7 dBTP | yes | 25.0 MB | pass |
-| `saturday-secret-en-B-nomusic.mp4` | 1232 | h264 High, 1080×1920, 30/1 fps, yuv420p, tv range, bt709/bt709/bt709 | aac LC, 48000 Hz, 2 ch, 295 kb/s | 41.067 s / 41.066 s | -13.6 | -1.7 dBTP | yes | 25.0 MB | pass |
-| `saturday-secret-en-C.mp4` | 1231 | h264 High, 1080×1920, 30/1 fps, yuv420p, tv range, bt709/bt709/bt709 | aac LC, 48000 Hz, 2 ch, 307 kb/s | 41.033 s / 41.033 s | -14.0 | -1.8 dBTP | yes | 25.2 MB | pass |
-| `saturday-secret-en-C-nomusic.mp4` | 1231 | h264 High, 1080×1920, 30/1 fps, yuv420p, tv range, bt709/bt709/bt709 | aac LC, 48000 Hz, 2 ch, 302 kb/s | 41.033 s / 41.033 s | -13.8 | -1.8 dBTP | yes | 25.2 MB | pass |
+| `saturday-secret-en-A.mp4` | 1237 | h264 High, 1080×1920, 30/1 fps, yuv420p, tv range, bt709/bt709/bt709 | aac LC, 48000 Hz, 2 ch, 308 kb/s | 41.233 s / 41.233 s | -14.0 | -1.8 dBTP | yes | 26.3 MB | pass |
+| `saturday-secret-en-A-nomusic.mp4` | 1237 | h264 High, 1080×1920, 30/1 fps, yuv420p, tv range, bt709/bt709/bt709 | aac LC, 48000 Hz, 2 ch, 303 kb/s | 41.233 s / 41.233 s | -13.8 | -1.8 dBTP | yes | 26.2 MB | pass |
+| `saturday-secret-en-B.mp4` | 1237 | h264 High, 1080×1920, 30/1 fps, yuv420p, tv range, bt709/bt709/bt709 | aac LC, 48000 Hz, 2 ch, 306 kb/s | 41.233 s / 41.233 s | -14.0 | -1.7 dBTP | yes | 26.1 MB | pass |
+| `saturday-secret-en-B-nomusic.mp4` | 1237 | h264 High, 1080×1920, 30/1 fps, yuv420p, tv range, bt709/bt709/bt709 | aac LC, 48000 Hz, 2 ch, 298 kb/s | 41.233 s / 41.233 s | -13.8 | -1.7 dBTP | yes | 26.1 MB | pass |
+| `saturday-secret-en-C.mp4` | 1233 | h264 High, 1080×1920, 30/1 fps, yuv420p, tv range, bt709/bt709/bt709 | aac LC, 48000 Hz, 2 ch, 307 kb/s | 41.100 s / 41.100 s | -14.0 | -1.8 dBTP | yes | 26.2 MB | pass |
+| `saturday-secret-en-C-nomusic.mp4` | 1233 | h264 High, 1080×1920, 30/1 fps, yuv420p, tv range, bt709/bt709/bt709 | aac LC, 48000 Hz, 2 ch, 303 kb/s | 41.100 s / 41.100 s | -13.8 | -1.8 dBTP | yes | 26.2 MB | pass |
 
 ## Flashes (WCAG 2.3.1)
 
 | version | frames | big luminance changes | worst flashes in any second | result |
 |---|---|---|---|---|
-| A | 1232 | 16 | 2 | pass |
-| B | 1232 | 16 | 2 | pass |
-| C | 1231 | 16 | 2 | pass |
+| A | 1237 | 16 | 2 | pass |
+| B | 1237 | 16 | 2 | pass |
+| C | 1233 | 16 | 2 | pass |
 
 ## End card QR code
 

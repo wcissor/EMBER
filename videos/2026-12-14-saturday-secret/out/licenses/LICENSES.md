@@ -16,7 +16,7 @@ from the `@fontsource` package, served locally from `remotion/public/fonts/`. It
 | tool or model | used for | licence |
 |---|---|---|
 | Chatterbox Turbo, ONNX export | speaking every line, cloning the two reference voices | MIT |
-| Kokoro v1.0 (82M), through `kokoro-onnx` | the son's base voice (bm_lewis) and two rhythm references for mum (af_jessica, bf_isabella) | Apache 2.0 (model), MIT (`kokoro-onnx`) |
+| Kokoro v1.0 (82M), through `kokoro-onnx` | the son's base voice (bm_lewis) and the rhythm reference for mum (af_jessica) | Apache 2.0 (model), MIT (`kokoro-onnx`) |
 | faster-whisper with Whisper medium | checking each take's words and finding word times for the captions | MIT |
 | «Ana (Qonşunun qızı)» | mum's timbre: a designed voice made for the series, no real person | the series' own voice |
 

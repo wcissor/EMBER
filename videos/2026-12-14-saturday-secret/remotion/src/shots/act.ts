@@ -4,10 +4,12 @@ import {pose, type Pose} from '../chars/Person';
 import {blink, breathe, noise} from '../anim';
 import {mouthOf, talking, type BeatT, type Speaker} from '../timeline';
 
-/** A pose that breathes, blinks, lip-syncs `who`'s lines in beat `b` and nods a little while talking. */
-export const live = (f: number, seed: string, o: Partial<Pose>, b?: BeatT, who?: Speaker): Pose => {
-  const t = b && who ? talking(b, f, who) : 0;
-  const m = b && who ? mouthOf(b, f, who) : 0;
+/** A pose that breathes, blinks, lip-syncs `who`'s lines in beat `b` and nods a little while talking. `f` drives the
+ *  breath, blinks and small head moves; `lf`, the frame within beat `b` (default `f`), drives the lip sync. A shot
+ *  that keeps a character's breath running across cuts passes the film's frame as `f` and its own frame as `lf`. */
+export const live = (f: number, seed: string, o: Partial<Pose>, b?: BeatT, who?: Speaker, lf: number = f): Pose => {
+  const t = b && who ? talking(b, lf, who) : 0;
+  const m = b && who ? mouthOf(b, lf, who) : 0;
   return pose({
     ...o,
     squash: (o.squash ?? 1) * breathe(f, seed),

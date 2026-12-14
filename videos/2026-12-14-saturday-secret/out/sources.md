@@ -59,7 +59,7 @@ Made locally on this machine, free: no paid generation.
 
 | character | how | lines |
 |---|---|---|
-| mum | Chatterbox Turbo (ONNX, MIT), cloning a 7.9 s clip of the series' designed mum voice «Ana (Qonşunun qızı)» (from «Qonşunun qızı», `../2026-11-24-qonsunun-qizi/public/audio/takes/az/ana.mp3`, no real person). For six lines, a Kokoro voice (af_jessica or bf_isabella, Apache 2.0) steers the language model's rhythm; the timbre stays hers | hA, hC, m1–m8 |
+| mum | Chatterbox Turbo (ONNX, MIT), cloning a 7.9 s clip of the series' designed mum voice «Ana (Qonşunun qızı)» (from «Qonşunun qızı», `../2026-11-24-qonsunun-qizi/public/audio/takes/az/ana.mp3`, no real person). For every line, the same Kokoro voice (af_jessica, Apache 2.0) steers the language model's rhythm, so her accent and pitch match from line to line; the timbre stays hers | hA, hC, m1–m8 |
 | the son | a new synthetic voice: Kokoro bm_lewis (Apache 2.0) raised 1.5 semitones, used as Chatterbox Turbo's reference. The series' earlier voice for him was a library voice of a real person, so it was not copied | hB (whispered), s1–s5 |
 
 The chosen take of each line, with its seed, is in `scripts/voice/lines.json`; how the reference clips are made is in

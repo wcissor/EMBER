@@ -2,7 +2,8 @@
 # The reference clips the voice lines are made from (written to build/voice-refs/, not kept in the repo).
 #   scripts/voice/make_refs.sh <kokoro_model_dir>        (run from the project folder)
 # mum, timbre: the series' designed mum voice (synthetic, no real person), cut from the «Qonşunun qızı» take
-# mum, rhythm: two Kokoro voices, used only to steer the language model (pronunciation and rhythm)
+# mum, rhythm: one Kokoro voice (af_jessica) for every line, used only to steer the language model (pronunciation
+#   and rhythm), so her accent and pitch match from line to line
 # son: a new synthetic voice: Kokoro bm_lewis, raised 1.5 semitones (no real person)
 set -euo pipefail
 KOKORO=${1:?kokoro model dir (kokoro-v1.0.onnx, voices-v1.0.bin)}
@@ -16,7 +17,7 @@ ffmpeg -v error -y -i "$ANA" -filter_complex \
   "$R/mum-proud-24k.wav"
 python3 -I "$HERE/kokoro_refs.py" "$KOKORO" "$R" \
   "Honestly, I had no idea where he went every Saturday. So I put on my sunglasses, and I followed him. You won't believe what I saw." \
-  af_jessica bf_isabella
+  af_jessica
 python3 -I "$HERE/kokoro_refs.py" "$KOKORO" "$R" --speed=1.05 --peak=0.8 \
   "Honestly, I didn't think anyone would notice. I just wanted to do something real on Saturdays, you know? And it's actually pretty fun." \
   bm_lewis

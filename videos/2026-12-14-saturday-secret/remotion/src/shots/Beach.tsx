@@ -106,9 +106,9 @@ const mumCam = (dist = 3.7, dy = -0.62, yaw = Math.PI + 0.12, drop = 0.12): Cam 
 /** High angle on the son from the top of the sea wall, in front of the balustrade (Mum's eyes). */
 const sonCam = (dist = 2.6, dy = 1.0, yaw = -0.12): Cam => closeUp(SON_FACE, yaw, {dist, dy, drop: 0.24, fov: 38});
 
-/** The son facing the wall, looking up at Mum. */
-const sonUp = (f: number, o: Partial<Pose>, b?: BeatT): Pose =>
-  live(f, 'son', {x: SON.x, z: SON.z, rotY: -0.1, headPitch: -0.32, shL: [-0.25, 0, -0.18], elL: -0.3, smile: 0.35, ...o}, b, 'son');
+/** The son facing the wall, looking up at Mum: breathing on the film's frame `gf`, lip-syncing on the shot's frame `f`. */
+const sonUp = (gf: number, f: number, o: Partial<Pose>, b?: BeatT): Pose =>
+  live(gf, 'son', {x: SON.x, z: SON.z, rotY: -0.1, headPitch: -0.32, shL: [-0.25, 0, -0.18], elL: -0.3, smile: 0.35, ...o}, b, 'son', f);
 
 const Bag: React.FC<{p: Pose; fill?: number}> = ({p, fill = 0.55}) => <TrashBag p={[0, -0.02, 0]} r={upright(p, 'L')} fill={fill} />;
 /** The bottle he picks up, kept in his right hand until the jobs shot. */
@@ -190,7 +190,7 @@ export const Spotted: React.FC<ShotP> = ({b, f, gf}) => {
     x: SON.x, z: SON.z, rotY: Math.PI - Math.PI * turn - 0.1 * turn, headPitch: 0.3 - 0.65 * turn,
     browL: 0.2 + 0.8 * turn, browR: 0.2 + 0.8 * turn, smile: 0.4 - 0.4 * turn, mouth: 0.1 * turn,
     shL: [-0.3, 0, -0.2], elL: -0.3, shR: [-1.25 + 0.45 * turn, 0, 0.12], elR: -0.55,
-  }, b, 'son');
+  }, b, 'son', f);
   const cam = mixCam(sonCam(2.65), sonCam(2.35), ramp(f, 0, b.dur, EASE.out));
   return (
     <Sea gf={gf} cam={cam}>
@@ -218,7 +218,7 @@ export const Pay1: React.FC<ShotP> = ({b, f, gf}) => {
 export const Pay2: React.FC<ShotP> = ({b, f, gf}) => {
   const L = lineIn(b, 's2');
   const shrug = Math.sin(Math.PI * ramp(f, L.at - 2, L.at + 14, EASE.linear));
-  const son = sonUp(gf, {
+  const son = sonUp(gf, f, {
     shR: [-0.35, 0, 0.35 + 0.35 * shrug], elR: -0.9, shL: [-0.35, 0, -0.35 - 0.35 * shrug], elL: -0.9,
     smile: 0.8, browL: 0.35, browR: 0.35, headRoll: 0.08 * shrug, squash: 1 + 0.015 * shrug,
   }, b);
@@ -261,7 +261,7 @@ export const phoneRect = (p: Pose, cam: Cam) => {
 export const jobsPose = (b: BeatT, f: number, gf: number) => {
   const T = jobsTimes(b);
   const raise = ramp(f, T.raise, T.raise + 9, EASE.out);
-  return sonUp(gf, {...phoneArm(raise), browL: -0.1, browR: 0.5, smile: -0.1, headPitch: -0.28}, b);
+  return sonUp(gf, f, {...phoneArm(raise), browL: -0.1, browR: 0.5, smile: -0.1, headPitch: -0.28}, b);
 };
 export const jobsCam = (b: BeatT, f: number) => mixCam(sonCam(2.65), sonCam(2.4), ramp(f, 0, b.dur, EASE.linear));
 export const Jobs: React.FC<ShotP> = ({b, f, gf}) => {
@@ -278,7 +278,7 @@ export const Jobs: React.FC<ShotP> = ({b, f, gf}) => {
 export const notTrashPose = (b: BeatT, f: number, gf: number) => {
   const T = notTrashTimes(b);
   const up = ramp(f, T.raise, T.raise + 10, EASE.snap);
-  return sonUp(gf, {...phoneArm(0), shL: [-0.3 - 1.25 * up, 0, -0.25 + 0.05 * up], elL: -0.3 - 0.75 * up, smile: 0.7 + 0.2 * up, browL: 0.45, browR: 0.45, headPitch: -0.3, lean: -0.04 * up}, b);
+  return sonUp(gf, f, {...phoneArm(0), shL: [-0.3 - 1.25 * up, 0, -0.25 + 0.05 * up], elL: -0.3 - 0.75 * up, smile: 0.7 + 0.2 * up, browL: 0.45, browR: 0.45, headPitch: -0.3, lean: -0.04 * up}, b);
 };
 const bagCam = (dist: number): Cam => closeUp(SON_FACE, 0.05, {dist, dy: 0.95, drop: 0.24, fov: 38, side: -0.17});
 export const notTrashCam = (b: BeatT, f: number) => mixCam(bagCam(2.65), bagCam(2.4), ramp(f, 0, b.dur, EASE.linear));
@@ -324,7 +324,7 @@ export const Where: React.FC<ShotP> = ({b, f, gf}) => {
 export const vtPose = (b: BeatT, f: number, gf: number) => {
   const T = vtTimes(b);
   const raise = ramp(f, T.raise, T.raise + 9, EASE.out);
-  return sonUp(gf, {...phoneArm(raise), smile: 0.75, browL: 0.4, browR: 0.4, headPitch: -0.3}, b);
+  return sonUp(gf, f, {...phoneArm(raise), smile: 0.75, browL: 0.4, browR: 0.4, headPitch: -0.3}, b);
 };
 export const vtCam = (b: BeatT, f: number) => mixCam(sonCam(2.6, 1.0, 0.1), sonCam(2.35, 1.0, 0.1), ramp(f, 0, b.dur, EASE.linear));
 export const Vt: React.FC<ShotP> = ({b, f, gf}) => {
@@ -353,7 +353,7 @@ export const Mums: React.FC<ShotP> = ({b, f, gf}) => {
     b,
   );
   const turn = ramp(f, mumsTurn(b), mumsTurn(b) + 12, EASE.out);
-  const son = sonUp(gf, {
+  const son = sonUp(gf, f, {
     ...phoneArm(0),
     rotY: -0.15 + (Math.PI - 0.12) * turn, headPitch: -0.38 * (1 - turn) - 0.05 * turn,
     smile: 0.55 + 0.45 * turn, browL: 0.3 + 0.35 * turn, browR: 0.5 + 0.35 * turn, eyeX: 0.3 * turn,

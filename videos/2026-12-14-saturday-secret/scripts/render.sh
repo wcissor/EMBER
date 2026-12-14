@@ -1,8 +1,9 @@
 #!/bin/bash
 # The picture, without sound: the three hooks and the shared body, each its own file with identical settings.
 #   scripts/render.sh            (from the project folder; skips pieces that already exist in build/video/)
-# The body is rendered once, with hook A's props: hooks A and B both last 79 frames, hook C 78, and nothing in the
-# body depends on the hook (only the idle sway reads the global frame, a 1-frame shift for C).
+# The body is rendered once, with hook A's props: hooks A and B both last 79 frames, hook C 75, and nothing in the
+# body depends on the hook (only breathing, blinks and idle sway read the global frame: a 4-frame shift for C, with
+# no sound tied to it).
 set -u
 HERE=$(cd "$(dirname "$0")" && pwd)
 ROOT=$(cd "$HERE/.." && pwd)
