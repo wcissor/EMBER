@@ -1,0 +1,14 @@
+# Rebuildable outputs. The repo is public: no real people's faces, voices or private data. The site captures (and
+# the renders and QA frames that show them) stay local: they are rebuilt with the tools in scripts/.
+remotion/node_modules
+remotion/out/
+remotion/public/audio/
+remotion/public/capture/
+build/
+out/*.mp4
+out/*.wav
+qa/stills/
+qa/*.jpg
+qa/*.png
+__pycache__/
+*.tmp.*

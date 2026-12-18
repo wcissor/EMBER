@@ -1,0 +1,48 @@
+{
+ "L1": {
+  "file": "build/voice-takes/L1-s3.wav",
+  "tts": "Anyone can write \"volunteer\" on a CV.",
+  "tempo": 1.0
+ },
+ "L2": {
+  "file": "build/voice-takes/L2-s1.wav",
+  "tts": "And add a zero.",
+  "tempo": 1.0
+ },
+ "L3": {
+  "file": "build/voice-takes/L3-s1.wav",
+  "tts": "On Voluntrack, you don't write your hours.",
+  "tempo": 1.0
+ },
+ "L4": {
+  "file": "build/voice-takes/L4-s2.wav",
+  "tts": "You pick a role, apply, and show up.",
+  "tempo": 1.0
+ },
+ "L5": {
+  "file": "build/voice-takes/L5-s3.wav",
+  "tts": "The organisation confirms you came, and the hours go on your certificate.",
+  "tempo": 1.0
+ },
+ "L6": {
+  "file": "build/voice-takes/L6-s1.wav",
+  "tts": "Every certificate has its own ID.",
+  "tempo": 1.0
+ },
+ "L7": {
+  "file": "build/voice-takes/L7-s2.wav",
+  "tts": "Any school can check it on voluntrack dot site. Free.",
+  "tempo": 1.0
+ },
+ "L8": {
+  "file": "build/voice-takes/L8-s1.wav",
+  "tts": "So go on. Add a zero now. [chuckle]",
+  "tempo": 1.0,
+  "keep_tail": true
+ },
+ "L9": {
+  "file": "build/voice-takes/L9-s2.wav",
+  "tts": "Voluntrack. Hours that check out.",
+  "tempo": 1.0
+ }
+}

@@ -1,0 +1,125 @@
+{
+ "lines": {
+  "L1": {
+   "text": "Anyone can write “volunteer” on a CV."
+  },
+  "L2": {
+   "text": "And add a zero."
+  },
+  "L3": {
+   "text": "On VolunTrack, you don’t write your hours."
+  },
+  "L4": {
+   "text": "You pick a role, apply and show up."
+  },
+  "L5": {
+   "text": "The organisation confirms you came, and the hours go on your certificate."
+  },
+  "L6": {
+   "text": "Every certificate has its own ID."
+  },
+  "L7": {
+   "text": "Any school can check it on voluntrack.site. Free."
+  },
+  "L8": {
+   "text": "So go on. Add a zero now."
+  },
+  "L9": {
+   "text": "VolunTrack. Hours that check out."
+  }
+ },
+ "beats": [
+  {
+   "shot": "cv",
+   "pre": 3,
+   "lines": [
+    [
+     "L1",
+     0
+    ],
+    [
+     "L2",
+     8
+    ]
+   ],
+   "post": 10
+  },
+  {
+   "shot": "planet",
+   "pre": 22,
+   "lines": [
+    [
+     "L3",
+     0
+    ]
+   ],
+   "post": 4
+  },
+  {
+   "shot": "steps",
+   "pre": 0,
+   "lines": [
+    [
+     "L4",
+     0
+    ]
+   ],
+   "post": 6
+  },
+  {
+   "shot": "confirm",
+   "pre": 0,
+   "lines": [
+    [
+     "L5",
+     0
+    ]
+   ],
+   "post": 30
+  },
+  {
+   "shot": "cert",
+   "pre": 14,
+   "lines": [
+    [
+     "L6",
+     0
+    ]
+   ],
+   "post": 8
+  },
+  {
+   "shot": "verify",
+   "pre": 14,
+   "lines": [
+    [
+     "L7",
+     0
+    ]
+   ],
+   "post": 16
+  },
+  {
+   "shot": "dare",
+   "pre": 8,
+   "lines": [
+    [
+     "L8",
+     0
+    ]
+   ],
+   "post": 4
+  },
+  {
+   "shot": "end",
+   "pre": 22,
+   "lines": [
+    [
+     "L9",
+     0
+    ]
+   ],
+   "post": 50
+  }
+ ]
+}
