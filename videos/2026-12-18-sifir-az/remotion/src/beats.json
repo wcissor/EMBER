@@ -1,0 +1,160 @@
+{
+ "_doc": "The script as data (Azerbaijani). Each beat is one shot; its lines play in order with the given gap (frames) before each. pre/post pad the shot. `text` is what the captions show (digits for the hours), `tts` is what is spoken. scripts/build_timeline.py turns this plus the voice takes into src/timeline.json.",
+ "lines": {
+  "b1": {
+   "speaker": "boss",
+   "text": "300 saat könüllülük?",
+   "tts": "Üç yüz saat könüllülük?",
+   "accent": "300"
+  },
+  "s1": {
+   "speaker": "son",
+   "text": "Bəli. 300.",
+   "tts": "Bəli. Üç yüz.",
+   "accent": "300."
+  },
+  "b2": {
+   "speaker": "boss",
+   "text": "Sertifikatın ID-si?",
+   "tts": "Sertifikatın ID-si?",
+   "accent": "ID-si?"
+  },
+  "s2": {
+   "speaker": "son",
+   "text": "Mütləqdir?",
+   "tts": "...Mütləqdir?"
+  },
+  "b3": {
+   "speaker": "boss",
+   "text": "Yoxlama pulsuzdur.",
+   "tts": "Yoxlama pulsuzdur.",
+   "accent": "pulsuzdur."
+  },
+  "b4": {
+   "speaker": "boss",
+   "text": "30.",
+   "tts": "Otuz."
+  },
+  "s3": {
+   "speaker": "son",
+   "text": "Sıfır… yəqin yolda düşüb.",
+   "tts": "Sıfır... yəqin yolda düşüb.",
+   "accent": "Sıfır…"
+  },
+  "b5": {
+   "speaker": "boss",
+   "text": "Tapanda zəng edərsən.",
+   "tts": "Tapanda zəng edərsən.",
+   "accent": "zəng"
+  },
+  "n1": {
+   "speaker": "nar",
+   "text": "VolunTrack. Saatlar yoxlanılır.",
+   "tts": "VolunTrack. Saatlar yoxlanılır."
+  }
+ },
+ "hooks": {
+  "A": [
+   {
+    "shot": "hook",
+    "pre": 2,
+    "post": 4,
+    "lines": [
+     [
+      "b1",
+      0
+     ]
+    ]
+   }
+  ]
+ },
+ "body": [
+  {
+   "shot": "smug",
+   "pre": 3,
+   "post": 6,
+   "lines": [
+    [
+     "s1",
+     0
+    ]
+   ]
+  },
+  {
+   "shot": "askId",
+   "pre": 6,
+   "post": 4,
+   "lines": [
+    [
+     "b2",
+     0
+    ]
+   ]
+  },
+  {
+   "shot": "sweat",
+   "pre": 8,
+   "post": 4,
+   "lines": [
+    [
+     "s2",
+     0
+    ]
+   ]
+  },
+  {
+   "shot": "check",
+   "pre": 2,
+   "post": 20,
+   "lines": [
+    [
+     "b3",
+     0
+    ],
+    [
+     "b4",
+     52
+    ]
+   ]
+  },
+  {
+   "shot": "excuse",
+   "pre": 4,
+   "post": 4,
+   "lines": [
+    [
+     "s3",
+     0
+    ]
+   ]
+  },
+  {
+   "shot": "fall",
+   "pre": 0,
+   "post": 28,
+   "lines": []
+  },
+  {
+   "shot": "callme",
+   "pre": 60,
+   "post": 18,
+   "lines": [
+    [
+     "b5",
+     0
+    ]
+   ]
+  },
+  {
+   "shot": "end",
+   "pre": 6,
+   "post": 72,
+   "lines": [
+    [
+     "n1",
+     0
+    ]
+   ]
+  }
+ ]
+}
