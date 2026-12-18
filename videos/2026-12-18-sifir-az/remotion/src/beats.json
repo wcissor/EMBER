@@ -1,5 +1,5 @@
 {
- "_doc": "The script as data (Azerbaijani). Each beat is one shot; its lines play in order with the given gap (frames) before each. pre/post pad the shot. `text` is what the captions show (digits for the hours), `tts` is what is spoken. scripts/build_timeline.py turns this plus the voice takes into src/timeline.json.",
+ "_doc": "The script as data (Azerbaijani). Each beat is one shot; its lines play in order with the given gap (frames) before each. pre/post pad the shot. `text` is what the captions show (digits for the hours), `tts` is what is spoken; `breaks` lists word indices where a caption chunk must start. scripts/build_timeline.py turns this plus the voice takes into src/timeline.json.",
  "lines": {
   "b1": {
    "speaker": "boss",
@@ -45,7 +45,8 @@
    "speaker": "boss",
    "text": "Tapanda zəng edərsən.",
    "tts": "Tapanda zəng edərsən.",
-   "accent": "zəng"
+   "accent": "zəng",
+   "breaks": [1]
   },
   "n1": {
    "speaker": "nar",
@@ -148,7 +149,7 @@
   {
    "shot": "end",
    "pre": 6,
-   "post": 72,
+   "post": 42,
    "lines": [
     [
      "n1",

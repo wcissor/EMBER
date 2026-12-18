@@ -26,7 +26,7 @@ const ARMS_LAP = {shL: [-0.35, 0, 0.18] as A3, shR: [-0.35, 0, -0.18] as A3, elL
 const HOLD_CV = {shL: [-1.35, 0, 0.33] as A3, shR: [-1.35, 0, -0.33] as A3, elL: -0.55, elR: -0.55};
 // solved with two-bone IK (hand centres on targets in body space): hands clasped behind the head, elbows out
 const BEHIND_HEAD = {shL: [-2.719, 1.035, -0.766] as A3, shR: [-2.719, -1.035, 0.766] as A3, elL: -0.848, elR: -0.848};
-const PHONE_UP = {shR: [-1.2, 0, -0.2] as A3, elR: -1.05};
+const PHONE_UP = {shR: [-1.15, 0, -0.55] as A3, elR: -1.2};
 // the right hand at the side of the head, scratching
 const SCRATCH = {shR: [-2.299, -0.782, 0.799] as A3, elR: -0.99};
 // every camera stays on the −x side of the line between the two (shot / reverse shot keeps screen direction)
@@ -91,9 +91,10 @@ export const Hook: React.FC<ShotP> = ({b, f, gf}) => {
     headPitch: lerp(0.07, -0.03, look),
   }, b, f);
   const bob: V3 = [0, noise('cvb', gf / 18) * 0.004, 0];
-  const push = ramp(f, 0, b.dur, EASE.linear);
-  // far enough back and level enough that his whole head sits under the POV title, on the wall (no text on his face)
-  const cam: Cam = {pos: [0, 1.27, lerp(1.0, 0.94, push)], target: [0, 1.145, -0.92], fov: 44};
+  const push = ramp(f, 0, b.dur, EASE.out);
+  // far enough back and level enough that his whole head sits under the POV title, on the wall (no text on his face);
+  // the push-in is fastest at the first frame, so the hook already moves
+  const cam: Cam = {pos: [0, 1.27, lerp(1.12, 0.94, push)], target: [0, 1.145, -0.92], fov: 44};
   return (
     <Room cam={cam}>
       <Person look="boss" pose={p} readT={lerp(0, 0.45, look)} />
@@ -123,8 +124,9 @@ export const Smug: React.FC<ShotP> = ({b, f, gf}) => {
     browR: 0.55 + 0.25 * kf(f, [[L.at + 10, 0], [L.at + 13, 1], [L.at + 22, 1], [L.at + 26, 0]]),
   }, b, f);
   const bp = officer(gf, HOLD_CV);
-  // the head sits under the POV title (y ≤ 458) and the chin above the captions (y ≥ 1226)
-  const cam = mixCam(closeUp(SF, Math.PI + 0.45, {dist: 2.9, fov: 35, drop: 0.0}), closeUp(SF, Math.PI + 0.45, {dist: 2.75, fov: 35, drop: 0.0}), ramp(f, 0, b.dur, EASE.linear));
+  // a wider lens (the wall is right behind the camera): the whole smug lean-back, the head between the POV title
+  // (bottom y 466) and the captions (top y 1131)
+  const cam = mixCam(closeUp(SF, Math.PI + 0.45, {dist: 2.9, fov: 47, drop: 0.14}), closeUp(SF, Math.PI + 0.45, {dist: 2.78, fov: 47, drop: 0.14}), ramp(f, 0, b.dur, EASE.linear));
   return (
     <Room cam={cam}>
       <Person look="boss" pose={bp} readT={0.45} />
@@ -180,7 +182,8 @@ export const Sweat: React.FC<ShotP> = ({b, f, gf}) => {
   }, b, f);
   // the officer's point of view, over his glasses: the student looks straight into the lens
   const push = ramp(f, 0, b.dur, EASE.linear);
-  const cam: Cam = {pos: [0, 1.27, lerp(-1.02, -0.95, push)], target: [SF[0], SF[1] - 0.13, SF[2]], fov: 58};
+  // the chin stays above the captions (top y 1131)
+  const cam: Cam = {pos: [0, 1.27, lerp(-1.16, -1.09, push)], target: [SF[0], SF[1] - 0.25, SF[2]], fov: 58};
   return (
     <Room cam={cam}>
       <CVPaper p={CV_DESK.p} r={CV_DESK.r} />
@@ -235,7 +238,8 @@ export const Excuse: React.FC<ShotP> = ({b, f, gf}) => {
     headYaw: 0.06,
     lean: 0.04,
   }, b, f);
-  const cam = mixCam(closeUp(SF, Math.PI + 0.42, {dist: 2.5, fov: 34, drop: 0.13}), closeUp(SF, Math.PI + 0.42, {dist: 2.32, fov: 34, drop: 0.12}), ramp(f, 0, b.dur, EASE.linear));
+  // wide enough for the scratching hand, the chin above the captions (top y 1131)
+  const cam = mixCam(closeUp(SF, Math.PI + 0.42, {dist: 3.0, fov: 34, drop: 0.26}), closeUp(SF, Math.PI + 0.42, {dist: 2.85, fov: 34, drop: 0.25}), ramp(f, 0, b.dur, EASE.linear));
   return (
     <Room cam={cam}>
       <Person look="boss" pose={officer(gf, {})} readT={1} />

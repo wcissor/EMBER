@@ -8,7 +8,8 @@ import {LINES, type BeatT} from '../timeline';
 
 type Chunk = {words: string[]; accent: number[]; from: number; to: number};
 
-/** Split a line into chunks: break after sentence ends, keep at most 3 words or 18 characters. */
+/** Split a line into chunks: break after sentence ends and before the line's `breaks` (word indices), keep at most 3
+ *  words or 18 characters. */
 export const chunksOf = (id: string, at: number, holdTo: number): Chunk[] => {
   const L = LINES[id];
   const out: Chunk[] = [];
@@ -19,7 +20,7 @@ export const chunksOf = (id: string, at: number, holdTo: number): Chunk[] => {
   };
   L.words.forEach(([w, s], i) => {
     const len = cur.reduce((n, c) => n + c.w.length + 1, 0) + w.length;
-    if (cur.length && (cur.length >= 3 || len > 18)) flush();
+    if (cur.length && (cur.length >= 3 || len > 18 || (L.breaks ?? []).includes(i))) flush();
     cur.push({w, s});
     const end = /[.?!…”]$/.test(w);
     if (end && i < L.words.length - 1) flush();

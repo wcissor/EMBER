@@ -59,9 +59,10 @@ export const Film: React.FC<{hook: HookId; clean?: boolean}> = ({hook, clean}) =
     );
   }
   const Shot = SHOTS[b.shot];
-  // in the check, "Yoxlama pulsuzdur." leaves as the page opens; "Otuz." needs no caption (the page shows 30 saat)
+  // in the check, "Yoxlama pulsuzdur." is gone by the time the page opens (it would draw over the card); "Otuz." needs no
+  // caption (the page shows 30 saat)
   const hide = (id: string) => id === 'b4';
-  const hold = b.shot === 'check' ? Math.max(0, checkTimes(b).open + 4 - lineEnd(b, 'b3')) : undefined;
+  const hold = b.shot === 'check' ? checkTimes(b).open - lineEnd(b, 'b3') : undefined;
   return (
     <AbsoluteFill style={{background: '#000'}}>
       <Shot b={b} f={f} gf={gf} />

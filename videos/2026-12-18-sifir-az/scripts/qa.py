@@ -220,7 +220,7 @@ def main():
                                                                  os.path.join(QA, f'{tag}.jpg')])
     lines = ['# QA report', '', 'Measured by `scripts/qa.py`. Targets: H.264 High, 1080×1920, 30 fps, yuv420p, BT.709 '
              'limited range; AAC 48 kHz; faststart; −14 LUFS (±0.5) and true peak at or under −1 dBTP for the film '
-             'with the score (the no-music file keeps the same gains, so it is quieter). `-light` is the 5 Mbit/s copy '
+             'with the score (the no-music file keeps the same gains, so it lands near the target, not on it). `-light` is the 2.5 Mbit/s copy '
              'for sending in a chat.', '', '| file | frames | video | audio | length (picture / sound) | LUFS | true '
              'peak | faststart | size | specs |', '|---|---|---|---|---|---|---|---|---|---|']
     for name, p in rows:

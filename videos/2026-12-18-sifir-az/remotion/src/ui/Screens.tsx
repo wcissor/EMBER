@@ -156,16 +156,17 @@ const Result: React.FC<{t: number}> = ({t}) => (
     }}
   >
     <div style={{position: 'absolute', left: 48, top: 40, fontSize: 32, fontWeight: 700, color: VT.inkSoft}}>Təsdiqlənmiş saatlar</div>
+    {/* the example label sits on the result's own row, as big as the eye needs to catch it next to the "30" */}
     <div
       style={{
         position: 'absolute',
-        right: 40,
-        top: 34,
-        padding: '6px 18px 8px',
+        right: 44,
+        top: 124,
+        padding: '8px 24px 11px',
         borderRadius: 999,
-        border: `3px solid ${VT.accent}`,
+        border: `4px solid ${VT.accent}`,
         color: VT.accent,
-        fontSize: 28,
+        fontSize: 44,
         fontWeight: 800,
         letterSpacing: '0.06em',
       }}

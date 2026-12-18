@@ -1,9 +1,11 @@
 # «Sıfır» (Azerbaijani)
 
-A short vertical skit for VolunTrack's TikTok and Reels (1080×1920, 30 fps, about 18 seconds), drawn in code as a
+A short vertical skit for VolunTrack's TikTok and Reels (1080×1920, 30 fps, about 24 seconds), drawn in code as a
 toy-like 3D scene with Remotion and three.js. There's no footage, no stock and no AI-generated image or video.
 
-**Status, 18 Dec 2026:** the picture, the sound and the checks are done on stand-in timing. The voices wait for an OK to spend the credits, so `remotion/src/timeline.json` is still the stand-in (`--fake`) and the finished files are drafts without voices.
+**Status, 18 Dec 2026:** voices in (one vidIQ dialogue, `scripts/voice/dialogue.json`); picture, sound and checks redone
+after an independent review (its findings and what changed: `out/qa/review.md`). An Azerbaijani speaker still needs
+to listen once before posting, above all to «Bəli» (it may be heard as «Vəli») and «ID-si».
 
 **Story.** An admissions interview. The student's CV says «300 saat» of volunteering. The officer asks for the
 certificate's ID, checks it on VolunTrack's verify page («Yoxlama pulsuzdur.»): 30 hours. The student had cut a zero
@@ -25,7 +27,7 @@ skit and labelled «NÜMUNƏ» (example): no real certificate, person or record 
 |---|---|
 | `out/sifir-az.mp4` | the film with sound (voices, office, foley, score), −14 LUFS (not in git: it shows captures of the live site) |
 | `out/sifir-az-nomusic.mp4` | the same without the score, for adding a sound in the app (not in git) |
-| `out/sifir-az-light.mp4` | a 5 Mbit/s copy for sending in a chat (not in git) |
+| `out/sifir-az-light.mp4` | a 2.5 Mbit/s copy for sending in a chat (not in git) |
 | `out/captions-az.srt` | captions, one per sentence, timed to the voices |
 | `out/posting-az.md` | caption, hashtags, pinned comment, alt text, AI label, test plan |
 | `out/sources.md` | what is fiction, what is captured from the live site, where each string and claim comes from |
@@ -48,20 +50,23 @@ From this folder, in order. Each step writes into `build/` (not in git) unless n
 1. **Verify page captures** (once, needs network access to voluntrack.site and Playwright):
    `node scripts/capture_verify.js remotion/public/capture VT-00047-0019-2612-5C1D8E 0` → `remotion/public/capture/`
    (it also checks that the example ID belongs to no one: the site must answer «Belə sertifikat tapılmadı»).
-2. **Voices:** one dialogue file made with vidIQ's voiceover tool (paid, about 3 credits), saved as
-   `build/voice-takes/dialogue.mp3`, then cut into lines and timed:
+2. **Voices:** one dialogue file made with vidIQ's voiceover tool from `scripts/voice/dialogue.json` (paid, 3
+   credits), saved as `build/voice-takes/dialogue.mp3`, then cut into lines and timed:
 
    ```bash
    HF_HUB_OFFLINE=1 python3 -I scripts/split_dialogue.py build/voice-takes/dialogue.mp3   # build/voice-picks.json
    HF_HUB_OFFLINE=1 python3 -I scripts/build_timeline.py build/voice-picks.json          # build/voice/, timeline.json
    ```
 
-   Without voices, `python3 -I scripts/build_timeline.py --fake` times every line from its words so the picture and
-   sound can be drafted.
+   Speech recognition's word times land late after a pause or a laugh, so `build_timeline.py` moves each word's start
+   back to where the voice rises out of the pause before it (at most 18 frames). A line's `breaks` in `beats.json`
+   force a caption break before those words. Without voices, `python3 -I scripts/build_timeline.py --fake` times every
+   line from its words so the picture and sound can be drafted.
 3. **Cues:** `cd remotion && node scripts/cues.mjs A` → `build/cues-A.json`.
 4. **Sound:** `python3 -I scripts/make_audio.py` → `build/audio/A/mix.wav`, `nomusic.wav` and `report.json`. A line
    with no take yet is left out with a warning, and the master then sits where the voices will need it.
-5. **Stills:** `cd remotion && node scripts/stills.mjs --comp=Film 55 140 215 292 330` → `qa/stills/`.
+5. **Stills:** `cd remotion && node scripts/stills.mjs --comp=Film 30 90 140 195 240 262 330 375 410 456 500 550 600 700` →
+   `qa/stills/`.
 6. **Picture:** `scripts/render.sh` → one file per beat in `build/video/`, named by its frames; a beat whose frames
    didn't move is kept. `scripts/render.sh check fall` renders those beats again.
 7. **Assemble:** `scripts/assemble.sh` → `out/sifir-az.mp4`, `-nomusic.mp4` and `-light.mp4` (one encode to BT.709
@@ -69,7 +74,8 @@ From this folder, in order. Each step writes into `build/` (not in git) unless n
 8. **Captions:** `python3 -I scripts/srt.py`.
 9. **QA:** `python3 -I scripts/qa.py` → `out/qa/report.md`, the contact sheet, first and last frames, and the end
    card's QR code read back from the file; `HF_HUB_OFFLINE=1 python3 -I scripts/qa_speech.py [model]` →
-   `out/qa/speech.md`, the words heard against the script.
+   `out/qa/speech.md`, the words heard against the script and every caption chunk's first frame against the voice's
+   onset measured in the file (more than 2 frames apart fails, and the script exits with 1).
 
 The QR code only needs making again if the link changes: `cd remotion && node scripts/make_qr.mjs`.
 

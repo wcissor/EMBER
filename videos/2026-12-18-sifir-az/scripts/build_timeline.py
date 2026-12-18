@@ -9,7 +9,8 @@ picks.json: {"b1": {"file": "build/voice-takes/dialogue.mp3", "start": 0.12, "en
 
 For each line: cuts it out of its take, trims the silence (−45 dBFS, 50 ms kept), optionally speeds it up without
 changing pitch (ffmpeg atempo), writes build/voice/<id>.wav (48 kHz mono), finds word times with faster-whisper
-(Azerbaijani) and maps them onto the caption words (digits shown for spoken numbers: «300» for «üç yüz»), and measures
+(Azerbaijani), moves each start back to where its sound begins (whisper is late after a pause or a laugh), and
+maps them onto the caption words (digits shown for spoken numbers: «300» for «üç yüz»), and measures
 a per-frame mouth envelope (RMS, attack/release smoothed, 0–100). Then it places every line: beats play in order,
 each line after its gap, padded by the beat's pre/post frames. Writes remotion/src/timeline.json, which both the film
 and the sound mix read.
@@ -167,6 +168,22 @@ def word_times(model, y: np.ndarray, tts_text: str, shown: str) -> list:
     return out
 
 
+def snap_onsets(words: list, env: list, quiet: int = 35) -> list:
+    """Whisper puts a word's start late after a pause, a laugh or a hesitation (up to half a second). Move each start
+    back to where its sound begins: the frame after the last quiet frame (mouth envelope at or under `quiet`) between
+    the previous word's start and the heard start, at most 0.6 s back. A stop consonant inside a word doesn't dip that low, so words in
+    running speech keep their heard start. Each word's end is kept before the next word's start."""
+    out = [list(w) for w in words]
+    for i, w in enumerate(out):
+        lo = max(out[i - 1][1] + 3 if i else 0, w[1] - 18)  # at most 0.6 s back
+        low = [f for f in range(lo, min(w[1], len(env))) if env[f] <= quiet]
+        if low and low[-1] + 1 < w[1]:
+            w[1] = low[-1] + 1
+    for i in range(len(out) - 1):
+        out[i][2] = max(out[i][1] + 1, min(out[i][2], out[i + 1][1]))
+    return out
+
+
 def place(beats: list, lines: dict) -> tuple:
     out, t = [], 0
     for b in beats:
@@ -225,6 +242,12 @@ def main() -> None:
             lines = json.load(fh)['lines']
     else:
         lines = real_lines(beats, json.load(open(sys.argv[1])), sys.argv[2] if len(sys.argv) > 2 else 'medium')
+    for lid, l in lines.items():
+        meta = beats['lines'].get(lid, {})
+        l['accent'] = meta.get('accent')
+        l['breaks'] = meta.get('breaks', [])  # caption chunks that must start at these word indices
+        if sys.argv[1] != '--fake':
+            l['words'] = snap_onsets(l['words'], l['env'])
     hooks = {}
     for h, bl in beats['hooks'].items():
         placed, dur = place(bl, lines)

@@ -25,9 +25,9 @@ mv "$O/$NAME.tmp.mp4" "$O/$NAME.mp4"
 ffmpeg -nostdin -v error -y -i "$O/$NAME.mp4" -i "$A/nomusic.wav" -map 0:v -map 1:a -c:v copy \
   -c:a aac -b:a 320k -ar 48000 -movflags +faststart "$O/$NAME-nomusic.tmp.mp4"
 mv "$O/$NAME-nomusic.tmp.mp4" "$O/$NAME-nomusic.mp4"
-# a lighter copy for sending in a chat (about 5 Mbit/s)
-ffmpeg -nostdin -v error -y -i "$O/$NAME.mp4" -map 0 -c:v libx264 -profile:v high -preset slow -b:v 5M -maxrate 6M \
-  -bufsize 10M -pix_fmt yuv420p -color_range tv -colorspace bt709 -color_primaries bt709 -color_trc bt709 \
+# a lighter copy for sending in a chat (about 2.5 Mbit/s; the master itself runs near 4)
+ffmpeg -nostdin -v error -y -i "$O/$NAME.mp4" -map 0 -c:v libx264 -profile:v high -preset slow -b:v 2500k -maxrate 3M \
+  -bufsize 5M -pix_fmt yuv420p -color_range tv -colorspace bt709 -color_primaries bt709 -color_trc bt709 \
   -c:a copy -movflags +faststart "$O/$NAME-light.tmp.mp4"
 mv "$O/$NAME-light.tmp.mp4" "$O/$NAME-light.mp4"
 echo "out/$NAME.mp4, out/$NAME-nomusic.mp4 and out/$NAME-light.mp4"

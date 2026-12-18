@@ -4,7 +4,7 @@ import TL from './timeline.json';
 import type {Hook} from './config';
 
 export type Speaker = 'boss' | 'son' | 'nar';
-export type LineT = {speaker: Speaker; text: string; accent?: string | null; dur: number; words: [string, number, number][]; env: number[]};
+export type LineT = {speaker: Speaker; text: string; accent?: string | null; dur: number; words: [string, number, number][]; env: number[]; breaks?: number[]};
 export type Placed = {id: string; at: number; dur: number};
 export type BeatT = {shot: string; start: number; dur: number; lines: Placed[]};
 

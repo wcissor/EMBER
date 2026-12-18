@@ -12,7 +12,6 @@ verify page, captured from the live site; every result, hour and person is inven
 | the CV («CV», «KÖNÜLLÜLÜK», the hours) | a generic CV drawn in code, no person, no school, no organisation |
 | the nameplate «QƏBUL KOMİSSİYASI» (admissions committee) and the office | a generic admissions office drawn for the skit, no real school or university |
 | the view from the window: a city on a hill with three flame-shaped towers | an illustration that suggests Baku, drawn in code as flat silhouettes. Not a picture of a real building, not anyone's logo |
-| the newspaper's masthead «NEWS» (a prop kept from the series) | a plain word, not any real paper's title, logo, type or layout |
 | the zero peeling off, falling and rolling out of the door | the joke, not a claim |
 
 ## The verify page (real) and the result (drawn)
@@ -37,7 +36,8 @@ verify page, captured from the live site; every result, hour and person is inven
 ## Voices
 
 Three synthetic library voices from vidIQ's voiceover tool, used as they are (no cloning, no voice of a real person
-copied), made as one dialogue file and split per line:
+copied), made as one dialogue file on 18 Dec 2026 (242 characters, 15.96 s, 3 credits; the request with its acting
+directions is `scripts/voice/dialogue.json`) and split per line:
 
 | character | voice | lines |
 |---|---|---|

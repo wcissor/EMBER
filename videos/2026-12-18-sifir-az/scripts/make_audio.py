@@ -348,16 +348,19 @@ def voice_bus():
 
 def ambience():
     """Under every interview shot: the office's air and the faint city behind the window, and the wall clock, which
-    comes forward in the silence after "Mütləqdir?" and while the page loads. Out at the end card."""
+    comes forward in the silence after "Mütləqdir?" and while the page loads. Under the end card the air stays, 8 dB
+    lower, so the no-music file never drops to digital silence; it fades out on the last frame."""
     amb = Bus('ambience')
     r = rng(5)
-    n = smp(END_START) + int(0.3 * SR)
+    n = smp(END)
     t = taxis(n)
     air = filt(r.standard_normal(n), 'bandpass', [180, 2600]) * (0.85 + 0.15 * smooth_noise(n, 0.4, r))
     hum = 0.12 * np.sin(2 * np.pi * 100 * t) + 0.05 * np.sin(2 * np.pi * 200 * t)  # the ceiling lights, barely
     city = filt(brown(n, r), 'lowpass', 420) * (0.8 + 0.2 * smooth_noise(n, 0.15, r))
     tone = np.stack([air * 0.9 + city + hum * 0.4, air + city * 0.9 + hum * 0.4], axis=1)
-    nf = int(0.25 * SR)
+    card = np.interp(np.arange(n), [smp(END_START) + int(0.3 * SR), smp(END_START) + int(0.7 * SR)], [1.0, gain(-8.0)])
+    tone *= card[:, None]
+    nf = int(0.5 * SR)
     tone[-nf:] *= np.linspace(1, 0, nf)[:, None]
     g = loudest(tone, 0.4)
     amb.add(tone * gain(-47.0 - g), 0)
@@ -630,8 +633,8 @@ def foley():
         fx.put(glass_tap(r), t, -37.0, 0.1, 'tap field' if i == 0 else 'tap Yoxla')
     for c in cues('key'):
         k = int(c['v'])
-        fx.put(glass_tap(rng(900 + k), f=2600 if k % 2 else 2350, tau=0.005), c['t'], -46.0 + (1.5 if k % 3 == 0 else 0), 0.1)
-    fx.log.append({'frame': t_of('key')[0], 'cue': 'typing, 25 taps', 'lu': -46.0})
+        fx.put(glass_tap(rng(900 + k), f=2600 if k % 2 else 2350, tau=0.005), c['t'], -38.0 + (1.5 if k % 3 == 0 else 0), 0.1)
+    fx.log.append({'frame': t_of('key')[0], 'cue': 'typing, 25 taps', 'lu': -38.0})
     for t in t_of('result'):
         fx.put(whoosh(0.3, 500, 1700, r, peak=0.45, width=0.9), t - 3, -38.0, 0.0, 'result sheet up')
         fx.put(tok(310, r, tau=0.07), t + 4, -34.0, 0.0, 'result lands')
